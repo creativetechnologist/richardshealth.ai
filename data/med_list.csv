@@ -1,0 +1,24 @@
+id,name,health_name,category,brand,strength,form,pack_size,per_day,when,supplier,link,price_now_gbp,price_checked,active,has_photo,notes
+melatonin,Melatonin 10 mg,Melatonin,Sleep,NOW,10 mg,Vegetarian capsules,100,,,Biovea,https://www.biovea.com/uk/product/detail/14537,24.40,2026-11-16,yes,yes,"Also bought as Biovea melatonin gummies (10 mg, 90) in Oct 2026"
+vitamin-d3,Vitamin D3 and K2,Vitamin D3 and K2,Vitamins and minerals,,"4000 IU D3, 200 µg K2",Capsules,120,,,Amazon,https://www.amazon.co.uk/dp/B0CT473FGS,15.92,2026-11-16,yes,yes,Earlier: Vitamin D3 4000 IU tablets (400)
+magnesium,Magnesium citrate,Magnesium,Vitamins and minerals,,500 mg elemental,Capsules,,,,Amazon,https://www.amazon.co.uk/dp/B0B3N6YJCG,12.95,2026-11-16,yes,yes,Earlier: Vitabiotics Ultra magnesium tablets
+zinc,Zinc bisglycinate,Zinc,Vitamins and minerals,,25 mg,Tablets,400,,,Amazon,https://www.amazon.co.uk/dp/B08GG9T6SW,9.99,2026-11-16,yes,yes,Earlier: zinc 50 mg tablets (with and without copper)
+vitamin-c,Vitamin C and zinc,Vitamin C & Zinc,Vitamins and minerals,,"1000 mg C, 10 mg zinc",Tablets,180,,,Amazon,https://www.amazon.co.uk/dp/B0BX6195RG,13.48,2026-11-16,yes,yes,Earlier: Vitabiotics Ultra vitamin C with bioflavonoids
+vitamin-b,Vitamin B complex,,Vitamins and minerals,Vitabiotics Ultra,,Tablets,,,,Amazon,https://www.amazon.co.uk/dp/B007I0JNEE,2.37,2026-11-16,yes,yes,
+iron,"Iron with vitamin C, B12 and folic acid",Iron,Vitamins and minerals,,14 mg,Tablets,120,,,Amazon,https://www.amazon.co.uk/dp/B09C8NP57H,6.99,2026-11-16,yes,yes,Also bought: Blueiron liquid iron (250 ml)
+omega-3,Omega 3 fish oil,,Other supplements,Lindens,3000 mg a day,Capsules,90,,,Amazon,https://www.amazon.co.uk/dp/B00RZHL3DE,7.99,2026-11-16,yes,yes,
+turmeric,Turmeric with black pepper and ginger,Turmeric & Cumin,Other supplements,,1380 mg (2 capsules),Capsules,120,,,Amazon,https://www.amazon.co.uk/dp/B07XPHR5L1,9.99,2026-11-16,yes,yes,
+nattokinase,Nattokinase,,Other supplements,Raibu,2000 FU,Capsules,240,,,Amazon,https://www.amazon.co.uk/dp/B09SWGZ2Y5,19.95,2026-11-16,yes,yes,
+quercetin,Quercetin,,Other supplements,,1000 mg (2 capsules),Capsules,180,,,Amazon,https://www.amazon.co.uk/dp/B0BF5KDPQC,17.49,2026-11-16,yes,yes,
+bromelain,Bromelain,,Other supplements,,650 mg,Capsules,180,,,Amazon,https://www.amazon.co.uk/dp/B0D8L2Y7CG,16.97,2026-11-16,yes,yes,
+collagen,Collagen peptides,Marine Collagen+,Other supplements,Ancient + Brave,,Powder,,,,Amazon,https://www.amazon.co.uk/dp/B0FJYPH868,,,yes,yes,
+fexofenadine,Allevia (fexofenadine),,Hayfever and allergy,Allevia,120 mg,Tablets,30,,,Amazon,https://www.amazon.co.uk/dp/B09QQRZ4M5,6.99,2026-11-16,yes,yes,
+loratadine,Clarityn (loratadine),,Hayfever and allergy,Clarityn,10 mg,Tablets,30,,,Amazon,https://www.amazon.co.uk/dp/B014V3BOYM,5.51,2026-11-16,yes,yes,
+cetirizine,Piriteze (cetirizine),,Hayfever and allergy,Piriteze,,Tablets,14,,,Amazon,https://www.amazon.co.uk/dp/B001TH77RC,4.00,2026-11-16,yes,yes,
+beconase,Beconase hayfever nasal spray,,Hayfever and allergy,Beconase,,Nasal spray,,,,Amazon,https://www.amazon.co.uk/dp/B00KGURUS4,5.69,2026-11-16,yes,yes,
+sudafed,Sudafed blocked nose spray,,Hayfever and allergy,Sudafed,15 ml,Nasal spray,,,,Amazon,https://www.amazon.co.uk/dp/B004RDYI04,4.47,2026-11-16,yes,yes,
+ibuprofen,Nurofen (ibuprofen),,"Pain, colds and flu",Nurofen,200 mg,Tablets,16,,,Amazon,https://www.amazon.co.uk/dp/B001BNDDNG,1.81,2026-11-16,yes,yes,
+lemsip,Lemsip Max cold and flu,,"Pain, colds and flu",Lemsip,,Sachets,10,,,Amazon,https://www.amazon.co.uk/dp/B000LNEBQA,8.40,2026-11-16,yes,yes,
+amitriptyline,Amitriptyline 25 mg,Amitriptyline,Prescription,,25 mg,Tablets,,,,,,,,yes,yes,Prescription medicine.
+atorvastatin,Atorvastatin 40 mg,Atorvastatin,Prescription,,40 mg,Tablets,,,,,,,,yes,yes,Prescription medicine.
+mounjaro,Mounjaro 15 mg,Mounjaro,Prescription,Mounjaro,15 mg,Injection,,,,,,,,yes,yes,Prescription medicine.

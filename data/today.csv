@@ -1,0 +1,6 @@
+date,metric,label,value,unit,latest_hour
+2026-11-23,steps,Steps,,steps,
+2026-11-23,distance_km,Walking,,km,
+2026-11-23,flights,Floors climbed,,floors,
+2026-11-23,hr_low,Lowest heart rate,,bpm,
+2026-11-23,hr_high,Highest heart rate,,bpm,

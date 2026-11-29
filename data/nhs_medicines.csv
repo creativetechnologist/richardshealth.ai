@@ -1,0 +1,10 @@
+medicine,purpose,dose,start,end,start_note,end_note
+Metformin,Type 2 diabetes,1 g twice daily,2022-11-09,2025-02-04,Pharmacy label November 2022,Halved at annual diabetes review
+Metformin,Type 2 diabetes,500 mg twice daily,2025-02-04,2026-08-31,,Reduced to one tablet a day
+Metformin,Type 2 diabetes,500 mg once daily,2026-08-31,2026-10-21,,Stopped at GP review
+Trulicity (dulaglutide),Type 2 diabetes,4.5 mg weekly injection,,2025-12-11,Taking before these records begin; supply gap February to March 2024,Stopped because BMI was much lower
+Empagliflozin,Type 2 diabetes,10 mg daily,2022-10-21,2024-06-01,Pharmacy label October 2022,Stopped
+Atorvastatin,Cholesterol,20 mg nightly,2022-10-21,2026-03-21,Pharmacy label October 2022,Dose increased
+Atorvastatin,Cholesterol,40 mg nightly,2026-04-17,,,
+Amitriptyline,Nerve pain in feet,10 mg nightly,,2024-10-07,Taking before these records begin,Dose increased
+Amitriptyline,Nerve pain in feet,25 mg (1 to 2 a day),2024-10-17,,,

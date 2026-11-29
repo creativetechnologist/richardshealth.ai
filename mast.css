@@ -1,0 +1,54 @@
+/* Masthead redesign (17 Nov 2026): pulse logo, then-and-now photos, wide hero figure. Loaded after style.css. */
+
+/* ---------- Logo: purple tile, a heartbeat that ends climbing, lilac square marker ---------- */
+.hd-mark { display: inline-block; width: 28px; height: 28px; background: none; font-size: 0; }
+.hd-mark svg { display: block; width: 100%; height: 100%; }
+.hd-brandline { gap: 12px; margin-bottom: 40px; }
+.hd-brandline .hd-mark { width: 42px; height: 42px; }
+.hd-brand__txt { display: grid; gap: 4px; }
+.hd-brand__name { font: 600 16px/1.1 var(--hd-display); letter-spacing: -.01em; color: var(--color-fg); }
+.hd-brand__tag { font-size: 12.5px; line-height: 1.1; color: var(--color-fg-muted); }
+
+/* ---------- Top row: story on the left, then and now on the right ---------- */
+.hd-mast__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+/* the title is one heading in two sentences, each starting on its own line */
+.hd-title__line { display: block; }
+.hd-mast__photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.hd-photo { position: relative; }
+.hd-photo__img {
+  aspect-ratio: 4 / 5; background: #2a282e center top / cover no-repeat;
+  border: 1px solid rgba(255, 255, 255, .2); opacity: .35; transition: opacity .4s;
+}
+.hd-photo__img.is-loaded { opacity: 1; }
+.hd-photo--now .hd-photo__img { border-color: var(--hd-mast-accent); }
+.hd-photo--now::after { content: ""; position: absolute; top: -1px; right: -1px; width: 14px; height: 14px; background: var(--hd-mast-accent); }
+.hd-photo__tag { display: flex; align-items: baseline; gap: 8px; margin-top: 10px; }
+.hd-photo__tag b { font: 600 22px/1 var(--hd-display); letter-spacing: -.02em; color: var(--color-fg); }
+.hd-photo__tag span { font-size: 12.5px; color: var(--color-fg-muted); }
+.hd-photo--now .hd-photo__tag b { color: var(--hd-mast-accent); }
+.hd-photos__cap { grid-column: 1 / -1; font-size: 12.5px; color: var(--color-fg-muted); }
+
+/* ---------- Hero figure: full width under the top row, number left, chart right ---------- */
+.hd-mast__fig {
+  display: grid; grid-template-columns: minmax(200px, 300px) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr;
+  column-gap: 44px; margin-top: 44px; padding: 22px 24px 10px;
+}
+.hd-mast__fig > .hd-hero__cap { grid-column: 1; grid-row: 1; }
+.hd-mast__fig > .hd-hero__big { grid-column: 1; grid-row: 2; }
+.hd-mast__fig > .hd-hero__from { grid-column: 1; grid-row: 3; }
+.hd-mast__fig > .hd-hero__chart { grid-column: 2; grid-row: 1 / span 4; min-height: 210px; margin: 0 -6px 0 0; }
+
+@container hd (max-width: 880px) {
+  /* one column on narrow screens: the two-column rule above loads after style.css and would otherwise win */
+  .hd-mast__grid { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .hd-mast__photos { max-width: 660px; }
+  .hd-mast__fig { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; margin-top: 32px; }
+  .hd-mast__fig > .hd-hero__chart { grid-column: 1; grid-row: auto; margin: 14px -6px 0; min-height: 190px; }
+}
+@container hd (max-width: 600px) {
+  .hd-brandline .hd-mark { width: 36px; height: 36px; }
+  .hd-brandline { margin-bottom: 26px; }
+  .hd-mast__photos { gap: 8px; }
+  .hd-photo__tag b { font-size: 18px; }
+  .hd-mast__fig { padding: 18px 16px 6px; margin-top: 26px; }
+}

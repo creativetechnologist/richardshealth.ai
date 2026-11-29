@@ -1,0 +1,1040 @@
+<meta name="dash-one-writer">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mast.css">
+<link rel="stylesheet" href="side.css">
+<link rel="stylesheet" href="meds.css">
+<link rel="stylesheet" href="status.css">
+<link rel="stylesheet" href="polish.css">
+<link rel="stylesheet" href="share.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="bloods.css">
+<div class="hd" id="hd">
+<div class="hd-shell">
+
+  <!-- ============ Left-hand menu ============ -->
+  <aside class="hd-side" aria-label="Site menu">
+    <a class="hd-side__brand" href="#dashboard" data-page-link="dashboard"><span class="hd-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="2" fill="#7013BA"/><path d="M4.5 19.5H10L13 13L17 24.5L20.5 15.5L25 10.5" fill="none" stroke="#fff" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/><rect x="23.5" y="5.5" width="5" height="5" fill="#C4A2F8"/></svg></span><span class="hd-side__name">Richard’s Health<small>Personal health record</small></span></a>
+    <nav class="hd-side__nav" aria-label="Pages">
+      <p class="hd-side__label">Health</p>
+      <a class="hd-side__page" href="#dashboard" data-page-link="dashboard" aria-current="page">Health dashboard</a>
+      <div class="hd-nav__links hd-side__sub" data-only-page="dashboard">
+        <a href="#overview">Overview</a>
+        <a href="#body">Body</a>
+        <a href="#blood-sugar">Blood sugar</a>
+        <a href="#heart-bloods">Heart</a>
+        <a href="#blood-tests">Blood tests</a>
+        <a href="#activity">Activity</a>
+        <a href="#recovery">Sleep and recovery</a>
+        <a href="#care">Care</a>
+        <a href="#medications">Medications</a>
+        <a href="#milestones">Milestones</a>
+        <a href="#data-status">Data status</a>
+      </div>
+      <div class="hd-side__gap"></div>
+      <p class="hd-side__label">The site</p>
+      <a class="hd-side__page" href="#why" data-page-link="why">Why did I build this site?</a>
+      <a class="hd-side__page" href="#how-it-was-built" data-page-link="how-it-was-built">How this was built</a>
+      <a class="hd-side__page" href="#about-richard" data-page-link="about-richard">About Richard</a>
+      <a class="hd-side__page" href="#make-your-own" data-page-link="make-your-own">Make your own health site</a>
+      <a class="hd-side__page" href="#contact" data-page-link="contact">Contact</a>
+    </nav>
+    <div class="hd-side__share" id="share-menu">
+      <p class="hd-side__label">Share this site</p>
+      <div class="hd-share hd-share--side" role="group" aria-label="Share this site">
+        <a class="hd-share__btn hd-share__btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dlinkedin%26utm_medium%3Dsocial" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">LinkedIn</a>
+        <a class="hd-share__btn hd-share__btn--x" href="https://x.com/intent/post?text=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20scale%2C%20Oura%20ring%2C%20iPhone%20and%20NHS%20record.&amp;url=https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dx%26utm_medium%3Dsocial" target="_blank" rel="noopener noreferrer" aria-label="Share on X">X</a>
+        <a class="hd-share__btn hd-share__btn--facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dfacebook%26utm_medium%3Dsocial" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">Facebook</a>
+        <a class="hd-share__btn hd-share__btn--whatsapp" href="https://wa.me/?text=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20scale%2C%20Oura%20ring%2C%20iPhone%20and%20NHS%20record.%20https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dsocial%26utm_medium%3Dshare" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">WhatsApp</a>
+        <a class="hd-share__btn hd-share__btn--email" href="mailto:?subject=Richard%27s%20Health%3A%20weight%20loss%20and%20type%202%20diabetes%2C%20in%20data&amp;body=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20scale%2C%20Oura%20ring%2C%20iPhone%20and%20NHS%20record.%0A%0Ahttps%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Demail%26utm_medium%3Dshare" aria-label="Share by email">Email</a>
+        <button type="button" class="hd-share__btn hd-share__copy" data-share-copy aria-label="Copy link to this site">Copy link<span class="hd-share__ok" data-share-ok hidden> ✓</span></button>
+        <p class="hd-share__fallback" data-share-fallback hidden>Copy this link: <span class="hd-share__url">https://richardshealth.io</span></p>
+      </div>
+    </div>
+  </aside>
+
+  <div class="hd-body">
+  <div class="hd-page" id="dashboard">
+
+  <!-- ============ Masthead ============ -->
+  <header class="hd-mast" id="overview">
+    <div class="hd-wrap">
+      <div class="hd-brandline"><span class="hd-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="2" fill="#7013BA"/><path d="M4.5 19.5H10L13 13L17 24.5L20.5 15.5L25 10.5" fill="none" stroke="#fff" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/><rect x="23.5" y="5.5" width="5" height="5" fill="#C4A2F8"/></svg></span><p class="hd-brand__txt"><span class="hd-brand__name">Richard’s Health</span><span class="hd-brand__tag">Personal health record</span></p></div>
+      <div class="hd-mast__grid">
+        <div class="hd-mast__text">
+          <h1 class="hd-title"><span class="hd-title__line">Three years ago I weighed 143 kg (22 stone), my diabetes was out of control and my long-term health outlook was dire.</span>
+          <span class="hd-title__line">I am no longer diabetic, I’ve lost <span class="hd-hl"><span data-draw="v" data-source="headline" data-field="kg" data-row="0" data-fmt="n0" class="dash-skeleton">—</span>&nbsp;kg</span> (<span data-draw="v" data-source="headline" data-field="lb" data-row="0" data-fmt="n0" class="dash-skeleton">—</span> lb) in <span data-draw="v" data-source="headline" data-field="months" data-row="0" data-fmt="n0" class="dash-skeleton">—</span> months</span></h1>
+          
+          <p class="hd-mast__period">Richard’s health record, <span data-draw="v" data-source="period" data-field="label" data-row="0" class="dash-skeleton">—</span></p>
+          <p class="hd-lede" data-read lang="en-GB">Weight is down <b data-draw="v" data-source="body_kpis" data-field="delta_abs" data-where="metric=weight" data-fmt="n1" class="dash-skeleton">—</b> kg from its <span data-draw="v" data-source="body_kpis" data-field="base_label" data-where="metric=weight" class="dash-skeleton">—</span> peak, and BMI has moved from <span data-draw="v" data-source="body_kpis" data-field="base_class" data-where="metric=bmi" class="dash-skeleton">—</span> to <span data-draw="v" data-source="body_kpis" data-field="now_class" data-where="metric=bmi" class="dash-skeleton">—</span>. HbA1c has fallen from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hba1c" data-fmt="n0" class="dash-skeleton">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=hba1c" data-fmt="n0" class="dash-skeleton">—</b> mmol/mol, diabetes medicines have gone from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0" class="dash-skeleton">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=diabetes_meds" data-fmt="n0" class="dash-skeleton">—</b>, and daily walking distance is up <b data-draw="v" data-source="activity_kpis" data-field="ratio" data-where="metric=distance" data-fmt="n1" class="dash-skeleton">—</b> times.</p>
+          <p class="hd-asof">Data to <span data-draw="v" data-source="period" data-field="asof_label" data-row="0" class="dash-skeleton">—</span>, from a Withings scale, an Oura ring, an iPhone and the NHS App record. GP test results are from the NHS App, the latest from <span data-draw="v" data-source="bloods_overview" data-field="latest_long" data-row="0" class="dash-skeleton">—</span>, and are added as new ones come in. Point at any chart for detail. Built with Claude: <a class="hd-jump" href="#how-it-was-built" data-page-link="how-it-was-built">see how</a>.</p>
+          <p class="hd-fresh">Refreshed <b data-draw="v" data-source="refresh_run" data-field="checked_label" data-row="0" class="dash-skeleton">—</b>. <a class="hd-jump" href="#data-status">See data status</a></p>
+          <div class="hd-share-wrap hd-share-wrap--mast" id="share-top">
+            <p class="hd-share__label">Share my story</p>
+            <div class="hd-share hd-share--mast" role="group" aria-label="Share this site">
+              <a class="hd-share__btn hd-share__btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dlinkedin%26utm_medium%3Dsocial" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">LinkedIn</a>
+              <a class="hd-share__btn hd-share__btn--x" href="https://x.com/intent/post?text=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20scale%2C%20Oura%20ring%2C%20iPhone%20and%20NHS%20record.&amp;url=https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dx%26utm_medium%3Dsocial" target="_blank" rel="noopener noreferrer" aria-label="Share on X">X</a>
+              <a class="hd-share__btn hd-share__btn--facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dfacebook%26utm_medium%3Dsocial" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">Facebook</a>
+              <a class="hd-share__btn hd-share__btn--whatsapp" href="https://wa.me/?text=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20scale%2C%20Oura%20ring%2C%20iPhone%20and%20NHS%20record.%20https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dsocial%26utm_medium%3Dshare" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">WhatsApp</a>
+              <a class="hd-share__btn hd-share__btn--bluesky" href="https://bsky.app/intent/compose?text=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20scale%2C%20Oura%20ring%2C%20iPhone%20and%20NHS%20record.%20https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dsocial%26utm_medium%3Dshare" target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky">Bluesky</a>
+              <a class="hd-share__btn hd-share__btn--threads" href="https://www.threads.net/intent/post?text=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20scale%2C%20Oura%20ring%2C%20iPhone%20and%20NHS%20record.%20https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dsocial%26utm_medium%3Dshare" target="_blank" rel="noopener noreferrer" aria-label="Share on Threads">Threads</a>
+              <a class="hd-share__btn hd-share__btn--reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dreddit%26utm_medium%3Dsocial&amp;title=Richard%27s%20Health%3A%20weight%20loss%20and%20type%202%20diabetes%2C%20in%20data" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit">Reddit</a>
+              <a class="hd-share__btn hd-share__btn--email" href="mailto:?subject=Richard%27s%20Health%3A%20weight%20loss%20and%20type%202%20diabetes%2C%20in%20data&amp;body=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20scale%2C%20Oura%20ring%2C%20iPhone%20and%20NHS%20record.%0A%0Ahttps%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Demail%26utm_medium%3Dshare" aria-label="Share by email">Email</a>
+              <button type="button" class="hd-share__btn hd-share__copy" data-share-copy aria-label="Copy link to this site">Copy link<span class="hd-share__ok" data-share-ok hidden> ✓</span></button>
+              <button type="button" class="hd-share__btn hd-share__native" data-share-native hidden aria-label="More ways to share">More…</button>
+              <p class="hd-share__fallback" data-share-fallback hidden>Copy this link: <span class="hd-share__url">https://richardshealth.io</span></p>
+            </div>
+          </div>
+        </div>
+        <figure class="hd-mast__photos" id="then-and-now">
+          <div class="hd-photo hd-photo--now">
+            <div class="hd-photo__img" data-draw="mast-photo" data-photo="2026" data-source="mast_photos" data-field="jpeg_base64" data-where="year=2026" role="img" aria-label="Richard in 2026, in a blue striped rugby shirt"></div>
+            <p class="hd-photo__tag"><b>2026</b><span>Now</span></p>
+          </div>
+          <div class="hd-photo hd-photo--mid">
+            <div class="hd-photo__img" data-draw="mast-photo" data-photo="2025" data-source="mast_photos" data-field="jpeg_base64" data-where="year=2025" role="img" aria-label="Richard in 2025, a selfie in a dark jacket and light blue shirt"></div>
+            <p class="hd-photo__tag"><b>2025</b><span>Midway</span></p>
+          </div>
+          <div class="hd-photo hd-photo--then">
+            <div class="hd-photo__img" data-draw="mast-photo" data-photo="2024" data-source="mast_photos" data-field="jpeg_base64" data-where="year=2024" role="img" aria-label="Richard in 2024, in a navy fleece gilet"></div>
+            <p class="hd-photo__tag"><b>2024</b><span>Then</span></p>
+          </div>
+        </figure>
+      </div>
+      <figure class="hd-mast__fig" id="hero-weight">
+          <figcaption class="hd-hero__cap">Weight lost since the peak</figcaption>
+          <p class="hd-hero__big"><span aria-hidden="true">−</span><span data-draw="v" data-source="body_kpis" data-field="delta_abs" data-where="metric=weight" data-fmt="n1" class="dash-skeleton">—</span><span class="hd-unit">kg</span></p>
+          <p class="hd-hero__from"><b data-draw="v" data-source="body_kpis" data-field="base" data-where="metric=weight" data-fmt="n1" class="dash-skeleton">—</b> kg on <span data-draw="v" data-source="body_kpis" data-field="base_date" data-where="metric=weight" class="dash-skeleton">—</span> to <b data-draw="v" data-source="body_kpis" data-field="now" data-where="metric=weight" data-fmt="n1" class="dash-skeleton">—</b> kg on <span data-draw="v" data-source="body_kpis" data-field="now_date" data-where="metric=weight" class="dash-skeleton">—</span></p>
+          <div class="hd-hero__chart hd-chart dash-skeleton" id="hero-chart" data-draw="hero-chart" data-source="withings body_kpis period" role="img" aria-label="Weight from every scale reading since the story starts, with BMI bands"></div>
+      </figure>
+    </div>
+  </header>
+
+  <main class="hd-wrap hd-main">
+
+    <!-- ============ Key figures ============ -->
+    <section class="hd-kpis" id="headline-figures" aria-label="Headline figures">
+      <article class="hd-kpi" id="kpi-bmi">
+        <h3 class="hd-kpi__label">BMI</h3>
+        <p class="hd-kpi__value"><span data-draw="v" data-source="body_kpis" data-field="now" data-where="metric=bmi" data-fmt="n1" class="dash-skeleton">—</span></p>
+        <p class="hd-kpi__class" data-draw="v" data-source="body_kpis" data-field="now_class" data-where="metric=bmi">—</p>
+        <p class="hd-delta" data-tone-src="body_kpis" data-tone-where="metric=bmi" data-better="down"><span data-draw="v" data-source="body_kpis" data-field="delta_abs" data-where="metric=bmi" data-fmt="n1">—</span> points</p>
+        <p class="hd-kpi__ctx">From <b data-draw="v" data-source="body_kpis" data-field="base" data-where="metric=bmi" data-fmt="n1">—</b> at the <span data-draw="v" data-source="body_kpis" data-field="base_label" data-where="metric=bmi">—</span> peak</p>
+        <div class="hd-spark" data-draw="spark" data-spark="bmi" data-source="withings period" aria-hidden="true"></div>
+      </article>
+      <article class="hd-kpi" id="kpi-hba1c">
+        <h3 class="hd-kpi__label">HbA1c (blood sugar)</h3>
+        <p class="hd-kpi__value"><span data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=hba1c" data-fmt="n0" class="dash-skeleton">—</span><span class="hd-unit">mmol/mol</span></p>
+        <p class="hd-kpi__class" data-draw="v" data-source="clinical_kpis" data-field="now_class" data-where="metric=hba1c">—</p>
+        <p class="hd-delta" data-tone-src="clinical_kpis" data-tone-where="metric=hba1c" data-better="down"><span data-draw="v" data-source="clinical_kpis" data-field="delta_abs" data-where="metric=hba1c" data-fmt="n0">—</span> lower</p>
+        <p class="hd-kpi__ctx">From <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hba1c" data-fmt="n0">—</b> in <span data-draw="v" data-source="clinical_kpis" data-field="base_label" data-where="metric=hba1c">—</span></p>
+        <div class="hd-spark" data-draw="spark" data-spark="hba1c" data-source="nhs_results period" aria-hidden="true"></div>
+      </article>
+      <article class="hd-kpi" id="kpi-blood-tests">
+        <h3 class="hd-kpi__label">Blood tests in range</h3>
+        <p class="hd-kpi__value"><span data-draw="v" data-source="bloods_overview" data-field="panel_ok" data-row="0" data-fmt="n0" class="dash-skeleton">—</span><span class="hd-unit">of <span data-draw="v" data-source="bloods_overview" data-field="panel_total" data-row="0" data-fmt="n0">—</span></span></p>
+        <p class="hd-kpi__class">Latest full test, <span data-draw="v" data-source="bloods_overview" data-field="panel_short" data-row="0">—</span></p>
+        <p class="hd-delta" data-tone-src="bloods_overview" data-tone-where="metric=bloods" data-better="down"><span data-draw="v" data-source="bloods_overview" data-field="delta_abs" data-row="0" data-fmt="n0">—</span> fewer outside</p>
+        <p class="hd-kpi__ctx">From <b><span data-draw="v" data-source="bloods_overview" data-field="first_panel_ok" data-row="0" data-fmt="n0">—</span> of <span data-draw="v" data-source="bloods_overview" data-field="first_panel_total" data-row="0" data-fmt="n0">—</span></b> in <span data-draw="v" data-source="bloods_overview" data-field="first_panel_label" data-row="0">—</span></p>
+      </article>
+      <article class="hd-kpi" id="kpi-blood-pressure">
+        <h3 class="hd-kpi__label">Blood pressure (clinic)</h3>
+        <p class="hd-kpi__value"><span><span data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=bp" data-fmt="n0" class="dash-skeleton">—</span>/<span data-draw="v" data-source="clinical_kpis" data-field="now_2" data-where="metric=bp" data-fmt="n0" class="dash-skeleton">—</span></span><span class="hd-unit">mmHg</span></p>
+        <p class="hd-kpi__class" data-draw="v" data-source="clinical_kpis" data-field="now_class" data-where="metric=bp">—</p>
+        <p class="hd-delta" data-tone-src="clinical_kpis" data-tone-where="metric=bp" data-better="down"><span data-draw="v" data-source="clinical_kpis" data-field="delta_abs" data-where="metric=bp" data-fmt="n0">—</span>/<span data-draw="v" data-source="clinical_kpis" data-field="delta_abs_2" data-where="metric=bp" data-fmt="n0">—</span> lower</p>
+        <p class="hd-kpi__ctx">From <b><span data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=bp" data-fmt="n0">—</span>/<span data-draw="v" data-source="clinical_kpis" data-field="base_2" data-where="metric=bp" data-fmt="n0">—</span></b> in <span data-draw="v" data-source="clinical_kpis" data-field="base_label" data-where="metric=bp">—</span></p>
+        <div class="hd-spark" data-draw="spark" data-spark="bp" data-source="nhs_results period" aria-hidden="true"></div>
+      </article>
+      <article class="hd-kpi" id="kpi-diabetes-medicines">
+        <h3 class="hd-kpi__label">Diabetes medicines</h3>
+        <p class="hd-kpi__value"><span data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=diabetes_meds" data-fmt="n0" class="dash-skeleton">—</span><span class="hd-unit">taken now</span></p>
+        <p class="hd-kpi__class">Last stopped <span data-draw="v" data-source="clinical_kpis" data-field="now_label" data-where="metric=diabetes_meds">—</span></p>
+        <p class="hd-delta" data-tone-src="clinical_kpis" data-tone-where="metric=diabetes_meds" data-better="down"><span data-draw="v" data-source="clinical_kpis" data-field="delta_abs" data-where="metric=diabetes_meds" data-fmt="n0">—</span> fewer</p>
+        <p class="hd-kpi__ctx">From <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0">—</b> in <span data-draw="v" data-source="clinical_kpis" data-field="base_label" data-where="metric=diabetes_meds">—</span></p>
+        <div class="hd-spark" data-draw="spark" data-spark="meds" data-source="nhs_medicines period" aria-hidden="true"></div>
+      </article>
+      <article class="hd-kpi" id="kpi-walking">
+        <h3 class="hd-kpi__label">Walking a day</h3>
+        <p class="hd-kpi__value"><span data-draw="v" data-source="activity_kpis" data-field="now" data-where="metric=distance" data-fmt="n1" class="dash-skeleton">—</span><span class="hd-unit">km</span></p>
+        <p class="hd-kpi__class">average, last 12 months (iPhone)</p>
+        <p class="hd-delta" data-tone-src="activity_kpis" data-tone-where="metric=distance" data-better="up"><span data-draw="v" data-source="activity_kpis" data-field="ratio" data-where="metric=distance" data-fmt="n1">—</span> times</p>
+        <p class="hd-kpi__ctx">From <b data-draw="v" data-source="activity_kpis" data-field="base" data-where="metric=distance" data-fmt="n1">—</b> km in the first year</p>
+        <div class="hd-spark" data-draw="spark" data-spark="distance" data-source="activity_monthly period" aria-hidden="true"></div>
+      </article>
+    </section>
+
+    <!-- ============ Body ============ -->
+    <section class="hd-section" id="body" aria-labelledby="body-h">
+      <div class="hd-section__head">
+        <p class="hd-kicker">Body</p>
+        <h2 id="body-h">Weight and <span class="hd-hl">body composition</span></h2>
+        <p class="hd-sub">Down <b data-draw="v" data-source="body_kpis" data-field="delta_abs" data-where="metric=weight" data-fmt="n1">—</b> kg (<b data-draw="v" data-source="body_kpis" data-field="pct" data-where="metric=weight" data-fmt="n0">—</b>%) from the peak on <span data-draw="v" data-source="body_kpis" data-field="base_date" data-where="metric=weight">—</span>. Going by the scale’s body-fat readings, about <b data-draw="v" data-source="body_kpis" data-field="now" data-where="metric=fat_share" data-fmt="n0">—</b>% of the weight lost was fat.</p>
+      </div>
+      <div class="hd-grid">
+        <figure class="hd-card hd-card--wide" id="weight-card">
+          <div class="hd-card__head">
+            <div>
+              <h3>Weight, every scale reading</h3>
+              <p class="hd-card__sub">Shaded bands are BMI classes for a height of <span data-draw="v" data-source="body_kpis" data-field="now" data-where="metric=height" data-fmt="n2">—</span> m. Dashed lines mark when diabetes medicines stopped.</p>
+            </div>
+          </div>
+          <div class="hd-chart hd-chart--tall dash-skeleton" id="weight-chart" data-draw="weight-chart" data-source="withings body_kpis nhs_medicines period" role="img" aria-label="Weight from every Withings scale reading, with BMI class bands and medicine stop dates"></div>
+        </figure>
+        <figure class="hd-card hd-card--8" id="composition-card">
+          <div class="hd-card__head">
+            <div>
+              <h3>Fat mass and lean mass</h3>
+              <p class="hd-card__sub">Monthly averages of the scale’s estimates, in kg</p>
+            </div>
+            <ul class="hd-legend" aria-label="Series">
+              <li><span class="hd-sw hd-sw--line hd-sw--c1"></span><span class="hd-lt">Fat mass</span></li>
+              <li><span class="hd-sw hd-sw--line hd-sw--c2"></span><span class="hd-lt">Lean mass</span></li>
+            </ul>
+          </div>
+          <div class="hd-chart dash-skeleton" id="composition-chart" data-draw="comp-chart" data-source="body_monthly period" role="img" aria-label="Monthly average fat mass and lean mass in kilograms"></div>
+        </figure>
+        <div class="hd-card hd-card--4" id="composition-stats">
+          <h3>Where the weight went</h3>
+          <div class="hd-stats">
+            <div class="hd-stat">
+              <p class="hd-stat__k">Fat mass</p>
+              <p class="hd-stat__v"><span data-draw="v" data-source="body_kpis" data-field="now" data-where="metric=fat_mass" data-fmt="n1">—</span><span class="hd-unit">kg</span></p>
+              <p class="hd-stat__s">from <span data-draw="v" data-source="body_kpis" data-field="base" data-where="metric=fat_mass" data-fmt="n1">—</span> kg</p>
+            </div>
+            <div class="hd-stat">
+              <p class="hd-stat__k">Lean mass</p>
+              <p class="hd-stat__v"><span data-draw="v" data-source="body_kpis" data-field="now" data-where="metric=lean_mass" data-fmt="n1">—</span><span class="hd-unit">kg</span></p>
+              <p class="hd-stat__s">from <span data-draw="v" data-source="body_kpis" data-field="base" data-where="metric=lean_mass" data-fmt="n1">—</span> kg</p>
+            </div>
+          </div>
+          <div class="hd-compbars" id="composition-bars" data-draw="comp-bars" data-source="body_kpis" role="img" aria-label="Fat and lean mass at the start and now"></div>
+          <p class="hd-note">Averages of the first 60 days of body-fat readings (<span data-draw="v" data-source="body_kpis" data-field="base_label" data-where="metric=fat_mass">—</span>) against the last 60 days. Lean mass includes muscle, bone and water. Scale estimates are best read as trends.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Blood sugar ============ -->
+    <section class="hd-section" id="blood-sugar" aria-labelledby="sugar-h">
+      <div class="hd-section__head">
+        <p class="hd-kicker">Blood sugar</p>
+        <h2 id="sugar-h"><span class="hd-hl">HbA1c</span> and diabetes medicines</h2>
+        <p class="hd-sub">HbA1c, a measure of average blood sugar over two to three months, has fallen from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hba1c" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=hba1c" data-fmt="n0">—</b> mmol/mol. Diabetes medicines went from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=diabetes_meds" data-fmt="n0">—</b>.</p>
+      </div>
+      <div class="hd-grid">
+        <figure class="hd-card hd-card--wide" id="sugar-card">
+          <div class="hd-card__head">
+            <h3>Every HbA1c test, with the medicines taken at the time</h3>
+            <ul class="hd-legend" aria-label="Key">
+              <li><span class="hd-sw hd-sw--band hd-sw--bad"></span><span class="hd-lt">Diabetes range, <span data-draw="ref" data-ref="hba1c_diabetes">—</span> and over</span></li>
+              <li><span class="hd-sw hd-sw--band hd-sw--warn"></span><span class="hd-lt">Raised</span></li>
+              <li><span class="hd-sw hd-sw--band hd-sw--ok"></span><span class="hd-lt">Non-diabetic, under <span data-draw="ref" data-ref="hba1c_normal">—</span></span></li>
+              <li><span class="hd-sw hd-sw--c1"></span><span class="hd-lt">Diabetes medicine</span></li>
+              <li><span class="hd-sw hd-sw--c2"></span><span class="hd-lt">Cholesterol</span></li>
+              <li><span class="hd-sw hd-sw--c3"></span><span class="hd-lt">Nerve pain</span></li>
+            </ul>
+          </div>
+          <div class="hd-chart hd-chart--tall dash-skeleton" id="sugar-chart" data-draw="sugar-chart" data-source="nhs_results nhs_medicines period" role="img" aria-label="HbA1c test results over time above a timeline of medicines and doses"></div>
+          <p class="hd-callout">Remission of type 2 diabetes is usually confirmed by an HbA1c under <span data-draw="ref" data-ref="hba1c_diabetes">—</span> mmol/mol at least <span data-draw="ref" data-ref="remission_months">—</span> months after the last diabetes medicine stops. The last one stopped on <b data-draw="v" data-source="clinical_kpis" data-field="now_label" data-where="metric=diabetes_meds">—</b>, so that test is due from <b data-draw="v" data-source="clinical_kpis" data-field="extra" data-where="metric=diabetes_meds">—</b>.</p>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ Heart and bloods ============ -->
+    <section class="hd-section" id="heart-bloods" aria-labelledby="bloods-h">
+      <div class="hd-section__head">
+        <p class="hd-kicker">Heart</p>
+        <h2 id="bloods-h">Blood pressure and <span class="hd-hl">cholesterol</span></h2>
+        <p class="hd-sub">Clinic blood pressure is down from <b><span data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=bp" data-fmt="n0">—</span>/<span data-draw="v" data-source="clinical_kpis" data-field="base_2" data-where="metric=bp" data-fmt="n0">—</span></b> to <b><span data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=bp" data-fmt="n0">—</span>/<span data-draw="v" data-source="clinical_kpis" data-field="now_2" data-where="metric=bp" data-fmt="n0">—</span></b>, under the <span data-draw="ref" data-ref="bp_high_sys">—</span>/<span data-draw="ref" data-ref="bp_high_dia">—</span> that counts as high in a clinic. Cholesterol has moved less: non-HDL cholesterol is <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=non_hdl" data-fmt="n1">—</b> mmol/L against a target under <span data-draw="ref" data-ref="non_hdl_target">—</span>, from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=non_hdl" data-fmt="n1">—</b> at the first test, while protective HDL cholesterol is up from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hdl" data-fmt="n2">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=hdl" data-fmt="n2">—</b>.</p>
+      </div>
+      <div class="hd-grid">
+        <figure class="hd-card" id="bp-card">
+          <div class="hd-card__head">
+            <div>
+              <h3>Blood pressure</h3>
+              <p class="hd-card__sub">mmHg. Home readings usually run lower than clinic ones.</p>
+            </div>
+            <ul class="hd-legend" aria-label="Key">
+              <li><span class="hd-sw hd-sw--c1"></span><span class="hd-lt">Systolic</span></li>
+              <li><span class="hd-sw hd-sw--c2"></span><span class="hd-lt">Diastolic</span></li>
+              <li><span class="hd-sw hd-sw--round"></span><span class="hd-lt">Filled: clinic. Ring: home average. Small dot: home reading.</span></li>
+            </ul>
+          </div>
+          <div class="hd-chart dash-skeleton" id="bp-chart" data-draw="bp-chart" data-source="nhs_results home_bp period" role="img" aria-label="Clinic and home blood pressure readings over time"></div>
+        </figure>
+        <figure class="hd-card" id="cholesterol-card">
+          <div class="hd-card__head">
+            <div>
+              <h3>Cholesterol</h3>
+              <p class="hd-card__sub">mmol/L. Lower total and non-HDL, higher HDL, is better.</p>
+            </div>
+            <ul class="hd-legend" aria-label="Series">
+              <li><span class="hd-sw hd-sw--line hd-sw--c1"></span><span class="hd-lt">Non-HDL, the one with a target</span></li>
+              <li><span class="hd-sw hd-sw--line hd-sw--muted"></span><span class="hd-lt">Total</span></li>
+              <li><span class="hd-sw hd-sw--line hd-sw--dash"></span><span class="hd-lt">HDL</span></li>
+            </ul>
+          </div>
+          <div class="hd-chart dash-skeleton" id="cholesterol-chart" data-draw="chol-chart" data-source="nhs_results nhs_medicines period" role="img" aria-label="Total, non-HDL and HDL cholesterol test results over time"></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ Blood tests ============ -->
+    <section class="hd-section" id="blood-tests" aria-labelledby="tests-h">
+      <div class="hd-section__head">
+        <p class="hd-kicker">Blood tests</p>
+        <h2 id="tests-h">Every blood and urine test</h2>
+        <p class="hd-sub">In the latest full set of tests, on <b data-draw="v" data-source="bloods_overview" data-field="panel_long" data-row="0">—</b>, <b data-draw="v" data-source="bloods_overview" data-field="panel_ok" data-row="0" data-fmt="n0">—</b> of <b data-draw="v" data-source="bloods_overview" data-field="panel_total" data-row="0" data-fmt="n0">—</b> results were in range or on target. Exceptions: <span data-draw="v" data-source="bloods_overview" data-field="panel_exceptions" data-row="0">—</span>. Over <b data-draw="v" data-source="bloods_overview" data-field="days" data-row="0" data-fmt="n0">—</b> test days since <span data-draw="v" data-source="bloods_overview" data-field="first_label" data-row="0">—</span>, <b data-draw="v" data-source="bloods_overview" data-field="outside" data-row="0" data-fmt="n0">—</b> results were outside the normal range, the last on <span data-draw="v" data-source="bloods_overview" data-field="last_outside_long" data-row="0">—</span>.</p>
+      </div>
+      <div class="hd-grid">
+        <figure class="hd-card hd-card--wide" id="tests-days-card">
+          <div class="hd-card__head">
+            <div>
+              <h3>Every result, by test day</h3>
+              <p class="hd-card__sub">One mark for each result. Point at a mark to see the test and to light it up on every other day; click it to jump to that test below.</p>
+            </div>
+            <ul class="hd-legend" aria-label="Key">
+              <li><span class="hd-sw hd-bt-sw hd-bt-sw--ok"></span><span class="hd-lt">In range or on target</span></li>
+              <li><span class="hd-sw hd-bt-sw hd-bt-sw--warn"></span><span class="hd-lt">Raised or above target</span></li>
+              <li><span class="hd-sw hd-bt-sw hd-bt-sw--bad"></span><span class="hd-lt">Outside the normal range</span></li>
+              <li><span class="hd-sw hd-bt-sw hd-bt-sw--none"></span><span class="hd-lt">No range given</span></li>
+            </ul>
+          </div>
+          <div class="hd-chart hd-bt-days dash-skeleton" id="tests-days-chart" data-draw="bt-days" data-source="bloods_results" role="img" aria-label="Every blood and urine test result as a square on each test day, shaped and coloured by whether it was in range"></div>
+        </figure>
+        <div class="hd-card hd-card--wide" id="tests-list-card">
+          <div class="hd-card__head">
+            <div>
+              <h3>Test by test</h3>
+              <p class="hd-card__sub">The latest result for each test and every one before it. The green band is the lab’s normal range at the time, and the square is the latest result.</p>
+            </div>
+            <div class="hd-seg" role="group" aria-label="Open or close every group">
+              <button type="button" data-bt-open="all">Open all</button>
+              <button type="button" data-bt-open="none">Close all</button>
+            </div>
+          </div>
+          <div class="hd-bt-groups">
+            <details class="hd-bt-group" id="tests-diabetes" open>
+              <summary><span class="hd-bt-group__name">Diabetes</span><span class="hd-bt-group__sum" data-draw="bt-sum" data-group="diabetes" data-source="bloods_tests">—</span></summary>
+              <table class="hd-bt-table" aria-label="Diabetes">
+                <colgroup><col class="hd-bt-c1"><col class="hd-bt-c2"><col class="hd-bt-c3"><col></colgroup>
+                <thead><tr><th scope="col">Test</th><th scope="col">Latest</th><th scope="col">Status</th><th scope="col"><span class="hd-sr">Every result since the first test</span><span class="hd-bt-axis" data-draw="bt-axis" data-source="bloods_results" aria-hidden="true"></span></th></tr></thead>
+                <tbody data-draw="bt-rows" data-group="diabetes" data-source="bloods_tests bloods_results"></tbody>
+              </table>
+            </details>
+            <details class="hd-bt-group" id="tests-cholesterol" open>
+              <summary><span class="hd-bt-group__name">Cholesterol</span><span class="hd-bt-group__sum" data-draw="bt-sum" data-group="cholesterol" data-source="bloods_tests">—</span></summary>
+              <table class="hd-bt-table" aria-label="Cholesterol">
+                <colgroup><col class="hd-bt-c1"><col class="hd-bt-c2"><col class="hd-bt-c3"><col></colgroup>
+                <thead><tr><th scope="col">Test</th><th scope="col">Latest</th><th scope="col">Status</th><th scope="col"><span class="hd-sr">Every result since the first test</span><span class="hd-bt-axis" data-draw="bt-axis" data-source="bloods_results" aria-hidden="true"></span></th></tr></thead>
+                <tbody data-draw="bt-rows" data-group="cholesterol" data-source="bloods_tests bloods_results"></tbody>
+              </table>
+            </details>
+            <details class="hd-bt-group" id="tests-thyroid" open>
+              <summary><span class="hd-bt-group__name">Thyroid</span><span class="hd-bt-group__sum" data-draw="bt-sum" data-group="thyroid" data-source="bloods_tests">—</span></summary>
+              <table class="hd-bt-table" aria-label="Thyroid">
+                <colgroup><col class="hd-bt-c1"><col class="hd-bt-c2"><col class="hd-bt-c3"><col></colgroup>
+                <thead><tr><th scope="col">Test</th><th scope="col">Latest</th><th scope="col">Status</th><th scope="col"><span class="hd-sr">Every result since the first test</span><span class="hd-bt-axis" data-draw="bt-axis" data-source="bloods_results" aria-hidden="true"></span></th></tr></thead>
+                <tbody data-draw="bt-rows" data-group="thyroid" data-source="bloods_tests bloods_results"></tbody>
+              </table>
+            </details>
+            <details class="hd-bt-group" id="tests-iron" open>
+              <summary><span class="hd-bt-group__name">Iron, vitamins and inflammation</span><span class="hd-bt-group__sum" data-draw="bt-sum" data-group="iron" data-source="bloods_tests">—</span></summary>
+              <table class="hd-bt-table" aria-label="Iron, vitamins and inflammation">
+                <colgroup><col class="hd-bt-c1"><col class="hd-bt-c2"><col class="hd-bt-c3"><col></colgroup>
+                <thead><tr><th scope="col">Test</th><th scope="col">Latest</th><th scope="col">Status</th><th scope="col"><span class="hd-sr">Every result since the first test</span><span class="hd-bt-axis" data-draw="bt-axis" data-source="bloods_results" aria-hidden="true"></span></th></tr></thead>
+                <tbody data-draw="bt-rows" data-group="iron" data-source="bloods_tests bloods_results"></tbody>
+              </table>
+            </details>
+            <details class="hd-bt-group" id="tests-liver">
+              <summary><span class="hd-bt-group__name">Liver</span><span class="hd-bt-group__sum" data-draw="bt-sum" data-group="liver" data-source="bloods_tests">—</span></summary>
+              <table class="hd-bt-table" aria-label="Liver">
+                <colgroup><col class="hd-bt-c1"><col class="hd-bt-c2"><col class="hd-bt-c3"><col></colgroup>
+                <thead><tr><th scope="col">Test</th><th scope="col">Latest</th><th scope="col">Status</th><th scope="col"><span class="hd-sr">Every result since the first test</span><span class="hd-bt-axis" data-draw="bt-axis" data-source="bloods_results" aria-hidden="true"></span></th></tr></thead>
+                <tbody data-draw="bt-rows" data-group="liver" data-source="bloods_tests bloods_results"></tbody>
+              </table>
+            </details>
+            <details class="hd-bt-group" id="tests-kidneys">
+              <summary><span class="hd-bt-group__name">Kidneys</span><span class="hd-bt-group__sum" data-draw="bt-sum" data-group="kidneys" data-source="bloods_tests">—</span></summary>
+              <table class="hd-bt-table" aria-label="Kidneys">
+                <colgroup><col class="hd-bt-c1"><col class="hd-bt-c2"><col class="hd-bt-c3"><col></colgroup>
+                <thead><tr><th scope="col">Test</th><th scope="col">Latest</th><th scope="col">Status</th><th scope="col"><span class="hd-sr">Every result since the first test</span><span class="hd-bt-axis" data-draw="bt-axis" data-source="bloods_results" aria-hidden="true"></span></th></tr></thead>
+                <tbody data-draw="bt-rows" data-group="kidneys" data-source="bloods_tests bloods_results"></tbody>
+              </table>
+            </details>
+            <details class="hd-bt-group" id="tests-blood-count">
+              <summary><span class="hd-bt-group__name">Blood count</span><span class="hd-bt-group__sum" data-draw="bt-sum" data-group="blood-count" data-source="bloods_tests">—</span></summary>
+              <table class="hd-bt-table" aria-label="Blood count">
+                <colgroup><col class="hd-bt-c1"><col class="hd-bt-c2"><col class="hd-bt-c3"><col></colgroup>
+                <thead><tr><th scope="col">Test</th><th scope="col">Latest</th><th scope="col">Status</th><th scope="col"><span class="hd-sr">Every result since the first test</span><span class="hd-bt-axis" data-draw="bt-axis" data-source="bloods_results" aria-hidden="true"></span></th></tr></thead>
+                <tbody data-draw="bt-rows" data-group="blood-count" data-source="bloods_tests bloods_results"></tbody>
+              </table>
+            </details>
+            <details class="hd-bt-group" id="tests-bone">
+              <summary><span class="hd-bt-group__name">Bone and muscle</span><span class="hd-bt-group__sum" data-draw="bt-sum" data-group="bone" data-source="bloods_tests">—</span></summary>
+              <table class="hd-bt-table" aria-label="Bone and muscle">
+                <colgroup><col class="hd-bt-c1"><col class="hd-bt-c2"><col class="hd-bt-c3"><col></colgroup>
+                <thead><tr><th scope="col">Test</th><th scope="col">Latest</th><th scope="col">Status</th><th scope="col"><span class="hd-sr">Every result since the first test</span><span class="hd-bt-axis" data-draw="bt-axis" data-source="bloods_results" aria-hidden="true"></span></th></tr></thead>
+                <tbody data-draw="bt-rows" data-group="bone" data-source="bloods_tests bloods_results"></tbody>
+              </table>
+            </details>
+            <details class="hd-bt-group" id="tests-hormones">
+              <summary><span class="hd-bt-group__name">Hormones and prostate</span><span class="hd-bt-group__sum" data-draw="bt-sum" data-group="hormones" data-source="bloods_tests">—</span></summary>
+              <table class="hd-bt-table" aria-label="Hormones and prostate">
+                <colgroup><col class="hd-bt-c1"><col class="hd-bt-c2"><col class="hd-bt-c3"><col></colgroup>
+                <thead><tr><th scope="col">Test</th><th scope="col">Latest</th><th scope="col">Status</th><th scope="col"><span class="hd-sr">Every result since the first test</span><span class="hd-bt-axis" data-draw="bt-axis" data-source="bloods_results" aria-hidden="true"></span></th></tr></thead>
+                <tbody data-draw="bt-rows" data-group="hormones" data-source="bloods_tests bloods_results"></tbody>
+              </table>
+            </details>
+            <details class="hd-bt-group" id="tests-other">
+              <summary><span class="hd-bt-group__name">Allergy and other tests</span><span class="hd-bt-group__sum" data-draw="bt-sum" data-group="other" data-source="bloods_tests">—</span></summary>
+              <table class="hd-bt-table" aria-label="Allergy and other tests">
+                <colgroup><col class="hd-bt-c1"><col class="hd-bt-c2"><col class="hd-bt-c3"><col></colgroup>
+                <thead><tr><th scope="col">Test</th><th scope="col">Latest</th><th scope="col">Status</th><th scope="col"><span class="hd-sr">Every result since the first test</span><span class="hd-bt-axis" data-draw="bt-axis" data-source="bloods_results" aria-hidden="true"></span></th></tr></thead>
+                <tbody data-draw="bt-rows" data-group="other" data-source="bloods_tests bloods_results"></tbody>
+              </table>
+            </details>
+          </div>
+          <details class="hd-bt-more" id="tests-table">
+            <summary>All <span data-draw="v" data-source="bloods_overview" data-field="results" data-row="0" data-fmt="n0">—</span> results in one table</summary>
+            <div class="hd-bt-allwrap">
+              <table class="hd-table hd-bt-all" data-source="bloods_results" data-row-key="date,marker">
+                <thead><tr><th data-field="date">Date</th><th>Test</th><th data-field="text" class="hd-num">Result</th><th data-field="unit">Unit</th><th data-field="range">Normal range</th><th data-field="status">Status</th></tr></thead>
+                <tbody data-draw="bt-table"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Activity ============ -->
+    <section class="hd-section" id="activity" aria-labelledby="activity-h">
+      <div class="hd-section__head">
+        <p class="hd-kicker">Activity</p>
+        <h2 id="activity-h">Steps, walking and <span class="hd-hl">workouts</span></h2>
+        <p class="hd-sub">Over the last 12 months: <b data-draw="v" data-source="activity_kpis" data-field="now" data-where="metric=steps" data-fmt="n0">—</b> steps and <b data-draw="v" data-source="activity_kpis" data-field="now" data-where="metric=distance" data-fmt="n1">—</b> km of walking a day, against <b data-draw="v" data-source="activity_kpis" data-field="base" data-where="metric=steps" data-fmt="n0">—</b> steps and <b data-draw="v" data-source="activity_kpis" data-field="base" data-where="metric=distance" data-fmt="n1">—</b> km in the first year. <b data-draw="v" data-source="activity_kpis" data-field="now" data-where="metric=days_10k" data-fmt="n0">—</b> days topped <span data-draw="ref" data-ref="steps_goal">—</span> steps, up from <b data-draw="v" data-source="activity_kpis" data-field="base" data-where="metric=days_10k" data-fmt="n0">—</b>.</p>
+      </div>
+      <div class="hd-grid">
+        <figure class="hd-card hd-card--wide" id="activity-card">
+          <div class="hd-card__head">
+            <div>
+              <h3>Daily average by month</h3>
+              <p class="hd-card__sub">The current month is shown lighter until it is complete.</p>
+            </div>
+            <div class="hd-seg" role="group" aria-label="Activity measure">
+              <button type="button" data-act="steps" aria-pressed="true">Steps</button>
+              <button type="button" data-act="distance_km" aria-pressed="false">Walking km</button>
+              <button type="button" data-act="flights" aria-pressed="false">Floors</button>
+            </div>
+          </div>
+          <div class="hd-chart hd-chart--tall dash-skeleton" id="activity-chart" data-draw="activity-chart" data-source="activity_monthly period" role="img" aria-label="Average daily steps, walking distance or floors climbed for each month"></div>
+          <p class="hd-note">From April 2025 the Oura ring also counts steps, including when the phone isn’t carried, so part of the rise in steps is better measurement. From 15 November 2026 the daily figures come from the hourly sync, which counts steps roughly 10 to 30% higher than Apple Health’s own totals. Walking distance and floors come from the iPhone alone throughout, so they compare like with like.</p>
+        </figure>
+        <figure class="hd-card hd-card--8" id="workouts-card">
+          <div class="hd-card__head">
+            <div>
+              <h3>Workouts, hours per month</h3>
+              <p class="hd-card__sub">Sessions logged or auto-detected by Oura, and Peloton rides</p>
+            </div>
+            <ul class="hd-legend" aria-label="Workout types">
+              <li><span class="hd-sw hd-sw--c1"></span><span class="hd-lt">Walks and hikes</span></li>
+              <li><span class="hd-sw hd-sw--c5"></span><span class="hd-lt">Other activity</span></li>
+              <li><span class="hd-sw hd-sw--c2"></span><span class="hd-lt">Cycling and swimming</span></li>
+              <li><span class="hd-sw hd-sw--c3"></span><span class="hd-lt">Gym and cardio</span></li>
+            </ul>
+          </div>
+          <div class="hd-chart dash-skeleton" id="workouts-chart" data-draw="workouts-chart" data-source="workouts_monthly period" role="img" aria-label="Workout hours per month stacked by type"></div>
+          <div class="hd-stats">
+            <div class="hd-stat"><p class="hd-stat__k">Sessions</p><p class="hd-stat__v" data-draw="v" data-source="activity_kpis" data-field="now" data-where="metric=workouts" data-fmt="n0">—</p></div>
+            <div class="hd-stat"><p class="hd-stat__k">Hours</p><p class="hd-stat__v" data-draw="v" data-source="activity_kpis" data-field="now_2" data-where="metric=workouts" data-fmt="n0">—</p></div>
+            <div class="hd-stat"><p class="hd-stat__k">Kilometres</p><p class="hd-stat__v" data-draw="v" data-source="activity_kpis" data-field="extra" data-where="metric=workouts" data-fmt="n0">—</p></div>
+          </div>
+          <p class="hd-note">Since <span data-draw="v" data-source="activity_kpis" data-field="base_label" data-where="metric=workouts">—</span>. “Other activity” is movement Oura detected but couldn’t classify.</p>
+        </figure>
+        <div class="hd-card hd-card--4" id="walking-card">
+          <h3>How I walk</h3>
+          <div class="hd-stat">
+            <p class="hd-stat__k">Walking speed</p>
+            <p class="hd-stat__v"><span data-draw="v" data-source="activity_kpis" data-field="now" data-where="metric=walking_speed" data-fmt="n2">—</span><span class="hd-unit">km/h</span></p>
+            <p class="hd-stat__s">from <span data-draw="v" data-source="activity_kpis" data-field="base" data-where="metric=walking_speed" data-fmt="n2">—</span> km/h in the first year</p>
+            <div class="hd-chart hd-chart--short" style="min-height:70px" data-draw="mini-chart" data-mini="walking_speed_kmh" data-source="activity_monthly period" role="img" aria-label="Monthly average walking speed"></div>
+          </div>
+          <div class="hd-stat">
+            <p class="hd-stat__k">Step length</p>
+            <p class="hd-stat__v"><span data-draw="v" data-source="activity_kpis" data-field="now" data-where="metric=step_length" data-fmt="n1">—</span><span class="hd-unit">cm</span></p>
+            <p class="hd-stat__s">from <span data-draw="v" data-source="activity_kpis" data-field="base" data-where="metric=step_length" data-fmt="n1">—</span> cm in the first year</p>
+            <div class="hd-chart hd-chart--short" style="min-height:70px" data-draw="mini-chart" data-mini="step_length_cm" data-source="activity_monthly period" role="img" aria-label="Monthly average step length"></div>
+          </div>
+          <p class="hd-note">Best day: <b data-draw="v" data-source="activity_kpis" data-field="now" data-where="metric=best_day" data-fmt="n0">—</b> steps and <b data-draw="v" data-source="activity_kpis" data-field="now_2" data-where="metric=best_day" data-fmt="n1">—</b> km on <span data-draw="v" data-source="activity_kpis" data-field="now_label" data-where="metric=best_day">—</span>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Sleep and recovery ============ -->
+    <section class="hd-section" id="recovery" aria-labelledby="recovery-h">
+      <div class="hd-section__head">
+        <p class="hd-kicker">Sleep and recovery</p>
+        <h2 id="recovery-h">Resting heart rate, breathing and <span class="hd-hl">sleep</span></h2>
+        <p class="hd-sub">From the Oura ring since <span data-draw="v" data-source="recovery_kpis" data-field="base_label" data-where="metric=hr_low">—</span>. The lowest heart rate of the day averaged <b data-draw="v" data-source="recovery_kpis" data-field="base" data-where="metric=hr_low" data-fmt="n1">—</b> bpm in the first month, reached <b data-draw="v" data-source="recovery_kpis" data-field="extra" data-where="metric=hr_low" data-fmt="n1">—</b> in <span data-draw="v" data-source="recovery_kpis" data-field="extra_label" data-where="metric=hr_low">—</span>, and is <b data-draw="v" data-source="recovery_kpis" data-field="now" data-where="metric=hr_low" data-fmt="n1">—</b> over the last 30 days.</p>
+      </div>
+      <div class="hd-grid">
+        <figure class="hd-card" id="heart-card">
+          <div class="hd-card__head">
+            <div>
+              <h3>Lowest heart rate of the day</h3>
+              <p class="hd-card__sub">bpm, a close stand-in for resting heart rate. Line: monthly average.</p>
+            </div>
+          </div>
+          <div class="hd-chart dash-skeleton" id="heart-chart" data-draw="heart-chart" data-source="heart heart_monthly period" role="img" aria-label="Daily lowest heart rate with the monthly average"></div>
+        </figure>
+        <figure class="hd-card" id="breathing-card">
+          <div class="hd-card__head">
+            <div>
+              <h3>Breathing rate during sleep</h3>
+              <p class="hd-card__sub">Breaths per minute. Line: monthly average.</p>
+            </div>
+          </div>
+          <div class="hd-chart dash-skeleton" id="breathing-chart" data-draw="breath-chart" data-source="heart heart_monthly period" role="img" aria-label="Nightly breathing rate with the monthly average"></div>
+        </figure>
+        <figure class="hd-card hd-card--wide" id="sleep-card">
+          <div class="hd-card__head">
+            <div>
+              <h3>Time asleep by sleep stage</h3>
+              <p class="hd-card__sub">Hours a night, monthly average. Last 90 nights: <b data-draw="v" data-source="recovery_kpis" data-field="now" data-where="metric=sleep" data-fmt="n1">—</b> h median, against <b data-draw="v" data-source="recovery_kpis" data-field="base" data-where="metric=sleep" data-fmt="n1">—</b> h in the first 90.</p>
+            </div>
+            <ul class="hd-legend" aria-label="Sleep stages">
+              <li><span class="hd-sw hd-sw--c1"></span><span class="hd-lt">Deep</span></li>
+              <li><span class="hd-sw hd-sw--c2"></span><span class="hd-lt">REM</span></li>
+              <li><span class="hd-sw hd-sw--c5"></span><span class="hd-lt">Light</span></li>
+            </ul>
+          </div>
+          <div class="hd-chart dash-skeleton" id="sleep-chart" data-draw="sleep-chart" data-source="sleep_monthly period" role="img" aria-label="Average hours of deep, REM and light sleep per night for each month"></div>
+          <p class="hd-note">Some nights were exported from Oura with duplicated stage records; on those nights the stages are scaled back to fit the time in bed.</p>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ Care ============ -->
+    <section class="hd-section" id="care" aria-labelledby="care-h">
+      <div class="hd-section__head">
+        <p class="hd-kicker">Care</p>
+        <h2 id="care-h">Conditions, <span class="hd-hl">medicines</span> and lifestyle</h2>
+        <p class="hd-sub">From the GP and hospital records in the NHS App.</p>
+      </div>
+      <div class="hd-grid">
+        <div class="hd-card hd-card--8" id="conditions-card">
+          <h3>Conditions</h3>
+          <ul class="hd-list" data-draw="conditions" data-source="nhs_conditions"></ul>
+        </div>
+        <div class="hd-card hd-card--4" id="lifestyle-card">
+          <h3>Medicines taken now</h3>
+          <ul class="hd-list" data-draw="meds-now" data-source="nhs_medicines period"></ul>
+          <h3>Lifestyle</h3>
+          <div class="hd-stats">
+            <div class="hd-stat">
+              <p class="hd-stat__k">Alcohol</p>
+              <p class="hd-stat__v"><span data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=alcohol" data-fmt="n0">—</span><span class="hd-unit">units/week</span></p>
+              <p class="hd-stat__s">from <span data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=alcohol" data-fmt="n0">—</span> in <span data-draw="v" data-source="clinical_kpis" data-field="base_label" data-where="metric=alcohol">—</span></p>
+            </div>
+            <div class="hd-stat">
+              <p class="hd-stat__k">Smoking</p>
+              <p class="hd-stat__s" data-draw="v" data-source="clinical_kpis" data-field="now_class" data-where="metric=smoking">—</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Medications ============ -->
+    <section class="hd-section" id="medications" aria-labelledby="meds-h">
+      <div class="hd-section__head">
+        <p class="hd-kicker">Medications</p>
+        <h2 id="meds-h">What I take and <span class="hd-hl">where it comes from</span></h2>
+        <p class="hd-sub">Prescription medicines and supplements on my Apple Health medications list: <b data-draw="v" data-source="med_totals" data-field="medicines" data-row="0" data-fmt="n0">—</b>. Orders since <span data-draw="v" data-source="med_totals" data-field="first_label" data-row="0">—</span>: <b data-draw="v" data-source="med_totals" data-field="orders" data-row="0" data-fmt="n0">—</b>, costing at least £<b data-draw="v" data-source="med_totals" data-field="spent_gbp" data-row="0" data-fmt="n2">—</b> with delivery. <b data-draw="v" data-source="med_totals" data-field="shared_orders" data-row="0" data-fmt="n0">—</b> of those orders also held other things, and Amazon gives only the order total, so their share isn’t counted.</p>
+      </div>
+      <ul class="hd-meds" id="med-cards" data-draw="med-cards" data-source="med_list med_summary med_photos" aria-label="Medicines"></ul>
+      <div class="hd-grid">
+        <figure class="hd-card hd-card--wide" id="med-orders-card">
+          <div class="hd-card__head">
+            <div>
+              <h3>Orders and prices</h3>
+              <p class="hd-card__sub">Newest first. Biovea orders from the order emails, Amazon orders from the Amazon order history export. Prices in pounds. Amazon gives only the order total, so an item bought with other things has no price of its own (—).</p>
+            </div>
+          </div>
+          <div class="hd-table-wrap hd-table-wrap--scroll">
+            <table class="hd-table" id="med-orders-table" data-source="med_orders" data-row-key="order_no,line">
+              <thead><tr>
+                <th data-field="date">Ordered</th>
+                <th data-field="product">Product</th>
+                <th data-field="supplier">From</th>
+                <th data-field="qty" class="hd-num">Qty</th>
+                <th data-field="price_gbp" class="hd-num">Price (£)</th>
+                <th data-field="order_total_gbp" class="hd-num">Order total (£)</th>
+                <th data-field="delivered">Delivered</th>
+              </tr></thead>
+              <tbody data-draw="med-orders-rows"></tbody>
+            </table>
+          </div>
+        </figure>
+        <figure class="hd-card hd-card--wide" id="med-also-card">
+          <div class="hd-card__head">
+            <div>
+              <h3>Also bought, not on my Apple Health list</h3>
+              <p class="hd-card__sub">For reference only. Each name links to the product on Amazon.</p>
+            </div>
+          </div>
+          <ul class="hd-list hd-also" id="med-also" data-draw="med-also" data-source="med_list" aria-label="Also bought"></ul>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ Milestones ============ -->
+    <section class="hd-section" id="milestones" aria-labelledby="milestones-h">
+      <div class="hd-section__head">
+        <p class="hd-kicker">Milestones</p>
+        <h2 id="milestones-h">Three years, <span class="hd-hl">step by step</span></h2>
+        <p class="hd-sub">Scale and activity milestones are worked out from the readings; the rest come from the NHS record. Pick a group to see more.</p>
+      </div>
+      <div class="hd-filter" role="group" aria-label="Show milestones">
+        <button type="button" data-cat="key" aria-pressed="true">Highlights</button>
+        <button type="button" data-cat="all" aria-pressed="false">Everything</button>
+        <button type="button" data-cat="Body" aria-pressed="false">Body</button>
+        <button type="button" data-cat="Clinical" aria-pressed="false">Clinical</button>
+        <button type="button" data-cat="Medication" aria-pressed="false">Medicines</button>
+        <button type="button" data-cat="Activity" aria-pressed="false">Activity</button>
+        <button type="button" data-cat="Eyes" aria-pressed="false">Eyes</button>
+        <button type="button" data-cat="Prevention" aria-pressed="false">Vaccines</button>
+      </div>
+      <ol class="hd-timeline" id="timeline" data-draw="timeline" data-source="milestones"></ol>
+    </section>
+
+    <!-- ============ Share ============ -->
+    <aside class="hd-share-band" id="share" aria-labelledby="share-h">
+      <div class="hd-share-band__text">
+        <p class="hd-kicker">Pass it on</p>
+        <h2 id="share-h">Know someone this could help?</h2>
+        <p class="hd-sub">Every chart here comes from my own scale, ring, phone and NHS record. If it might spur someone on, please share it.</p>
+      </div>
+      <div class="hd-share hd-share--band" role="group" aria-label="Share this site">
+        <a class="hd-share__btn hd-share__btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dlinkedin%26utm_medium%3Dsocial" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">LinkedIn</a>
+        <a class="hd-share__btn hd-share__btn--x" href="https://x.com/intent/post?text=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20scale%2C%20Oura%20ring%2C%20iPhone%20and%20NHS%20record.&amp;url=https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dx%26utm_medium%3Dsocial" target="_blank" rel="noopener noreferrer" aria-label="Share on X">X</a>
+        <a class="hd-share__btn hd-share__btn--facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dfacebook%26utm_medium%3Dsocial" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">Facebook</a>
+        <a class="hd-share__btn hd-share__btn--whatsapp" href="https://wa.me/?text=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20scale%2C%20Oura%20ring%2C%20iPhone%20and%20NHS%20record.%20https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dsocial%26utm_medium%3Dshare" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">WhatsApp</a>
+        <a class="hd-share__btn hd-share__btn--bluesky" href="https://bsky.app/intent/compose?text=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20scale%2C%20Oura%20ring%2C%20iPhone%20and%20NHS%20record.%20https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dsocial%26utm_medium%3Dshare" target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky">Bluesky</a>
+        <a class="hd-share__btn hd-share__btn--threads" href="https://www.threads.net/intent/post?text=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20scale%2C%20Oura%20ring%2C%20iPhone%20and%20NHS%20record.%20https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dsocial%26utm_medium%3Dshare" target="_blank" rel="noopener noreferrer" aria-label="Share on Threads">Threads</a>
+        <a class="hd-share__btn hd-share__btn--reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dreddit%26utm_medium%3Dsocial&amp;title=Richard%27s%20Health%3A%20weight%20loss%20and%20type%202%20diabetes%2C%20in%20data" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit">Reddit</a>
+        <a class="hd-share__btn hd-share__btn--email" href="mailto:?subject=Richard%27s%20Health%3A%20weight%20loss%20and%20type%202%20diabetes%2C%20in%20data&amp;body=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20scale%2C%20Oura%20ring%2C%20iPhone%20and%20NHS%20record.%0A%0Ahttps%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Demail%26utm_medium%3Dshare" aria-label="Share by email">Email</a>
+        <button type="button" class="hd-share__btn hd-share__copy" data-share-copy aria-label="Copy link to this site">Copy link<span class="hd-share__ok" data-share-ok hidden> ✓</span></button>
+        <button type="button" class="hd-share__btn hd-share__native" data-share-native hidden aria-label="More ways to share">More…</button>
+        <p class="hd-share__fallback" data-share-fallback hidden>Copy this link: <span class="hd-share__url">https://richardshealth.io</span></p>
+      </div>
+    </aside>
+
+    <!-- ============ Data status ============ -->
+    <section class="hd-section" id="data-status" aria-labelledby="status-h">
+      <div class="hd-section__head">
+        <p class="hd-kicker">Data status</p>
+        <h2 id="status-h">How current each <span class="hd-hl">source</span> is</h2>
+        <p class="hd-sub">Last refreshed <b data-draw="v" data-source="refresh_run" data-field="checked_label" data-row="0">—</b>. The dashboard refreshes once a day, in the morning.</p>
+      </div>
+      <div class="hd-grid">
+        <figure class="hd-card hd-card--wide" id="status-card">
+          <div class="hd-table-wrap">
+            <table class="hd-table" id="status-table" data-source="freshness_status" data-row-key="id">
+              <thead><tr>
+                <th data-field="data_type">Data</th>
+                <th data-field="source">From</th>
+                <th data-field="latest_label">Latest data</th>
+                <th data-field="updated_label">Last changed here</th>
+                <th data-field="status">Status</th>
+              </tr></thead>
+              <tbody data-draw="status-rows"></tbody>
+            </table>
+          </div>
+          <p class="hd-note">Steps, heart rate, sleep and the phone export follow a daily schedule, so their status says whether they arrived on time. Weight, workouts, blood pressure and medicines change only when there is something new, so their status says how long ago the latest was. Times are UK time. The NHS record isn’t listed, as it is copied by hand: test results up to <span data-draw="v" data-source="bloods_overview" data-field="latest_long" data-row="0">—</span>, and conditions, medicines and events from the NHS App record of 15 November 2026.</p>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ About ============ -->
+    <details class="hd-about" id="about">
+      <summary>About this data: sources, definitions and caveats</summary>
+      <div class="hd-about__body">
+        <div class="hd-table-wrap">
+          <table class="hd-table" data-source="coverage" data-row-key="source">
+            <thead><tr><th data-field="source">Source</th><th data-field="what">What it gives</th><th data-field="first">From</th><th data-field="last">To</th><th data-field="rows">Rows</th></tr></thead>
+            <tbody data-draw="coverage-rows"></tbody>
+          </table>
+        </div>
+        <div>
+          <h4>Definitions</h4>
+          <ul>
+            <li>HbA1c is average blood sugar over the previous two to three months. Under <span data-draw="ref" data-ref="hba1c_normal">—</span> mmol/mol is the non-diabetic range; <span data-draw="ref" data-ref="hba1c_diabetes">—</span> or more is the diabetes range.</li>
+            <li>BMI is weight divided by height squared: under <span data-draw="ref" data-ref="bmi_overweight">—</span> is a healthy weight and <span data-draw="ref" data-ref="bmi_obese">—</span> or more is obese.</li>
+            <li>A blood test counts as in range when it sits inside the normal range the lab printed with it, as the NHS App flags it. Labs change their ranges from time to time, so each result is judged against its own. HbA1c has no lab range and uses the bands above; non-HDL cholesterol uses the target of under <span data-draw="ref" data-ref="non_hdl_target">—</span> mmol/L for people taking a statin.</li>
+            <li>The cholesterol ratio is total cholesterol divided by HDL (“good”) cholesterol; lower is better.</li>
+            <li>ALT is a liver enzyme; ferritin reflects iron stores and can run high with inflammation or a fatty liver. eGFR measures kidney filtering.</li>
+            <li>The first year means the 12 months from 1 November 2023, when the story starts; the last 12 months end on the latest day of data.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Caveats</h4>
+          <ul>
+            <li>Steps: the Oura ring adds steps from April 2025, including when the phone isn’t carried, so some of the rise is measurement. Walking distance is from the iPhone alone.</li>
+            <li>From 15 November 2026, daily activity, heart rate and sleep come from the hourly sync rather than the full Apple Health export. Sleep, weight, walking distance, floors and lowest heart rate match the export exactly; steps read roughly 10 to 30% higher. The wearable data is refreshed once a day.</li>
+            <li>Body fat and lean mass are the scale’s bioimpedance estimates: reliable for trends, noisy as single readings.</li>
+            <li>One scale reading (11 September 2023) was left out because it disagreed with that day’s BMI.</li>
+            <li>Lowest daily heart rate is the lowest Oura reading of the day, a close stand-in for resting heart rate.</li>
+            <li>Clinic and home blood pressure are measured differently; clinic readings usually run higher.</li>
+            <li>GP test results were copied from the NHS App on 26 November 2026, every result from March 2024 on; conditions, medicines and events from the NHS App record of 15 November 2026. Personal identifiers, clinicians’ names and lab comments are left out, and entries the app holds twice are counted once.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </main>
+  </div>
+
+  <!-- ============ Site pages: Why, How this was built, About Richard, Make your own, Contact ============ -->
+  <section class="hd-page" id="why" aria-labelledby="why-h" hidden>
+    <header class="hd-mast hd-mast--page"><div class="hd-wrap">
+      <p class="hd-kicker">The site</p>
+      <h1 class="hd-title" id="why-h">Why did I build <span class="hd-hl">this site?</span></h1>
+      <p class="hd-lede" data-read lang="en-GB">Three years of my health was spread across a scale, a ring, a phone and my GP record. I wanted to see it in one place, and to keep myself honest.</p>
+    </div></header>
+    <div class="hd-wrap hd-site">
+      <div class="hd-essay">
+        <div class="hd-essay__row" id="why-scattered">
+          <h2>The numbers were everywhere</h2>
+          <div class="hd-prose">
+            <p>My weight was in the Withings app. Sleep and resting heart rate were in the Oura app, steps in Apple Health, and my blood tests, blood pressure and medicines in the NHS App, as a long record that’s hard to read as a story.</p>
+            <p>Each app showed its own slice. None of them showed how it fitted together: whether my blood sugar fell as the weight came off, what happened when a medicine stopped, or whether walking more made any difference.</p>
+          </div>
+        </div>
+        <div class="hd-essay__row" id="why-see">
+          <h2>I wanted to see what changed</h2>
+          <div class="hd-prose">
+            <p>Side by side, the picture is clear. My HbA1c, the blood test used to diagnose diabetes, went from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hba1c" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=hba1c" data-fmt="n0">—</b> mmol/mol, and my diabetes medicines went from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=diabetes_meds" data-fmt="n0">—</b>, on the same timeline as the weight.</p>
+            <p>Seeing it laid out like that has kept me going more than any single number.</p>
+          </div>
+        </div>
+        <div class="hd-essay__row" id="why-honest">
+          <h2>Keeping myself honest</h2>
+          <div class="hd-prose">
+            <p>The site updates itself every day from my scale, ring and phone. A bad week shows up just as clearly as a good one, and knowing other people can see it makes it harder to drift.</p>
+          </div>
+        </div>
+        <div class="hd-essay__row" id="why-others">
+          <h2>If it helps someone else</h2>
+          <div class="hd-prose">
+            <p>If someone who has just been told they have type 2 diabetes sees this and decides that change is possible, that’s reason enough to share it.</p>
+          </div>
+        </div>
+        <div class="hd-essay__row" id="why-not">
+          <h2>What this site isn’t</h2>
+          <div class="hd-prose">
+            <p>It’s my own record, not medical advice. I had help from my GP and diabetes team along the way, and the diabetes medicines I took, and when each one stopped, are on the dashboard. If you’re thinking about changing your own treatment, talk to your GP first.</p>
+          </div>
+        </div>
+        <div class="hd-essay__row" id="why-demo">
+          <h2>It’s also a demonstration</h2>
+          <div class="hd-prose">
+            <p>I run Formulate, an engineering-led technology consultancy. I built this site with Claude, Anthropic’s AI, mostly by describing what I wanted in plain English and checking what came back.</p>
+            <p>Getting data out of systems that don’t talk to each other, proving it’s right and keeping it current is what my team does for businesses. This is the same work on a smaller, more personal scale.</p>
+            <p class="hd-site__links"><a class="hd-link" href="#how-it-was-built" data-page-link="how-it-was-built">How this was built</a><a class="hd-link" href="https://www.formulatedigital.co.uk/?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">formulatedigital.co.uk</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hd-page" id="how-it-was-built" aria-labelledby="how-h" hidden>
+    <header class="hd-mast hd-mast--page"><div class="hd-wrap">
+      <p class="hd-kicker">The site</p>
+      <h1 class="hd-title" id="how-h">How this was <span class="hd-hl">built</span></h1>
+      <p class="hd-lede" data-read lang="en-GB">Built with Claude in about a week. A scale, a ring, a phone and my NHS record feed one dashboard that refreshes itself every day, and every figure on it can be traced back to where it came from.</p>
+    </div></header>
+    <div class="hd-wrap hd-site">
+      <section class="hd-site__block" id="how-glance" aria-labelledby="how-glance-h">
+        <div class="hd-site__head">
+          <h2 id="how-glance-h">At a glance</h2>
+        </div>
+        <div class="hd-stats hd-glance">
+          <div class="hd-stat"><p class="hd-stat__k">Rows of health data</p><p class="hd-stat__v" data-draw="v" data-source="site_stats" data-field="rows" data-row="0" data-fmt="n0">—</p></div>
+          <div class="hd-stat"><p class="hd-stat__k">Sources</p><p class="hd-stat__v" data-draw="v" data-source="site_stats" data-field="sources" data-row="0" data-fmt="n0">—</p></div>
+          <div class="hd-stat"><p class="hd-stat__k">New data synced</p><p class="hd-stat__v">Hourly</p></div>
+          <div class="hd-stat"><p class="hd-stat__k">Dashboard last refreshed</p><p class="hd-stat__v hd-stat__v--sm" data-draw="v" data-source="refresh_run" data-field="checked_label" data-row="0">—</p></div>
+        </div>
+      </section>
+
+      <section class="hd-site__block" id="how-flow" aria-labelledby="how-flow-h">
+        <div class="hd-site__head">
+          <h2 id="how-flow-h">From device to dashboard</h2>
+          <p class="hd-site__sub">Five steps. Claude wrote every one of them, and runs them on a schedule.</p>
+        </div>
+        <ol class="hd-flow">
+          <li><p class="hd-flow__n">01</p><h3>Collect</h3><p>Apple Health gathers readings from the Withings scale, the Oura ring, the iPhone, Peloton rides and home blood pressure checks. An iPhone app, Health Auto Export, copies them to an iCloud folder every hour. My NHS App record comes in as a downloaded PDF, and medicine orders from order emails.</p></li>
+          <li><p class="hd-flow__n">02</p><h3>Sync</h3><p>A Claude scheduled task on my Mac runs every hour. It reads any new files into a local database, so three years of history sit in one place.</p></li>
+          <li><p class="hd-flow__n">03</p><h3>Clean and check</h3><p>Rules fix the known problems: duplicate files from iCloud are dropped, sleep stages Oura recorded twice are scaled back, and a scale reading that disagreed with its own BMI is left out. New figures were checked against the full Apple Health export on the days they overlap.</p></li>
+          <li><p class="hd-flow__n">04</p><h3>Publish</h3><p>Once a day, after 8am, only the files that changed are sent to the dashboard. If anything fails, nothing is recorded and the next hourly run tries again.</p></li>
+          <li><p class="hd-flow__n">05</p><h3>Show</h3><p>Every chart and figure is worked out on the page from those files, and each one is linked to the file and the calculation behind it.</p></li>
+        </ol>
+      </section>
+
+      <div class="hd-essay" id="how-private">
+        <div class="hd-essay__row">
+          <h2>What stays private</h2>
+          <div class="hd-prose">
+            <ul>
+              <li>The full database stays on my Mac. Only the daily summaries the charts need are sent to the dashboard.</li>
+              <li>Personal identifiers from the NHS record, such as my NHS number and address, are not included.</li>
+              <li>Only the parts of my NHS record that tell this story are shown. I decide what goes on the site, and that choice is kept as a standing rule every time the data is refreshed.</li>
+              <li>Known weaknesses are shown on the page, not hidden. Steps from the hourly sync read higher than Apple Health’s own count, and body fat is an estimate from the scale.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <section class="hd-site__block" id="how-who" aria-labelledby="how-who-h">
+        <div class="hd-site__head">
+          <h2 id="how-who-h">Who did what</h2>
+        </div>
+        <div class="hd-split">
+          <div>
+            <h3>Claude</h3>
+            <ul class="hd-ticks">
+              <li>Wrote the sync, clean-up and export scripts, and runs them on my Mac</li>
+              <li>Read my NHS record and turned it into tables</li>
+              <li>Designed the pages and charts, and wrote every calculation</li>
+              <li>Set up the hourly sync and the daily refresh</li>
+              <li>Found problems in the data, such as steps counted twice, and proposed fixes</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Me</h3>
+            <ul class="hd-ticks">
+              <li>Decided what to track, what to show and what to keep private</li>
+              <li>Checked the figures against my own apps and records</li>
+              <li>Chose the words, the photos and the look</li>
+              <li>Reviewed each step and asked for changes</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="hd-site__block" id="how-tools" aria-labelledby="how-tools-h">
+        <div class="hd-site__head">
+          <h2 id="how-tools-h">What it runs on</h2>
+        </div>
+        <div class="hd-table-wrap">
+          <table class="hd-table hd-table--plain">
+            <thead><tr><th>Tool</th><th>What it does here</th></tr></thead>
+            <tbody>
+              <tr><td class="hd-td-test">Claude, with Cowork in the Claude desktop app</td><td>Builds and changes everything, working with the files on my Mac</td></tr>
+              <tr><td class="hd-td-test">Claude scheduled tasks</td><td>Run the hourly sync and the daily refresh</td></tr>
+              <tr><td class="hd-td-test">Claude artifact (dashboard)</td><td>Hosts this site and shows where every figure comes from</td></tr>
+              <tr><td class="hd-td-test">Python and SQLite</td><td>The sync and export scripts, and the local database</td></tr>
+              <tr><td class="hd-td-test">Health Auto Export</td><td>iPhone app that copies Apple Health data to iCloud every hour</td></tr>
+              <tr><td class="hd-td-test">NHS App</td><td>My GP record: blood tests, blood pressure, medicines and conditions</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <aside class="hd-offer" id="how-offer" aria-labelledby="how-offer-h">
+        <div>
+          <p class="hd-offer__kicker">Formulate</p>
+          <h2 id="how-offer-h">The same job, for your business</h2>
+          <p>Swap the scale and the ring for a policy system, a CRM and the spreadsheet someone updates by hand every Monday, and the work is the same: get the data out of systems that don’t talk to each other, and keep it accurate and current without anyone doing it by hand. That’s what my team at Formulate does, with the rigour of our work in Tier One financial services.</p>
+        </div>
+        <div class="hd-offer__links">
+          <a class="hd-btn hd-btn--primary" href="#contact" data-page-link="contact">Talk to me about it</a>
+          <a class="hd-btn" href="https://www.formulatedigital.co.uk/services/ai-implementation?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">AI implementation at Formulate</a>
+          <a class="hd-btn" href="https://www.formulatedigital.co.uk/technology/power-bi?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Power BI and reporting</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="hd-page" id="about-richard" aria-labelledby="about-richard-h" hidden>
+    <header class="hd-mast hd-mast--page"><div class="hd-wrap">
+      <p class="hd-kicker">The site</p>
+      <h1 class="hd-title" id="about-richard-h">About <span class="hd-hl">Richard</span></h1>
+      <p class="hd-lede" data-read lang="en-GB">I’m Richard Smith, CEO and co-founder of Formulate, an engineering-led technology consultancy based in Guildford, Surrey.</p>
+    </div></header>
+    <div class="hd-wrap hd-site">
+      <div class="hd-bio">
+        <figure class="hd-bio__fig" id="about-photo">
+          <div class="hd-bio__photo" data-draw="mast-photo" data-photo="2026" data-source="mast_photos" data-field="jpeg_base64" data-where="year=2026" role="img" aria-label="Richard in 2026, in a blue striped rugby shirt"></div>
+          <figcaption class="hd-bio__cap">Richard in 2026</figcaption>
+        </figure>
+        <div class="hd-essay">
+          <div class="hd-essay__row hd-essay__row--stack" id="about-work">
+            <h2>At work</h2>
+            <div class="hd-prose">
+              <p>Owen Davies and I started Formulate with a shared history in Tier One banking, where we saw first-hand that only engineering rigour will do. We still work in Tier One financial services today, alongside insurers, technology firms and the public sector.</p>
+              <p>Our team of around 15 technologists, mathematicians and architects modernises legacy systems and puts AI to work, building secure, robust platforms that organisations fully understand and control. We also run Claude training and take on Power BI and Power Platform work.</p>
+            </div>
+          </div>
+          <div class="hd-essay__row hd-essay__row--stack" id="about-health">
+            <h2>My health</h2>
+            <div class="hd-prose">
+              <p>My weight peaked at <b data-draw="v" data-source="body_kpis" data-field="base" data-where="metric=weight" data-fmt="n1">—</b> kg in <span data-draw="v" data-source="body_kpis" data-field="base_label" data-where="metric=weight">—</span>. In <span data-draw="v" data-source="clinical_kpis" data-field="base_label" data-where="metric=diabetes_meds">—</span> I was taking <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0">—</b> medicines for type 2 diabetes.</p>
+              <p>Since then I’ve lost <b data-draw="v" data-source="headline" data-field="kg" data-row="0" data-fmt="n0">—</b> kg, my HbA1c has come down from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hba1c" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=hba1c" data-fmt="n0">—</b> mmol/mol, and my diabetes medicines have gone from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=diabetes_meds" data-fmt="n0">—</b>. The <a class="hd-link" href="#dashboard" data-page-link="dashboard">health dashboard</a> tells the whole story, reading by reading.</p>
+            </div>
+          </div>
+          <div class="hd-essay__row hd-essay__row--stack" id="about-find">
+            <h2>Find me</h2>
+            <div class="hd-prose">
+              <p class="hd-site__links"><a class="hd-link" href="https://www.linkedin.com/in/richardsmithtechnologist" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="hd-link" href="https://www.formulatedigital.co.uk/?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">formulatedigital.co.uk</a><a class="hd-link" href="#contact" data-page-link="contact">Contact</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hd-page" id="make-your-own" aria-labelledby="make-your-own-h" hidden>
+    <header class="hd-mast hd-mast--page"><div class="hd-wrap">
+      <p class="hd-kicker">The site</p>
+      <h1 class="hd-title" id="make-your-own-h">Make your own <span class="hd-hl">health site</span></h1>
+      <p class="hd-lede" data-read lang="en-GB">You don’t need to write code. You need your data in one folder, Claude, and the patience to check the numbers before you trust them.</p>
+    </div></header>
+    <div class="hd-wrap hd-site">
+      <section class="hd-site__block" id="make-need" aria-labelledby="make-need-h">
+        <div class="hd-site__head">
+          <h2 id="make-need-h">What you’ll need</h2>
+        </div>
+        <div class="hd-need">
+          <div><h3>Claude</h3><p>The Claude desktop app with Cowork, so Claude can work with files on your computer and run tasks on a schedule.</p></div>
+          <div><h3>Your data</h3><p>Apple Health on an iPhone is the easiest start, along with anything that feeds it: a smart scale, a ring or a watch. Most devices can also export their own data.</p></div>
+          <div><h3>Your GP record</h3><p>Optional. In England, the NHS App shows your GP record, including test results and medicines.</p></div>
+          <div><h3>Time</h3><p>An evening for a first version. The rest comes from small improvements as you spot things you want to see.</p></div>
+        </div>
+      </section>
+
+      <section class="hd-site__block" id="make-steps" aria-labelledby="make-steps-h">
+        <div class="hd-site__head">
+          <h2 id="make-steps-h">Step by step</h2>
+          <p class="hd-site__sub">Copy the starter prompts and change the details to suit you.</p>
+        </div>
+        <ol class="hd-steps">
+          <li class="hd-step">
+            <span class="hd-step__n" aria-hidden="true">1</span>
+            <div><h3>Put your data in one folder</h3><p>On iPhone, open the Health app, tap your profile picture and choose Export All Health Data, then save the file to a folder on your computer. To keep it current without doing that again, an app such as Health Auto Export can copy new data to an iCloud Drive folder every hour.</p></div>
+          </li>
+          <li class="hd-step">
+            <span class="hd-step__n" aria-hidden="true">2</span>
+            <div><h3>Give Claude the folder</h3><p>In the Claude desktop app, start a task in Cowork and add the folder, so Claude can read the files on your computer. Nothing is shared with anyone at this point.</p></div>
+          </li>
+          <li class="hd-step">
+            <span class="hd-step__n" aria-hidden="true">3</span>
+            <div><h3>Ask for a dashboard</h3><p>Describe what you want to see, in your own words.</p>
+              <div class="hd-prompt"><div class="hd-prompt__head"><span>Starter prompt</span><button type="button" class="hd-prompt__copy" data-prompt-copy>Copy<span data-prompt-ok hidden> ✓</span></button></div><p class="hd-prompt__text">I’ve added a folder with my Apple Health export. Build me a dashboard of my weight, steps, sleep and resting heart rate over the last three years. Show where every number comes from, and tell me about any gaps or problems in the data.</p></div>
+            </div>
+          </li>
+          <li class="hd-step">
+            <span class="hd-step__n" aria-hidden="true">4</span>
+            <div><h3>Check the numbers</h3><p>Compare a few figures with your apps before you trust the rest. Double-counted steps and duplicate records are common, and Claude can find and fix them once it knows to look.</p>
+              <div class="hd-prompt"><div class="hd-prompt__head"><span>Starter prompt</span><button type="button" class="hd-prompt__copy" data-prompt-copy>Copy<span data-prompt-ok hidden> ✓</span></button></div><p class="hd-prompt__text">Check the dashboard against the source files. Pick five days at random and compare every figure on them. List anything that doesn’t match, and why.</p></div>
+            </div>
+          </li>
+          <li class="hd-step">
+            <span class="hd-step__n" aria-hidden="true">5</span>
+            <div><h3>Decide what stays private</h3><p>Read through everything on the page before anyone else sees it. Health records hold things you may not want to share. Tell Claude what to leave out, and ask for it to be a rule so it never comes back on a refresh.</p>
+              <div class="hd-prompt"><div class="hd-prompt__head"><span>Starter prompt</span><button type="button" class="hd-prompt__copy" data-prompt-copy>Copy<span data-prompt-ok hidden> ✓</span></button></div><p class="hd-prompt__text">Leave anything about [topic] out of the dashboard, and make that a rule so it stays out every time the data is refreshed.</p></div>
+            </div>
+          </li>
+          <li class="hd-step">
+            <span class="hd-step__n" aria-hidden="true">6</span>
+            <div><h3>Keep it current</h3><p>Ask Claude to set up a scheduled task. It runs while your computer is awake and the Claude app is open.</p>
+              <div class="hd-prompt"><div class="hd-prompt__head"><span>Starter prompt</span><button type="button" class="hd-prompt__copy" data-prompt-copy>Copy<span data-prompt-ok hidden> ✓</span></button></div><p class="hd-prompt__text">Set up a scheduled task that refreshes the dashboard from this folder every morning and updates only what has changed.</p></div>
+            </div>
+          </li>
+          <li class="hd-step">
+            <span class="hd-step__n" aria-hidden="true">7</span>
+            <div><h3>Share it, if you want to</h3><p>A dashboard starts private to you. You decide if and when anyone else sees it.</p></div>
+          </li>
+        </ol>
+      </section>
+
+      <p class="hd-callout">Health data is personal. Keep your dashboard private unless you’re sure, and use it to understand your numbers rather than to change your treatment: that’s a conversation for your GP.</p>
+
+      <aside class="hd-offer" id="make-offer" aria-labelledby="make-offer-h">
+        <div>
+          <p class="hd-offer__kicker">For teams and businesses</p>
+          <h2 id="make-offer-h">Want this working inside your business?</h2>
+          <p>Formulate runs Claude training courses for teams, and builds reporting that brings your data together from the systems you already have. Whether you want your people doing this kind of work themselves or want it done properly for them, we can help.</p>
+        </div>
+        <div class="hd-offer__links">
+          <a class="hd-btn hd-btn--primary" href="#contact" data-page-link="contact">Talk to me about it</a>
+          <a class="hd-btn" href="https://www.formulatedigital.co.uk/services/ai-training?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Claude training at Formulate</a>
+          <a class="hd-btn" href="https://www.formulatedigital.co.uk/services/ai-implementation?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">AI implementation at Formulate</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="hd-page" id="contact" aria-labelledby="contact-h" hidden>
+    <header class="hd-mast hd-mast--page"><div class="hd-wrap">
+      <p class="hd-kicker">The site</p>
+      <h1 class="hd-title" id="contact-h"><span class="hd-hl">Contact</span></h1>
+      <p class="hd-lede" data-read lang="en-GB">Questions about the site, how it was built, or doing something similar in your business: I’d like to hear from you.</p>
+    </div></header>
+    <div class="hd-wrap hd-site">
+      <div class="hd-contact" id="contact-ways">
+        <a href="mailto:hello@richardshealth.io?subject=Richard%27s%20Health%20site"><span class="hd-contact__k">Email</span><span class="hd-contact__v">hello@richardshealth.io</span><span class="hd-contact__go">Send me an email</span></a>
+        <a href="https://www.linkedin.com/in/richardsmithtechnologist" target="_blank" rel="noopener noreferrer"><span class="hd-contact__k">LinkedIn</span><span class="hd-contact__v">Richard Smith</span><span class="hd-contact__go">Connect or send a message</span></a>
+        <a href="https://www.formulatedigital.co.uk/?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer"><span class="hd-contact__k">Formulate</span><span class="hd-contact__v">formulatedigital.co.uk</span><span class="hd-contact__go">See what we do</span></a>
+      </div>
+
+      <section class="hd-site__block" id="contact-topics" aria-labelledby="contact-topics-h">
+        <div class="hd-site__head">
+          <h2 id="contact-topics-h">What would you like to talk about?</h2>
+          <p class="hd-site__sub">Pick one and your email will open with the subject filled in.</p>
+        </div>
+        <ul class="hd-topics">
+          <li><a href="mailto:hello@richardshealth.io?subject=Richard%27s%20Health%20site%3A%20a%20project%20for%20my%20business"><span class="hd-topics__t">Something like this for my business</span><span class="hd-topics__d">Getting data out of the systems you already have and into reporting you can trust, that keeps itself current.</span></a></li>
+          <li><a href="mailto:hello@richardshealth.io?subject=Richard%27s%20Health%20site%3A%20Claude%20training"><span class="hd-topics__t">Claude training for my team</span><span class="hd-topics__d">Courses for teams who want to use Claude well in their everyday work.</span></a></li>
+          <li><a href="mailto:hello@richardshealth.io?subject=Richard%27s%20Health%20site%3A%20your%20story"><span class="hd-topics__t">Your story</span><span class="hd-topics__d">Press, speaking, or just to say it helped.</span></a></li>
+        </ul>
+      </section>
+
+      <p class="hd-callout">I can’t give medical advice. For questions about your own health, your GP or diabetes team is the right place to start.</p>
+    </div>
+  </section>
+
+  <footer class="hd-foot">
+    <div class="hd-wrap hd-foot__in">
+      <span class="hd-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="2" fill="#7013BA"/><path d="M4.5 19.5H10L13 13L17 24.5L20.5 15.5L25 10.5" fill="none" stroke="#fff" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"/><rect x="23.5" y="5.5" width="5" height="5" fill="#C4A2F8"/></svg></span>
+      <span class="hd-foot__name">Richard’s Health</span>
+      <span>Personal health record, built with Claude. Not medical advice.</span>
+      <nav class="hd-foot__links" aria-label="About the site"><a href="#how-it-was-built" data-page-link="how-it-was-built">How this was built</a><a href="#contact" data-page-link="contact">Contact</a></nav>
+      <div class="hd-foot__share" id="share-footer">
+        <span class="hd-foot__share-label">Share</span>
+        <div class="hd-share hd-share--foot" role="group" aria-label="Share this site">
+          <a class="hd-share__btn hd-share__btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dlinkedin%26utm_medium%3Dsocial" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">LinkedIn</a>
+          <a class="hd-share__btn hd-share__btn--x" href="https://x.com/intent/post?text=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20scale%2C%20Oura%20ring%2C%20iPhone%20and%20NHS%20record.&amp;url=https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dx%26utm_medium%3Dsocial" target="_blank" rel="noopener noreferrer" aria-label="Share on X">X</a>
+          <a class="hd-share__btn hd-share__btn--facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dfacebook%26utm_medium%3Dsocial" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">Facebook</a>
+          <a class="hd-share__btn hd-share__btn--whatsapp" href="https://wa.me/?text=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20scale%2C%20Oura%20ring%2C%20iPhone%20and%20NHS%20record.%20https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dsocial%26utm_medium%3Dshare" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">WhatsApp</a>
+          <a class="hd-share__btn hd-share__btn--bluesky" href="https://bsky.app/intent/compose?text=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20scale%2C%20Oura%20ring%2C%20iPhone%20and%20NHS%20record.%20https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dsocial%26utm_medium%3Dshare" target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky">Bluesky</a>
+          <a class="hd-share__btn hd-share__btn--threads" href="https://www.threads.net/intent/post?text=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20scale%2C%20Oura%20ring%2C%20iPhone%20and%20NHS%20record.%20https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dsocial%26utm_medium%3Dshare" target="_blank" rel="noopener noreferrer" aria-label="Share on Threads">Threads</a>
+          <a class="hd-share__btn hd-share__btn--reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Dreddit%26utm_medium%3Dsocial&amp;title=Richard%27s%20Health%3A%20weight%20loss%20and%20type%202%20diabetes%2C%20in%20data" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit">Reddit</a>
+          <a class="hd-share__btn hd-share__btn--email" href="mailto:?subject=Richard%27s%20Health%3A%20weight%20loss%20and%20type%202%20diabetes%2C%20in%20data&amp;body=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20scale%2C%20Oura%20ring%2C%20iPhone%20and%20NHS%20record.%0A%0Ahttps%3A%2F%2Frichardshealth.io%2F%3Futm_source%3Demail%26utm_medium%3Dshare" aria-label="Share by email">Email</a>
+          <button type="button" class="hd-share__btn hd-share__copy" data-share-copy aria-label="Copy link to this site">Copy link<span class="hd-share__ok" data-share-ok hidden> ✓</span></button>
+          <p class="hd-share__fallback" data-share-fallback hidden>Copy this link: <span class="hd-share__url">https://richardshealth.io</span></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  </div>
+</div>
+</div>
+<script src="charts.js"></script>
+<script src="calcs.js"></script>
+<script src="app.js"></script>
+<script src="bloods.js"></script>
+<script src="meds.js"></script>
+<script src="status.js"></script>
+<script src="mast.js"></script>
+<script src="pages.js"></script>
+<script src="share.js"></script>
+<script src="site.js"></script>

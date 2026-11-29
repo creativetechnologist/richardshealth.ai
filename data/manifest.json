@@ -1,0 +1,55 @@
+{
+  "exported_at": "2026-11-29T03:12:01+00:00",
+  "full_export_ends": "2026-11-14",
+  "today_excluded_from": [
+    "activity",
+    "heart"
+  ],
+  "files": {
+    "withings": {
+      "rows": 229,
+      "first": "2021-07-12",
+      "last": "2026-11-24"
+    },
+    "activity": {
+      "rows": 2145,
+      "first": "2021-01-01",
+      "last": "2026-11-27"
+    },
+    "heart": {
+      "rows": 578,
+      "first": "2025-04-16",
+      "last": "2026-11-16"
+    },
+    "sleep": {
+      "rows": 562,
+      "first": "2025-04-17",
+      "last": "2026-11-28"
+    },
+    "workouts": {
+      "rows": 1093,
+      "first": "2025-04-16",
+      "last": "2026-11-28"
+    },
+    "home_bp": {
+      "rows": 17,
+      "first": "2024-06-22",
+      "last": "2025-12-02"
+    },
+    "med_list": {
+      "rows": 23,
+      "first": "2025-01-05",
+      "last": "2026-11-10"
+    },
+    "med_orders": {
+      "rows": 50,
+      "first": "2025-01-05",
+      "last": "2026-11-10"
+    },
+    "med_photos": {
+      "rows": 23,
+      "first": "2025-01-05",
+      "last": "2026-11-10"
+    }
+  }
+}
