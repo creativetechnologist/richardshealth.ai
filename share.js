@@ -1,7 +1,7 @@
 /* Share buttons: copy the site link, and the phone's own share sheet where the browser has one.
    The social links themselves are plain links in index.html. */
 (() => {
-  const SHARE_URL = 'https://richardshealth.io';
+  const SHARE_URL = 'https://richardshealth.ai';
   const SHARE_TITLE = "Richard's Health: weight loss and type 2 diabetes, in data";
   const SHARE_TEXT = 'How I came off diabetes medicines and lost the weight, told with three years of my own data: scale, Oura ring, iPhone and NHS record.';
 
