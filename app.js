@@ -146,7 +146,7 @@ chartDraw('hero-chart', (el, c) => {
     animate: true, height: (w) => Math.max(180, Math.min(240, w * 0.44)), x, y: [ext[0] - 6, ext[1] + 6], yNice: false, yAxis: false, left: 0, right: 2,
     bands: bmiBands(k.height.now ** 2), bandLabels: 'left',
     series: [{ id: 'w', label: 'Weight', type: 'line', points: pts, color, width: 2.25, fmt: (v) => `${HD.f1(v)} kg` }],
-    labels: [{ d: peak.d, v: peak.v, text: `${HD.f1(peak.v)} kg`, pos: 'right', dot: true, color }, { d: last.d, v: last.v, text: `${HD.f1(last.v)} kg`, pos: 'left', dot: true, color }],
+    labels: [{ d: peak.d, v: peak.v, text: `${HD.f1(peak.v)} kg`, pos: 'right', dot: true, color }, { d: last.d, v: last.v, text: `${HD.f1(last.v)} kg`, pos: 'left', dot: 'square', color: 'var(--hd-mast-accent)' }],
     tip: (near, best) => ({ title: HD.fDay(best.p.d), rows: [{ label: 'Weight', value: `${HD.f1(best.p.v)} kg`, color }, best.p.bmi ? { label: 'BMI', value: `${HD.f1(best.p.bmi)}, ${bmiClass(best.p.bmi).toLowerCase()}` } : null] }),
   });
 });

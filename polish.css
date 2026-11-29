@@ -12,23 +12,9 @@
 .hd-side .hd-side__sub { margin: 4px 0 8px 12px; padding-left: 8px; }
 .hd-side .hd-side__sub a { padding: 4px 8px; font-size: 13px; }
 
-/* ---------- Masthead: no texture, the name lives in the menu ---------- */
-.hd-mast::before { display: none; }
-.hd-mast .hd-brandline { display: none; }
-.hd-mast { padding: 40px 0; }
+/* ---------- Masthead: the home page's top lives in mast.css; these two also set the other pages' titles ---------- */
 .hd-title { font-size: clamp(36px, 5cqi, 60px); line-height: 1.04; max-width: 14em; }
-.hd-mast__period { margin-top: 20px; font-size: 16px; }
 .hd-lede { margin-top: 24px; font-size: clamp(16px, 1.5cqi, 18px); }
-.hd-asof { margin-top: 16px; font-size: 13px; }
-.hd-fresh { margin-top: 8px; font-size: 13px; }
-.hd-mast__photos { gap: 12px; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
-.hd-photo__tag { gap: 8px; margin-top: 8px; }
-.hd-photo__tag b { font-size: 20px; letter-spacing: 0; }
-.hd-photo__tag span { font-size: 12px; }
-.hd-mast__fig { column-gap: 40px; margin-top: 40px; padding: 24px 24px 12px; }
-.hd-mast__fig::after { display: none; }
-.hd-hero__cap, .hd-hero__from { font-size: 13px; }
-.hd-hero__from { margin-top: 8px; }
 
 /* ---------- Key figures: numbers only ---------- */
 .hd-kpis { margin-top: 40px; }
@@ -105,14 +91,7 @@
   .hd-side__brand { padding: 0; }
   .hd-side__page { padding: 12px; font-size: 13px; }
 }
-@container hd (max-width: 880px) {
-  .hd-mast__fig { margin-top: 32px; }
-}
 @container hd (max-width: 600px) {
-  .hd-mast { padding: 24px 0 28px; }
-  .hd-mast__photos { gap: 8px; }
-  .hd-photo__tag b { font-size: 16px; }
-  .hd-mast__fig { padding: 16px 16px 8px; margin-top: 24px; }
   .hd-kpis { margin-top: 28px; }
   .hd-kpi { padding: 12px 16px; }
   .hd-kpi:nth-child(2n+1) { padding-left: 0; }

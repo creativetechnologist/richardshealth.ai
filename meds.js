@@ -30,6 +30,16 @@ const medLink = (cls, text, href) => {
   return a;
 };
 const medIsUrl = (s) => typeof s === 'string' && /^https?:\/\//i.test(s);
+// A note as text, with any web address in it made a link that shows the address without "https://www."
+const medNote = (text, cls) => {
+  const p = medEl('p', `hd-med__note${cls ? ` ${cls}` : ''}`);
+  String(text).split(/(https?:\/\/[^\s]+)/i).forEach((part) => {
+    if (!medIsUrl(part)) { if (part) p.append(part); return; }
+    const url = part.replace(/[.,;:)]+$/, '');
+    p.append(medLink('hd-med__link', url.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, ''), url), part.slice(url.length));
+  });
+  return p;
+};
 // On Richard's Apple Health medications list: health_name is filled in medicines.csv. Everything else is "also bought".
 const medOnList = (m) => typeof m.health_name === 'string' ? m.health_name.trim() !== '' : !!m.health_name;
 
@@ -158,11 +168,13 @@ const medCard = (m, s, ph) => {
     wrap.append('£', medMark(medEl('span', null, medMoney(source === 'med_list' ? m[field] : s[field])), field, m.id, source));
     return wrap;
   };
-  fact('Last ordered', (dd) => {
+  // prescriptions aren't bought online, so their cards leave out the order facts (29 Nov 2026)
+  const bought = m.category !== 'Prescription';
+  if (bought) fact('Last ordered', (dd) => {
     dd.append(medMark(medEl('span', null, medDay(s.last_date)), 'last_date', m.id));
     if (s.last_supplier) dd.append(medEl('span', 'hd-med__sub', `from ${s.last_supplier}`));
   });
-  fact('Last paid', (dd) => {
+  if (bought) fact('Last paid', (dd) => {
     if (medN(s.last_price_gbp) !== null) {
       dd.append(money('last_price_gbp'));
       if (medN(s.unit_price_gbp) !== null) {
@@ -179,7 +191,7 @@ const medCard = (m, s, ph) => {
       }
     }
   });
-  fact('Orders', (dd) => {
+  if (bought) fact('Orders', (dd) => {
     dd.append(medMark(medEl('span', null, String(s.orders || 0)), 'orders', m.id));
     const sub = medEl('span', 'hd-med__sub');
     if (s.orders && !s.shared_orders) sub.append(money('spent_gbp'), ' in all');
@@ -208,11 +220,12 @@ const medCard = (m, s, ph) => {
       dd.append(sub);
     });
   }
-  li.append(facts);
+  if (facts.childNodes.length) li.append(facts);
 
   const foot = medEl('div', 'hd-med__foot');
   if (medIsUrl(m.link)) foot.append(medLink('hd-med__buy', `${m.category === 'Prescription' ? 'Order' : 'Buy again'}${m.supplier ? ` from ${m.supplier}` : ''}`, m.link));
-  if (m.notes) foot.append(medEl('p', 'hd-med__note', m.notes));
+  // on a prescription card the note is the card's main text, so it is set larger
+  if (m.notes) foot.append(medNote(m.notes, bought ? null : 'is-about'));
   if (foot.childNodes.length) li.append(foot);
   return li;
 };

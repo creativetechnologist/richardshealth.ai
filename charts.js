@@ -323,7 +323,9 @@
     (cfg.labels || []).forEach((l) => {
       if (!l || l.d < cfg.x[0] || l.d > cfg.x[1]) return;
       const px = x(l.d), py = y(l.v);
-      if (l.dot) g.append('circle').attr('cx', px).attr('cy', py).attr('r', 4).style('fill', l.color).style('stroke', 'var(--hd-surface)').attr('stroke-width', 2);
+      // dot: 'square' draws the page's "now" marker, the square from the logo
+      if (l.dot === 'square') g.append('rect').attr('x', px - 5).attr('y', py - 5).attr('width', 10).attr('height', 10).style('fill', l.color).style('stroke', 'var(--hd-surface)').attr('stroke-width', 2);
+      else if (l.dot) g.append('circle').attr('cx', px).attr('cy', py).attr('r', 4).style('fill', l.color).style('stroke', 'var(--hd-surface)').attr('stroke-width', 2);
       const t = g.append('text').attr('class', 'hd-point-label').text(l.text);
       const tw = t.node().getComputedTextLength();
       let tx = px, anchor = 'middle', ty = l.pos === 'below' ? py + 18 : py - 10;
