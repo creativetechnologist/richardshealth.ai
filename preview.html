@@ -8,15 +8,17 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%237013BA'/%3E%3Cpath d='M5 20H9L12 12L18 26L25 10' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/%3E%3Crect x='22' y='4' width='6' height='6' fill='%23C4A2F8'/%3E%3C/svg%3E">
 <style>
   /* Stand-ins for the colours the live dashboard provides. Add ?dark to the address for the dark theme. */
+  /* the dashboard's look (dash/look, 29 Nov 2026): ground, text, muted, border, card, good, warning, bad, corners */
   :root {
-    --color-bg: #ffffff; --color-fg: #1f1e1d; --color-fg-muted: rgba(31, 30, 29, .62);
-    --color-border-line: rgba(31, 30, 29, .14); --color-panel: #f7f6f4;
-    --color-ok: #13917a; --color-bad: #d1453b; --color-warn: #d99a1e; --color-good: #13917a;
-    --cds-radius: 2px;
+    --color-bg: #ffffff; --color-fg: #2e3348; --color-fg-muted: #62677c;
+    --color-border-line: #e7e7dd; --color-panel: #f8f8f1;
+    --color-ok: #1d7a4c; --color-bad: #b4321f; --color-warn: #9a5800; --color-good: #1d7a4c;
+    --cds-radius: 8px;
   }
   :root.dark {
-    --color-bg: #1a191b; --color-fg: #f2f1ef; --color-fg-muted: rgba(242, 241, 239, .62);
-    --color-border-line: rgba(242, 241, 239, .16); --color-panel: #232224;
+    --color-bg: #1c2030; --color-fg: #f4f4ee; --color-fg-muted: #a5a9ba;
+    --color-border-line: #353b53; --color-panel: #262b3f;
+    --color-ok: #4cc38a; --color-bad: #f07b6c; --color-warn: #e5a445; --color-good: #4cc38a;
   }
   html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); }
   .dash-skeleton { color: transparent !important; background: color-mix(in srgb, var(--color-fg) 8%, transparent); border-radius: 2px; }
@@ -44,6 +46,10 @@
       document.head.append(link);
       l.remove();
     });
+    // chart colours from the dashboard's look (dash/look), light or dark
+    dash.colors = document.documentElement.classList.contains('dark')
+      ? ['#ffd000', '#6ea8ff', '#ff8a5c', '#3ccf9c', '#a9aec4', '#d9b84a']
+      : ['#2e3348', '#3d7fd9', '#e0663d', '#1e9e74', '#8c91a7', '#8a6d00'];
     const scripts = [...doc.querySelectorAll('script[src]')].map((s) => { s.remove(); return s.getAttribute('src'); });
     doc.querySelectorAll('meta').forEach((m) => m.remove());
     root.append(...doc.body.childNodes);
