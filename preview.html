@@ -286,7 +286,7 @@
             </div>
           </div>
           <p class="hd-asof">Data to <span data-draw="v" data-source="period" data-field="asof_label" data-row="0">3 December 2026</span>, from a Withings scale, an Oura ring, an iPhone and the NHS App record. GP test results are from the NHS App, the latest from <span data-draw="v" data-source="bloods_overview" data-field="latest_long" data-row="0">24 November 2026</span>, and are added as new ones come in. Point at any chart for detail. Built with Claude: <a class="hd-jump" href="/how-it-was-built-with-claude" data-page-link="how-it-was-built">see how</a>.</p>
-          <p class="hd-fresh">Refreshed <b data-draw="v" data-source="refresh_run" data-field="checked_label" data-row="0">4 Dec, 17:11</b>. <a class="hd-jump" href="#data-status">See data status</a></p>
+          <p class="hd-fresh">Refreshed <b data-draw="v" data-source="refresh_run" data-field="checked_label" data-row="0">4 Dec, 22:13</b>. <a class="hd-jump" href="#data-status">See data status</a></p>
         </div>
       </div>
     </div>
@@ -700,7 +700,7 @@
     <section class="hd-section" id="care" aria-labelledby="care-h">
       <div class="hd-section__head">
         <p class="hd-kicker">Care</p>
-        <h2 id="care-h">Conditions, <span class="hd-hl">medicines</span> and lifestyle</h2>
+        <h2 id="care-h">Conditions and <span class="hd-hl">medicines</span></h2>
         <p class="hd-sub">From the GP and hospital records in the NHS App.</p>
       </div>
       <div class="hd-grid">
@@ -711,18 +711,6 @@
         <div class="hd-card hd-card--4" id="lifestyle-card">
           <h3>Medicines taken now</h3>
           <ul class="hd-list" data-draw="meds-now" data-source="nhs_medicines period"></ul>
-          <h3>Lifestyle</h3>
-          <div class="hd-stats">
-            <div class="hd-stat">
-              <p class="hd-stat__k">Alcohol</p>
-              <p class="hd-stat__v"><span data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=alcohol" data-fmt="n0">0</span><span class="hd-unit">units/week</span></p>
-              <p class="hd-stat__s">from <span data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=alcohol" data-fmt="n0">8</span> in <span data-draw="v" data-source="clinical_kpis" data-field="base_label" data-where="metric=alcohol">Apr 2024</span></p>
-            </div>
-            <div class="hd-stat">
-              <p class="hd-stat__k">Smoking</p>
-              <p class="hd-stat__s" data-draw="v" data-source="clinical_kpis" data-field="now_class" data-where="metric=smoking">Ex-smoker since January 2019 (previously 20 to 39 a day)</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -816,7 +804,7 @@
       <div class="hd-section__head">
         <p class="hd-kicker">Data status</p>
         <h2 id="status-h">How current each <span class="hd-hl">source</span> is</h2>
-        <p class="hd-sub">Last refreshed <b data-draw="v" data-source="refresh_run" data-field="checked_label" data-row="0">4 Dec, 17:11</b>. The dashboard refreshes once a day, in the morning.</p>
+        <p class="hd-sub">Last refreshed <b data-draw="v" data-source="refresh_run" data-field="checked_label" data-row="0">4 Dec, 22:13</b>. The dashboard refreshes once a day, in the morning.</p>
       </div>
       <div class="hd-grid">
         <figure class="hd-card hd-card--wide" id="status-card">

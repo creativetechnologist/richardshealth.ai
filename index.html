@@ -524,7 +524,7 @@
     <section class="hd-section" id="care" aria-labelledby="care-h">
       <div class="hd-section__head">
         <p class="hd-kicker">Care</p>
-        <h2 id="care-h">Conditions, <span class="hd-hl">medicines</span> and lifestyle</h2>
+        <h2 id="care-h">Conditions and <span class="hd-hl">medicines</span></h2>
         <p class="hd-sub">From the GP and hospital records in the NHS App.</p>
       </div>
       <div class="hd-grid">
@@ -535,18 +535,6 @@
         <div class="hd-card hd-card--4" id="lifestyle-card">
           <h3>Medicines taken now</h3>
           <ul class="hd-list" data-draw="meds-now" data-source="nhs_medicines period"></ul>
-          <h3>Lifestyle</h3>
-          <div class="hd-stats">
-            <div class="hd-stat">
-              <p class="hd-stat__k">Alcohol</p>
-              <p class="hd-stat__v"><span data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=alcohol" data-fmt="n0">—</span><span class="hd-unit">units/week</span></p>
-              <p class="hd-stat__s">from <span data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=alcohol" data-fmt="n0">—</span> in <span data-draw="v" data-source="clinical_kpis" data-field="base_label" data-where="metric=alcohol">—</span></p>
-            </div>
-            <div class="hd-stat">
-              <p class="hd-stat__k">Smoking</p>
-              <p class="hd-stat__s" data-draw="v" data-source="clinical_kpis" data-field="now_class" data-where="metric=smoking">—</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>
