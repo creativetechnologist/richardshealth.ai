@@ -4,7 +4,10 @@ The server side of richardshealth.ai: comments, sign-in and the data behind the 
 
 Python (FastAPI), with PostgreSQL. Caddy passes `/api/*` on the site to this app; everything else is still the static site.
 
-- `app/main.py`: the web addresses (so far only `/api/health`).
+- `app/main.py`: starts the app and answers `/api/health`.
+- `app/auth.py`: signing in with an email link. `app/account.py`: your own account at `/api/me`.
+- `app/forum.py`: boards, topics, posts, likes, reports and search. `app/notify.py`: reply emails, and turning them off.
+- `app/guard.py`: the exclusion-list check. `app/mail.py`: sending email through Postmark.
 - `app/models.py`: the database tables. `migrations/versions/`: the changes that create them.
 - `tests/`: run against their own database, `richardshealth_test`.
 
@@ -83,3 +86,11 @@ Two more variables on the `site-app` service. https://richardshealth.ai/api/heal
 Optional: `MAIL_FROM` (default `Richard’s Health <hello@richardshealth.ai>`) and `SITE_ORIGIN` (default `https://richardshealth.ai`).
 
 On this Mac, `dev.sh` sets these itself: emails are printed in its terminal tab instead of sent, and the terms come straight from `publish_exclusions.txt`.
+
+## The forum (phase 3)
+
+Nothing new to set up: it uses the same two variables. Without `PUBLISH_EXCLUSIONS`, nobody can post (the app answers that posting isn't switched on yet), so nothing goes up unchecked.
+
+Reply emails link to `/api/reply-emails/off?token=…`, which shows a button to turn them off. Opening the link changes nothing, because some email systems open links to scan them; email apps that offer their own "Unsubscribe" button use the one-click header instead.
+
+On this Mac, reply emails are printed in the `dev.sh` tab, like sign-in links.

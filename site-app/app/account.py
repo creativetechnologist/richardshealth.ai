@@ -5,14 +5,14 @@ import unicodedata
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, exists, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from . import guard
 from .db import get_db
 from .deps import current_user, end_session, require_user
-from .models import LoginLink, User
+from .models import LoginLink, Post, Topic, User
 from .security import require_site_request
 
 router = APIRouter(prefix="/api/me")
@@ -86,6 +86,9 @@ def delete_account(body: Deletion, user: User = Depends(require_user), db: Sessi
         raise HTTPException(422, "Please confirm that you want to delete your account.")
     db.execute(delete(LoginLink).where(LoginLink.email == user.email))
     db.delete(user)
+    db.flush()
+    # topics left with no posts at all (everyone in them has gone) go too
+    db.execute(delete(Topic).where(~exists().where(Post.topic_id == Topic.id)))
     db.commit()
     response = JSONResponse({"ok": True, "message": "Your account and your comments have been deleted."})
     end_session(response)

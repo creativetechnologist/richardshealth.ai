@@ -22,6 +22,9 @@ NAMING = {
     "pk": "pk_%(table_name)s",
 }
 
+# 64 random hex characters, made by the database (gen_random_uuid is built into PostgreSQL 13 and later)
+RANDOM_TOKEN_SQL = "replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '')"
+
 # What visitors can see. held: matched the publishing exclusion list, waiting for Richard. hidden: hidden by Richard.
 STATUSES = "status in ('live', 'held', 'hidden')"
 
@@ -45,6 +48,8 @@ class User(Base):
     display_name: Mapped[str | None] = mapped_column(String(40))  # chosen at first sign-in
     is_admin: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
     reply_emails: Mapped[bool] = mapped_column(Boolean, server_default=text("true"))
+    # in the "turn off reply emails" link, which works without signing in
+    unsubscribe_token: Mapped[str] = mapped_column(String(64), unique=True, server_default=text(RANDOM_TOKEN_SQL))
     banned_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     ban_reason: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = created()
@@ -158,11 +163,20 @@ class Report(Base):
     id: Mapped[int] = ident()
     post_id: Mapped[int] = mapped_column(ForeignKey("posts.id", ondelete="CASCADE"), index=True)
     reporter_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    ip: Mapped[str | None] = mapped_column(INET)  # for limits on reports from people who aren't signed in
     reason: Mapped[str] = mapped_column(Text)
     created_at: Mapped[datetime] = created()
     resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     resolved_by: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     outcome: Mapped[str | None] = mapped_column(Text)
+
+
+class ReplyEmailLog(Base):
+    """When someone was last emailed about replies in a topic, so a busy topic sends one email per half hour."""
+    __tablename__ = "reply_email_log"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    topic_id: Mapped[int] = mapped_column(ForeignKey("topics.id", ondelete="CASCADE"), primary_key=True, index=True)
+    sent_at: Mapped[datetime] = created()
 
 
 class AdminLog(Base):

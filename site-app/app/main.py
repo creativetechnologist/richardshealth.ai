@@ -6,7 +6,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException
 
-from . import account, auth, guard
+from . import account, auth, forum, guard, notify
 from .config import settings
 from .db import engine
 
@@ -14,6 +14,8 @@ from .db import engine
 app = FastAPI(title="Richard's Health site app", docs_url=None, redoc_url=None, openapi_url=None)
 app.include_router(auth.router)
 app.include_router(account.router)
+app.include_router(forum.router)
+app.include_router(notify.router)
 
 
 # Errors as {"error": "..."} in plain words, for the site's pages to show as they are.

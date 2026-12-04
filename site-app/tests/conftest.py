@@ -65,7 +65,7 @@ ORIGIN = "https://richardshealth.ai"
 # made-up words standing in for the publishing exclusion list (the real terms never go in the repo)
 TEST_TERMS = "# test terms\nforbiddenword\nbanned phrase\n"
 FROM_SITE = {"Origin": ORIGIN, "X-Requested-With": "richardshealth"}
-PEOPLE_TABLES = "users, login_links, sessions, identities, topics, posts, likes, reports, admin_log"
+PEOPLE_TABLES = "users, login_links, sessions, identities, topics, posts, likes, reports, reply_email_log, admin_log"
 
 
 @pytest.fixture
@@ -77,8 +77,8 @@ def sent(app_on_test_db, engine, monkeypatch):
     monkeypatch.setenv("PUBLISH_EXCLUSIONS", TEST_TERMS)
     from app import mail
     emails = []
-    monkeypatch.setattr(mail, "send", lambda to, subject, text, html=None, tag=None: emails.append(
-        {"to": to, "subject": subject, "text": text, "html": html, "tag": tag}))
+    monkeypatch.setattr(mail, "send", lambda to, subject, text, html=None, tag=None, headers=None: emails.append(
+        {"to": to, "subject": subject, "text": text, "html": html, "tag": tag, "headers": headers}))
     yield emails
     with engine.begin() as conn:
         conn.execute(text(f"truncate {PEOPLE_TABLES} restart identity cascade"))
@@ -90,3 +90,25 @@ def client(sent):
     from app.main import app
     with TestClient(app, base_url="https://testserver") as c:
         yield c
+
+
+@pytest.fixture
+def person(sent):
+    """Makes a separate browser for each person: person("anna@example.com", "Anna") signs in and picks a name."""
+    from fastapi.testclient import TestClient
+    from app.main import app
+    from tests.helpers import sign_in
+    browsers = []
+
+    def make(email=None, name=None):
+        c = TestClient(app, base_url="https://testserver")
+        c.__enter__()
+        browsers.append(c)
+        if email:
+            sign_in(c, sent, email)
+            if name:
+                assert c.patch("/api/me", json={"display_name": name}, headers=FROM_SITE).status_code == 200
+        return c
+    yield make
+    for c in browsers:
+        c.__exit__(None, None, None)

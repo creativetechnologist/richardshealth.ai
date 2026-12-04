@@ -13,7 +13,8 @@ class MailNotConfigured(Exception):
     """POSTMARK_SERVER_TOKEN isn't set (and this isn't Richard's Mac)."""
 
 
-def send(to: str, subject: str, text: str, html: str | None = None, tag: str | None = None):
+def send(to: str, subject: str, text: str, html: str | None = None, tag: str | None = None,
+         headers: dict[str, str] | None = None):
     s = settings()
     if not s.postmark_token:
         if s.dev:
@@ -26,6 +27,8 @@ def send(to: str, subject: str, text: str, html: str | None = None, tag: str | N
         message["HtmlBody"] = html
     if tag:
         message["Tag"] = tag
+    if headers:
+        message["Headers"] = [{"Name": k, "Value": v} for k, v in headers.items()]
     req = urllib.request.Request(
         POSTMARK_URL, data=json.dumps(message).encode(), method="POST",
         headers={"Accept": "application/json", "Content-Type": "application/json",

@@ -97,6 +97,18 @@ Built 4 Dec 2026 and tested on Richard's Mac (73 tests, plus signing in end to e
 - The exclusion-list check from the guardrail section.
 - Plain text with links only. Links get `rel="nofollow ugc"`, which tells search engines they weren't added by Richard.
 
+Built 4 Dec 2026 and tested on Richard's Mac (128 tests, plus the forum end to end through `serve.py` with the real exclusion list). This is the part of the site app that stores and serves comments; nobody can see it until the pages in phase 4. How it works:
+
+- A post (or a topic title) that matches the exclusion list is held: its author sees it marked "waiting for approval", and nobody else sees it, finds it in search or gets an email about it. Editing a post checks it again. A topic's web address is made once from its title and never changes, so if the title matches, the address is a plain "topic" one instead.
+- Editing marks a post "edited". Deleting a post leaves "(deleted)" in its place so the replies still make sense, and takes its likes with it. Deleting the only post in a topic deletes the topic. Deleting an account deletes all its posts, and any topic left with none.
+- Quotes must be of a post people can see, in the same topic.
+- You can't like your own post. Anyone can report a post, signed in or not; a signed-in person can't report the same post again while their first report is open.
+- Search looks through everyone's live posts and topic titles, and shows a snippet with the matching words marked.
+- Limits: one post every 15 seconds, 8 in 10 minutes and 50 a day; 3 new topics an hour and 10 a day; 10 reports an hour from one person or one connection. A hidden form field catches bots that fill in every box.
+- Reply emails go to the topic's author and to anyone quoted, never to the person replying. At most one per person per topic every 30 minutes, so a busy topic doesn't flood anyone. Each email has a link to turn them off, and the header that lets email apps show their own "Unsubscribe" button.
+- Suspended accounts can read but can't post, like or report, and get no emails.
+- Posts are stored and sent as plain text. The pages in phase 4 turn web addresses into links with `rel="nofollow ugc"`.
+
 ### Phase 4: the pages
 
 - A "Comments" page in index.html, added to `PAGES` in build_pages.py so /comments has its own title and description.
