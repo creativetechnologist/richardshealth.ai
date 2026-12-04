@@ -39,6 +39,7 @@
       else a.removeAttribute('aria-current');
     });
     document.querySelectorAll('[data-only-page]').forEach((el) => { el.hidden = el.dataset.onlyPage !== id; });
+    document.querySelectorAll('[data-not-page]').forEach((el) => { el.hidden = el.dataset.notPage === id; });
     if (opts.link !== false) {
       if (routes && routes[id]) go(id, opts.push);
       else dash.setLink(id);
@@ -49,11 +50,16 @@
       const root = document.getElementById('hd');
       if (root) root.scrollIntoView({ block: 'start' });
     }
+    // a page that draws itself (comments.js) hears that it is showing
+    document.dispatchEvent(new CustomEvent('hd:page', { detail: { id } }));
   };
-  document.querySelectorAll('[data-page-link]').forEach((a) => a.addEventListener('click', (e) => {
+  // one listener for every page link, so links drawn later (comments.js) work too; Cmd- or Ctrl-click opens a new tab
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-page-link]');
+    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     show(a.dataset.pageLink, { top: true, push: true });
-  }));
+  });
   // A dashboard section link opens the dashboard first, so the existing scroll handler can reach the section.
   const side = document.querySelector('.hd-side');
   if (side) side.addEventListener('click', (e) => {
@@ -62,7 +68,13 @@
     const p = pageOf(a.getAttribute('href').slice(1));
     if (p) show(p, { link: false });
   }, true);
-  const fromPath = () => (routes ? Object.keys(routes).find((k) => routes[k].path === location.pathname) : null);
+  // a page with subpaths (Comments, 4 Dec 2026) also owns the addresses under its own: /comments/site/...
+  const fromPath = () => {
+    if (!routes) return null;
+    const ids = Object.keys(routes), path = location.pathname;
+    return ids.find((k) => routes[k].path === path)
+      || ids.find((k) => routes[k].subpaths && path.startsWith(`${routes[k].path}/`)) || null;
+  };
   const fromHash = pageOf(location.hash.slice(1));
   if (routes) {
     // an old #page link (for example /#contact) moves to the page's own address
@@ -71,8 +83,8 @@
     setMeta(first);
     window.addEventListener('popstate', () => {
       const id = fromPath() || pageOf(location.hash.slice(1)) || 'dashboard';
+      setMeta(id); // first, so a page that draws itself can give a more exact title
       show(id, { link: false, top: true });
-      setMeta(id);
     });
   } else {
     show(fromHash || 'dashboard', { link: false });

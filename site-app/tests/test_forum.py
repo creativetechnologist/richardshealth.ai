@@ -92,6 +92,25 @@ def test_quoting(person):
     assert reply(ben, t["id"], "No such post", quoted_post_id=999999).status_code == 422
 
 
+
+def test_a_link_to_a_post_opens_the_page_its_on(person, monkeypatch, engine):
+    monkeypatch.setattr(forum, "POSTS_PER_PAGE", 2)
+    anna, ben = person("anna@example.com", "Anna"), person("ben@example.com", "Ben")
+    t = start_topic(anna).json()["topic"]
+    ids = [t["first_post_id"]] + [reply(ben, t["id"], f"Reply {i}").json()["post"]["id"] for i in range(4)]
+    board, slug = t["url"].split("/")[2:4]
+    where = lambda c, post: c.get(f"/api/boards/{board}/topics/{slug}", params={"post": post}).json()
+    for n, post_id in enumerate(ids):
+        r = where(person(), post_id)
+        assert r["page"] == n // 2 + 1 and post_id in [p["id"] for p in r["posts"]]
+    # a post the reader can't see (held, or another topic's) just opens the first page
+    held = reply(ben, t["id"], "forbiddenword").json()["post"]["id"]
+    assert where(person(), held)["page"] == 1 and where(ben, held)["page"] == 3
+    other = start_topic(anna, title="Another topic").json()["topic"]
+    assert where(person(), other["first_post_id"])["page"] == 1
+    assert person().get(f"/api/boards/{board}/topics/{slug}", params={"post": "x"}).status_code == 422
+
+
 def test_a_locked_topic(person, engine):
     anna = person("anna@example.com", "Anna")
     t = start_topic(anna).json()["topic"]

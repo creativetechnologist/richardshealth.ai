@@ -94,3 +94,7 @@ Nothing new to set up: it uses the same two variables. Without `PUBLISH_EXCLUSIO
 Reply emails link to `/api/reply-emails/off?token=…`, which shows a button to turn them off. Opening the link changes nothing, because some email systems open links to scan them; email apps that offer their own "Unsubscribe" button use the one-click header instead.
 
 On this Mac, reply emails are printed in the `dev.sh` tab, like sign-in links.
+
+## The pages (phase 4)
+
+The comments themselves are part of the static site: the Comments page in `index.html`, drawn by `comments.js` and styled by `comments.css` in the repo's root. To try them, run both tabs above and open http://localhost:8000/comments. To sign in, copy the link printed in the `dev.sh` tab into the browser. After changing `serve.py`, stop it (Ctrl+C) and start it again; it doesn't reload itself.

@@ -9,6 +9,7 @@
 - [How this was built](https://richardshealth.ai/how-it-was-built-with-claude): Built with Claude in about a week: Apple Health, a Withings scale, an Oura ring and the NHS App feed one dashboard that refreshes itself every day.
 - [About Richard](https://richardshealth.ai/about-richard-smith): Richard Smith is CEO and co-founder of Formulate, a technology consultancy in Guildford, Surrey, and the person behind this personal health dashboard.
 - [Make your own health site](https://richardshealth.ai/make-your-own-health-dashboard): A step-by-step guide to building your own health dashboard from Apple Health and NHS App data with Claude, with starter prompts. No coding needed.
+- [Comments](https://richardshealth.ai/comments): Comment on Richard’s Health: say what you think of the site, ask how it was built, or talk about health with other readers. Anyone can read; sign in to post.
 - [Contact](https://richardshealth.ai/contact): Get in touch about the Richard’s Health site, how it was built with Claude, Claude training for your team, or a data project for your business.
 
 ## Policies

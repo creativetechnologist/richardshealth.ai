@@ -61,6 +61,14 @@ PAGES = [
         "description": "A step-by-step guide to building your own health dashboard from Apple Health and NHS App data with Claude, with starter prompts. No coding needed.",
     },
     {
+        # Comments (4 Dec 2026): the forum. /comments/<board>, /comments/<board>/<topic>, /comments/search and
+        # /comments/account load this same page (Caddyfile, serve.py), and comments.js shows the right part of it.
+        "id": "comments", "path": "/comments", "type": "WebPage", "subpaths": True,
+        "name": "Comments",
+        "title": "Comments: have your say | Richard’s Health",
+        "description": "Comment on Richard’s Health: say what you think of the site, ask how it was built, or talk about health with other readers. Anyone can read; sign in to post.",
+    },
+    {
         "id": "contact", "path": "/contact", "type": "ContactPage",
         "name": "Contact",
         "title": "Contact Richard Smith | Richard’s Health",
@@ -192,6 +200,7 @@ def static_copy(markup, page, figures):
         rf'(<a class="hd-side__page"[^>]*data-page-link="{re.escape(page["id"])}")', r'\1 aria-current="page"', body)
     if page["id"] != "dashboard":
         body = re.sub(r'(data-only-page="(?!' + re.escape(page["id"]) + r'")[^"]*")', r"\1 hidden", body)
+    body = re.sub(r'(data-not-page="' + re.escape(page["id"]) + r'")', r"\1 hidden", body)
     routes = {p["id"]: p["path"] for p in PAGES}
     body = re.sub(r'href="#([\w-]+)"( [^>]*data-page-link="([\w-]+)")',
                   lambda m: f'href="{routes.get(m.group(3), "#" + m.group(1))}"{m.group(2)}', body)
@@ -264,9 +273,12 @@ def head(page, markup, today):
     url = SITE + page["path"]
     css = "\n".join(f'<link rel="stylesheet" href="{h}">'
                     for h in re.findall(r'<link rel="stylesheet" href="([^"]+)">', markup))
-    routes = {p["id"]: {"path": p["path"], "title": p["title"], "description": p["description"], "origin": SITE}
+    routes = {p["id"]: {"path": p["path"], "title": p["title"], "description": p["description"], "origin": SITE,
+                        **({"subpaths": True} if p.get("subpaths") else {})}
               for p in PAGES}
-    return f"""<title>{e(page["title"])}</title>
+    # a page that also answers at deeper addresses (/comments/site/...) loads its files from the site's root
+    base = '<base href="/">\n' if page.get("subpaths") else ""
+    return f"""{base}<title>{e(page["title"])}</title>
 <meta name="description" content="{e(page["description"])}">
 <link rel="canonical" href="{url}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">

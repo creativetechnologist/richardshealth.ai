@@ -45,6 +45,11 @@
 	redir @dothtml /{re.dothtml.1} permanent
 	# the home address opens the dashboard page
 	rewrite / /preview.html
+	# Comments (4 Dec 2026): /comments/<board>, /comments/<board>/<topic> and so on all load the comments page,
+	# which shows the right part itself. Those deeper pages stay out of search results for now; /comments is listed.
+	@comments path /comments/*
+	header @comments X-Robots-Tag "noindex"
+	rewrite @comments /comments.html
 	try_files {path} {path}.html {path}/index.html
 	file_server {
 		hide .git .DS_Store Caddyfile Dockerfile page-shell.html build_pages.py serve.py

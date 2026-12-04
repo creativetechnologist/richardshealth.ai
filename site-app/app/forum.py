@@ -243,8 +243,9 @@ def board(slug: str, page: int = Query(1, ge=1, le=1000), user: User | None = De
 
 
 @router.get("/boards/{slug}/topics/{topic_slug}")
-def topic(slug: str, topic_slug: str, page: int = Query(1, ge=1, le=1000), user: User | None = Depends(current_user),
-          db: Session = Depends(get_db)):
+def topic(slug: str, topic_slug: str, page: int = Query(1, ge=1, le=1000), post: int | None = Query(None, ge=1),
+          user: User | None = Depends(current_user), db: Session = Depends(get_db)):
+    """One page of a topic's posts. With ?post=<id>, the page that post is on (links in emails and search results)."""
     b = board_or_404(db, slug)
     row = db.execute(select(Topic, User.display_name).outerjoin(User, User.id == Topic.user_id)
                      .where(Topic.board_id == b.id, Topic.slug == topic_slug, topic_visible(user))).first()
@@ -253,6 +254,11 @@ def topic(slug: str, topic_slug: str, page: int = Query(1, ge=1, le=1000), user:
     t, author = row
     seen = and_(Post.topic_id == t.id, post_visible(user))
     total = db.scalar(select(func.count()).select_from(Post).where(seen))
+    target = db.scalar(select(Post).where(seen, Post.id == post)) if post else None
+    if target:  # posts come oldest first, so count the ones before it
+        before = db.scalar(select(func.count()).select_from(Post).where(
+            seen, or_(Post.created_at < target.created_at, and_(Post.created_at == target.created_at, Post.id < target.id))))
+        page = before // POSTS_PER_PAGE + 1
     likes = select(func.count()).select_from(Like).where(Like.post_id == Post.id).scalar_subquery()
     columns = [Post, User.display_name, likes]
     if user:

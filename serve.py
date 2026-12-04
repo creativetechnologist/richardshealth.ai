@@ -93,6 +93,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return local
         if clean == "/":
             clean = "/preview.html"
+        if clean.startswith("/comments/"):
+            clean = "/comments"  # /comments/<board>/<topic> and so on load the comments page, as in the Caddyfile
         page = os.path.join(HERE, clean.lstrip("/") + ".html")
         if "." not in os.path.basename(clean) and os.path.exists(page):
             return page  # /contact -> contact.html, as Caddy's try_files does

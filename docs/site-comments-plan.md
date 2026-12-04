@@ -1,6 +1,6 @@
 # Site comments: build plan
 
-Written 4 Dec 2026 from [site-comments-feature.md](site-comments-feature.md). Status: approved by Richard on 4 Dec 2026 (decisions at the end). Nothing is built yet.
+Written 4 Dec 2026 from [site-comments-feature.md](site-comments-feature.md). Status: approved by Richard on 4 Dec 2026 (decisions at the end). Phases 1 to 4 are built; each phase below says how it went.
 
 ## How it fits together
 
@@ -118,6 +118,17 @@ Built 4 Dec 2026 and tested on Richard's Mac (128 tests, plus the forum end to e
 - Caddy sends /comments/... addresses to the comments page.
 - Works with a keyboard and a screen reader, as the accessibility statement promises.
 - Topic pages stay out of search results and the sitemap for now (the open question in the feature doc). The /comments page itself is listed.
+
+Built 4 Dec 2026 and tried in the browser on Richard's Mac, light and dark, at desktop and phone widths: signing in, choosing a name, starting a topic, replying with a quote, liking, reporting, editing, deleting, search, the account page, signing out and deleting an account. How it works:
+
+- One Comments page, with its own address in the menu under "The site". `comments.js` draws the part the address asks for: `/comments` (the boards and a search box), `/comments/<board>`, `/comments/<board>/<topic>`, `/comments/search?q=…` and `/comments/account` (signing in, your name, reply emails, signing out and deleting your account). Links between them, and Back and Forward, work without reloading the page.
+- Caddy (and `serve.py` on the Mac) answer every `/comments/…` address with the Comments page, marked "noindex" so search engines leave topics out for now. `/comments` itself is in the sitemap and llms.txt. The Comments page loads its files from the site's root, so it works at any depth.
+- A "What do you think?" band with a "Comment on the site" button sits above the footer on every page except Comments itself.
+- Signing in happens where you are: the form to start a topic or reply asks for your email first, the emailed link brings you back to the same page, and the form then asks for a display name before your first post.
+- Everything people write goes on the page as text, never as HTML, so nobody can add their own code or styling. Web addresses become links with `rel="nofollow ugc"`, opening in a new tab.
+- Held posts show only to their author, marked "Waiting for approval: only you can see this". Health advice, and every topic in it, starts with a note that posts aren't medical advice, linking to the medical disclaimer.
+- A link to one post (in a reply email or a search result) opens the right page of the topic and shows that post. The site app gained `?post=<id>` for this.
+- For keyboards and screen readers: every control is a real button, link or labelled field; moving to another part of the comments puts the focus on its heading; messages are announced; deleting asks first, with the focus on the choice; nothing depends on hovering.
 
 ### Phase 5: the site admin, alerts and Google sign-in
 

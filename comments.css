@@ -1,0 +1,155 @@
+/* Comments (4 Dec 2026): the forum comments.js draws on the Comments page, and the "Comment on the site" band on
+   every other page. Loaded just before look.css, and uses its colours (--lk-*), so it follows the reader's light or
+   dark theme like the rest of the site. */
+
+/* ---------- Comment on the site: a band above the footer on every page but Comments ---------- */
+.hd .hd-body > .hd-say { margin-top: auto; padding-top: 72px; }
+.hd .hd-body > .hd-say:not([hidden]) + .hd-foot { margin-top: 0; }
+.hd .hd-say__in {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px;
+  padding: 32px 40px; border-radius: 24px; background: var(--lk-surface);
+}
+.hd .hd-say__text { display: grid; gap: 8px; max-width: 40em; }
+.hd .hd-say h2 { font: 300 clamp(26px, 3cqi, 36px)/1.1 var(--lk-serif); letter-spacing: -.02em; }
+.hd .hd-say__text > p:last-child { font-size: 15px; line-height: 1.6; color: var(--color-fg-muted); }
+.hd .hd-say .hd-btn { flex: none; }
+
+/* ---------- The comments ---------- */
+.hd .hd-cm { position: relative; padding-block: 32px 8px; font-size: 15px; line-height: 1.6; }
+.hd .hd-cm__view { display: grid; gap: 32px; min-width: 0; }
+.hd .hd-cm a:not(.hd-cm__btn) { color: var(--color-fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.hd .hd-cm a:not(.hd-cm__btn):hover { text-decoration-thickness: 2px; }
+.hd .hd-cm :is(a, button, input, textarea):focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.hd .hd-cm__note, .hd .hd-cm__hint, .hd .hd-cm__sub, .hd .hd-cm__meta { color: var(--color-fg-muted); }
+.hd .hd-cm__hint, .hd .hd-cm__meta { font-size: 13px; line-height: 1.5; }
+.hd .hd-cm__sub { max-width: 44em; }
+.hd .hd-cm__sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.hd .hd-cm__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* the bar: where you are, and who you're signed in as */
+.hd .hd-cm__bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin-bottom: 24px; font-size: 14px; }
+.hd .hd-cm__bar:empty { display: none; }
+.hd .hd-cm__crumbs ol { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0; padding: 0; list-style: none; color: var(--color-fg-muted); }
+.hd .hd-cm__crumbs li + li::before { content: "/"; margin-right: 8px; }
+.hd .hd-cm__crumbs [aria-current] { color: var(--color-fg); }
+.hd .hd-cm__me { margin-left: auto; color: var(--color-fg-muted); }
+.hd .hd-cm__me b { color: var(--color-fg); }
+.hd .hd-cm__flash { margin-bottom: 24px; padding: 14px 20px; border-radius: 16px; background: var(--lk-yellow-soft); font-weight: 500; }
+
+/* headings */
+.hd .hd-cm__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; }
+.hd .hd-cm__headtext { display: grid; gap: 8px; min-width: 0; flex: 1 1 28em; }
+.hd .hd-cm__view h2 { font: 300 clamp(28px, 3.2cqi, 40px)/1.1 var(--lk-serif); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.hd .hd-cm__view h2:focus { outline: none; }
+.hd .hd-cm__tag {
+  display: inline-block; margin-right: 8px; padding: 1px 10px; border-radius: 999px; background: var(--hd-soft);
+  font-size: 12px; font-weight: 600; line-height: 1.6; color: var(--color-fg); vertical-align: 1px;
+}
+.hd .hd-cm__tag--held { background: var(--lk-yellow-soft); }
+
+/* buttons */
+.hd .hd-cm__btn {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin: 0;
+  padding: 10px 18px; border: 1px solid var(--hd-rule); border-radius: 8px; background: var(--color-bg);
+  color: var(--color-fg); font: 600 14px/1.3 var(--hd-text); text-decoration: none; cursor: pointer;
+}
+.hd .hd-cm__btn:hover { background: var(--hd-soft); }
+.hd .hd-cm__btn--go { border-color: var(--lk-yellow); background: var(--lk-yellow); color: var(--lk-on-yellow); }
+.hd .hd-cm__btn--go:hover { border-color: var(--lk-yellow-hover); background: var(--lk-yellow-hover); }
+.hd .hd-cm__btn--danger { border-color: var(--color-bad); background: var(--color-bad); color: var(--color-bg); }
+.hd .hd-cm__btn--danger:hover { background: color-mix(in srgb, var(--color-bad) 88%, var(--color-fg)); }
+.hd .hd-cm [aria-busy="true"] .hd-cm__btn, .hd .hd-cm .hd-cm__btn[aria-busy="true"] { opacity: .6; cursor: progress; }
+.hd .hd-cm__act {
+  appearance: none; margin: 0; padding: 4px 0; border: 0; background: none; color: var(--color-fg-muted);
+  font: 500 13px/1.4 var(--hd-text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.hd .hd-cm__act:hover { color: var(--color-fg); }
+.hd .hd-cm__like { padding: 3px 12px; border: 1px solid var(--hd-line); border-radius: 999px; color: var(--color-fg); text-decoration: none; }
+.hd .hd-cm__like:hover { border-color: var(--color-fg-muted); }
+.hd .hd-cm__like[aria-pressed="true"] { border-color: var(--lk-yellow); background: var(--lk-yellow); color: var(--lk-on-yellow); }
+.hd .hd-cm__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+
+/* forms */
+.hd .hd-cm__card { display: grid; gap: 12px; max-width: 46em; padding: 24px; border-radius: 24px; background: var(--lk-surface); }
+.hd .hd-cm__card h3 { font: 300 24px/1.2 var(--lk-serif); letter-spacing: -.01em; }
+.hd .hd-cm__card h3:focus { outline: none; }
+.hd .hd-cm__form { display: grid; gap: 16px; max-width: 46em; min-width: 0; }
+.hd .hd-cm__field { display: grid; gap: 6px; }
+.hd .hd-cm__field label { font-size: 14px; font-weight: 600; }
+.hd .hd-cm input:not([type="checkbox"]), .hd .hd-cm textarea {
+  width: 100%; margin: 0; padding: 10px 12px; border: 1px solid var(--hd-rule); border-radius: 8px;
+  background: var(--color-bg); color: var(--color-fg); font: 400 16px/1.5 var(--hd-text);
+}
+.hd .hd-cm textarea { min-height: 7.5em; resize: vertical; }
+.hd .hd-cm__check { display: flex; align-items: flex-start; gap: 12px; }
+.hd .hd-cm__check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--color-fg); }
+.hd .hd-cm__slot:empty { display: none; }
+.hd .hd-cm__error { color: var(--color-bad); font-weight: 600; }
+.hd .hd-cm__start { display: grid; justify-items: start; gap: 16px; }
+.hd .hd-cm__start > .hd-cm__card { width: 100%; }
+.hd .hd-cm__ask { font-weight: 600; }
+.hd .hd-cm__done { justify-self: start; padding: 8px 14px; border-radius: 12px; background: var(--lk-yellow-soft); font-size: 14px; font-weight: 500; }
+
+/* the search box */
+.hd .hd-cm__search { display: flex; gap: 8px; width: min(100%, 420px); }
+.hd .hd-cm__search input { flex: 1; min-width: 0; }
+
+/* the boards: rounded cards, the whole card a link */
+.hd .hd-cm__boards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.hd .hd-cm__board { position: relative; display: grid; align-content: start; gap: 8px; padding: 24px; border-radius: 24px; background: var(--lk-surface); }
+.hd .hd-cm__board:hover { background: var(--lk-yellow-soft); }
+.hd .hd-cm__board h3 { font: 300 26px/1.15 var(--lk-serif); letter-spacing: -.02em; }
+.hd .hd-cm .hd-cm__board h3 a { text-decoration: none; }
+.hd .hd-cm .hd-cm__board h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.hd .hd-cm .hd-cm__board h3 a:focus-visible { outline: none; }
+.hd .hd-cm .hd-cm__board h3 a:focus-visible::after { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+
+/* topics and search results: rows between hairlines */
+.hd .hd-cm__topics { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--hd-line); }
+.hd .hd-cm__topic { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--hd-line); }
+.hd .hd-cm__topic h3 { font-size: 17px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.hd .hd-cm .hd-cm__topic h3 a { text-decoration: none; }
+.hd .hd-cm .hd-cm__topic h3 a:hover { text-decoration: underline; }
+.hd .hd-cm__excerpt { max-width: 46em; font-size: 14px; color: var(--color-fg-muted); overflow-wrap: anywhere; }
+.hd .hd-cm mark { padding: 0 2px; border-radius: 3px; background: var(--lk-yellow-soft); color: var(--color-fg); }
+
+/* posts */
+.hd .hd-cm__posts { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.hd .hd-cm__post { display: grid; gap: 12px; min-width: 0; padding: 20px 24px; border-radius: 24px; background: var(--lk-surface); scroll-margin-top: 24px; }
+.hd .hd-cm__post:focus { outline: none; }
+.hd .hd-cm__post:focus-visible, .hd .hd-cm__post.is-target { box-shadow: 0 0 0 3px var(--lk-yellow); }
+.hd .hd-cm__post.is-deleted { padding-block: 12px; background: none; border: 1px dashed var(--hd-line); }
+.hd .hd-cm__by { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; font-size: 13px; color: var(--color-fg-muted); }
+.hd .hd-cm__by h3 { font-size: 15px; font-weight: 600; color: var(--color-fg); overflow-wrap: anywhere; }
+.hd .hd-cm__by .hd-cm__tag { margin-right: 0; }
+.hd .hd-cm__text { max-width: 44em; font-size: 16px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.hd .hd-cm__quote {
+  display: grid; gap: 2px; max-width: 44em; margin: 0; padding: 6px 0 6px 16px; border-left: 3px solid var(--lk-yellow);
+  font-size: 14px; color: var(--color-fg-muted); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.hd .hd-cm__quoteby { font-weight: 600; white-space: normal; }
+.hd .hd-cm__quoting { display: grid; justify-items: start; gap: 4px; }
+.hd .hd-cm__quoting:empty { display: none; }
+.hd .hd-cm__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; font-size: 13px; }
+.hd .hd-cm__likes { color: var(--color-fg-muted); }
+.hd .hd-cm__likes:empty { display: none; }
+.hd .hd-cm__report { margin-top: 4px; background: var(--color-bg); }
+.hd .hd-cm__advice { max-width: 52em; }
+.hd .hd-cm__pager { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; font-size: 14px; color: var(--color-fg-muted); }
+
+/* ---------- Narrow ---------- */
+/* where the menu becomes a bar stuck to the top of the screen (side.css), jumps to the comments or a post clear it */
+@media (max-width: 900px) {
+  .hd .hd-cm, .hd .hd-cm__post { scroll-margin-top: 104px; }
+}
+@container hd (max-width: 700px) {
+  .hd .hd-say__in { padding: 24px; border-radius: 20px; }
+  .hd .hd-cm__boards { grid-template-columns: minmax(0, 1fr); }
+  .hd .hd-cm__board, .hd .hd-cm__card { padding: 20px; border-radius: 20px; }
+  .hd .hd-cm__post { padding: 16px; border-radius: 20px; }
+  .hd .hd-cm__me { margin-left: 0; }
+  .hd .hd-cm__search { width: 100%; }
+}

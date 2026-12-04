@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="share.css">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="bloods.css">
+<link rel="stylesheet" href="comments.css">
 <link rel="stylesheet" href="look.css">
 <div class="hd" id="hd">
 <div class="hd-shell">
@@ -35,6 +36,7 @@
       </div>
       <div class="hd-side__gap"></div>
       <p class="hd-side__label">The site</p>
+      <a class="hd-side__page" href="#comments" data-page-link="comments">Comment on the site</a>
       <a class="hd-side__page" href="#how-it-was-built" data-page-link="how-it-was-built">How this was built</a>
       <a class="hd-side__page" href="#about-richard" data-page-link="about-richard">About Richard</a>
       <a class="hd-side__page" href="#make-your-own" data-page-link="make-your-own">Make your own health site</a>
@@ -1006,6 +1008,19 @@
     </div>
   </section>
 
+  <!-- ============ Comments (4 Dec 2026): the forum. comments.js draws it from the site app (/api/...) ============ -->
+  <section class="hd-page" id="comments" aria-labelledby="comments-h" hidden>
+    <header class="hd-mast hd-mast--page"><div class="hd-wrap">
+      <p class="hd-kicker">The site</p>
+      <h1 class="hd-title" id="comments-h"><span class="hd-hl">Comments</span></h1>
+      <p class="hd-lede" data-read lang="en-GB">Say what you think of the site, ask how it was built, or talk about health with other readers. Anyone can read. To post, sign in with your email address.</p>
+    </div></header>
+    <div class="hd-wrap hd-cm" id="cm">
+      <p class="hd-cm__note">Loading the comments…</p>
+      <noscript><p class="hd-callout">The comments need JavaScript, which is turned off in this browser.</p></noscript>
+    </div>
+  </section>
+
   <!-- ============ Footer pages (4 Dec 2026): Privacy, Cookies, Terms, Medical disclaimer, Accessibility ============ -->
   <section class="hd-page" id="privacy" aria-labelledby="privacy-h" hidden>
     <header class="hd-mast hd-mast--page"><div class="hd-wrap">
@@ -1254,6 +1269,18 @@
     </div>
   </section>
 
+  <!-- Comment on the site (4 Dec 2026): on every page except Comments itself -->
+  <aside class="hd-wrap hd-say" data-not-page="comments" aria-labelledby="say-h">
+    <div class="hd-say__in">
+      <div class="hd-say__text">
+        <p class="hd-kicker">Comments</p>
+        <h2 id="say-h">What do you think?</h2>
+        <p>Comments on the site, questions about how it was built, and talk about health. Anyone can read them.</p>
+      </div>
+      <a class="hd-btn hd-btn--primary" href="#comments" data-page-link="comments">Comment on the site</a>
+    </div>
+  </aside>
+
   <footer class="hd-foot">
     <div class="hd-wrap hd-foot__in">
       <span class="hd-mark" aria-hidden="true"><svg viewBox="18 40 232 114"><path class="hd-mark__pulse" d="M24 112H66L78 96L92 148L110 46L126 132L136 112H156" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><rect class="hd-mark__px" x="166" y="104" width="16" height="16" rx="3"/><rect class="hd-mark__px hd-mark__px--hi" x="188" y="82" width="16" height="16" rx="3"/><rect class="hd-mark__px" x="188" y="126" width="16" height="16" rx="3"/><rect class="hd-mark__px hd-mark__px--hi" x="210" y="60" width="16" height="16" rx="3"/><rect class="hd-mark__px" x="210" y="104" width="16" height="16" rx="3"/><rect class="hd-mark__px hd-mark__px--fade" x="232" y="82" width="16" height="16" rx="3"/></svg></span>
@@ -1292,3 +1319,4 @@
 <script src="pages.js"></script>
 <script src="share.js"></script>
 <script src="site.js"></script>
+<script src="comments.js"></script>
