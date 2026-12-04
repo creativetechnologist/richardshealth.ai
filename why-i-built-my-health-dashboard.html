@@ -341,7 +341,11 @@
 </div>
 </div>
 </div></div>
-<div class="local-banner">Local preview, not the live site</div>
+<div class="local-banner" hidden>Local preview, not the live site</div>
+<script>
+  // The hosted site serves these same files, so the banner only shows on this Mac.
+  if (window.hdConsent.local) document.querySelector('.local-banner').hidden = false;
+</script>
 <script>
 (async () => {
   if (location.search.includes('dark')) document.documentElement.classList.add('dark');
