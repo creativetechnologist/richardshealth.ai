@@ -1,0 +1,4 @@
+# Planning documents stay in the repo but are never copied into the hosted site.
+docs/
+# The site app is its own Railway service (site-app/Dockerfile); its code is never served as files.
+site-app/

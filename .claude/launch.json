@@ -1,6 +1,21 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "health-preview", "runtimeExecutable": "python3", "runtimeArgs": ["serve.py"], "port": 8000 }
+    {
+      "name": "health-preview",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "serve.py"
+      ],
+      "port": 8000
+    },
+    {
+      "name": "site-app",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "site-app/dev.sh"
+      ],
+      "port": 8001
+    }
   ]
 }

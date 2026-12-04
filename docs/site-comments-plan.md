@@ -1,0 +1,154 @@
+# Site comments: build plan
+
+Written 4 Dec 2026 from [site-comments-feature.md](site-comments-feature.md). Status: approved by Richard on 4 Dec 2026 (decisions at the end). Nothing is built yet.
+
+## How it fits together
+
+```
+Visitor's browser
+   │  richardshealth.ai (one address for everything)
+   ▼
+Caddy (the existing site service on Railway)
+   ├─ /, /contact, /comments, /admin …   static pages, as now
+   └─ /api/…                             passed through to ▼
+                                         Site app (new Railway service, Python)
+                                            └─ PostgreSQL (new Railway database)
+                                            └─ Postmark (sign-in links, reply emails, alerts)
+                                            └─ Google, Microsoft, LinkedIn, Facebook sign-in
+```
+
+- **One admin for the whole site.** /admin is the admin system for all of richardshealth.ai, not just the comments (Richard, 4 Dec 2026). Comment moderation is its first section, and it's built so later sections slot in with the same sign-in, menu and admin log. The new service is therefore called the site app, not a comments app.
+
+- **The pages stay part of the existing site.** /comments is a new page in index.html, with the same menu, footer and look as every other page. A new `comments.js` draws the boards, topics and forms, and talks to the site app for the data. Topic addresses such as /comments/site/love-the-charts load the same page, and `comments.js` shows the right topic.
+- **The site app is a small Python service (FastAPI)** with SQLAlchemy and Alembic for the database, Authlib for the four sign-in providers, and the email service's API for emails. It lives in a new `site-app/` folder in this repo and is deployed as its own Railway service.
+- **Caddy passes `/api/*` to the app** over Railway's private network, so visitors only ever see richardshealth.ai. The sign-in cookie therefore belongs to the site itself (no third-party cookies).
+- **The site's own image never includes the app.** `site-app/` is added to `.dockerignore`, as `docs/` already is, so its code and settings are never served as files.
+
+## The publishing guardrail applies to comments
+
+Richard's standing rule is that nothing about the medicines on the publishing exclusion list is ever published on the site. Visitors' comments are published on the site, so:
+
+- Every new or edited post, topic title and display name is checked against the exclusion terms. A match is **held for Richard's approval** instead of going live, and Richard gets an alert. This is the one exception to "everything goes live at once" (agreed by Richard, 4 Dec 2026).
+- The terms are given to the site app as a Railway variable, copied from `publish_exclusions.txt`. They are never committed to this repo.
+- Held and hidden posts are never sent to visitors' browsers at all. The app leaves them out of what it returns; the page doesn't hide them with CSS.
+
+## Data (PostgreSQL)
+
+| Table | Holds |
+|---|---|
+| users | display name, email (never shown), admin flag, banned date, reply-email setting |
+| identities | which sign-in provider accounts belong to which user |
+| login_links | one-time email sign-in links (stored hashed, valid 15 minutes, used once) |
+| sessions | who is signed in (stored hashed, about 30 days) |
+| boards | Site, Technical, My health, Health advice |
+| topics | board, title, address, author, pinned, locked, hidden |
+| posts | topic, author, text, quoted post, held, hidden, edited and deleted dates, search index |
+| likes | one per person per post |
+| reports | which post, who reported it, why, when it was dealt with |
+| admin_log | every admin action anywhere on the site, with the date and the reason |
+
+Search uses PostgreSQL's own full-text search, so no extra service is needed.
+
+## Phases
+
+Each phase ends with something working on Railway. The site keeps its password until the launch phase, so everything can be tried on the real hosting without the public seeing it.
+
+### Phase 0: accounts and settings (Richard, with step-by-step help from Claude)
+
+- Add a PostgreSQL database and an empty second service to the Railway project.
+- Open a Postmark account and verify richardshealth.ai with it (a few DNS records). Postmark reviews new accounts before they can email anyone outside your own domain, so ask for approval early. All the site's emails (sign-in links, reply emails, alerts) go through its transactional stream.
+- Developer apps for the sign-in providers can wait until phase 5.
+
+### Phase 1: the site app's foundations
+
+Built 4 Dec 2026, and tested on Richard's Mac (17 tests, plus `/api/*` checked through `serve.py`). Not yet on Railway: see "Setting it up on Railway" in [site-app/README.md](../site-app/README.md).
+
+- `site-app/` folder: the app, database migrations, tests and its own Dockerfile.
+- The tables above, created by migrations that run on each deploy.
+- A health check, and Caddy passing `/api/*` to the app.
+- Local running: `serve.py` passes `/api/*` to the app running on this Mac with a local PostgreSQL, so the local preview works the same way as live. If the app isn't running, the comments page says comments aren't available right now.
+
+### Phase 2: signing in with an email link
+
+- Enter an email address, get a link, click it, and you're signed in for about 30 days.
+- Choose a display name on first sign-in.
+- Sign out, change your display name, turn reply emails on or off, and delete your account and all your comments.
+- Limits on how many links one address or one connection can ask for, so the form can't be used to flood someone's inbox.
+
+### Phase 3: the forum
+
+- Four boards. Start a topic, reply, quote the post you're replying to.
+- Edit or delete your own posts (marked "edited").
+- Likes, with a count.
+- Search across all comments.
+- "Report this" on every post.
+- Reply emails, each with a one-click link to turn them off.
+- Posting limits and a hidden form field that catches bots.
+- The exclusion-list check from the guardrail section.
+- Plain text with links only. Links get `rel="nofollow ugc"`, which tells search engines they weren't added by Richard.
+
+### Phase 4: the pages
+
+- A "Comments" page in index.html, added to `PAGES` in build_pages.py so /comments has its own title and description.
+- "Comment on the site" in the side menu, and a button on every page.
+- `comments.js` and `comments.css`, following the site's existing look, light and dark.
+- A note at the top of Health advice linking to the medical disclaimer.
+- Caddy sends /comments/... addresses to the comments page.
+- Works with a keyboard and a screen reader, as the accessibility statement promises.
+- Topic pages stay out of search results and the sitemap for now (the open question in the feature doc). The /comments page itself is listed.
+
+### Phase 5: the site admin and alerts
+
+- The site admin at /admin, only for Richard's account (his email is set as a Railway variable). The page itself is an empty frame: the site app checks who is signed in and sends nothing to anyone else. /admin is kept out of search results, the sitemap and the menu.
+- A menu of sections, so more can be added later. The first sections are:
+  - **Comments:** hide, restore, edit or delete posts; pin and lock topics; deal with reports; approve or reject held posts.
+  - **Users:** see accounts, and ban or unban people.
+  - **Admin log:** every action taken in any section.
+- Because this admin controls the whole site, it is locked down harder than an ordinary account: admin sessions last 12 hours rather than 30 days, and the admin account signs in only with a method that has 2-step verification (for example Richard's Google account), not an email link alone.
+- An email to Richard for each new comment, report and held post, linking straight to it in the admin page.
+
+### Phase 6: Google, Microsoft, LinkedIn and Facebook sign-in
+
+- One at a time, each behind its own Railway variables, so a provider can be switched off without a code change.
+- A provider account is joined to an existing user only when the provider says the email address is verified. Otherwise the person confirms by email link first.
+- What each provider asks for:
+  - **Google:** an OAuth client in Google Cloud.
+  - **Microsoft:** an app registration in Microsoft Entra, set to allow personal and work accounts.
+  - **LinkedIn:** a LinkedIn developer app with "Sign In with LinkedIn using OpenID Connect". LinkedIn asks for the app to be linked to a LinkedIn company page.
+  - **Facebook:** a Meta developer app with Facebook Login. Meta asks for a privacy policy link and a way for people to delete their data (account deletion from phase 2 covers this).
+
+### Phase 7: policies and launch
+
+- Update the Privacy policy, Cookie policy and Terms of use to cover accounts, comments, the sign-in cookie (needed for the site to work, so no consent is needed for it), the email service and the sign-in providers. Claude drafts, Richard approves, and the words are checked against the exclusion list before publishing.
+- Richard checks what the UK Online Safety Act asks of the site (not legal advice).
+- Remove the site's password (`basic_auth` in the Caddyfile).
+- Update llms.txt and the sitemap.
+- Launch checks on live: sign in each way, post, reply, like, search, report, edit, delete an account, and moderate.
+
+## Later admin sections (after comments launch)
+
+Richard wants these in the site admin too (4 Dec 2026). Each is its own piece of work after comments launch, using the same sign-in, menu and admin log. Each gets its own short plan before it's built.
+
+- **Visitor numbers:** a summary of visits and popular pages from Google Analytics. Needs a Google Cloud service account with read-only access to the Analytics property; the site app keeps its key as a Railway variable.
+- **Site notices:** set a banner or announcement shown across the site. Stored in the database; every page asks the site app for the current notice. The wording goes through the exclusion-list check before it can be saved.
+- **Page wording:** edit page text in the browser. Today the pages are built on Richard's Mac from index.html and pushed through git, so the admin would save each change back to GitHub (with a token that can only reach this repo), and Railway would rebuild the site from it. Open points: running build_pages.py on deploy rather than only on the Mac, and keeping edits made in the admin and on the Mac from clashing. The biggest of the four.
+- **Data and photos:** upload new NHS results, medicine files and masthead photos. Every file is checked against the exclusion list first, the same check as `publish_guard.py`. A file that matches is refused and never stored, as the guardrail requires; it isn't hidden. Open point: how this sits alongside the daily refresh that runs on the Mac.
+
+## Testing
+
+- Automated tests for the site app: sign-in links (expiry, single use), sessions, who can edit what, held and hidden posts never returned to visitors, the exclusion-list check, posting limits and account deletion.
+- Each phase is checked in the local preview in the browser before it's pushed.
+
+## Costs
+
+- Railway: a second small service and a PostgreSQL database, billed by usage like the site.
+- Email: Postmark's free plan covers 100 emails a month, enough while building and testing. With an alert for every comment plus sign-in links and reply emails, the live site will probably need its cheapest paid plan. Check Postmark's current prices when signing up.
+- Sign-in providers: free.
+
+## Decisions (4 Dec 2026)
+
+1. Posts, topic titles and display names that match the exclusion list are held for Richard's approval.
+2. Email goes through Postmark.
+3. The admin page is at /admin, and Richard's own email marks the admin account.
+4. /admin is the admin system for the whole site, with comment moderation as its first section.
+5. Later admin sections: visitor numbers, site notices, page wording, and data and photos. They're built after comments launch.

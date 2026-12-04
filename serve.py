@@ -14,7 +14,11 @@ exist, so the preview always shows the latest data the daily refresh has made:
   masthead photos                      ../My Photos/mast_photos.csv
 Anything else, and everything when those folders aren't there (on another computer), comes from data/ here.
 Only this computer can reach the server (it listens on 127.0.0.1).
+
+/api/* goes to the site app (site-app/, started with site-app/dev.sh) on port 8001, as Caddy does on the hosted
+site. When the site app isn't running, /api/* answers 503 and the rest of the preview works as before.
 """
+import http.client
 import http.server
 import json
 import os
@@ -32,11 +36,51 @@ LIVE = {
     "mast_photos.csv": os.path.join(BASE, "My Photos", "mast_photos.csv"),
 }
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
+SITE_APP = ("127.0.0.1", int(os.environ.get("SITE_APP_PORT", "8001")))
+# what passes between the browser and the site app, each way
+TO_APP = ("Accept", "Content-Type", "Cookie", "Origin", "Referer", "User-Agent")
+FROM_APP = ("content-type", "set-cookie", "location", "retry-after")
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **kw):
         super().__init__(*a, directory=HERE, **kw)
+
+    def is_api(self):
+        return self.path == "/api" or self.path.startswith(("/api/", "/api?"))
+
+    def proxy_to_site_app(self):
+        size = int(self.headers.get("Content-Length") or 0)
+        body = self.rfile.read(size) if size else None
+        headers = {h: self.headers[h] for h in TO_APP if self.headers.get(h)}
+        headers.update({"Host": self.headers.get("Host", f"localhost:{PORT}"),
+                        "X-Forwarded-For": self.client_address[0], "X-Forwarded-Proto": "http"})
+        conn = http.client.HTTPConnection(*SITE_APP, timeout=30)
+        try:
+            conn.request(self.command, self.path, body=body, headers=headers)
+            resp = conn.getresponse()
+            status, reason, data = resp.status, resp.reason, resp.read()
+            out = [(k, v) for k, v in resp.getheaders() if k.lower() in FROM_APP]
+        except OSError:
+            status, reason = 503, "Site app not running"
+            data = json.dumps({"ok": False, "error": "The site app isn't running on this Mac: start it with site-app/dev.sh"}).encode()
+            out = [("Content-Type", "application/json")]
+        finally:
+            conn.close()
+        self.send_response(status, reason)
+        for k, v in out:
+            self.send_header(k, v)
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(data)
+
+    do_PUT = do_PATCH = do_DELETE = proxy_to_site_app
+
+    def do_HEAD(self):
+        if self.is_api():
+            return self.proxy_to_site_app()
+        super().do_HEAD()
 
     def translate_path(self, path):
         clean = path.split("?", 1)[0].split("#", 1)[0]
@@ -54,6 +98,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         return super().translate_path(clean)
 
     def do_GET(self):
+        if self.is_api():
+            return self.proxy_to_site_app()
         clean = self.path.split("?", 1)[0]
         if clean.endswith((".html", "/")) or "." not in os.path.basename(clean):
             try:
@@ -64,6 +110,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def do_POST(self):
         """The preview page sends the figures it drew (see page-shell.html); keep them for build_pages.py."""
+        if self.is_api():
+            return self.proxy_to_site_app()
         if self.path != "/__figures":
             self.send_error(404)
             return

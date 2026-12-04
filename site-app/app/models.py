@@ -1,0 +1,177 @@
+"""The database tables (docs/site-comments-plan.md, "Data").
+
+A change here needs a migration: from site-app/, run
+    .venv/bin/alembic revision --autogenerate -m "what changed"
+then read the new file in migrations/versions/ before using it. tests/test_migrations.py fails if the two disagree.
+"""
+from datetime import datetime
+
+from sqlalchemy import (
+    BigInteger, Boolean, CheckConstraint, Computed, DateTime, ForeignKey, Identity, Index, Integer, MetaData,
+    String, Text, func, text,
+)
+from sqlalchemy.dialects.postgresql import INET, JSONB, TSVECTOR
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+# Predictable constraint names, so later migrations can find them
+NAMING = {
+    "ix": "ix_%(column_0_label)s",
+    "uq": "uq_%(table_name)s_%(column_0_name)s",
+    "ck": "ck_%(table_name)s_%(constraint_name)s",
+    "fk": "fk_%(table_name)s_%(column_0_name)s_%(referred_table_name)s",
+    "pk": "pk_%(table_name)s",
+}
+
+# What visitors can see. held: matched the publishing exclusion list, waiting for Richard. hidden: hidden by Richard.
+STATUSES = "status in ('live', 'held', 'hidden')"
+
+
+class Base(DeclarativeBase):
+    metadata = MetaData(naming_convention=NAMING)
+
+
+def created():
+    return mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
+
+
+def ident():
+    return mapped_column(BigInteger, Identity(), primary_key=True)
+
+
+class User(Base):
+    __tablename__ = "users"
+    id: Mapped[int] = ident()
+    email: Mapped[str] = mapped_column(String(254), unique=True)  # stored in lower case; never shown on the site
+    display_name: Mapped[str | None] = mapped_column(String(40))  # chosen at first sign-in
+    is_admin: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
+    reply_emails: Mapped[bool] = mapped_column(Boolean, server_default=text("true"))
+    banned_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    ban_reason: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = created()
+    last_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    __table_args__ = (
+        CheckConstraint("email = lower(email)", name="email_lower"),
+        # no two people can share a display name, whatever the capitals
+        Index("uq_users_display_name_lower", func.lower(text("display_name")), unique=True),
+    )
+
+
+class ProviderAccount(Base):
+    """A Google, Microsoft, LinkedIn or Facebook account that signs in as a user."""
+    __tablename__ = "identities"
+    id: Mapped[int] = ident()
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    provider: Mapped[str] = mapped_column(String(20))
+    subject: Mapped[str] = mapped_column(String(255))  # the provider's own id for the account
+    email: Mapped[str | None] = mapped_column(String(254))
+    created_at: Mapped[datetime] = created()
+    __table_args__ = (
+        CheckConstraint("provider in ('google', 'microsoft', 'linkedin', 'facebook')", name="provider"),
+        Index("uq_identities_provider_subject", "provider", "subject", unique=True),
+    )
+
+
+class LoginLink(Base):
+    """A one-time email sign-in link. Only a hash of the link's token is kept."""
+    __tablename__ = "login_links"
+    id: Mapped[int] = ident()
+    email: Mapped[str] = mapped_column(String(254), index=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    ip: Mapped[str | None] = mapped_column(INET)  # for limits on how many links one connection asks for
+    created_at: Mapped[datetime] = created()
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class Session(Base):
+    """Someone signed in. Only a hash of the cookie's token is kept."""
+    __tablename__ = "sessions"
+    id: Mapped[int] = ident()
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    is_admin: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))  # admin sessions last 12 hours
+    created_at: Mapped[datetime] = created()
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    last_used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class Board(Base):
+    __tablename__ = "boards"
+    id: Mapped[int] = mapped_column(Integer, Identity(), primary_key=True)
+    slug: Mapped[str] = mapped_column(String(40), unique=True)
+    name: Mapped[str] = mapped_column(String(60))
+    description: Mapped[str] = mapped_column(Text)
+    position: Mapped[int] = mapped_column(Integer)
+
+
+class Topic(Base):
+    __tablename__ = "topics"
+    id: Mapped[int] = ident()
+    board_id: Mapped[int] = mapped_column(ForeignKey("boards.id"), index=True)
+    # kept when its author deletes their account, so other people's replies stay
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True)
+    title: Mapped[str] = mapped_column(String(120))
+    slug: Mapped[str] = mapped_column(String(140))
+    status: Mapped[str] = mapped_column(String(10), server_default="live")
+    pinned: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
+    locked: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
+    created_at: Mapped[datetime] = created()
+    last_post_at: Mapped[datetime] = created()
+    search: Mapped[str] = mapped_column(TSVECTOR, Computed("to_tsvector('english', title)", persisted=True))
+    __table_args__ = (
+        CheckConstraint(STATUSES, name="status"),
+        Index("uq_topics_board_slug", "board_id", "slug", unique=True),
+        Index("ix_topics_search", "search", postgresql_using="gin"),
+    )
+
+
+class Post(Base):
+    __tablename__ = "posts"
+    id: Mapped[int] = ident()
+    topic_id: Mapped[int] = mapped_column(ForeignKey("topics.id", ondelete="CASCADE"), index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    body: Mapped[str] = mapped_column(Text)
+    quoted_post_id: Mapped[int | None] = mapped_column(ForeignKey("posts.id", ondelete="SET NULL"))
+    status: Mapped[str] = mapped_column(String(10), server_default="live")
+    created_at: Mapped[datetime] = created()
+    edited_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # deleted by its author
+    search: Mapped[str] = mapped_column(TSVECTOR, Computed("to_tsvector('english', body)", persisted=True))
+    __table_args__ = (
+        CheckConstraint(STATUSES, name="status"),
+        CheckConstraint("char_length(body) between 1 and 10000", name="body_length"),
+        Index("ix_posts_search", "search", postgresql_using="gin"),
+    )
+
+
+class Like(Base):
+    __tablename__ = "likes"
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    post_id: Mapped[int] = mapped_column(ForeignKey("posts.id", ondelete="CASCADE"), primary_key=True, index=True)
+    created_at: Mapped[datetime] = created()
+
+
+class Report(Base):
+    """A visitor's "Report this" on a post."""
+    __tablename__ = "reports"
+    id: Mapped[int] = ident()
+    post_id: Mapped[int] = mapped_column(ForeignKey("posts.id", ondelete="CASCADE"), index=True)
+    reporter_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    reason: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = created()
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    resolved_by: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    outcome: Mapped[str | None] = mapped_column(Text)
+
+
+class AdminLog(Base):
+    """Every action taken in the site admin, in any section."""
+    __tablename__ = "admin_log"
+    id: Mapped[int] = ident()
+    admin_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    action: Mapped[str] = mapped_column(String(60))  # for example post.hide, user.ban
+    target_type: Mapped[str | None] = mapped_column(String(30))
+    target_id: Mapped[int | None] = mapped_column(BigInteger)
+    reason: Mapped[str | None] = mapped_column(Text)
+    details: Mapped[dict | None] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = created()
