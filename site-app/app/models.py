@@ -81,9 +81,10 @@ class LoginLink(Base):
     created_at: Mapped[datetime] = created()
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    next_path: Mapped[str | None] = mapped_column(String(300))  # the site page to go back to once signed in
 
 
-class Session(Base):
+class UserSession(Base):
     """Someone signed in. Only a hash of the cookie's token is kept."""
     __tablename__ = "sessions"
     id: Mapped[int] = ident()

@@ -1,5 +1,16 @@
-"""Settings, read from environment variables (Railway variables on the hosted site)."""
+"""Settings, read from environment variables (Railway variables on the hosted site, dev.sh on Richard's Mac).
+
+On Railway (site-app service):
+  DATABASE_URL            ${{Postgres.DATABASE_URL}}
+  PORT                    8080
+  POSTMARK_SERVER_TOKEN   from Postmark: Servers > (the server) > API Tokens
+  PUBLISH_EXCLUSIONS      the contents of publish_exclusions.txt, one term per line (never committed to the repo)
+Optional:
+  SITE_ORIGIN             default https://richardshealth.ai
+  MAIL_FROM               default Richard's Health <hello@richardshealth.ai>
+"""
 import os
+from dataclasses import dataclass
 
 # On this Mac the app uses the local PostgreSQL (Postgres.app). On Railway, DATABASE_URL comes from the database.
 LOCAL_DATABASE_URL = "postgresql+psycopg://localhost/richardshealth_dev"
@@ -15,3 +26,38 @@ def sqlalchemy_url(url: str) -> str:
 
 def database_url() -> str:
     return sqlalchemy_url(os.environ.get("DATABASE_URL") or LOCAL_DATABASE_URL)
+
+
+def _flag(name: str, default: bool) -> bool:
+    v = os.environ.get(name)
+    return default if v is None else v.strip().lower() in ("1", "true", "yes", "on")
+
+
+@dataclass(frozen=True)
+class Settings:
+    dev: bool                    # Richard's Mac: sign-in links are printed instead of emailed
+    site_origin: str             # where the site is, for links in emails and checking where requests come from
+    cookie_secure: bool          # the sign-in cookie is only sent over HTTPS
+    mail_from: str
+    postmark_token: str | None
+    exclusions_text: str | None  # the publishing exclusion terms, or None when not set
+
+
+def settings() -> Settings:
+    dev = _flag("SITE_APP_DEV", False)
+    exclusions = os.environ.get("PUBLISH_EXCLUSIONS")
+    path = os.environ.get("PUBLISH_EXCLUSIONS_FILE")
+    if exclusions is None and path:
+        try:
+            with open(path, encoding="utf-8") as f:
+                exclusions = f.read()
+        except OSError:
+            exclusions = None
+    return Settings(
+        dev=dev,
+        site_origin=(os.environ.get("SITE_ORIGIN") or ("http://localhost:8000" if dev else "https://richardshealth.ai")).rstrip("/"),
+        cookie_secure=_flag("COOKIE_SECURE", not dev),
+        mail_from=os.environ.get("MAIL_FROM") or "Richard’s Health <hello@richardshealth.ai>",
+        postmark_token=os.environ.get("POSTMARK_SERVER_TOKEN") or None,
+        exclusions_text=exclusions,
+    )

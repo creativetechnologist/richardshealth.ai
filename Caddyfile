@@ -3,6 +3,8 @@
 	auto_https off
 	servers {
 		trusted_proxies static private_ranges
+		# the visitor's address is the right-most one Railway's own proxy didn't add, so it can't be faked
+		trusted_proxies_strict
 	}
 }
 
@@ -22,11 +24,14 @@
 	encode zstd gzip
 
 	# The site app (site-app/, 4 Dec 2026): comments, sign-in and the site admin's data. It runs as its own
-	# Railway service, reached over Railway's private network. Until that service exists, /api/* answers 502
-	# and the rest of the site is unaffected.
+	# Railway service, reached over Railway's private network. If it's down, /api/* answers 502 and the rest of
+	# the site is unaffected.
 	header /api/* X-Robots-Tag "noindex"
 	handle /api/* {
-		reverse_proxy {$SITE_APP_URL:site-app.railway.internal:8080}
+		reverse_proxy {$SITE_APP_URL:site-app.railway.internal:8080} {
+			# the visitor's address, for the site app's limits on sign-in emails (replaces any sent by the browser)
+			header_up X-Client-IP {client_ip}
+		}
 	}
 
 	root * /srv

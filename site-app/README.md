@@ -10,28 +10,38 @@ Python (FastAPI), with PostgreSQL. Caddy passes `/api/*` on the site to this app
 
 ## Running it on this Mac
 
-Needs Postgres.app running. First time only, from `site-app/`:
+Needs Postgres.app running. The commands below work from any folder.
+
+First time only (already done on Richard's Mac, 4 Dec 2026):
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
+cd ~/Documents/"Richies Health Data"/dashboard-code/site-app && python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 ```
 
 ```bash
-createdb -h localhost richardshealth_dev && createdb -h localhost richardshealth_test
+/opt/homebrew/opt/libpq/bin/createdb -h localhost richardshealth_dev && /opt/homebrew/opt/libpq/bin/createdb -h localhost richardshealth_test
 ```
 
-Then, each time, in its own terminal tab (from `dashboard-code/`):
+Then, each time, two terminal tabs. Leave both running.
+
+1. The site app, on port 8001. It brings the database up to date first, and restarts itself when its code changes:
+
+   ```bash
+   sh ~/Documents/"Richies Health Data"/dashboard-code/site-app/dev.sh
+   ```
+
+2. The site, on port 8000. It passes `/api/*` to the site app, as Caddy does on the live site:
+
+   ```bash
+   cd ~/Documents/"Richies Health Data"/dashboard-code && python3 serve.py
+   ```
+
+Then open http://localhost:8000/ for the site, and http://localhost:8000/api/health to see the site app answer through it: `{"ok":true,"database":"ok"}`. Without the site app running, that address answers 503 and the rest of the site works as usual.
+
+Tests (no need to stop either tab):
 
 ```bash
-sh site-app/dev.sh
-```
-
-It brings the database up to date and runs on port 8001, restarting when the code changes. `python3 serve.py` passes `/api/*` to it, so the local preview at http://localhost:8000/ works as the live site does. Without it, `/api/*` answers 503 and the rest of the preview is unaffected.
-
-Tests, from `site-app/`:
-
-```bash
-.venv/bin/pytest
+cd ~/Documents/"Richies Health Data"/dashboard-code/site-app && .venv/bin/pytest
 ```
 
 ## Changing the tables
@@ -59,3 +69,17 @@ In the Railway project that already runs the site:
 4. On the site: https://richardshealth.ai/api/health (after the site's password) should show `{"ok":true,"database":"ok"}`.
 
 If the service has a different name or port, set `SITE_APP_URL` on the site's service (for example `my-name.railway.internal:8080`).
+
+## Switching on sign-in (phase 2)
+
+Two more variables on the `site-app` service. https://richardshealth.ai/api/health says whether each is set (never what it is set to): `"email": "postmark"` and `"exclusion_list": "set"`.
+
+1. **`PUBLISH_EXCLUSIONS`:** open `HealthAutoExport_20261114232644/Medicines/publish_exclusions.txt` on the Mac and paste its whole contents in as the value (Railway's raw editor keeps the line breaks). Display names, and later comments, are checked against it. Until it is set, nobody can choose a display name, so nothing is published unchecked. Never commit the terms to this repo. When the file gains a term, update the variable too.
+2. **`POSTMARK_SERVER_TOKEN`:** in Postmark:
+   - Add richardshealth.ai under **Sender Signatures → Domains**, and add the DKIM and Return-Path records it shows to the domain's DNS. Wait for both to show as verified.
+   - Ask Postmark to approve the account (**Request approval**), so it can email addresses outside richardshealth.ai.
+   - Copy the token from **Servers → (your server) → API Tokens**.
+
+Optional: `MAIL_FROM` (default `Richard’s Health <hello@richardshealth.ai>`) and `SITE_ORIGIN` (default `https://richardshealth.ai`).
+
+On this Mac, `dev.sh` sets these itself: emails are printed in its terminal tab instead of sent, and the terms come straight from `publish_exclusions.txt`.

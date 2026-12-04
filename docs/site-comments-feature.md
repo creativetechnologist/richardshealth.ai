@@ -60,7 +60,7 @@ Decided on 4 Dec 2026.
 - **Who can reach it:** the public. The site's password (basic_auth in the Caddyfile) comes off the whole site before or when comments launch.
 - **Sign-in:** an email link, plus Google, Microsoft, LinkedIn and Facebook. Railway hosts the app and the PostgreSQL database but has no ready-made sign-in service for visitors, so sign-in is built into the site app. Instagram no longer offers sign-in to other sites, so Facebook (Meta's sign-in) takes its place.
 - **Email confirmation:** once. The first email link (or a provider sign-in) keeps someone signed in for about 30 days, and after that their comments post straight away.
-- **Moderation:** every category, health advice included, goes live immediately. Richard moderates afterwards in the admin page. The one exception: anything matching the publishing exclusion list is held for Richard's approval.
+- **Moderation:** every category, health advice included, goes live immediately. Richard moderates afterwards in the admin page. The one exception: posts and topic titles matching the publishing exclusion list are held for Richard's approval, and matching display names are refused.
 - **Layout:** four boards (Site, Technical, My health, Health advice). People start a topic in a board and others reply underneath, like a classic forum.
 - **Extras in the first version:** reply emails (with a one-click way to turn them off), likes, editing and deleting your own posts, and search.
 - **Alerts for Richard:** an email for every new comment, linking straight to it in the admin page.

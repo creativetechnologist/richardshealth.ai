@@ -59,3 +59,34 @@ def app_on_test_db(engine, monkeypatch):
     db.engine.cache_clear()
     yield
     db.engine.cache_clear()
+
+
+ORIGIN = "https://richardshealth.ai"
+# made-up words standing in for the publishing exclusion list (the real terms never go in the repo)
+TEST_TERMS = "# test terms\nforbiddenword\nbanned phrase\n"
+FROM_SITE = {"Origin": ORIGIN, "X-Requested-With": "richardshealth"}
+PEOPLE_TABLES = "users, login_links, sessions, identities, topics, posts, likes, reports, admin_log"
+
+
+@pytest.fixture
+def sent(app_on_test_db, engine, monkeypatch):
+    """The hosted site's settings, with emails caught in a list instead of sent. Tables are emptied afterwards."""
+    for name in ("SITE_APP_DEV", "POSTMARK_SERVER_TOKEN", "PUBLISH_EXCLUSIONS_FILE", "MAIL_FROM"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("SITE_ORIGIN", ORIGIN)
+    monkeypatch.setenv("PUBLISH_EXCLUSIONS", TEST_TERMS)
+    from app import mail
+    emails = []
+    monkeypatch.setattr(mail, "send", lambda to, subject, text, html=None, tag=None: emails.append(
+        {"to": to, "subject": subject, "text": text, "html": html, "tag": tag}))
+    yield emails
+    with engine.begin() as conn:
+        conn.execute(text(f"truncate {PEOPLE_TABLES} restart identity cascade"))
+
+
+@pytest.fixture
+def client(sent):
+    from fastapi.testclient import TestClient
+    from app.main import app
+    with TestClient(app, base_url="https://testserver") as c:
+        yield c

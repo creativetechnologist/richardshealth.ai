@@ -38,7 +38,7 @@ LIVE = {
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
 SITE_APP = ("127.0.0.1", int(os.environ.get("SITE_APP_PORT", "8001")))
 # what passes between the browser and the site app, each way
-TO_APP = ("Accept", "Content-Type", "Cookie", "Origin", "Referer", "User-Agent")
+TO_APP = ("Accept", "Content-Type", "Cookie", "Origin", "Referer", "User-Agent", "X-Requested-With")
 FROM_APP = ("content-type", "set-cookie", "location", "retry-after")
 
 
@@ -54,7 +54,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         body = self.rfile.read(size) if size else None
         headers = {h: self.headers[h] for h in TO_APP if self.headers.get(h)}
         headers.update({"Host": self.headers.get("Host", f"localhost:{PORT}"),
-                        "X-Forwarded-For": self.client_address[0], "X-Forwarded-Proto": "http"})
+                        "X-Forwarded-For": self.client_address[0], "X-Forwarded-Proto": "http",
+                        "X-Client-IP": self.client_address[0]})
         conn = http.client.HTTPConnection(*SITE_APP, timeout=30)
         try:
             conn.request(self.command, self.path, body=body, headers=headers)

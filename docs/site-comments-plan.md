@@ -28,7 +28,7 @@ Caddy (the existing site service on Railway)
 
 Richard's standing rule is that nothing about the medicines on the publishing exclusion list is ever published on the site. Visitors' comments are published on the site, so:
 
-- Every new or edited post, topic title and display name is checked against the exclusion terms. A match is **held for Richard's approval** instead of going live, and Richard gets an alert. This is the one exception to "everything goes live at once" (agreed by Richard, 4 Dec 2026).
+- Every new or edited post, topic title and display name is checked against the exclusion terms. A matching post or topic title is **held for Richard's approval** instead of going live, and Richard gets an alert. A matching display name is refused. This is the one exception to "everything goes live at once" (agreed by Richard, 4 Dec 2026).
 - The terms are given to the site app as a Railway variable, copied from `publish_exclusions.txt`. They are never committed to this repo.
 - Held and hidden posts are never sent to visitors' browsers at all. The app leaves them out of what it returns; the page doesn't hide them with CSS.
 
@@ -61,7 +61,7 @@ Each phase ends with something working on Railway. The site keeps its password u
 
 ### Phase 1: the site app's foundations
 
-Built 4 Dec 2026, and tested on Richard's Mac (17 tests, plus `/api/*` checked through `serve.py`). Not yet on Railway: see "Setting it up on Railway" in [site-app/README.md](../site-app/README.md).
+Done 4 Dec 2026: built, tested on Richard's Mac, and running on Railway.
 
 - `site-app/` folder: the app, database migrations, tests and its own Dockerfile.
 - The tables above, created by migrations that run on each deploy.
@@ -74,6 +74,16 @@ Built 4 Dec 2026, and tested on Richard's Mac (17 tests, plus `/api/*` checked t
 - Choose a display name on first sign-in.
 - Sign out, change your display name, turn reply emails on or off, and delete your account and all your comments.
 - Limits on how many links one address or one connection can ask for, so the form can't be used to flood someone's inbox.
+
+Built 4 Dec 2026 and tested on Richard's Mac (73 tests, plus signing in end to end through `serve.py`). How it works:
+
+- The emailed link opens a page with a "Sign in" button; only pressing it uses the link up. Some email systems open links to scan them, which would otherwise use them up before the person clicks.
+- Links work once, for 15 minutes. Signed in lasts 30 days. Only scrambled (hashed) copies of links and sign-in cookies are stored, so a copy of the database can't be used to sign in. Sign-in links, with the email address and IP they were asked from, are deleted after a week.
+- Limits: 3 links per address in 15 minutes, 10 a day, and 10 an hour from one connection. Caddy tells the app the visitor's address in a way the visitor can't fake.
+- The sign-in cookie can't be read by scripts, is only sent over HTTPS, and isn't sent with requests started by other sites. Every change must come from the site's own pages.
+- Display names: 2 to 40 letters, numbers, spaces and . ' - _, unique whatever the capitals. Names that could pass for Richard or the site's staff are refused. A name that matches the exclusion list is refused rather than held, because a name can't sensibly wait for approval.
+- If the exclusion list isn't set, names can't be chosen at all: nothing is published unchecked.
+- On Railway it needs `POSTMARK_SERVER_TOKEN` and `PUBLISH_EXCLUSIONS` (see [site-app/README.md](../site-app/README.md)). Until then, asking for a link says signing in isn't switched on yet.
 
 ### Phase 3: the forum
 
@@ -97,8 +107,9 @@ Built 4 Dec 2026, and tested on Richard's Mac (17 tests, plus `/api/*` checked t
 - Works with a keyboard and a screen reader, as the accessibility statement promises.
 - Topic pages stay out of search results and the sitemap for now (the open question in the feature doc). The /comments page itself is listed.
 
-### Phase 5: the site admin and alerts
+### Phase 5: the site admin, alerts and Google sign-in
 
+- Google sign-in comes first in this phase, moved from phase 6 (4 Dec 2026): the admin needs a sign-in with 2-step verification before it can be built.
 - The site admin at /admin, only for Richard's account (his email is set as a Railway variable). The page itself is an empty frame: the site app checks who is signed in and sends nothing to anyone else. /admin is kept out of search results, the sitemap and the menu.
 - A menu of sections, so more can be added later. The first sections are:
   - **Comments:** hide, restore, edit or delete posts; pin and lock topics; deal with reports; approve or reject held posts.
@@ -107,9 +118,9 @@ Built 4 Dec 2026, and tested on Richard's Mac (17 tests, plus `/api/*` checked t
 - Because this admin controls the whole site, it is locked down harder than an ordinary account: admin sessions last 12 hours rather than 30 days, and the admin account signs in only with a method that has 2-step verification (for example Richard's Google account), not an email link alone.
 - An email to Richard for each new comment, report and held post, linking straight to it in the admin page.
 
-### Phase 6: Google, Microsoft, LinkedIn and Facebook sign-in
+### Phase 6: Microsoft, LinkedIn and Facebook sign-in
 
-- One at a time, each behind its own Railway variables, so a provider can be switched off without a code change.
+- Google is already done in phase 5. The others follow one at a time, each behind its own Railway variables, so a provider can be switched off without a code change.
 - A provider account is joined to an existing user only when the provider says the email address is verified. Otherwise the person confirms by email link first.
 - What each provider asks for:
   - **Google:** an OAuth client in Google Cloud.
@@ -147,7 +158,7 @@ Richard wants these in the site admin too (4 Dec 2026). Each is its own piece of
 
 ## Decisions (4 Dec 2026)
 
-1. Posts, topic titles and display names that match the exclusion list are held for Richard's approval.
+1. Posts and topic titles that match the exclusion list are held for Richard's approval. Display names that match are refused instead (phase 2).
 2. Email goes through Postmark.
 3. The admin page is at /admin, and Richard's own email marks the admin account.
 4. /admin is the admin system for the whole site, with comment moderation as its first section.
