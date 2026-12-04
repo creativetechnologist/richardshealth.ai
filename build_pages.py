@@ -66,6 +66,37 @@ PAGES = [
         "title": "Contact Richard Smith | Richard’s Health",
         "description": "Get in touch about the Richard’s Health site, how it was built with Claude, Claude training for your team, or a data project for your business.",
     },
+    # footer pages: the small print
+    {
+        "id": "privacy", "path": "/privacy-policy", "type": "WebPage", "footer": True,
+        "name": "Privacy policy",
+        "title": "Privacy policy | Richard’s Health",
+        "description": "What richardshealth.ai collects about visitors, why, who it is shared with, and your rights under UK data protection law.",
+    },
+    {
+        "id": "cookies", "path": "/cookie-policy", "type": "WebPage", "footer": True,
+        "name": "Cookie policy",
+        "title": "Cookie policy | Richard’s Health",
+        "description": "The cookies richardshealth.ai uses: none unless you accept Google Analytics. What each cookie does, how long it lasts, and how to change your choice.",
+    },
+    {
+        "id": "terms", "path": "/terms-of-use", "type": "WebPage", "footer": True,
+        "name": "Terms of use",
+        "title": "Terms of use | Richard’s Health",
+        "description": "The terms for using richardshealth.ai: sharing and quoting the content, accuracy of the figures, links, liability and governing law.",
+    },
+    {
+        "id": "medical-disclaimer", "path": "/medical-disclaimer", "type": "WebPage", "footer": True,
+        "name": "Medical disclaimer",
+        "title": "Medical disclaimer | Richard’s Health",
+        "description": "Richard’s Health is one person’s health record, not medical advice. Talk to your GP before changing any medicine or treatment.",
+    },
+    {
+        "id": "accessibility", "path": "/accessibility-statement", "type": "WebPage", "footer": True,
+        "name": "Accessibility statement",
+        "title": "Accessibility statement | Richard’s Health",
+        "description": "How accessible richardshealth.ai is, what it aims for (WCAG 2.2 AA), known limits, and how to report a problem.",
+    },
 ]
 for p in PAGES:
     p.setdefault("file", p["path"].strip("/") + ".html")
@@ -278,7 +309,7 @@ def build():
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{SITE}{p['path']}</loc><lastmod>{today}</lastmod>"
                     f"<changefreq>{'daily' if p['id'] == 'dashboard' else 'monthly'}</changefreq>"
-                    f"<priority>{'1.0' if p['id'] == 'dashboard' else '0.7'}</priority></url>\n" for p in PAGES)
+                    f"<priority>{'1.0' if p['id'] == 'dashboard' else '0.3' if p.get('footer') else '0.7'}</priority></url>\n" for p in PAGES)
           + "</urlset>\n")
 
     write("robots.txt", "# Search engines and AI assistants are welcome to read and cite this site.\n"
@@ -291,7 +322,9 @@ def build():
     lines = [f"# {SITE_NAME}", "",
              f"> {PAGES[0]['description']} Built by Richard Smith with Claude. A personal record, not medical advice.", "",
              "## Pages", ""]
-    lines += [f"- [{p['name']}]({SITE}{p['path']}): {p['description']}" for p in PAGES]
+    lines += [f"- [{p['name']}]({SITE}{p['path']}): {p['description']}" for p in PAGES if not p.get("footer")]
+    lines += ["", "## Policies", ""]
+    lines += [f"- [{p['name']}]({SITE}{p['path']}): {p['description']}" for p in PAGES if p.get("footer")]
     lines += ["", "## About the author", "",
               f"- Richard Smith, CEO and co-founder of [Formulate]({FORMULATE}), Guildford, Surrey. [LinkedIn]({LINKEDIN})", ""]
     write("llms.txt", "\n".join(lines))

@@ -11,6 +11,14 @@
 - [Make your own health site](https://richardshealth.ai/make-your-own-health-dashboard): A step-by-step guide to building your own health dashboard from Apple Health and NHS App data with Claude, with starter prompts. No coding needed.
 - [Contact](https://richardshealth.ai/contact): Get in touch about the Richard’s Health site, how it was built with Claude, Claude training for your team, or a data project for your business.
 
+## Policies
+
+- [Privacy policy](https://richardshealth.ai/privacy-policy): What richardshealth.ai collects about visitors, why, who it is shared with, and your rights under UK data protection law.
+- [Cookie policy](https://richardshealth.ai/cookie-policy): The cookies richardshealth.ai uses: none unless you accept Google Analytics. What each cookie does, how long it lasts, and how to change your choice.
+- [Terms of use](https://richardshealth.ai/terms-of-use): The terms for using richardshealth.ai: sharing and quoting the content, accuracy of the figures, links, liability and governing law.
+- [Medical disclaimer](https://richardshealth.ai/medical-disclaimer): Richard’s Health is one person’s health record, not medical advice. Talk to your GP before changing any medicine or treatment.
+- [Accessibility statement](https://richardshealth.ai/accessibility-statement): How accessible richardshealth.ai is, what it aims for (WCAG 2.2 AA), known limits, and how to report a problem.
+
 ## About the author
 
 - Richard Smith, CEO and co-founder of [Formulate](https://www.formulatedigital.co.uk/), Guildford, Surrey. [LinkedIn](https://www.linkedin.com/in/richardsmithtechnologist)

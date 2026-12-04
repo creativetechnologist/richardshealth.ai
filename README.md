@@ -20,9 +20,10 @@ Where the data comes from:
 
 Pages and addresses (4 Dec 2026):
 
-- Each menu page has its own address: `/` (the health dashboard), `/why-i-built-my-health-dashboard`, `/how-it-was-built-with-claude`, `/about-richard-smith`, `/make-your-own-health-dashboard` and `/contact`. Old `/#contact` style links still work and move to the new address.
+- Each menu page has its own address: `/` (the health dashboard), `/why-i-built-my-health-dashboard`, `/how-it-was-built-with-claude`, `/about-richard-smith`, `/make-your-own-health-dashboard` and `/contact`. The footer pages are `/privacy-policy`, `/cookie-policy`, `/terms-of-use`, `/medical-disclaimer` and `/accessibility-statement`. Old `/#contact` style links still work and move to the new address.
 - `index.html` still holds every page's markup, and `page-shell.html` is the page template. `build_pages.py` turns them into `preview.html` and one `.html` file per page, each with its own title, description, canonical link, social preview tags, structured data (schema.org) and a copy of the page's words for crawlers that don't run JavaScript. It also writes `sitemap.xml`, `robots.txt` and `llms.txt`.
 - Titles, descriptions and addresses are set in `PAGES` at the top of `build_pages.py`.
 - Figures in that crawler copy (weight lost, HbA1c and so on) come from `page-figures.json`. The local preview sends the figures it shows to `serve.py` each time it loads, so opening the preview before a commit keeps them current.
 - The picture shown when the site is shared (`brand/richards-health-share.jpg`, 1200 x 630) is made with `python3 build_pages.py --share-image` (needs Google Chrome). Run it again if the masthead photos or headline change.
 - `serve.py` rebuilds the pages whenever `index.html`, `page-shell.html` or `build_pages.py` changes. Without it, run `python3 build_pages.py`. Commit the generated files: the hosted site serves them as they are.
+- Google Analytics (through Google Tag Manager) only loads after a visitor accepts analytics cookies in the banner. The choice is kept in the browser's local storage as `hd-analytics-consent`, and the footer's Cookie settings button asks again. If the cookies or the Tag Manager setup change, update the Cookie policy page too.
