@@ -2140,7 +2140,13 @@ date,steps,distance_km,flights,walking_speed_kmh,step_length_cm,step_source,orig
 2026-11-21,5877,0.97,1,3.69,71.9,phone,autosync
 2026-11-22,8531,0.68,3,4.44,76.6,phone,autosync
 2026-11-23,4558,0.58,2,5.48,102.2,phone,autosync
-2026-11-24,4214,0.76,3,4.72,82.3,phone,autosync
-2026-11-25,8893,5.01,8,4.88,85.5,phone,autosync
-2026-11-26,11146,5.4,0,5.03,86.3,phone,autosync
-2026-11-27,9285,3.69,3,4.71,84.2,phone,autosync
+2026-11-24,4214,0.76,3,4.72,82.3,phone+ring,autosync
+2026-11-25,8893,5.01,8,4.88,85.5,phone+ring,autosync
+2026-11-26,11285,5.4,0,5.03,86.3,phone+ring,autosync
+2026-11-27,9437,3.76,3,4.71,84.2,phone+ring,autosync
+2026-11-28,7929,2.51,4,4.22,84.7,phone+ring,autosync
+2026-11-29,8687,1.95,5,5.06,88.2,phone+ring,autosync
+2026-11-30,3857,0.53,1,5.14,90.0,phone+ring,autosync
+2026-12-01,8432,6.24,9,5.72,97.6,phone+ring,autosync
+2026-12-02,4957,,0,,,phone+ring,autosync
+2026-12-03,5662,,0,,,phone+ring,autosync
