@@ -27,9 +27,17 @@
   background: var(--color-bg); color: var(--color-fg); font-family: var(--hd-text);
 }
 
-/* ---------- Logo: same mark, navy tile and yellow square ---------- */
-.hd .hd-mark svg rect:first-of-type { fill: var(--lk-navy); }
-.hd .hd-mark svg rect:last-of-type { fill: var(--lk-yellow); }
+/* ---------- Logo (4 Dec 2026): a heartbeat that resolves into data pixels ----------
+   Wide mark, so its width follows its height. Ink colours come from the page's text colour so the mark
+   reads in light and dark themes; the highlight pixels are the site yellow. */
+.hd .hd-mark { width: auto; aspect-ratio: 232 / 114; border-radius: 0; background: none; }
+.hd .hd-side__brand { gap: 9px; }
+.hd .hd-side__brand .hd-mark { height: 24px; }
+.hd .hd-foot__in .hd-mark { height: 18px; }
+.hd .hd-mark__pulse { stroke: var(--color-fg); }
+.hd .hd-mark__px { fill: color-mix(in srgb, var(--color-fg) 62%, transparent); }
+.hd .hd-mark__px--hi { fill: var(--lk-yellow); }
+.hd .hd-mark__px--fade { fill: color-mix(in srgb, var(--color-fg) 30%, transparent); }
 
 /* ---------- Menu: light, navy text, the current page on yellow ---------- */
 .hd .hd-side {

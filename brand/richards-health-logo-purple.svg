@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" role="img" aria-label="Richard's Health: Health &amp; technology">
+  <style>
+    .word { font-family: Poppins, "Plus Jakarta Sans", "Segoe UI", Helvetica, Arial, sans-serif; fill: #3B0A66; }
+  </style>
+  <rect width="560" height="280" fill="#FAF7FD"/>
+
+  <!-- Heartbeat that resolves into data pixels -->
+  <path d="M24 112H66L78 96L92 148L110 46L126 132L136 112H156"
+        fill="none" stroke="#7013BA" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <g>
+    <rect x="166" y="104" width="16" height="16" rx="3" fill="#7013BA"/>
+    <rect x="188" y="82"  width="16" height="16" rx="3" fill="#C4A2F8"/>
+    <rect x="188" y="126" width="16" height="16" rx="3" fill="#7013BA"/>
+    <rect x="210" y="60"  width="16" height="16" rx="3" fill="#C4A2F8"/>
+    <rect x="210" y="104" width="16" height="16" rx="3" fill="#7013BA"/>
+    <rect x="232" y="82"  width="16" height="16" rx="3" fill="#7013BA" opacity=".55"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text class="word" x="272" y="104" font-size="56" font-weight="600" letter-spacing="-1">Richard’s</text>
+  <text class="word" x="272" y="162" font-size="56" font-weight="600" letter-spacing="-1">Health</text>
+
+  <!-- Rule and strapline -->
+  <line x1="40" y1="206" x2="520" y2="206" stroke="#E2D5F4" stroke-width="2"/>
+  <text class="word" x="280" y="246" font-size="24" font-weight="400" text-anchor="middle" letter-spacing=".5">Health &amp; technology</text>
+</svg>
