@@ -77,7 +77,7 @@ PAGES = [
         "id": "cookies", "path": "/cookie-policy", "type": "WebPage", "footer": True,
         "name": "Cookie policy",
         "title": "Cookie policy | Richard’s Health",
-        "description": "The cookies richardshealth.ai uses: none unless you accept Google Analytics. What each cookie does, how long it lasts, and how to change your choice.",
+        "description": "The cookies richardshealth.ai uses: Google Analytics, to count visits. What each cookie does, how long it lasts, and how to turn them off.",
     },
     {
         "id": "terms", "path": "/terms-of-use", "type": "WebPage", "footer": True,
