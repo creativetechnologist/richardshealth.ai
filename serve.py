@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Local preview server for Richard's Health.
 
-Run:  python3 serve.py        then open  http://localhost:8000/preview.html
+Run:  python3 serve.py        then open  http://localhost:8000/
+
+Pages have the same addresses as on the hosted site: / is the dashboard (preview.html), /contact is contact.html,
+and so on. The page files are rebuilt (build_pages.py) whenever index.html or page-shell.html changes, and
+whenever the figures the preview page shows change (it sends them to /__figures, kept in page-figures.json).
 
 Serves this folder. A request for data/<id>.<ext> is answered from the live copies on this Mac where they
 exist, so the preview always shows the latest data the daily refresh has made:
@@ -12,8 +16,11 @@ Anything else, and everything when those folders aren't there (on another comput
 Only this computer can reach the server (it listens on 127.0.0.1).
 """
 import http.server
+import json
 import os
 import sys
+
+import build_pages
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.dirname(HERE)  # the Richies Health Data folder
@@ -39,7 +46,42 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if name in LIVE and os.path.exists(LIVE[name]):
                 return LIVE[name]
             return local
-        return super().translate_path(path)
+        if clean == "/":
+            clean = "/preview.html"
+        page = os.path.join(HERE, clean.lstrip("/") + ".html")
+        if "." not in os.path.basename(clean) and os.path.exists(page):
+            return page  # /contact -> contact.html, as Caddy's try_files does
+        return super().translate_path(clean)
+
+    def do_GET(self):
+        clean = self.path.split("?", 1)[0]
+        if clean.endswith((".html", "/")) or "." not in os.path.basename(clean):
+            try:
+                build_pages.build_if_stale()
+            except Exception as err:  # serve the last good pages rather than nothing
+                sys.stderr.write(f"build_pages.py failed: {err}\n")
+        super().do_GET()
+
+    def do_POST(self):
+        """The preview page sends the figures it drew (see page-shell.html); keep them for build_pages.py."""
+        if self.path != "/__figures":
+            self.send_error(404)
+            return
+        try:
+            size = int(self.headers.get("Content-Length", 0))
+            if size > 2_000_000:
+                raise ValueError("too large")
+            new = json.loads(self.rfile.read(size))
+            if not isinstance(new, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in new.items()):
+                raise ValueError("expected {key: text}")
+        except ValueError as err:
+            self.send_error(400, str(err))
+            return
+        changed = build_pages.save_figures(new)
+        self.send_response(204)
+        self.end_headers()
+        if changed:
+            build_pages.build_if_stale()
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
@@ -54,5 +96,6 @@ if __name__ == "__main__":
     missing = [n for n, p in LIVE.items() if not os.path.exists(p) and not os.path.exists(os.path.join(HERE, "data", n))]
     if missing:
         print("Not found (those sections will show 'Failed to load'):", ", ".join(missing))
-    print(f"Richard's Health local preview: http://localhost:{PORT}/preview.html  (Ctrl+C to stop)")
+    build_pages.build()
+    print(f"Richard's Health local preview: http://localhost:{PORT}/  (Ctrl+C to stop)")
     http.server.ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()

@@ -1,5 +1,29 @@
-/* Pages: the dashboard and the extra pages are sections of this one page. The left-hand menu shows one at a time. */
+/* Pages: the dashboard and the extra pages are sections of this one page. The left-hand menu shows one at a time.
+   Where the page shell gives routes (window.HD_ROUTES, 4 Dec 2026), each page has its own address, title and
+   description, and Back and Forward work. Without them the page falls back to #page links. */
 (() => {
+  const routes = window.HD_ROUTES || null;
+  const setMeta = (id) => {
+    const r = routes && routes[id];
+    if (!r) return;
+    document.title = r.title;
+    const url = new URL(r.path, r.origin || location.origin).href;
+    const set = (sel, attr, v) => { const el = document.head.querySelector(sel); if (el) el.setAttribute(attr, v); };
+    set('meta[name="description"]', 'content', r.description);
+    set('link[rel="canonical"]', 'href', url);
+    set('meta[property="og:url"]', 'content', url);
+    set('meta[property="og:title"]', 'content', r.title);
+    set('meta[property="og:description"]', 'content', r.description);
+    set('meta[name="twitter:title"]', 'content', r.title);
+    set('meta[name="twitter:description"]', 'content', r.description);
+  };
+  const go = (id, push) => {
+    const r = routes[id];
+    if (location.pathname !== r.path || location.hash) {
+      try { history[push ? 'pushState' : 'replaceState']({ hdPage: id }, '', r.path); } catch (e) { /* ignore */ }
+    }
+    setMeta(id);
+  };
   const pages = () => [...document.querySelectorAll('.hd-page')];
   const pageOf = (id) => {
     const el = id ? document.getElementById(id) : null;
@@ -15,7 +39,10 @@
       else a.removeAttribute('aria-current');
     });
     document.querySelectorAll('[data-only-page]').forEach((el) => { el.hidden = el.dataset.onlyPage !== id; });
-    if (opts.link !== false) dash.setLink(id);
+    if (opts.link !== false) {
+      if (routes && routes[id]) go(id, opts.push);
+      else dash.setLink(id);
+    }
     // Figures and photos on a page that was hidden are drawn again once it shows (22 Nov 2026).
     if (id !== 'dashboard') requestAnimationFrame(() => ['v', 'mast-photo'].forEach((n) => { try { dash.draw(n); } catch (err) { /* nothing to draw */ } }));
     if (opts.top) {
@@ -25,7 +52,7 @@
   };
   document.querySelectorAll('[data-page-link]').forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault();
-    show(a.dataset.pageLink, { top: true });
+    show(a.dataset.pageLink, { top: true, push: true });
   }));
   // A dashboard section link opens the dashboard first, so the existing scroll handler can reach the section.
   const side = document.querySelector('.hd-side');
@@ -35,7 +62,21 @@
     const p = pageOf(a.getAttribute('href').slice(1));
     if (p) show(p, { link: false });
   }, true);
-  show(pageOf(location.hash.slice(1)) || 'dashboard', { link: false });
+  const fromPath = () => (routes ? Object.keys(routes).find((k) => routes[k].path === location.pathname) : null);
+  const fromHash = pageOf(location.hash.slice(1));
+  if (routes) {
+    // an old #page link (for example /#contact) moves to the page's own address
+    const first = fromHash && fromHash !== 'dashboard' ? fromHash : (fromPath() || window.HD_PAGE || 'dashboard');
+    show(first, { link: first !== (fromPath() || window.HD_PAGE) });
+    setMeta(first);
+    window.addEventListener('popstate', () => {
+      const id = fromPath() || pageOf(location.hash.slice(1)) || 'dashboard';
+      show(id, { link: false, top: true });
+      setMeta(id);
+    });
+  } else {
+    show(fromHash || 'dashboard', { link: false });
+  }
   // The chart range selector was removed (17 Nov 2026): charts always show the last three years.
   if (dash.params().range && dash.params().range !== '3y') dash.setParams({ range: '3y' });
 })();

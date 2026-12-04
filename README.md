@@ -17,3 +17,12 @@ Where the data comes from:
 - NHS medicines, conditions and events, and the fonts: copies in `data/` here (taken from the dashboard on 26 Nov 2026).
 - `data/` also holds a copy of every other file (26 Nov 2026), so the folder runs on any computer with Python 3.
   On another computer those copies are used; on Richard's Mac the live files above take priority.
+
+Pages and addresses (4 Dec 2026):
+
+- Each menu page has its own address: `/` (the health dashboard), `/why-i-built-my-health-dashboard`, `/how-it-was-built-with-claude`, `/about-richard-smith`, `/make-your-own-health-dashboard` and `/contact`. Old `/#contact` style links still work and move to the new address.
+- `index.html` still holds every page's markup, and `page-shell.html` is the page template. `build_pages.py` turns them into `preview.html` and one `.html` file per page, each with its own title, description, canonical link, social preview tags, structured data (schema.org) and a copy of the page's words for crawlers that don't run JavaScript. It also writes `sitemap.xml`, `robots.txt` and `llms.txt`.
+- Titles, descriptions and addresses are set in `PAGES` at the top of `build_pages.py`.
+- Figures in that crawler copy (weight lost, HbA1c and so on) come from `page-figures.json`. The local preview sends the figures it shows to `serve.py` each time it loads, so opening the preview before a commit keeps them current.
+- The picture shown when the site is shared (`brand/richards-health-share.jpg`, 1200 x 630) is made with `python3 build_pages.py --share-image` (needs Google Chrome). Run it again if the masthead photos or headline change.
+- `serve.py` rebuilds the pages whenever `index.html`, `page-shell.html` or `build_pages.py` changes. Without it, run `python3 build_pages.py`. Commit the generated files: the hosted site serves them as they are.

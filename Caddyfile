@@ -16,13 +16,23 @@
 		Referrer-Policy strict-origin-when-cross-origin
 		-Server
 	}
+	# index.html is only page markup, not a page of its own, so keep it out of search results
+	header /index.html X-Robots-Tag "noindex"
 
 	encode zstd gzip
 	root * /srv
-	# the home address opens the working dashboard page (index.html is only its markup)
+	# one address per page (4 Dec 2026): /preview.html and /contact.html move to / and /contact for good
+	# (index.html is only the markup each page loads, so it stays where it is)
+	redir /preview.html / permanent
+	@dothtml {
+		path_regexp dothtml ^/(.+)\.html$
+		not path /index.html /page-shell.html
+	}
+	redir @dothtml /{re.dothtml.1} permanent
+	# the home address opens the dashboard page
 	rewrite / /preview.html
 	try_files {path} {path}.html {path}/index.html
 	file_server {
-		hide .git .DS_Store Caddyfile Dockerfile
+		hide .git .DS_Store Caddyfile Dockerfile page-shell.html build_pages.py serve.py
 	}
 }
