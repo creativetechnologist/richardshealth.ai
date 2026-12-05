@@ -14,9 +14,9 @@
 
 ## Policies
 
-- [Privacy policy](https://richardshealth.ai/privacy-policy): What richardshealth.ai collects about visitors, why, who it is shared with, and your rights under UK data protection law.
-- [Cookie policy](https://richardshealth.ai/cookie-policy): The cookies richardshealth.ai uses: Google Analytics, to count visits. What each cookie does, how long it lasts, and how to turn them off.
-- [Terms of use](https://richardshealth.ai/terms-of-use): The terms for using richardshealth.ai: sharing and quoting the content, accuracy of the figures, links, liability and governing law.
+- [Privacy policy](https://richardshealth.ai/privacy-policy): What richardshealth.ai collects about visitors and people who comment, why, who it is shared with, and your rights under UK data protection law.
+- [Cookie policy](https://richardshealth.ai/cookie-policy): The cookies richardshealth.ai uses: one to keep you signed in to comment, and Google Analytics to count visits. What each does and how long it lasts.
+- [Terms of use](https://richardshealth.ai/terms-of-use): The terms for using richardshealth.ai: the rules for comments, reporting and complaints, sharing the content, accuracy, liability and governing law.
 - [Medical disclaimer](https://richardshealth.ai/medical-disclaimer): Richard’s Health is one person’s health record, not medical advice. Talk to your GP before changing any medicine or treatment.
 - [Accessibility statement](https://richardshealth.ai/accessibility-statement): How accessible richardshealth.ai is, what it aims for (WCAG 2.2 AA), known limits, and how to report a problem.
 

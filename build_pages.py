@@ -79,19 +79,19 @@ PAGES = [
         "id": "privacy", "path": "/privacy-policy", "type": "WebPage", "footer": True,
         "name": "Privacy policy",
         "title": "Privacy policy | Richard’s Health",
-        "description": "What richardshealth.ai collects about visitors, why, who it is shared with, and your rights under UK data protection law.",
+        "description": "What richardshealth.ai collects about visitors and people who comment, why, who it is shared with, and your rights under UK data protection law.",
     },
     {
         "id": "cookies", "path": "/cookie-policy", "type": "WebPage", "footer": True,
         "name": "Cookie policy",
         "title": "Cookie policy | Richard’s Health",
-        "description": "The cookies richardshealth.ai uses: Google Analytics, to count visits. What each cookie does, how long it lasts, and how to turn them off.",
+        "description": "The cookies richardshealth.ai uses: one to keep you signed in to comment, and Google Analytics to count visits. What each does and how long it lasts.",
     },
     {
         "id": "terms", "path": "/terms-of-use", "type": "WebPage", "footer": True,
         "name": "Terms of use",
         "title": "Terms of use | Richard’s Health",
-        "description": "The terms for using richardshealth.ai: sharing and quoting the content, accuracy of the figures, links, liability and governing law.",
+        "description": "The terms for using richardshealth.ai: the rules for comments, reporting and complaints, sharing the content, accuracy, liability and governing law.",
     },
     {
         "id": "medical-disclaimer", "path": "/medical-disclaimer", "type": "WebPage", "footer": True,
@@ -324,9 +324,11 @@ def build():
                     f"<priority>{'1.0' if p['id'] == 'dashboard' else '0.3' if p.get('footer') else '0.7'}</priority></url>\n" for p in PAGES)
           + "</urlset>\n")
 
+    # /api/ is the site app (sign-in, comments data): nothing there for crawlers, and following a "Continue with
+    # Google" link would start a real sign-in. Every group needs the line, as a crawler reads only its own group.
     write("robots.txt", "# Search engines and AI assistants are welcome to read and cite this site.\n"
-          "User-agent: *\nAllow: /\n\n"
-          + "".join(f"User-agent: {bot}\nAllow: /\n\n" for bot in
+          "User-agent: *\nAllow: /\nDisallow: /api/\n\n"
+          + "".join(f"User-agent: {bot}\nAllow: /\nDisallow: /api/\n\n" for bot in
                     ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
                      "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot"])
           + f"Sitemap: {SITE}/sitemap.xml\n")

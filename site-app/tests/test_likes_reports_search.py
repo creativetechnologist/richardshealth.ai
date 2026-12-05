@@ -121,3 +121,22 @@ def test_search_needs_two_characters_and_pages(person, monkeypatch):
 def test_search_copes_with_odd_input(person):
     for q in ['"unfinished', "or or", "-", "<script>", "the"]:
         assert search(person(), q).status_code in (200, 422)
+
+
+def test_ip_addresses_on_reports_go_after_30_days(sent, person, engine):
+    """The privacy policy says so ("How long it is kept")."""
+    from sqlalchemy import text
+    t = start_topic(person("anna@example.com", "Anna")).json()["topic"]
+    stranger = person()
+    for ip in ("203.0.113.7", "203.0.113.8"):
+        r = stranger.post(f"/api/posts/{t['first_post_id']}/reports", json={"reason": "Looks like spam"},
+                          headers=dict(FROM_SITE, **{"X-Client-IP": ip}))
+        assert r.status_code == 201, r.text
+    with engine.begin() as conn:
+        conn.execute(text("update reports set created_at = now() - interval '31 days' where ip = '203.0.113.7'"))
+    stranger.post(f"/api/posts/{t['first_post_id']}/reports", json={"reason": "Still spam"},
+                  headers=dict(FROM_SITE, **{"X-Client-IP": "203.0.113.9"}))
+    with engine.connect() as conn:
+        ips = sorted(str(ip) for (ip,) in conn.execute(text("select ip from reports where ip is not null")))
+        assert conn.execute(text("select count(*) from reports")).scalar() == 3  # the reports themselves stay
+    assert ips == ["203.0.113.8", "203.0.113.9"]

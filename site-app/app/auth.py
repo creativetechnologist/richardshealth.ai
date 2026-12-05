@@ -27,7 +27,7 @@ from . import mail
 from .config import SIGN_IN_PROVIDERS, settings
 from .db import get_db
 from .deps import current_session, end_session, now, start_session
-from .models import LoginLink, ProviderAccount, User, UserSession
+from .models import LoginLink, ProviderAccount, Report, User, UserSession
 from .security import client_ip, hash_token, new_token, require_site_request, same_origin
 
 log = logging.getLogger("site_app.auth")
@@ -40,6 +40,7 @@ LIMITS = [("email", timedelta(minutes=15), 3), ("email", timedelta(days=1), 10),
 EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 TOKEN = re.compile(r"^[A-Za-z0-9_-]{20,100}$")
 KEEP_LINKS = timedelta(days=7)  # sign-in links (with the email address and IP) are deleted after a week
+KEEP_REPORT_IPS = timedelta(days=30)  # the IP address kept with a report (privacy policy, "How long it is kept")
 # marks the browser that signed in with a provider whose email address is being confirmed by email link
 LINK_COOKIE = "hd_link"
 
@@ -66,8 +67,11 @@ def valid_ip(value: str | None) -> str | None:
 
 
 def tidy_up(db: Session) -> None:
+    """Deletes what the privacy policy says isn't kept. Runs whenever a sign-in link is asked for or a post reported."""
     db.execute(delete(LoginLink).where(LoginLink.created_at < func.now() - KEEP_LINKS))
     db.execute(delete(UserSession).where(UserSession.expires_at < func.now() - timedelta(days=1)))
+    db.execute(update(Report).where(Report.ip.is_not(None), Report.created_at < func.now() - KEEP_REPORT_IPS)
+               .values(ip=None))
 
 
 def sign_in_email(link: str, provider: str | None = None) -> tuple[str, str, str]:

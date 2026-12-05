@@ -150,6 +150,9 @@
   const trap = () => h('div', { class: 'hd-cm__trap', 'aria-hidden': 'true' },
     h('label', {}, 'Leave this empty', h('input', { type: 'text', name: 'website', tabindex: '-1', autocomplete: 'off' })));
   const slot = () => h('div', { class: 'hd-cm__slot' });
+  // under the box for a new topic or reply: posts are public, and the rules are in the terms of use
+  const postHint = () => ['Plain text. Web addresses become links. Posts are public, so please keep to the ',
+    h('a', { href: '/terms-of-use' }, 'rules for comments'), '.'];
   const fail = (where, message) => where.replaceChildren(h('p', { class: 'hd-cm__error', role: 'alert' }, message));
   // sends a form once, whatever happens to the buttons; a problem is shown in the form's slot
   const send = async (form, where, work) => {
@@ -206,7 +209,9 @@
         ? [h('p', { class: 'hd-cm__hint' }, `No password needed: continue with ${OR.format(providers.map((p) => p.name))}, or have a sign-in link emailed to you. You stay signed in on this device for 30 days. Your email address is never shown on the site.`),
           h('div', { class: 'hd-cm__providers' }, others), h('p', { class: 'hd-cm__or' }, 'Or use your email address')]
         : h('p', { class: 'hd-cm__hint' }, 'No password needed. You’ll get an email with a link that signs you in on this device for 30 days. Your email address is never shown on the site.'),
-      form);
+      form,
+      h('p', { class: 'hd-cm__hint' }, 'By signing in, you agree to the ', h('a', { href: '/terms-of-use' }, 'terms of use'),
+        ', which include the rules for comments. The ', h('a', { href: '/privacy-policy' }, 'privacy policy'), ' says what the site keeps about you.'));
     return box;
   };
   const nameForm = (label, submitText, done) => {
@@ -278,7 +283,7 @@
         });
       },
     }, h('h3', {}, `Start a topic in ${b.name}`), field('Title', title, '5 to 120 characters.'),
-    field('What would you like to say?', body, 'Plain text. Web addresses become links.'), trap(), where,
+    field('What would you like to say?', body, postHint()), trap(), where,
     row(h('button', { type: 'submit', class: 'hd-cm__btn hd-cm__btn--go' }, 'Post topic'),
       btn('Cancel', () => { form.hidden = true; open.hidden = false; open.setAttribute('aria-expanded', 'false'); open.focus(); })));
     open.addEventListener('click', () => { form.hidden = false; open.hidden = true; open.setAttribute('aria-expanded', 'true'); title.focus(); });
@@ -453,7 +458,7 @@
           go(`${t.url}#post-${res.post.id}`);
         });
       },
-    }, h('h3', {}, 'Reply'), showing, field('Your reply', body, 'Plain text. Web addresses become links.'), trap(), where,
+    }, h('h3', {}, 'Reply'), showing, field('Your reply', body, postHint()), trap(), where,
     row(h('button', { type: 'submit', class: 'hd-cm__btn hd-cm__btn--go' }, 'Post reply')));
     return {
       el: form,

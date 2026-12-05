@@ -178,6 +178,13 @@ Built 5 Dec 2026. Tested with made-up providers (the real ones need Richard's de
 - Update llms.txt and the sitemap.
 - Launch checks on live: sign in each way, post, reply, like, search, report, edit, delete an account, and moderate.
 
+Progress (5 Dec 2026):
+
+- **Policies published.** Claude drafted and Richard approved new versions of all three, checked against the exclusion list. The Privacy policy covers accounts, posts, the IP addresses kept to stop misuse, the automatic check that holds some posts (without naming its subjects), reply emails, how long each thing is kept, deleting an account (also Facebook's data-deletion instructions), and Postmark and the sign-in providers. The Cookie policy lists the three sign-in cookies, which need no consent. The Terms of use add the rules for comments (18 or over to post), and reporting and complaints, including appeals. The Comments page's sign-in box links to both, and the post forms link to the rules.
+- **To make the policy true:** IP addresses on reports are now cleared after 30 days, and robots.txt keeps crawlers out of /api/.
+- **Already done:** the site's password came off on 5 Dec 2026, and llms.txt and the sitemap list the Comments page.
+- **Still to do (Richard):** publish the Google Auth Platform app (it is in Testing), switch the Facebook app to Live, the Online Safety Act check, and the launch checks on live.
+
 ## Later admin sections (after comments launch)
 
 Richard wants these in the site admin too (4 Dec 2026). Each is its own piece of work after comments launch, using the same sign-in, menu and admin log. Each gets its own short plan before it's built.

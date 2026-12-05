@@ -22,7 +22,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, aliased
 
 from . import guard, notify
-from .auth import valid_ip
+from .auth import tidy_up, valid_ip
 from .db import get_db
 from .deps import current_user, require_user
 from .models import Board, Like, Post, Report, Topic, User
@@ -447,6 +447,7 @@ def report(post_id: int, data: NewReport, request: Request, background: Backgrou
     if not 3 <= len(reason) <= 1000:
         raise HTTPException(422, "Please say briefly what’s wrong (up to 1,000 characters).")
     ip = valid_ip(client_ip(request))
+    tidy_up(db)
     if user:
         already = db.scalar(select(func.count()).select_from(Report).where(
             Report.post_id == p.id, Report.reporter_id == user.id, Report.resolved_at.is_(None)))
