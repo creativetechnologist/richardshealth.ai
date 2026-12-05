@@ -9,9 +9,7 @@
 }
 
 :{$PORT:8080} {
-	basic_auth {
-		richard {$SITE_PASSWORD_HASH}
-	}
+	# The site's password (basic_auth) came off on 5 Dec 2026: the site is public.
 
 	header {
 		X-Content-Type-Options nosniff
