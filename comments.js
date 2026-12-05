@@ -15,7 +15,7 @@
   const ADVICE = 'health-advice';
   const SITE = 'Richard’s Health';
   let me = null; // the reader, from /api/me
-  let providers = null; // the other ways to sign in that are switched on (Google), from /api/auth/providers
+  let providers = null; // the other ways to sign in that are switched on (Google, Microsoft, LinkedIn, Facebook), from /api/auth/providers
   let drawn = 0; // each draw's number, so a late answer for a page the reader has left is ignored
   let flash = ''; // said at the top of the next page drawn (after posting, signing out and so on)
 
@@ -57,6 +57,7 @@
 
   const DAY = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   const TIME = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' });
+  const OR = new Intl.ListFormat('en-GB', { type: 'disjunction' }); // "Google, Microsoft or Facebook"
   const when = (iso) => {
     if (!iso) return null;
     const d = new Date(iso);
@@ -202,8 +203,8 @@
     const others = (providers || []).map((p) => h('a', { class: 'hd-cm__btn', href: `${p.start}?next=${back}` }, `Continue with ${p.name}`));
     add(box, heading ? h('h3', {}, heading) : null,
       others.length
-        ? [h('p', { class: 'hd-cm__hint' }, `No password needed: continue with ${providers.map((p) => p.name).join(' or ')}, or have a sign-in link emailed to you. You stay signed in on this device for 30 days. Your email address is never shown on the site.`),
-          row(...others), h('p', { class: 'hd-cm__or' }, 'Or use your email address')]
+        ? [h('p', { class: 'hd-cm__hint' }, `No password needed: continue with ${OR.format(providers.map((p) => p.name))}, or have a sign-in link emailed to you. You stay signed in on this device for 30 days. Your email address is never shown on the site.`),
+          h('div', { class: 'hd-cm__providers' }, others), h('p', { class: 'hd-cm__or' }, 'Or use your email address')]
         : h('p', { class: 'hd-cm__hint' }, 'No password needed. You’ll get an email with a link that signs you in on this device for 30 days. Your email address is never shown on the site.'),
       form);
     return box;

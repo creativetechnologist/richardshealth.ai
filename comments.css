@@ -75,6 +75,8 @@
 .hd .hd-cm__like:hover { border-color: var(--color-fg-muted); }
 .hd .hd-cm__like[aria-pressed="true"] { border-color: var(--lk-yellow); background: var(--lk-yellow); color: var(--lk-on-yellow); }
 .hd .hd-cm__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+/* the "Continue with ..." buttons: two to a row, one on a narrow screen */
+.hd .hd-cm__providers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 8px 12px; width: 100%; min-width: 0; max-width: 452px; }
 
 /* forms */
 .hd .hd-cm__card { display: grid; gap: 12px; max-width: 46em; padding: 24px; border-radius: 24px; background: var(--lk-surface); }

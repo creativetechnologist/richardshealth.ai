@@ -5,7 +5,11 @@
 3. Opening the link shows a "Sign in" button. Pressing it (a POST) uses up the link and signs the person in.
    The button is there because some email systems open links to scan them, which would otherwise use them up.
 4. The first sign-in with an address makes the account. Signed in lasts 30 days.
+
+The same links confirm an email address that a sign-in provider didn't vouch for (app/oauth.py). Such a link also
+joins the provider account to the user, but only when it is used in the browser that signed in with the provider.
 """
+import hmac
 import html
 import ipaddress
 import logging
@@ -20,10 +24,10 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from . import mail
-from .config import settings
+from .config import SIGN_IN_PROVIDERS, settings
 from .db import get_db
 from .deps import current_session, end_session, now, start_session
-from .models import LoginLink, User, UserSession
+from .models import LoginLink, ProviderAccount, User, UserSession
 from .security import client_ip, hash_token, new_token, require_site_request, same_origin
 
 log = logging.getLogger("site_app.auth")
@@ -36,6 +40,8 @@ LIMITS = [("email", timedelta(minutes=15), 3), ("email", timedelta(days=1), 10),
 EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 TOKEN = re.compile(r"^[A-Za-z0-9_-]{20,100}$")
 KEEP_LINKS = timedelta(days=7)  # sign-in links (with the email address and IP) are deleted after a week
+# marks the browser that signed in with a provider whose email address is being confirmed by email link
+LINK_COOKIE = "hd_link"
 
 
 def normalise_email(value: str) -> str | None:
@@ -64,19 +70,68 @@ def tidy_up(db: Session) -> None:
     db.execute(delete(UserSession).where(UserSession.expires_at < func.now() - timedelta(days=1)))
 
 
-def sign_in_email(link: str) -> tuple[str, str, str]:
-    subject = "Your sign-in link for Richard’s Health"
-    text = (f"Hello,\n\nHere’s your link to sign in to Richard’s Health:\n\n{link}\n\n"
-            "It works once, for the next 15 minutes. If you didn’t ask for it, you can ignore this email: "
-            "nobody can sign in without the link.\n\nRichard’s Health\nhttps://richardshealth.ai\n")
+def sign_in_email(link: str, provider: str | None = None) -> tuple[str, str, str]:
+    name = SIGN_IN_PROVIDERS.get(provider or "")
+    if name:  # confirming the address a provider gave
+        subject = "Confirm your email address for Richard’s Health"
+        intro = (f"You (or someone using your email address) started signing in to Richard’s Health with {name}. "
+                 "To finish, open this link in the same browser:")
+        button = "Finish signing in"
+        ignore = "If it wasn’t you, you can ignore this email: nobody can sign in without the link."
+    else:
+        subject = "Your sign-in link for Richard’s Health"
+        intro = "Here’s your link to sign in to Richard’s Health:"
+        button = "Sign in"
+        ignore = "If you didn’t ask for it, you can ignore this email: nobody can sign in without the link."
+    text = (f"Hello,\n\n{intro}\n\n{link}\n\nIt works once, for the next 15 minutes. {ignore}\n\n"
+            "Richard’s Health\nhttps://richardshealth.ai\n")
     safe = html.escape(link, quote=True)
-    body = (f'<p>Hello,</p><p>Here’s your link to sign in to Richard’s Health:</p>'
+    body = (f'<p>Hello,</p><p>{html.escape(intro)}</p>'
             f'<p><a href="{safe}" style="display:inline-block;padding:10px 18px;background:#2e3348;color:#ffffff;'
-            f'text-decoration:none;border-radius:8px">Sign in</a></p>'
-            f'<p>It works once, for the next 15 minutes. If you didn’t ask for it, you can ignore this email: '
-            f'nobody can sign in without the link.</p><p>Richard’s Health<br>'
+            f'text-decoration:none;border-radius:8px">{button}</a></p>'
+            f'<p>It works once, for the next 15 minutes. {html.escape(ignore)}</p><p>Richard’s Health<br>'
             f'<a href="https://richardshealth.ai">richardshealth.ai</a></p>')
     return subject, text, body
+
+
+class LinkRefused(Exception):
+    """A sign-in link couldn't be sent. The message is for the person."""
+    def __init__(self, status: int, message: str, retry_after: int | None = None):
+        super().__init__(message)
+        self.status, self.message, self.retry_after = status, message, retry_after
+
+
+def issue_link(db: Session, email: str, ip: str | None, next_path: str | None, provider: str | None = None,
+               subject: str | None = None, browser_hash: str | None = None) -> None:
+    """Emails a one-time sign-in link, within the limits. With provider, subject and browser_hash, the link also
+    confirms that provider account's email address (app/oauth.py)."""
+    tidy_up(db)
+    for what, window, most in LIMITS:
+        if what == "ip" and not ip:
+            continue
+        column, value = (LoginLink.email, email) if what == "email" else (LoginLink.ip, ip)
+        count = db.scalar(select(func.count()).select_from(LoginLink)
+                          .where(column == value, LoginLink.created_at > func.now() - window))
+        if count >= most:
+            db.commit()
+            raise LinkRefused(429, "You’ve asked for a lot of sign-in links. Please wait a while and try again.",
+                              int(window.total_seconds()))
+    token = new_token()
+    link = LoginLink(email=email, token_hash=hash_token(token), ip=ip, next_path=safe_next(next_path),
+                     expires_at=now() + timedelta(minutes=LINK_MINUTES), provider=provider, subject=subject,
+                     browser_hash=browser_hash)
+    db.add(link)
+    db.commit()
+    subject_line, text, html_body = sign_in_email(f"{settings().site_origin}/api/auth/sign-in?token={token}", provider)
+    try:
+        mail.send(email, subject_line, text, html_body, tag="sign-in")
+    except Exception as err:
+        db.delete(link)
+        db.commit()
+        if isinstance(err, mail.MailNotConfigured):
+            raise LinkRefused(503, "Signing in isn’t switched on yet. Please try again later.")
+        log.exception("sign-in email failed")
+        raise LinkRefused(502, "We couldn’t send the email just now. Please try again in a minute.")
 
 
 class LinkRequest(BaseModel):
@@ -89,33 +144,11 @@ def request_link(body: LinkRequest, request: Request, db: Session = Depends(get_
     email = normalise_email(body.email)
     if not email:
         raise HTTPException(422, "Please enter a valid email address.")
-    ip = valid_ip(client_ip(request))
-    tidy_up(db)
-    for what, window, most in LIMITS:
-        if what == "ip" and not ip:
-            continue
-        column, value = (LoginLink.email, email) if what == "email" else (LoginLink.ip, ip)
-        count = db.scalar(select(func.count()).select_from(LoginLink)
-                          .where(column == value, LoginLink.created_at > func.now() - window))
-        if count >= most:
-            db.commit()
-            return JSONResponse({"error": "You’ve asked for a lot of sign-in links. Please wait a while and try again."},
-                                status_code=429, headers={"Retry-After": str(int(window.total_seconds()))})
-    token = new_token()
-    link = LoginLink(email=email, token_hash=hash_token(token), ip=ip, next_path=safe_next(body.next),
-                     expires_at=now() + timedelta(minutes=LINK_MINUTES))
-    db.add(link)
-    db.commit()
-    subject, text, html_body = sign_in_email(f"{settings().site_origin}/api/auth/sign-in?token={token}")
     try:
-        mail.send(email, subject, text, html_body, tag="sign-in")
-    except Exception as err:
-        db.delete(link)
-        db.commit()
-        if isinstance(err, mail.MailNotConfigured):
-            raise HTTPException(503, "Signing in isn’t switched on yet. Please try again later.")
-        log.exception("sign-in email failed")
-        raise HTTPException(502, "We couldn’t send the email just now. Please try again in a minute.")
+        issue_link(db, email, valid_ip(client_ip(request)), body.next)
+    except LinkRefused as err:
+        headers = {"Retry-After": str(err.retry_after)} if err.retry_after else None
+        return JSONResponse({"error": err.message}, status_code=err.status, headers=headers)
     return {"ok": True, "message": "Check your email for a sign-in link. It works once, for the next 15 minutes."}
 
 
@@ -151,6 +184,12 @@ def expired_page() -> HTMLResponse:
                                          "for a new one.</p>" + HOME, status=410)
 
 
+def same_browser(request: Request, browser_hash: str | None) -> bool:
+    """The link is being used in the browser that signed in with the provider (its hd_link cookie)."""
+    cookie = request.cookies.get(LINK_COOKIE, "")
+    return bool(browser_hash and cookie and hmac.compare_digest(browser_hash, hash_token(cookie)))
+
+
 def usable_link(db: Session, token: str) -> LoginLink | None:
     if not TOKEN.match(token or ""):
         return None
@@ -159,11 +198,19 @@ def usable_link(db: Session, token: str) -> LoginLink | None:
 
 
 @router.get("/sign-in", response_class=HTMLResponse)
-def sign_in_page(token: str = "", db: Session = Depends(get_db)):
+def sign_in_page(request: Request, token: str = "", db: Session = Depends(get_db)):
     """Looking at the link doesn't use it up: only pressing the button does."""
-    if not usable_link(db, token):
+    link = usable_link(db, token)
+    if not link:
         return expired_page()
-    form = (f'<p>Press the button to finish signing in.</p><form method="post" action="/api/auth/sign-in">'
+    say = "Press the button to finish signing in."
+    name = SIGN_IN_PROVIDERS.get(link.provider or "")
+    if name and same_browser(request, link.browser_hash):
+        say += f" After this, Continue with {name} signs you straight in."
+    elif name:
+        say += (f" To sign in with {name} in future as well, open this link in the browser where you chose "
+                f"Continue with {name} instead.")
+    form = (f'<p>{html.escape(say)}</p><form method="post" action="/api/auth/sign-in">'
             f'<input type="hidden" name="token" value="{html.escape(token, quote=True)}">'
             f'<button type="submit">Sign in</button></form>')
     return page("Sign in to Richard’s Health", form)
@@ -180,19 +227,27 @@ def sign_in(request: Request, token: str = Form(""), db: Session = Depends(get_d
                       .where(LoginLink.token_hash == hash_token(token), LoginLink.used_at.is_(None),
                              LoginLink.expires_at > func.now())
                       .values(used_at=func.now())
-                      .returning(LoginLink.email, LoginLink.next_path)).first()
+                      .returning(LoginLink.email, LoginLink.next_path, LoginLink.provider, LoginLink.subject,
+                                 LoginLink.browser_hash)).first()
     if not used:
         db.commit()
         return expired_page()
-    email, next_path = used
+    email, next_path, provider, subject, browser_hash = used
     db.execute(insert(User).values(email=email).on_conflict_do_nothing(index_elements=["email"]))
     user = db.scalars(select(User).where(User.email == email)).one()
     if user.banned_at:
         db.commit()
         return page("You can’t sign in", "<p>This account has been suspended.</p>" + HOME, status=403)
+    if provider and subject and same_browser(request, browser_hash):
+        # the address is confirmed, in the browser that signed in with the provider: join that account to this user
+        db.execute(insert(ProviderAccount).values(user_id=user.id, provider=provider, subject=subject, email=email)
+                   .on_conflict_do_nothing(index_elements=["provider", "subject"]))
     response = RedirectResponse(safe_next(next_path) or DEFAULT_NEXT, status_code=303)
     start_session(db, user, response)
     db.commit()
+    if provider:
+        response.delete_cookie(LINK_COOKIE, path="/api/auth", httponly=True, secure=settings().cookie_secure,
+                               samesite="lax")
     return response
 
 

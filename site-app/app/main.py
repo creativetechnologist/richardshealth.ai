@@ -37,7 +37,7 @@ def health():
     s = settings()
     setup = {"email": "postmark" if s.postmark_token else ("printed on this Mac" if s.dev else "not set"),
              "exclusion_list": "set" if guard.configured() else "not set",
-             "google": "set" if oauth.GOOGLE.switched_on() else "not set",
+             **{p.id: "set" if p.switched_on() else "not set" for p in oauth.PROVIDERS.values()},
              "admin": "set" if s.admin_email else "not set",
              "alerts": "set" if s.alert_email else "not set"}
     try:

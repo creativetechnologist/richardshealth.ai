@@ -130,10 +130,6 @@ def test_a_sign_in_lasts_10_minutes(person, google, engine):
     {"iat": int(time.time()) + 3600},
     {"nonce": "not-the-nonce"},
     {"nonce": None},
-    {"email_verified": False},
-    {"email_verified": None},
-    {"email": None},
-    {"email": "not an address"},
     {"sub": None},
 ])
 def test_tokens_that_dont_check_out_are_refused(person, google, engine, changes):
@@ -143,6 +139,25 @@ def test_tokens_that_dont_check_out_are_refused(person, google, engine, changes)
     r = google_back(c, asked)
     assert r.status_code == 502 and "didn’t work" in r.text
     assert c.get("/api/me").json() == {"signed_in": False}
+    assert rows(engine, "select count(*) from users") == [(0,)]
+
+
+@pytest.mark.parametrize("changes", [{"email_verified": False}, {"email_verified": None}])
+def test_an_address_google_hasnt_verified_is_confirmed_by_email_first(person, google, sent, engine, changes):
+    c = person()
+    r = google_sign_in(c, google, **changes)
+    assert r.status_code == 200 and "Check your email" in r.text and "anna@example.com" in r.text
+    assert sent[-1]["to"] == "anna@example.com" and "with Google" in sent[-1]["text"]
+    assert c.get("/api/me").json() == {"signed_in": False}
+    assert rows(engine, "select count(*) from users") == [(0,)]
+
+
+@pytest.mark.parametrize("changes", [{"email": None}, {"email": "not an address"}])
+def test_no_email_address_from_google(person, google, sent, engine, changes):
+    c = person()
+    r = google_sign_in(c, google, **changes)
+    assert r.status_code == 400 and "Google didn’t share your email address" in r.text
+    assert "sign in with your email address" in r.text and sent == []
     assert rows(engine, "select count(*) from users") == [(0,)]
 
 
@@ -251,6 +266,13 @@ def test_changing_admin_email_takes_the_admin_away(admin, monkeypatch):
 def test_other_google_accounts_are_never_admins(person, google):
     c = person()
     google_sign_in(c, google, email="richard@example.com.elsewhere.example")
+    assert c.get("/api/admin/me").status_code == 401
+
+
+def test_the_admins_address_must_be_verified_by_google(person, google, sent):
+    c = person()
+    r = google_sign_in(c, google, email=ADMIN_EMAIL, email_verified=False)
+    assert "Check your email" in r.text
     assert c.get("/api/admin/me").status_code == 401
 
 

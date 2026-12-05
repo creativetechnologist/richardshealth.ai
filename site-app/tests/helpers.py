@@ -27,9 +27,13 @@ def sign_in(client, sent, email="anna@example.com", next=None):
     return r
 
 
-# ---- Google sign-in, with Google itself faked (tests never reach the internet) ------------------------------------
+# ---- signing in with Google, Microsoft, LinkedIn or Facebook, all faked (tests never reach the internet) -----------
 
 GOOGLE_CLIENT_ID = "test-client.apps.googleusercontent.com"
+CLIENT_IDS = {"google": GOOGLE_CLIENT_ID, "microsoft": "0a1b2c3d-1111-2222-3333-444455556666",
+              "linkedin": "linkedin-test-client", "facebook": "1234567890123456"}
+SECRETS = {"google": "test-secret", "microsoft": "microsoft-secret", "linkedin": "linkedin-secret",
+           "facebook": "facebook-secret"}
 ADMIN_EMAIL = "richard@example.com"
 
 
@@ -40,24 +44,46 @@ def jwt(claims: dict) -> str:
     return f"{part({'alg': 'RS256', 'kid': 'test'})}.{part(claims)}.c2lnbmF0dXJl"
 
 
-class FakeGoogle:
-    """Stands in for Google's token endpoint. Set .claims (or .fail) before the callback."""
-    def __init__(self):
-        self.claims, self.calls, self.fail = {}, [], None
+ACCESS_TOKEN = "access-token-from-the-provider"
 
-    def token(self, url, fields):
+
+class FakeProviders:
+    """Stands in for the providers' token endpoints and APIs. Before the callback, set .claims (the ID token Google
+    or Microsoft sends) or .info (what LinkedIn's userinfo or Facebook's Graph API says), or .fail.
+    .calls lists what the app asked: (address, the form or query fields, with any bearer token as "bearer")."""
+    def __init__(self):
+        self.claims, self.info, self.calls, self.fail = {}, {}, [], None
+
+    def answer(self, url, fields):
         from app.oauth import SignInFailed
-        self.calls.append((url, dict(fields)))
+        self.calls.append((url, fields))
         if self.fail:
             raise SignInFailed(self.fail)
-        return {"access_token": "unused", "id_token": jwt(self.claims), "token_type": "Bearer"}
+        if url.endswith(("/token", "/accessToken", "/oauth/access_token")):
+            return {"access_token": ACCESS_TOKEN, "id_token": jwt(self.claims), "token_type": "Bearer"}
+        return dict(self.info)
+
+    def post_form(self, url, fields):
+        return self.answer(url, dict(fields))
+
+    def get_json(self, url, params=None, bearer=None):
+        return self.answer(url, dict(params or {}, **({"bearer": bearer} if bearer else {})))
+
+
+def start_with(client, provider, next=None, ip=None, **params):
+    r = client.get(f"/api/auth/{provider}/start", params=dict(params, **({"next": next} if next else {})),
+                   follow_redirects=False, headers={"X-Client-IP": ip} if ip else {})
+    assert r.status_code == 303, r.text
+    return r, dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(r.headers["Location"]).query))
+
+
+def come_back(client, provider, asked: dict, code="code-from-the-provider", **params):
+    return client.get(f"/api/auth/{provider}/callback", params={"code": code, "state": asked["state"], **params},
+                      follow_redirects=False)
 
 
 def start_google(client, next=None, ip=None):
-    r = client.get("/api/auth/google/start", params={"next": next} if next else {}, follow_redirects=False,
-                   headers={"X-Client-IP": ip} if ip else {})
-    assert r.status_code == 303, r.text
-    return r, dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(r.headers["Location"]).query))
+    return start_with(client, "google", next, ip)
 
 
 def good_claims(asked: dict, email="anna@example.com", sub="google-anna", **changes) -> dict:

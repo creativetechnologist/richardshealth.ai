@@ -5,7 +5,7 @@ The server side of richardshealth.ai: comments, sign-in and the data behind the 
 Python (FastAPI), with PostgreSQL. Caddy passes `/api/*` on the site to this app; everything else is still the static site.
 
 - `app/main.py`: starts the app and answers `/api/health`.
-- `app/auth.py`: signing in with an email link. `app/oauth.py`: signing in with Google. `app/account.py`: your own account at `/api/me`.
+- `app/auth.py`: signing in with an email link. `app/oauth.py`: signing in with Google, Microsoft, LinkedIn or Facebook. `app/account.py`: your own account at `/api/me`.
 - `app/forum.py`: boards, topics, posts, likes, reports and search. `app/notify.py`: reply emails (and turning them off), and alerts to Richard.
 - `app/admin.py`: the site admin's data at `/api/admin/*`. The page itself is `admin.html`, `admin.js` and `admin.css` in the repo's root.
 - `app/guard.py`: the exclusion-list check. `app/mail.py`: sending email through Postmark.
@@ -151,3 +151,63 @@ Then open http://localhost:8000/admin. Restart `serve.py` too after pulling this
 ### Approving held posts
 
 A held post matched the publishing exclusion list. The safe way through is to **Edit** the words (or the topic's title) so they no longer match, then **Approve**. Approving words that still match asks you to tick that the post isn't about the medicines on that list, and the admin log records that it matched. Editing a held post never publishes it on its own.
+
+## Microsoft, LinkedIn and Facebook sign-in (phase 6)
+
+Each one is switched on by its own pair of Railway variables, and switched off again by removing them, without a code change. The Comments page shows a "Continue with …" button for each one that is on. The admin still opens only with Google.
+
+When someone signs in with one of them for the first time:
+
+- If the provider says it has checked the email address (LinkedIn usually does; Microsoft does for organisations that have verified their email domain), the account joins the one with that address, or makes a new one.
+- If not (Facebook never says, and nor do some Microsoft accounts), the site first emails a link to the address. Opening it in the same browser signs them in and joins the provider account, so next time "Continue with …" signs them straight in. Opened in another browser, it signs them in without joining. This stops someone putting another person's address on their Facebook account and signing in as them.
+- With no email address at all (Facebook lets people withhold it), they're asked to share it, or to use the email link.
+
+Menus move about in all three portals: if one has, search the portal for the name in bold.
+
+### Microsoft (once)
+
+1. Sign in at https://entra.microsoft.com with your Microsoft account. If it has no directory yet, a free Azure account gives you one.
+2. **App registrations → New registration**: name `Richard’s Health`; supported account types **Accounts in any organizational directory and personal Microsoft accounts**; redirect URI platform **Web**, `https://richardshealth.ai/api/auth/microsoft/callback`. Press **Register**.
+3. **Authentication**: add a second Web redirect URI, `http://localhost:8000/api/auth/microsoft/callback` (for this Mac). Leave the implicit grant boxes unticked.
+4. **Token configuration → Add optional claim**: token type **ID**, tick `email` and `xms_edov`, and say yes if it offers to add the Microsoft Graph `email` permission. `xms_edov` is how Microsoft says an address's domain is verified; without it, every Microsoft account confirms its address by email the first time.
+5. **Certificates & secrets → New client secret**: copy its **Value** (not the Secret ID) straight away. Secrets last at most 24 months: put a reminder in your calendar to add a new one (and update Railway) before it runs out, or Microsoft sign-in stops working.
+6. **Branding & properties**: home page `https://richardshealth.ai`, terms `https://richardshealth.ai/terms-of-use`, privacy `https://richardshealth.ai/privacy-policy`. Some organisations only let their people use apps from a verified publisher; that needs a Microsoft partner account, so it can wait. Their people can use another way to sign in.
+7. From **Overview**, copy the **Application (client) ID**.
+
+Railway variables: `MICROSOFT_CLIENT_ID` (step 7) and `MICROSOFT_CLIENT_SECRET` (step 5).
+
+### LinkedIn (once)
+
+1. At https://www.linkedin.com/developers/apps press **Create app**. LinkedIn insists on linking the app to a LinkedIn Page: pick one you run, or make a page for Richard’s Health. Add the privacy policy link and a logo, then have the page's admin (you) approve the link from the **Settings** tab.
+2. **Products**: request **Sign In with LinkedIn using OpenID Connect**. It's granted straight away.
+3. **Auth**: under **Authorized redirect URLs for your app** add `https://richardshealth.ai/api/auth/linkedin/callback` and `http://localhost:8000/api/auth/linkedin/callback`. Copy the **Client ID** and **Primary Client Secret** from the same tab.
+
+Railway variables: `LINKEDIN_CLIENT_ID` and `LINKEDIN_CLIENT_SECRET`. The site asks LinkedIn only for `openid` and `email`, not your profile.
+
+### Facebook (once)
+
+1. At https://developers.facebook.com/apps press **Create app**. Use case: **Authenticate and request data from users with Facebook Login**. Name `Richard’s Health`, your email as the contact. No business portfolio is needed.
+2. **Use cases → Facebook Login → Customise → Permissions**: add `email` (`public_profile` is there already). Neither needs App Review.
+3. **Facebook Login → Settings**: under **Valid OAuth Redirect URIs** add `https://richardshealth.ai/api/auth/facebook/callback`. Leave **Use Strict Mode for redirect URIs** and **Enforce HTTPS** on. Facebook allows `localhost` by itself while the app is in development, so this Mac needs nothing adding.
+4. **App settings → Basic**: app domain `richardshealth.ai`, privacy policy `https://richardshealth.ai/privacy-policy`, terms `https://richardshealth.ai/terms-of-use`, **User data deletion** as instructions at `https://richardshealth.ai/privacy-policy` (phase 7's privacy policy says how to delete an account), a category and an app icon. Copy the **App ID** and **App secret** (press **Show**).
+5. **App settings → Advanced**: turn on **Require app secret**. The site sends the proof with every request, so this only stops others using the app's tokens.
+6. While the app is in **Development** mode only people with a role on it (you, and anyone you add under **App roles → Roles** as a tester) can sign in with Facebook. At launch (phase 7), switch it to **Live**.
+
+Railway variables: `FACEBOOK_CLIENT_ID` (the App ID) and `FACEBOOK_CLIENT_SECRET` (the App secret).
+
+The site uses version 27.0 of Facebook's API (`GRAPH` in `app/oauth.py`). Meta keeps each version for about two years and emails an app's admins before retiring one; moving to a newer one is that one line.
+
+### After adding the variables
+
+https://richardshealth.ai/api/health shows `"set"` beside `microsoft`, `linkedin` and `facebook`, and the Comments page shows their buttons. To try them on this Mac, add the same pairs to `site-app/.env.local` and restart `dev.sh`:
+
+```bash
+export MICROSOFT_CLIENT_ID="…"
+export MICROSOFT_CLIENT_SECRET="…"
+export LINKEDIN_CLIENT_ID="…"
+export LINKEDIN_CLIENT_SECRET="…"
+export FACEBOOK_CLIENT_ID="…"
+export FACEBOOK_CLIENT_SECRET="…"
+```
+
+Confirmation emails are printed in the `dev.sh` tab, like sign-in links.

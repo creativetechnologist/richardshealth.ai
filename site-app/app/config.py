@@ -5,10 +5,13 @@ On Railway (site-app service):
   PORT                    8080
   POSTMARK_SERVER_TOKEN   from Postmark: Servers > (the server) > API Tokens
   PUBLISH_EXCLUSIONS      the contents of publish_exclusions.txt, one term per line (never committed to the repo)
-  GOOGLE_CLIENT_ID        from Google Cloud: APIs & Services > Credentials > the site's OAuth client
+  GOOGLE_CLIENT_ID        from Google Cloud: Google Auth Platform > Clients > the site's web client
   GOOGLE_CLIENT_SECRET    from the same place
   ADMIN_EMAIL             the Google account that can use the site admin at /admin (with 2-Step Verification on)
-Optional:
+Optional, each pair switches on one more way to sign in (site-app/README.md says where they come from):
+  MICROSOFT_CLIENT_ID, MICROSOFT_CLIENT_SECRET
+  LINKEDIN_CLIENT_ID, LINKEDIN_CLIENT_SECRET
+  FACEBOOK_CLIENT_ID, FACEBOOK_CLIENT_SECRET   (Facebook calls them the App ID and App secret)
   ALERT_EMAIL             where alerts about new comments, reports and held posts go; default ADMIN_EMAIL
   SITE_ORIGIN             default https://richardshealth.ai
   MAIL_FROM               default Richard's Health <hello@richardshealth.ai>
@@ -32,6 +35,14 @@ def database_url() -> str:
     return sqlalchemy_url(os.environ.get("DATABASE_URL") or LOCAL_DATABASE_URL)
 
 
+# the ways to sign in besides an email link, as the site names them (app/oauth.py)
+SIGN_IN_PROVIDERS = {"google": "Google", "microsoft": "Microsoft", "linkedin": "LinkedIn", "facebook": "Facebook"}
+
+
+def _text(name: str) -> str | None:
+    return os.environ.get(name, "").strip() or None
+
+
 def _flag(name: str, default: bool) -> bool:
     v = os.environ.get(name)
     return default if v is None else v.strip().lower() in ("1", "true", "yes", "on")
@@ -45,8 +56,7 @@ class Settings:
     mail_from: str
     postmark_token: str | None
     exclusions_text: str | None  # the publishing exclusion terms, or None when not set
-    google_client_id: str | None
-    google_client_secret: str | None
+    sign_in: dict                # provider -> (client id, client secret), either None when not set
     admin_email: str | None      # in lower case
     alert_email: str | None
 
@@ -69,8 +79,7 @@ def settings() -> Settings:
         mail_from=os.environ.get("MAIL_FROM") or "Richard’s Health <hello@richardshealth.ai>",
         postmark_token=os.environ.get("POSTMARK_SERVER_TOKEN") or None,
         exclusions_text=exclusions,
-        google_client_id=os.environ.get("GOOGLE_CLIENT_ID", "").strip() or None,
-        google_client_secret=os.environ.get("GOOGLE_CLIENT_SECRET", "").strip() or None,
+        sign_in={p: (_text(f"{p.upper()}_CLIENT_ID"), _text(f"{p.upper()}_CLIENT_SECRET")) for p in SIGN_IN_PROVIDERS},
         admin_email=admin_email,
         alert_email=os.environ.get("ALERT_EMAIL", "").strip() or admin_email,
     )

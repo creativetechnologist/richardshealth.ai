@@ -1,6 +1,6 @@
 # Site comments: build plan
 
-Written 4 Dec 2026 from [site-comments-feature.md](site-comments-feature.md). Status: approved by Richard on 4 Dec 2026 (decisions at the end). Phases 1 to 5 are built; each phase below says how it went.
+Written 4 Dec 2026 from [site-comments-feature.md](site-comments-feature.md). Status: approved by Richard on 4 Dec 2026 (decisions at the end). Phases 1 to 6 are built; each phase below says how it went.
 
 ## How it fits together
 
@@ -160,6 +160,15 @@ Built 5 Dec 2026. Tested with a made-up Google (the real one needs Richard's Goo
   - **Microsoft:** an app registration in Microsoft Entra, set to allow personal and work accounts.
   - **LinkedIn:** a LinkedIn developer app with "Sign In with LinkedIn using OpenID Connect". LinkedIn asks for the app to be linked to a LinkedIn company page.
   - **Facebook:** a Meta developer app with Facebook Login. Meta asks for a privacy policy link and a way for people to delete their data (account deletion from phase 2 covers this).
+
+Built 5 Dec 2026. Tested with made-up providers (the real ones need Richard's developer apps: see site-app/README.md, which has the steps for each), and tried in the browser: the four buttons on the Comments page at desktop and phone widths, a Facebook first sign-in confirmed by email and then straight in, Facebook without an email address, Microsoft and LinkedIn, and how each shows in the admin's Users list. How it works:
+
+- **One set of routes for all four** (`site-app/app/oauth.py`). Each provider is a few lines describing it, and is on only when its client id and secret are both set. They differ in how the app finds out who signed in: Google and Microsoft send an ID token straight from their token endpoint (checked as in phase 5; Microsoft's issuer must also name the account's own tenant), LinkedIn's userinfo address answers with the access token, and Facebook's Graph API (version 27.0) answers with the access token and its app secret proof. Every sign-in still lasts 10 minutes, works once and finishes only in the browser that started it. LinkedIn and Facebook don't take PKCE from an app like this one, so for them the client secret and that one-browser check do its job.
+- **Verified addresses only.** A provider account joins the account with its email address only when the provider says it has verified that address: Google's and LinkedIn's `email_verified`, and Microsoft's `xms_edov` (set only for organisations that have verified their email domain). Facebook never says, so it is never taken on trust.
+- **Otherwise, an email link first.** The site emails a link to the address, and the page says so. Opened in the browser that signed in with the provider (marked by a 15-minute cookie), the link signs the person in and joins the provider account, so next time they go straight in. Opened anywhere else, it only signs in. So someone who puts another person's address on their Facebook account gets nowhere: the email goes to the real owner, and using it doesn't join the stranger's account. These emails count towards the same limits as other sign-in links.
+- **No email address.** Facebook lets people withhold theirs; the page then offers to ask Facebook again, or to use the email link. Microsoft and LinkedIn accounts without one are pointed to the email link.
+- **The admin** still opens only with Google and the address in `ADMIN_EMAIL`, verified by Google. Signing in with any other provider gives an ordinary session, even with that address.
+- **Pages.** The sign-in boxes list whichever providers are on ("continue with Google, Microsoft, LinkedIn or Facebook"), with the buttons two to a row, or one on a phone. The admin's Users list names each person's ways of signing in. `/api/health` shows each provider as set or not set.
 
 ### Phase 7: policies and launch
 

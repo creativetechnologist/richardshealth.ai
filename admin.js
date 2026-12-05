@@ -428,8 +428,9 @@
 
   // ---- Users --------------------------------------------------------------------------------------------------------
 
+  const PROVIDER_NAMES = { google: 'Google', microsoft: 'Microsoft', linkedin: 'LinkedIn', facebook: 'Facebook' };
   const fillUser = (card, u) => {
-    const ways = ['Email link', ...u.providers.map((p) => p[0].toUpperCase() + p.slice(1))];
+    const ways = ['Email link', ...u.providers.map((p) => PROVIDER_NAMES[p] || p)];
     const actions = [];
     if (u.posts) actions.push(h('a', { class: 'ad-btn', href: `/admin/comments?author=${u.id}`, 'data-admin-link': true }, 'See their posts'));
     if (u.banned_at) {

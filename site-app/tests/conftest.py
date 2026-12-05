@@ -12,7 +12,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import make_url
 
 from app import db
-from app.config import sqlalchemy_url
+from app.config import SIGN_IN_PROVIDERS, sqlalchemy_url
 
 TEST_DATABASE_URL = sqlalchemy_url(os.environ.get("TEST_DATABASE_URL", "postgresql+psycopg://localhost/richardshealth_test"))
 HERE = Path(__file__).resolve().parent.parent
@@ -68,8 +68,9 @@ FROM_SITE = {"Origin": ORIGIN, "X-Requested-With": "richardshealth"}
 PEOPLE_TABLES = ("users, login_links, sessions, identities, topics, posts, likes, reports, reply_email_log, admin_log, "
                  "sign_in_starts")
 # settings a test turns on itself when it needs them (dev.sh may have set them in the shell)
-SETTINGS_OFF = ("SITE_APP_DEV", "POSTMARK_SERVER_TOKEN", "PUBLISH_EXCLUSIONS_FILE", "MAIL_FROM", "GOOGLE_CLIENT_ID",
-                "GOOGLE_CLIENT_SECRET", "ADMIN_EMAIL", "ALERT_EMAIL")
+PROVIDER_SETTINGS = tuple(f"{p.upper()}_CLIENT_{part}" for p in SIGN_IN_PROVIDERS for part in ("ID", "SECRET"))
+SETTINGS_OFF = ("SITE_APP_DEV", "POSTMARK_SERVER_TOKEN", "PUBLISH_EXCLUSIONS_FILE", "MAIL_FROM", "ADMIN_EMAIL",
+                "ALERT_EMAIL") + PROVIDER_SETTINGS
 
 
 @pytest.fixture
@@ -118,17 +119,29 @@ def person(sent):
         c.__exit__(None, None, None)
 
 
+def fake_providers(monkeypatch, switched_on):
+    from app import oauth
+    from tests.helpers import ADMIN_EMAIL, CLIENT_IDS, SECRETS, FakeProviders
+    for p in switched_on:
+        monkeypatch.setenv(f"{p.upper()}_CLIENT_ID", CLIENT_IDS[p])
+        monkeypatch.setenv(f"{p.upper()}_CLIENT_SECRET", SECRETS[p])
+    monkeypatch.setenv("ADMIN_EMAIL", ADMIN_EMAIL)
+    fake = FakeProviders()
+    monkeypatch.setattr(oauth, "post_form", fake.post_form)
+    monkeypatch.setattr(oauth, "get_json", fake.get_json)
+    return fake
+
+
 @pytest.fixture
 def google(sent, monkeypatch):
     """Google sign-in switched on, with Google's token endpoint faked, and ADMIN_EMAIL set."""
-    from app import oauth
-    from tests.helpers import ADMIN_EMAIL, GOOGLE_CLIENT_ID, FakeGoogle
-    monkeypatch.setenv("GOOGLE_CLIENT_ID", GOOGLE_CLIENT_ID)
-    monkeypatch.setenv("GOOGLE_CLIENT_SECRET", "test-secret")
-    monkeypatch.setenv("ADMIN_EMAIL", ADMIN_EMAIL)
-    fake = FakeGoogle()
-    monkeypatch.setattr(oauth, "post_form", fake.token)
-    return fake
+    return fake_providers(monkeypatch, ["google"])
+
+
+@pytest.fixture
+def providers(sent, monkeypatch):
+    """Every way to sign in switched on, with the providers faked, and ADMIN_EMAIL set."""
+    return fake_providers(monkeypatch, SIGN_IN_PROVIDERS)
 
 
 @pytest.fixture

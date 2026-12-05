@@ -1,15 +1,26 @@
-"""Signing in with Google (plan phase 5). Microsoft, LinkedIn and Facebook follow in phase 6, through the same routes.
+"""Signing in with Google, Microsoft, LinkedIn or Facebook (plan phases 5 and 6). Each is switched on by its own pair
+of settings (app/config.py), so any of them can be switched off without a change to the code.
 
-1. The site's "Continue with Google" link opens /api/auth/google/start?next=<page>. The app remembers the sign-in
-   (state, nonce and PKCE verifier) for 10 minutes, marks the browser with an hd_oauth cookie, and sends it to Google.
-2. Google sends the browser back to /api/auth/google/callback with a one-time code. The sign-in works once, only
-   in the browser that started it, so nobody can sign someone else in to an account of theirs.
-3. The app swaps the code for Google's ID token, straight from Google over HTTPS (OpenID Connect Core 3.1.3.7: that
-   connection is what proves the token came from Google, so its signature needn't be checked). The token must be
-   for this site, unexpired, carry the nonce from step 1, and have an email address Google has verified.
-4. The Google account joins the user with that email address, or makes a new one. Signed in lasts 30 days, except
-   for the admin's account (ADMIN_EMAIL): that gets an admin session for 12 hours, the only way into /admin.
-   Signing in with an email link never gives an admin session.
+1. The site's "Continue with ..." link opens /api/auth/<provider>/start?next=<page>. The app remembers the sign-in
+   (state, nonce and PKCE verifier) for 10 minutes, marks the browser with an hd_oauth cookie, and sends it to the
+   provider.
+2. The provider sends the browser back to /api/auth/<provider>/callback with a one-time code. The sign-in works once,
+   only in the browser that started it, so nobody can sign someone else in to an account of theirs.
+3. The app swaps the code with the provider, straight over HTTPS, and finds out who signed in:
+   - Google and Microsoft answer with an ID token. That connection is what proves the token came from them (OpenID
+     Connect Core 3.1.3.7), so its signature needn't be checked. It must be for this site, unexpired, and carry the
+     nonce from step 1. Microsoft's must also come from the account's own tenant.
+   - LinkedIn: the app asks LinkedIn's userinfo address, with the access token.
+   - Facebook: the app asks Facebook's Graph API, with the access token and its appsecret_proof.
+4. A provider account signs in as the user it joined before. Otherwise:
+   - if the provider says it has verified the email address (Google's and LinkedIn's email_verified, Microsoft's
+     xms_edov), the account joins the user with that address, or makes a new one;
+   - if not (Facebook never says), the app emails a sign-in link to the address first (app/auth.py). Using it in the
+     same browser (its hd_link cookie) joins the provider account; in another browser it only signs in. So putting
+     someone else's address on a Facebook account can't get anyone into their account here;
+   - with no email address at all, the person is asked to share it, or to sign in with their email address.
+5. Signed in lasts 30 days, except for the admin's account (ADMIN_EMAIL) signing in with Google: that gets an admin
+   session for 12 hours, the only way into /admin. No other provider, and no email link, gives an admin session.
 """
 import base64
 import hashlib
@@ -17,6 +28,7 @@ import hmac
 import html
 import json
 import logging
+import re
 import secrets
 import time
 import urllib.error
@@ -32,7 +44,8 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from .auth import DEFAULT_NEXT, TOKEN, normalise_email, page, safe_next, valid_ip
+from .auth import (DEFAULT_NEXT, LINK_COOKIE, LINK_MINUTES, TOKEN, LinkRefused, issue_link, normalise_email, page,
+                   safe_next, valid_ip)
 from .config import settings
 from .db import get_db
 from .deps import current_session, now, start_session
@@ -45,7 +58,9 @@ router = APIRouter(prefix="/api/auth")
 BROWSER_COOKIE = "hd_oauth"
 START_MINUTES = 10
 START_LIMIT = (timedelta(minutes=10), 20)  # sign-ins one connection can start in that time
-CLOCK_SKEW = 120  # seconds of difference allowed between Google's clock and this one
+CLOCK_SKEW = 120  # seconds of difference allowed between the provider's clock and this one
+GRAPH = "https://graph.facebook.com/v27.0"  # Facebook's API version: each lasts about two years
+GUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
 
 
 @dataclass(frozen=True)
@@ -54,21 +69,45 @@ class Provider:
     name: str
     auth_url: str
     token_url: str
-    issuers: tuple[str, ...]
     scope: str
+    # how the app finds out who signed in: "id_token" (in the token endpoint's answer), "userinfo" (OpenID Connect's
+    # userinfo address) or "graph" (Facebook's Graph API)
+    style: str
+    issuer: str = ""          # id_token: a pattern the token's issuer must match in full
+    trust: str | None = None  # the provider's "this email address is verified" claim; None: never take its word
+    pkce: bool = True
+    nonce: bool = True        # id_token: sent at the start, must come back in the token
+    prompt: str | None = None
+    info_url: str | None = None
+    again: tuple[tuple[str, str], ...] = ()  # added to the start to ask again for the email address
 
     def credentials(self) -> tuple[str | None, str | None]:
-        s = settings()
-        return {"google": (s.google_client_id, s.google_client_secret)}.get(self.id, (None, None))
+        return settings().sign_in.get(self.id, (None, None))
 
     def switched_on(self) -> bool:
         return all(self.credentials())
 
 
-GOOGLE = Provider(id="google", name="Google", auth_url="https://accounts.google.com/o/oauth2/v2/auth",
-                  token_url="https://oauth2.googleapis.com/token",
-                  issuers=("https://accounts.google.com", "accounts.google.com"), scope="openid email")
-PROVIDERS = {p.id: p for p in (GOOGLE,)}
+GOOGLE = Provider(
+    id="google", name="Google", auth_url="https://accounts.google.com/o/oauth2/v2/auth",
+    token_url="https://oauth2.googleapis.com/token", scope="openid email", style="id_token",
+    issuer=r"https://accounts\.google\.com|accounts\.google\.com", trust="email_verified", prompt="select_account")
+# "common" takes personal Microsoft accounts as well as work and school ones; the issuer names the account's tenant
+MICROSOFT = Provider(
+    id="microsoft", name="Microsoft", auth_url="https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+    token_url="https://login.microsoftonline.com/common/oauth2/v2.0/token", scope="openid email", style="id_token",
+    issuer=rf"https://login\.microsoftonline\.com/(?P<tid>{GUID})/v2\.0",
+    trust="xms_edov", prompt="select_account")
+# LinkedIn offers PKCE only to apps it has approved, so the client secret and the state do that job here
+LINKEDIN = Provider(
+    id="linkedin", name="LinkedIn", auth_url="https://www.linkedin.com/oauth/v2/authorization",
+    token_url="https://www.linkedin.com/oauth/v2/accessToken", scope="openid email", style="userinfo",
+    info_url="https://api.linkedin.com/v2/userinfo", trust="email_verified", pkce=False, nonce=False)
+FACEBOOK = Provider(
+    id="facebook", name="Facebook", auth_url="https://www.facebook.com/v27.0/dialog/oauth",
+    token_url=f"{GRAPH}/oauth/access_token", scope="email", style="graph", info_url=f"{GRAPH}/me",
+    pkce=False, nonce=False, again=(("auth_type", "rerequest"),))
+PROVIDERS = {p.id: p for p in (GOOGLE, MICROSOFT, LINKEDIN, FACEBOOK)}
 
 
 class SignInFailed(Exception):
@@ -87,21 +126,34 @@ def callback_url(provider: Provider) -> str:
     return f"{settings().site_origin}/api/auth/{provider.id}/callback"
 
 
-def post_form(url: str, fields: dict) -> dict:
-    """POSTs a form to the provider over HTTPS (certificates checked) and returns its JSON answer."""
-    req = urllib.request.Request(url, data=urllib.parse.urlencode(fields).encode(), method="POST", headers={
-        "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json"})
+def fetch(req: urllib.request.Request, what: str) -> dict:
+    """Asks the provider over HTTPS (certificates checked) and returns its JSON answer. The log names only `what`,
+    never the address, which can carry a secret."""
     try:
         with urllib.request.urlopen(req, timeout=10) as r:
-            return json.load(r)
+            answer = json.load(r)
     except urllib.error.HTTPError as err:
-        raise SignInFailed(f"token endpoint answered {err.code}: {err.read()[:300]!r}")
+        raise SignInFailed(f"{what} answered {err.code}: {err.read()[:300]!r}")
     except (urllib.error.URLError, TimeoutError, ValueError) as err:
-        raise SignInFailed(f"token endpoint unreachable: {err}")
+        raise SignInFailed(f"{what} unreachable: {err}")
+    if not isinstance(answer, dict):
+        raise SignInFailed(f"{what} didn't answer with an object")
+    return answer
+
+
+def post_form(url: str, fields: dict) -> dict:
+    return fetch(urllib.request.Request(url, data=urllib.parse.urlencode(fields).encode(), method="POST", headers={
+        "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json"}), "token endpoint")
+
+
+def get_json(url: str, params: dict | None = None, bearer: str | None = None) -> dict:
+    headers = {"Accept": "application/json", **({"Authorization": f"Bearer {bearer}"} if bearer else {})}
+    full = f"{url}?{urllib.parse.urlencode(params)}" if params else url
+    return fetch(urllib.request.Request(full, headers=headers), urllib.parse.urlsplit(url).path)
 
 
 def token_claims(id_token: str) -> dict:
-    parts = (id_token or "").split(".")
+    parts = (id_token or "").split(".") if isinstance(id_token, str) else []
     if len(parts) != 3:
         raise SignInFailed("the ID token isn't a JWT")
     try:
@@ -113,14 +165,27 @@ def token_claims(id_token: str) -> dict:
     return claims
 
 
-def checked_claims(provider: Provider, claims: dict, nonce: str) -> tuple[str, str]:
-    """The provider's id for the account, and its verified email address. Raises SignInFailed otherwise."""
+def account_details(provider: Provider, info: dict, id_key: str = "sub") -> tuple[str, str | None, bool]:
+    """The provider's id for the account, its email address (None when there isn't a usable one), and whether the
+    provider says it has verified that address."""
+    subject = str(info.get(id_key) or "")
+    if not subject or len(subject) > 255:
+        raise SignInFailed("no account id")
+    email = normalise_email(info["email"]) if isinstance(info.get("email"), str) else None
+    verified = bool(email and provider.trust and info.get(provider.trust) in (True, "true"))
+    return subject, email, verified
+
+
+def checked_claims(provider: Provider, claims: dict, nonce: str) -> tuple[str, str | None, bool]:
+    """An ID token's account details, once it checks out. Raises SignInFailed otherwise."""
     client_id, _ = provider.credentials()
     t = time.time()
+    iss = claims.get("iss")
+    issuer = re.fullmatch(provider.issuer, iss) if isinstance(iss, str) else None
+    if not issuer or ("tid" in issuer.groupdict() and claims.get("tid") != issuer["tid"]):
+        raise SignInFailed(f"wrong issuer {iss!r}")
     aud = claims.get("aud")
     audiences = aud if isinstance(aud, list) else [aud]
-    if claims.get("iss") not in provider.issuers:
-        raise SignInFailed(f"wrong issuer {claims.get('iss')!r}")
     if client_id not in audiences or (len(audiences) > 1 and claims.get("azp") != client_id):
         raise SignInFailed("the ID token is for another app")
     if not isinstance(claims.get("exp"), (int, float)) or claims["exp"] < t - CLOCK_SKEW:
@@ -129,15 +194,32 @@ def checked_claims(provider: Provider, claims: dict, nonce: str) -> tuple[str, s
         raise SignInFailed("the ID token was issued in the future")
     if not hmac.compare_digest(str(claims.get("nonce") or ""), nonce):
         raise SignInFailed("the nonce doesn't match")
-    subject = str(claims.get("sub") or "")
-    if not subject or len(subject) > 255:
-        raise SignInFailed("no account id")
-    if claims.get("email_verified") not in (True, "true"):
-        raise SignInFailed("the email address isn't verified")
-    email = normalise_email(claims.get("email") or "")
-    if not email:
-        raise SignInFailed("no usable email address")
-    return subject, email
+    return account_details(provider, claims)
+
+
+def swap_code(provider: Provider, code: str, verifier: str) -> dict:
+    client_id, secret = provider.credentials()
+    fields = {"client_id": client_id, "client_secret": secret, "redirect_uri": callback_url(provider), "code": code}
+    if provider.style == "graph":  # Facebook takes the swap as a GET
+        return get_json(provider.token_url, fields)
+    fields["grant_type"] = "authorization_code"
+    if provider.pkce:
+        fields["code_verifier"] = verifier
+    return post_form(provider.token_url, fields)
+
+
+def who_signed_in(provider: Provider, answer: dict, nonce: str) -> tuple[str, str | None, bool]:
+    if provider.style == "id_token":
+        return checked_claims(provider, token_claims(answer.get("id_token")), nonce)
+    access = answer.get("access_token")
+    if not isinstance(access, str) or not access:
+        raise SignInFailed("no access token")
+    if provider.style == "userinfo":
+        return account_details(provider, get_json(provider.info_url, bearer=access))
+    _, secret = provider.credentials()
+    proof = hmac.new(secret.encode(), access.encode(), hashlib.sha256).hexdigest()
+    info = get_json(provider.info_url, {"fields": "id,email", "access_token": access, "appsecret_proof": proof})
+    return account_details(provider, info, id_key="id")
 
 
 def find_provider(provider_id: str) -> Provider | None:
@@ -155,6 +237,11 @@ def no_store(response):
     return response
 
 
+def start_link(provider: Provider, next_path: str | None, **extra) -> str:
+    query = {**extra, **({"next": safe_next(next_path)} if safe_next(next_path) else {})}
+    return f"/api/auth/{provider.id}/start" + (f"?{urllib.parse.urlencode(query)}" if query else "")
+
+
 @router.get("/providers")
 def providers():
     """The sign-in providers that are switched on, for the site's sign-in boxes."""
@@ -163,7 +250,8 @@ def providers():
 
 
 @router.get("/{provider_id}/start")
-def start(provider_id: str, request: Request, next: str | None = None, db: Session = Depends(get_db)):
+def start(provider_id: str, request: Request, next: str | None = None, again: str = "",
+          db: Session = Depends(get_db)):
     provider = find_provider(provider_id)
     if not provider:
         return page("That page isn’t here", "<p>Please go back and try again.</p>" + back_link(next), status=404)
@@ -184,11 +272,17 @@ def start(provider_id: str, request: Request, next: str | None = None, db: Sessi
                        nonce=nonce, verifier=verifier, next_path=safe_next(next), ip=ip,
                        expires_at=now() + timedelta(minutes=START_MINUTES)))
     db.commit()
-    query = urllib.parse.urlencode({
-        "client_id": client_id, "redirect_uri": callback_url(provider), "response_type": "code",
-        "scope": provider.scope, "state": state, "nonce": nonce, "prompt": "select_account",
-        "code_challenge": pkce_challenge(verifier), "code_challenge_method": "S256"})
-    response = RedirectResponse(f"{provider.auth_url}?{query}", status_code=303)
+    fields = {"client_id": client_id, "redirect_uri": callback_url(provider), "response_type": "code",
+              "scope": provider.scope, "state": state}
+    if provider.nonce:
+        fields["nonce"] = nonce
+    if provider.prompt:
+        fields["prompt"] = provider.prompt
+    if provider.pkce:
+        fields.update(code_challenge=pkce_challenge(verifier), code_challenge_method="S256")
+    if again:
+        fields.update(provider.again)
+    response = RedirectResponse(f"{provider.auth_url}?{urllib.parse.urlencode(fields)}", status_code=303)
     response.set_cookie(BROWSER_COOKIE, browser, max_age=START_MINUTES * 60, httponly=True,
                         secure=settings().cookie_secure, samesite="lax", path="/api/auth")
     return no_store(response)
@@ -200,19 +294,56 @@ def finished(response):
     return no_store(response)
 
 
-def user_for(db: Session, provider: Provider, subject: str, email: str) -> User:
-    """The user this provider account signs in as: the one it joined before, else the one with its (verified) email
-    address, else a new one."""
+def joined_user(db: Session, provider: Provider, subject: str, email: str | None) -> User | None:
+    """The user this provider account joined before, if any."""
     account = db.scalars(select(ProviderAccount).where(ProviderAccount.provider == provider.id,
                                                        ProviderAccount.subject == subject)).first()
-    if account:
+    if not account:
+        return None
+    if email:
         account.email = email
-        return db.get(User, account.user_id)
+    return db.get(User, account.user_id)
+
+
+def join_by_email(db: Session, provider: Provider, subject: str, email: str) -> User:
+    """Joins the provider account to the user with its (verified) email address, or a new one."""
     db.execute(insert(User).values(email=email).on_conflict_do_nothing(index_elements=["email"]))
     user = db.scalars(select(User).where(User.email == email)).one()
     db.add(ProviderAccount(user_id=user.id, provider=provider.id, subject=subject, email=email))
     db.flush()
     return user
+
+
+def no_email_page(provider: Provider, next_path: str | None):
+    body = ("<p>An email address is needed to make your account. It’s only used to sign you in and, if you like, to "
+            "tell you about replies. It’s never shown on the site.</p>")
+    if provider.again:
+        href = html.escape(start_link(provider, next_path, again="1"), quote=True)
+        body += (f'<p><a class="btn" href="{href}">Share it from {provider.name}</a></p>'
+                 "<p>Or sign in with your email address instead.</p>")
+    else:
+        body += "<p>Please sign in with your email address instead.</p>"
+    return page(f"{provider.name} didn’t share your email address", body + back_link(next_path), status=400)
+
+
+def confirm_by_email(request: Request, db: Session, provider: Provider, subject: str, email: str,
+                     next_path: str | None):
+    """The provider didn't vouch for the address, so a sign-in link goes to it first. The link joins the provider
+    account only in this browser, which the hd_link cookie marks."""
+    browser = new_token()
+    try:
+        issue_link(db, email, valid_ip(client_ip(request)), next_path, provider=provider.id, subject=subject,
+                   browser_hash=hash_token(browser))
+    except LinkRefused as err:
+        return page("That didn’t work", f"<p>{html.escape(err.message)}</p>" + back_link(next_path),
+                    status=err.status)
+    response = page("Check your email", f"<p>{provider.name} didn’t confirm that {html.escape(email)} is yours, so "
+                    "we’ve emailed it a link. Open the link in this browser within 15 minutes to finish signing in."
+                    f"</p><p>You only need to do this once. After that, Continue with {provider.name} signs you "
+                    "straight in.</p>" + back_link(next_path))
+    response.set_cookie(LINK_COOKIE, browser, max_age=LINK_MINUTES * 60, httponly=True,
+                        secure=settings().cookie_secure, samesite="lax", path="/api/auth")
+    return response
 
 
 @router.get("/{provider_id}/callback")
@@ -221,7 +352,7 @@ def callback(provider_id: str, request: Request, code: str = "", state: str = ""
     provider = find_provider(provider_id)
     if not provider:
         return page("That page isn’t here", "<p>Please go back and try again.</p>" + back_link(None), status=404)
-    # use the sign-in up in one step, so the same answer from Google can't be used twice
+    # use the sign-in up in one step, so the same answer from the provider can't be used twice
     started = None
     if TOKEN.match(state or ""):
         started = db.execute(delete(SignInStart)
@@ -241,21 +372,25 @@ def callback(provider_id: str, request: Request, code: str = "", state: str = ""
     if error or not code or len(code) > 2000:
         return finished(page("You’re not signed in", f"<p>Signing in with {provider.name} didn’t finish, so "
                                                      "nothing has changed.</p>" + back_link(next_path), status=400))
-    client_id, secret = provider.credentials()
-    if not client_id or not secret:
+    if not provider.switched_on():
         return finished(page(f"{provider.name} sign-in isn’t switched on yet", "<p>Please sign in with your "
                              "email address instead.</p>" + back_link(next_path), status=503))
     try:
-        answer = post_form(provider.token_url, {
-            "grant_type": "authorization_code", "code": code, "redirect_uri": callback_url(provider),
-            "client_id": client_id, "client_secret": secret, "code_verifier": verifier})
-        subject, email = checked_claims(provider, token_claims(answer.get("id_token")), nonce)
+        subject, email, verified = who_signed_in(provider, swap_code(provider, code, verifier), nonce)
     except SignInFailed as err:
         log.warning("%s sign-in failed: %s", provider.id, err)
         return finished(page("That didn’t work", f"<p>Signing in with {provider.name} didn’t work just now. "
                                                  "Please try again.</p>" + back_link(next_path), status=502))
     try:
-        user = user_for(db, provider, subject, email)
+        user = joined_user(db, provider, subject, email)
+        if not user and not email:
+            db.rollback()
+            return finished(no_email_page(provider, next_path))
+        if not user and not verified:
+            db.rollback()
+            return finished(confirm_by_email(request, db, provider, subject, email, next_path))
+        if not user:
+            user = join_by_email(db, provider, subject, email)
     except IntegrityError:  # the same account finished signing in twice at once
         db.rollback()
         return finished(page("Please try again", "<p>Something got in the way. Please try again.</p>"
@@ -265,7 +400,8 @@ def callback(provider_id: str, request: Request, code: str = "", state: str = ""
         return finished(page("You can’t sign in", "<p>This account has been suspended.</p>"
                              + back_link(None), status=403))
     admin_email = settings().admin_email
-    admin = provider.id == "google" and bool(admin_email) and email == admin_email and user.email == admin_email
+    admin = (provider.id == "google" and verified and bool(admin_email) and email == admin_email
+             and user.email == admin_email)
     if admin:
         user.is_admin = True
     if old:
