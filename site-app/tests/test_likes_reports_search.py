@@ -43,7 +43,7 @@ def test_reporting_a_post(person, engine):
     anna, ben = person("anna@example.com", "Anna"), person("ben@example.com", "Ben")
     t = start_topic(anna).json()["topic"]
     r = report(ben, t["first_post_id"], "Spam link")
-    assert r.status_code == 201 and "Richard will take a look" in r.json()["message"]
+    assert r.status_code == 201 and "Richard will look at it within 2 days" in r.json()["message"]
     again = report(ben, t["first_post_id"], "Still spam")
     assert again.status_code == 200 and "already reported" in again.json()["message"]
     assert report(person(), t["first_post_id"], "Not nice").status_code == 201  # visitors can report too

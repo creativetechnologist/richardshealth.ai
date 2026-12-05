@@ -460,7 +460,7 @@ def report(post_id: int, data: NewReport, request: Request, background: Backgrou
     db.add(r)
     db.commit()
     background.add_task(notify.report_alert, r.id)
-    return {"ok": True, "message": "Thank you. Richard will take a look."}
+    return {"ok": True, "message": "Thank you. Richard will look at it within 2 days."}
 
 
 # ---- search --------------------------------------------------------------------------------------------------------
