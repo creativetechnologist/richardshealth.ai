@@ -89,6 +89,25 @@ class LoginLink(Base):
     next_path: Mapped[str | None] = mapped_column(String(300))  # the site page to go back to once signed in
 
 
+class SignInStart(Base):
+    """A sign-in with Google (and later Microsoft, LinkedIn or Facebook) that has been started but not finished.
+    It lasts 10 minutes and works once, and only in the browser that started it. Only a hash of its state is kept."""
+    __tablename__ = "sign_in_starts"
+    id: Mapped[int] = ident()
+    provider: Mapped[str] = mapped_column(String(20))
+    state_hash: Mapped[str] = mapped_column(String(64), unique=True)  # the state sent to the provider and back
+    browser_hash: Mapped[str] = mapped_column(String(64))  # the hd_oauth cookie set in the browser that started it
+    nonce: Mapped[str] = mapped_column(String(64))  # must come back inside the provider's ID token
+    verifier: Mapped[str] = mapped_column(String(128))  # PKCE: proves the code is swapped by whoever started it
+    next_path: Mapped[str | None] = mapped_column(String(300))
+    ip: Mapped[str | None] = mapped_column(INET, index=True)  # for a limit on how many sign-ins one connection starts
+    created_at: Mapped[datetime] = created()
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    __table_args__ = (
+        CheckConstraint("provider in ('google', 'microsoft', 'linkedin', 'facebook')", name="provider"),
+    )
+
+
 class UserSession(Base):
     """Someone signed in. Only a hash of the cookie's token is kept."""
     __tablename__ = "sessions"

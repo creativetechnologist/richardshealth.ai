@@ -67,6 +67,10 @@
   font: 500 13px/1.4 var(--hd-text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
 }
 .hd .hd-cm__act:hover { color: var(--color-fg); }
+.hd .hd-cm a.hd-cm__act { color: var(--color-fg-muted); }
+.hd .hd-cm a.hd-cm__act:hover { color: var(--color-fg); }
+.hd .hd-cm__or { display: flex; align-items: center; gap: 12px; color: var(--color-fg-muted); font-size: 13px; }
+.hd .hd-cm__or::before, .hd .hd-cm__or::after { content: ""; flex: 1; height: 1px; background: var(--hd-line); }
 .hd .hd-cm__like { padding: 3px 12px; border: 1px solid var(--hd-line); border-radius: 999px; color: var(--color-fg); text-decoration: none; }
 .hd .hd-cm__like:hover { border-color: var(--color-fg-muted); }
 .hd .hd-cm__like[aria-pressed="true"] { border-color: var(--lk-yellow); background: var(--lk-yellow); color: var(--lk-on-yellow); }

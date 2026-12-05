@@ -1,3 +1,5 @@
 __pycache__/
 .venv/
 .pytest_cache/
+# local settings with secrets (Google sign-in) for dev.sh
+.env.local

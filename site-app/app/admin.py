@@ -1,0 +1,502 @@
+"""The site admin's data (plan phase 5): /api/admin/*, for the page at /admin.
+
+Only for the admin: the account named in ADMIN_EMAIL, signed in with Google in the last 12 hours (see oauth.py).
+Anyone else gets "Please sign in" and nothing more. Every change is written to the admin log.
+
+Sections so far: Comments (posts and topics, held posts, reports), Users, and the Admin log. Later sections
+(docs/site-comments-plan.md, "Later admin sections") add their own routes here, behind the same check.
+
+Held posts: they matched the publishing exclusion list. Approving one that still matches needs "confirm", because
+the rule is that nothing about the medicines on that list is published: approve only a post that isn't about them
+(the list caught a word used some other way), or edit the words first. Restoring a hidden post or editing a live one
+checks the words again, so neither ever publishes a match on its own. Editing a held post leaves it held: only
+"approve" makes it live.
+"""
+from datetime import timedelta
+
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
+from pydantic import BaseModel
+from sqlalchemy import and_, delete, exists, func, or_, select, update
+from sqlalchemy.orm import Session, aliased
+
+from . import guard
+from .db import get_db
+from .deps import current_session, is_admin_session, now
+from .forum import clean_body, clean_title, iso, must_hold, topic_url
+from .models import AdminLog, Board, Like, Post, ProviderAccount, Report, Topic, User, UserSession
+from .security import require_site_request
+
+PER_PAGE = 30
+LOG_PER_PAGE = 50
+
+
+def no_store(response: Response):
+    response.headers["Cache-Control"] = "no-store"
+
+
+router = APIRouter(prefix="/api/admin", dependencies=[Depends(no_store)])
+
+
+def require_admin(s: UserSession | None = Depends(current_session), db: Session = Depends(get_db)) -> User:
+    user = db.get(User, s.user_id) if s else None
+    if not is_admin_session(s, user):
+        raise HTTPException(401, "Please sign in with Google to use the admin.")
+    return user
+
+
+def require_admin_change(admin: User = Depends(require_admin), _=Depends(require_site_request)) -> User:
+    """Changes also have to come from the site's own pages (see security.py)."""
+    return admin
+
+
+class Note(BaseModel):
+    reason: str | None = None  # why, for the admin log
+    confirm: bool = False      # approving words that still match the exclusion list
+
+
+def reason_of(note: Note | None) -> str | None:
+    text = " ".join(((note.reason if note else None) or "").split())
+    if len(text) > 500:
+        raise HTTPException(422, "Please keep the reason under 500 characters.")
+    return text or None
+
+
+def logged(db: Session, admin: User, action: str, target_type: str | None, target_id: int | None,
+           reason: str | None = None, **details) -> None:
+    db.add(AdminLog(admin_id=admin.id, action=action, target_type=target_type, target_id=target_id, reason=reason,
+                    details=details or None))
+
+
+def matches_list(text: str) -> bool | None:
+    try:
+        return guard.matches(text)
+    except guard.GuardNotConfigured:
+        return None
+
+
+def held_match(p: Post, t: Topic, first: bool) -> bool | None:
+    """Whether a held post's words (and an opening post's title) still match; None when the list isn't set."""
+    found = [matches_list(p.body)] + ([matches_list(t.title)] if first else [])
+    return None if None in found else any(found)
+
+
+def first_id_of(db: Session, topic_id: int) -> int | None:
+    return db.scalar(select(func.min(Post.id)).where(Post.topic_id == topic_id))
+
+
+def resolve_reports(db: Session, admin: User, post_ids, outcome: str) -> int:
+    done = db.execute(update(Report).where(Report.post_id.in_(post_ids), Report.resolved_at.is_(None))
+                      .values(resolved_at=func.now(), resolved_by=admin.id, outcome=outcome))
+    return done.rowcount or 0
+
+
+def status_for(*held: bool) -> str:
+    return "held" if any(held) else "live"
+
+
+# ---- who's signed in, and what needs doing -------------------------------------------------------------------------
+
+def held_condition():
+    opening = aliased(Post)
+    first = select(func.min(opening.id)).where(opening.topic_id == Post.topic_id).scalar_subquery()
+    return or_(Post.status == "held", and_(Topic.status == "held", Post.id == first))
+
+
+def reported_condition():
+    return exists().where(Report.post_id == Post.id, Report.resolved_at.is_(None))
+
+
+def hidden_condition():
+    return or_(Post.status == "hidden", Topic.status == "hidden")
+
+
+def counts(db: Session) -> dict:
+    def posts_where(cond):
+        return db.scalar(select(func.count()).select_from(Post).join(Topic, Topic.id == Post.topic_id).where(cond))
+    return {"held": posts_where(held_condition()), "reported": posts_where(reported_condition()),
+            "hidden": posts_where(hidden_condition()),
+            "posts_today": posts_where(Post.created_at > func.now() - timedelta(days=1)),
+            "users": db.scalar(select(func.count()).select_from(User)),
+            "banned": db.scalar(select(func.count()).select_from(User).where(User.banned_at.is_not(None)))}
+
+
+@router.get("/me")
+def me(s: UserSession | None = Depends(current_session), admin: User = Depends(require_admin),
+       db: Session = Depends(get_db)):
+    return {"email": admin.email, "display_name": admin.display_name, "expires_at": iso(s.expires_at),
+            "counts": counts(db)}
+
+
+# ---- Comments: posts -----------------------------------------------------------------------------------------------
+
+SHOWS = ("held", "reported", "recent", "hidden")
+
+
+def post_rows_json(db: Session, rows) -> list[dict]:
+    post_ids = [p.id for p, *_ in rows]
+    topic_ids = {t.id for _, t, *_ in rows}
+    firsts = dict(db.execute(select(Post.topic_id, func.min(Post.id)).where(Post.topic_id.in_(topic_ids))
+                             .group_by(Post.topic_id)).all()) if topic_ids else {}
+    likes = dict(db.execute(select(Like.post_id, func.count()).where(Like.post_id.in_(post_ids))
+                            .group_by(Like.post_id)).all()) if post_ids else {}
+    reports: dict[int, list] = {}
+    if post_ids:
+        reporter = aliased(User)
+        for r, name in db.execute(select(Report, reporter.display_name).outerjoin(reporter, reporter.id == Report.reporter_id)
+                                  .where(Report.post_id.in_(post_ids), Report.resolved_at.is_(None))
+                                  .order_by(Report.created_at)):
+            reports.setdefault(r.post_id, []).append({
+                "id": r.id, "reason": r.reason, "created_at": iso(r.created_at),
+                "reporter": name if r.reporter_id else None, "signed_in": r.reporter_id is not None})
+    out = []
+    for p, t, b, author in rows:
+        first = firsts.get(t.id) == p.id
+        held = p.status == "held" or (first and t.status == "held")
+        out.append({
+            "id": p.id, "body": p.body, "status": p.status, "held": held, "first": first,
+            "deleted": p.deleted_at is not None, "created_at": iso(p.created_at), "edited_at": iso(p.edited_at),
+            "likes": likes.get(p.id, 0), "reports": reports.get(p.id, []),
+            # only worked out for held posts: whether the words (and an opening post's title) still match
+            "matches_list": held_match(p, t, first) if held else None,
+            "author": {"id": author.id, "display_name": author.display_name, "banned": author.banned_at is not None},
+            "topic": {"id": t.id, "title": t.title, "status": t.status, "pinned": t.pinned, "locked": t.locked,
+                      "url": topic_url(b.slug, t.slug)},
+            "board": {"slug": b.slug, "name": b.name},
+            "url": f"{topic_url(b.slug, t.slug)}#post-{p.id}"})
+    return out
+
+
+@router.get("/posts")
+def posts(show: str = Query("held"), post: int | None = Query(None, ge=1), author: int | None = Query(None, ge=1),
+          topic: int | None = Query(None, ge=1), page: int = Query(1, ge=1, le=1000),
+          admin: User = Depends(require_admin), db: Session = Depends(get_db)):
+    """One list of posts: held (oldest first), reported, recent or hidden; or one post, author or topic."""
+    if show not in SHOWS:
+        raise HTTPException(422, "Unknown list.")
+    query = (select(Post, Topic, Board, User).join(Topic, Topic.id == Post.topic_id)
+             .join(Board, Board.id == Topic.board_id).join(User, User.id == Post.user_id))
+    if post:
+        query = query.where(Post.id == post)
+    elif author:
+        query = query.where(Post.user_id == author).order_by(Post.created_at.desc(), Post.id.desc())
+    elif topic:
+        query = query.where(Post.topic_id == topic).order_by(Post.created_at, Post.id)
+    elif show == "held":
+        query = query.where(held_condition()).order_by(Post.created_at, Post.id)
+    elif show == "reported":
+        latest = select(func.max(Report.created_at)).where(Report.post_id == Post.id,
+                                                           Report.resolved_at.is_(None)).scalar_subquery()
+        query = query.where(reported_condition()).order_by(latest.desc(), Post.id.desc())
+    elif show == "hidden":
+        query = query.where(hidden_condition()).order_by(Post.created_at.desc(), Post.id.desc())
+    else:
+        query = query.order_by(Post.created_at.desc(), Post.id.desc())
+    rows = db.execute(query.offset((page - 1) * PER_PAGE).limit(PER_PAGE + 1)).all()
+    if post and not rows:
+        raise HTTPException(404, "That post isn’t here. It may have been deleted.")
+    return {"show": show, "page": page, "more": len(rows) > PER_PAGE, "counts": counts(db),
+            "posts": post_rows_json(db, rows[:PER_PAGE])}
+
+
+def post_and_topic(db: Session, post_id: int) -> tuple[Post, Topic, bool]:
+    p = db.get(Post, post_id)
+    if not p:
+        raise HTTPException(404, "That post isn’t here. It may have been deleted.")
+    t = db.get(Topic, p.topic_id)
+    return p, t, first_id_of(db, t.id) == p.id
+
+
+def one_post(db: Session, post_id: int) -> dict:
+    row = db.execute(select(Post, Topic, Board, User).join(Topic, Topic.id == Post.topic_id)
+                     .join(Board, Board.id == Topic.board_id).join(User, User.id == Post.user_id)
+                     .where(Post.id == post_id)).first()
+    return post_rows_json(db, [row])[0] if row else None
+
+
+POST_ACTIONS = ("hide", "restore", "approve", "reject", "dismiss-reports")
+
+
+@router.post("/posts/{post_id}/{action}")
+def post_action(post_id: int, action: str, note: Note | None = None, admin: User = Depends(require_admin_change),
+                db: Session = Depends(get_db)):
+    if action not in POST_ACTIONS:
+        raise HTTPException(404, "Unknown action.")
+    p, t, first = post_and_topic(db, post_id)
+    reason = reason_of(note)
+    held = p.status == "held" or (first and t.status == "held")
+    message = None
+    if action == "hide":
+        p.status = "hidden"
+        if first:
+            t.status = "hidden"  # an opening post takes its topic with it
+        resolve_reports(db, admin, [p.id], "hidden")
+        message = "Hidden. Nobody else can see it." + (" Its topic is hidden too." if first else "")
+    elif action == "restore":
+        if p.status != "hidden" and not (first and t.status == "hidden"):
+            raise HTTPException(409, "That post isn’t hidden.")
+        p.status = status_for(must_hold(p.body)) if p.status == "hidden" else p.status
+        if first:
+            t.status = status_for(must_hold(t.title), p.status == "held")
+        held_now = p.status == "held" or (first and t.status == "held")
+        message = ("It matches the publishing exclusion list, so it’s waiting for approval again." if held_now
+                   else "Restored. Everyone can see it again.")
+    elif action == "approve":
+        if not held:
+            raise HTTPException(409, "That post isn’t waiting for approval.")
+        still = must_hold(p.body) or (first and must_hold(t.title))
+        if still and not (note and note.confirm):
+            raise HTTPException(409, "These words still match the publishing exclusion list. Approve only if the "
+                                     "post isn’t about the medicines on that list, or edit it first.")
+        p.status = "live"
+        if first:
+            t.status = "live"
+        t.last_post_at = func.greatest(Topic.last_post_at, p.created_at)
+        message = "Approved. Everyone can see it now."
+    elif action == "reject":
+        if not held:
+            raise HTTPException(409, "That post isn’t waiting for approval.")
+        p.status = "hidden"
+        if first:
+            t.status = "hidden"
+        message = "Rejected. It stays hidden; its author can no longer see it either."
+    else:  # dismiss-reports
+        n = resolve_reports(db, admin, [p.id], "kept")
+        if not n:
+            raise HTTPException(409, "That post has no open reports.")
+        message = "Reports dismissed. The post stays up."
+    details = {"status": p.status, "topic_status": t.status if first else None}
+    if action == "approve":
+        details["matched_list"] = bool(still)
+    logged(db, admin, f"post.{action.replace('-', '_')}", "post", p.id, reason,
+           **{k: v for k, v in details.items() if v is not None})
+    db.commit()
+    return {"ok": True, "message": message, "post": one_post(db, p.id)}
+
+
+class PostEdit(Note):
+    body: str
+
+
+@router.patch("/posts/{post_id}")
+def edit_post(post_id: int, data: PostEdit, admin: User = Depends(require_admin_change), db: Session = Depends(get_db)):
+    """Edits someone's words (to take out something that shouldn't be there). The new words are checked like any
+    other post: if a live post's new words match the exclusion list, it is held. Held and hidden posts stay so."""
+    p, t, first = post_and_topic(db, post_id)
+    if p.deleted_at:
+        raise HTTPException(409, "Its author deleted this post.")
+    body = clean_body(data.body)
+    matched = must_hold(body)
+    was_held = p.status == "held" or (first and t.status == "held")
+    p.body, p.edited_at = body, func.now()
+    if p.status == "live":
+        p.status = status_for(matched)
+    if first and t.status == "live":
+        t.status = status_for(must_hold(t.title), p.status == "held")
+    logged(db, admin, "post.edit", "post", p.id, reason_of(data), status=p.status)
+    db.commit()
+    if was_held:
+        message = "Saved. It’s still waiting for approval." + (
+            " The new words still match the publishing exclusion list." if matched else "")
+    elif p.status == "held" or (first and t.status == "held"):
+        message = "Saved. The new words match the publishing exclusion list, so the post is held."
+    else:
+        message = "Saved."
+    return {"ok": True, "post": one_post(db, p.id), "message": message}
+
+
+@router.delete("/posts/{post_id}")
+def delete_post(post_id: int, note: Note | None = None, admin: User = Depends(require_admin_change),
+                db: Session = Depends(get_db)):
+    p, t, first = post_and_topic(db, post_id)
+    if first:
+        raise HTTPException(409, "This is the topic’s opening post. Delete the whole topic instead, or hide it.")
+    logged(db, admin, "post.delete", "post", p.id, reason_of(note), topic_id=t.id, author_id=p.user_id)
+    db.delete(p)
+    db.commit()
+    return {"ok": True, "message": "Deleted for good."}
+
+
+# ---- Comments: topics ----------------------------------------------------------------------------------------------
+
+TOPIC_ACTIONS = ("pin", "unpin", "lock", "unlock", "hide", "restore")
+
+
+def topic_json(t: Topic, b: Board) -> dict:
+    return {"id": t.id, "title": t.title, "status": t.status, "pinned": t.pinned, "locked": t.locked,
+            "url": topic_url(b.slug, t.slug), "board": {"slug": b.slug, "name": b.name}}
+
+
+def topic_or_404(db: Session, topic_id: int) -> tuple[Topic, Board]:
+    t = db.get(Topic, topic_id)
+    if not t:
+        raise HTTPException(404, "That topic isn’t here. It may have been deleted.")
+    return t, db.get(Board, t.board_id)
+
+
+@router.post("/topics/{topic_id}/{action}")
+def topic_action(topic_id: int, action: str, note: Note | None = None, admin: User = Depends(require_admin_change),
+                 db: Session = Depends(get_db)):
+    if action not in TOPIC_ACTIONS:
+        raise HTTPException(404, "Unknown action.")
+    t, b = topic_or_404(db, topic_id)
+    message = {"pin": "Pinned to the top of its board.", "unpin": "No longer pinned.",
+               "lock": "Locked. Nobody can reply.", "unlock": "Unlocked. People can reply again."}.get(action)
+    if action in ("pin", "unpin"):
+        t.pinned = action == "pin"
+    elif action in ("lock", "unlock"):
+        t.locked = action == "lock"
+    elif action == "hide":
+        t.status = "hidden"
+        ids = db.scalars(select(Post.id).where(Post.topic_id == t.id)).all()
+        resolve_reports(db, admin, ids, "topic hidden")
+        message = "Hidden. Nobody else can see the topic or its replies."
+    else:  # restore
+        if t.status != "hidden":
+            raise HTTPException(409, "That topic isn’t hidden.")
+        first = db.get(Post, first_id_of(db, t.id))
+        t.status = status_for(must_hold(t.title), bool(first and first.status == "held"))
+        message = ("Its title or opening post matches the publishing exclusion list, so it’s waiting for approval "
+                   "again." if t.status == "held" else "Restored. Everyone can see it again.")
+    logged(db, admin, f"topic.{action}", "topic", t.id, reason_of(note), status=t.status)
+    db.commit()
+    return {"ok": True, "message": message, "topic": topic_json(t, b)}
+
+
+class TopicEdit(Note):
+    title: str
+
+
+@router.patch("/topics/{topic_id}")
+def edit_topic(topic_id: int, data: TopicEdit, admin: User = Depends(require_admin_change),
+               db: Session = Depends(get_db)):
+    t, b = topic_or_404(db, topic_id)
+    was = t.status
+    t.title = clean_title(data.title)  # the address stays the same
+    matched = must_hold(t.title)
+    if t.status == "live":
+        t.status = status_for(matched)
+    logged(db, admin, "topic.edit", "topic", t.id, reason_of(data), status=t.status)
+    db.commit()
+    if was == "held":
+        message = "Saved. It’s still waiting for approval: approve its opening post to put it up."
+    elif t.status == "held":
+        message = "Saved. The title matches the publishing exclusion list, so the topic is held."
+    else:
+        message = "Saved."
+    return {"ok": True, "topic": topic_json(t, b), "message": message}
+
+
+@router.delete("/topics/{topic_id}")
+def delete_topic(topic_id: int, note: Note | None = None, admin: User = Depends(require_admin_change),
+                 db: Session = Depends(get_db)):
+    t, b = topic_or_404(db, topic_id)
+    n = db.scalar(select(func.count()).select_from(Post).where(Post.topic_id == t.id))
+    logged(db, admin, "topic.delete", "topic", t.id, reason_of(note), board=b.slug, posts=n, author_id=t.user_id)
+    db.delete(t)
+    db.commit()
+    return {"ok": True, "message": f"Deleted for good, with its {n} post{'' if n == 1 else 's'}."}
+
+
+# ---- Users ---------------------------------------------------------------------------------------------------------
+
+def users_json(db: Session, users: list[User]) -> list[dict]:
+    ids = [u.id for u in users]
+    if not ids:
+        return []
+    by_status = {}
+    for uid, status, n in db.execute(select(Post.user_id, Post.status, func.count()).where(Post.user_id.in_(ids))
+                                     .group_by(Post.user_id, Post.status)):
+        by_status.setdefault(uid, {})[status] = n
+    providers = {}
+    for uid, provider in db.execute(select(ProviderAccount.user_id, ProviderAccount.provider)
+                                    .where(ProviderAccount.user_id.in_(ids))):
+        providers.setdefault(uid, []).append(provider)
+    return [{"id": u.id, "email": u.email, "display_name": u.display_name, "is_admin": u.is_admin,
+             "created_at": iso(u.created_at), "last_seen_at": iso(u.last_seen_at),
+             "banned_at": iso(u.banned_at), "ban_reason": u.ban_reason, "reply_emails": u.reply_emails,
+             "posts": sum(by_status.get(u.id, {}).values()), "held": by_status.get(u.id, {}).get("held", 0),
+             "hidden": by_status.get(u.id, {}).get("hidden", 0), "providers": sorted(providers.get(u.id, []))}
+            for u in users]
+
+
+@router.get("/users")
+def users(q: str = Query("", max_length=100), show: str = Query("all"), user: int | None = Query(None, ge=1),
+          page: int = Query(1, ge=1, le=1000), admin: User = Depends(require_admin), db: Session = Depends(get_db)):
+    query = select(User)
+    if user:
+        query = query.where(User.id == user)
+    words = q.strip()
+    if words:
+        like = "%" + words.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+        query = query.where(or_(User.email.ilike(like, escape="\\"), User.display_name.ilike(like, escape="\\")))
+    if show == "banned":
+        query = query.where(User.banned_at.is_not(None))
+    rows = db.scalars(query.order_by(User.created_at.desc(), User.id.desc())
+                      .offset((page - 1) * PER_PAGE).limit(PER_PAGE + 1)).all()
+    return {"page": page, "more": len(rows) > PER_PAGE, "users": users_json(db, list(rows[:PER_PAGE]))}
+
+
+class Ban(Note):
+    hide_posts: bool = False
+
+
+def user_or_404(db: Session, user_id: int) -> User:
+    u = db.get(User, user_id)
+    if not u:
+        raise HTTPException(404, "That account isn’t here. It may have been deleted.")
+    return u
+
+
+@router.post("/users/{user_id}/ban")
+def ban(user_id: int, data: Ban | None = None, admin: User = Depends(require_admin_change),
+        db: Session = Depends(get_db)):
+    data = data or Ban()
+    u = user_or_404(db, user_id)
+    if u.id == admin.id or u.is_admin:
+        raise HTTPException(409, "You can’t ban the admin’s account.")
+    if u.banned_at:
+        raise HTTPException(409, "That account is already banned.")
+    reason = reason_of(data)
+    u.banned_at, u.ban_reason = now(), reason
+    db.execute(delete(UserSession).where(UserSession.user_id == u.id))  # signed out everywhere
+    hidden = 0
+    if data.hide_posts:
+        ids = db.scalars(select(Post.id).where(Post.user_id == u.id, Post.status != "hidden")).all()
+        if ids:
+            db.execute(update(Post).where(Post.id.in_(ids)).values(status="hidden"))
+            resolve_reports(db, admin, ids, "hidden")
+        hidden = len(ids)
+    logged(db, admin, "user.ban", "user", u.id, reason, posts_hidden=hidden)
+    db.commit()
+    message = "Banned and signed out. They can’t sign in, post, like or report."
+    if hidden:
+        message += f" {hidden} of their posts {'is' if hidden == 1 else 'are'} hidden."
+    return {"ok": True, "message": message, "user": users_json(db, [u])[0]}
+
+
+@router.post("/users/{user_id}/unban")
+def unban(user_id: int, note: Note | None = None, admin: User = Depends(require_admin_change),
+          db: Session = Depends(get_db)):
+    u = user_or_404(db, user_id)
+    if not u.banned_at:
+        raise HTTPException(409, "That account isn’t banned.")
+    u.banned_at, u.ban_reason = None, None
+    logged(db, admin, "user.unban", "user", u.id, reason_of(note))
+    db.commit()
+    return {"ok": True, "message": "Unbanned. Posts hidden when they were banned stay hidden; restore them one by "
+                                   "one if you want them back.", "user": users_json(db, [u])[0]}
+
+
+# ---- Admin log -----------------------------------------------------------------------------------------------------
+
+@router.get("/log")
+def admin_log(page: int = Query(1, ge=1, le=1000), admin: User = Depends(require_admin),
+              db: Session = Depends(get_db)):
+    who = aliased(User)
+    rows = db.execute(select(AdminLog, who.display_name, who.email).outerjoin(who, who.id == AdminLog.admin_id)
+                      .order_by(AdminLog.created_at.desc(), AdminLog.id.desc())
+                      .offset((page - 1) * LOG_PER_PAGE).limit(LOG_PER_PAGE + 1)).all()
+    return {"page": page, "more": len(rows) > LOG_PER_PAGE, "entries": [
+        {"id": e.id, "created_at": iso(e.created_at), "admin": name or email, "action": e.action,
+         "target_type": e.target_type, "target_id": e.target_id, "reason": e.reason, "details": e.details}
+        for e, name, email in rows[:LOG_PER_PAGE]]}

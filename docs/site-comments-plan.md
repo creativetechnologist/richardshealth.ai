@@ -1,6 +1,6 @@
 # Site comments: build plan
 
-Written 4 Dec 2026 from [site-comments-feature.md](site-comments-feature.md). Status: approved by Richard on 4 Dec 2026 (decisions at the end). Phases 1 to 4 are built; each phase below says how it went.
+Written 4 Dec 2026 from [site-comments-feature.md](site-comments-feature.md). Status: approved by Richard on 4 Dec 2026 (decisions at the end). Phases 1 to 5 are built; each phase below says how it went.
 
 ## How it fits together
 
@@ -20,7 +20,7 @@ Caddy (the existing site service on Railway)
 - **One admin for the whole site.** /admin is the admin system for all of richardshealth.ai, not just the comments (Richard, 4 Dec 2026). Comment moderation is its first section, and it's built so later sections slot in with the same sign-in, menu and admin log. The new service is therefore called the site app, not a comments app.
 
 - **The pages stay part of the existing site.** /comments is a new page in index.html, with the same menu, footer and look as every other page. A new `comments.js` draws the boards, topics and forms, and talks to the site app for the data. Topic addresses such as /comments/site/love-the-charts load the same page, and `comments.js` shows the right topic.
-- **The site app is a small Python service (FastAPI)** with SQLAlchemy and Alembic for the database, Authlib for the four sign-in providers, and the email service's API for emails. It lives in a new `site-app/` folder in this repo and is deployed as its own Railway service.
+- **The site app is a small Python service (FastAPI)** with SQLAlchemy and Alembic for the database, the providers' standard OpenID Connect sign-in (written in the app itself, without Authlib: see phase 5), and the email service's API for emails. It lives in a new `site-app/` folder in this repo and is deployed as its own Railway service.
 - **Caddy passes `/api/*` to the app** over Railway's private network, so visitors only ever see richardshealth.ai. The sign-in cookie therefore belongs to the site itself (no third-party cookies).
 - **The site's own image never includes the app.** `site-app/` is added to `.dockerignore`, as `docs/` already is, so its code and settings are never served as files.
 
@@ -140,6 +140,16 @@ Built 4 Dec 2026 and tried in the browser on Richard's Mac, light and dark, at d
   - **Admin log:** every action taken in any section.
 - Because this admin controls the whole site, it is locked down harder than an ordinary account: admin sessions last 12 hours rather than 30 days, and the admin account signs in only with a method that has 2-step verification (for example Richard's Google account), not an email link alone.
 - An email to Richard for each new comment, report and held post, linking straight to it in the admin page.
+
+Built 5 Dec 2026. Tested with a made-up Google (the real one needs Richard's Google Cloud client: see site-app/README.md), and tried in the browser at desktop and phone widths: signing in to the admin, approving, editing a title and approving, hiding a reported post, banning with posts hidden, the log, and "Continue with Google" on the Comments page. How it works:
+
+- **Google sign-in** (`site-app/app/oauth.py`) is OpenID Connect with PKCE, written in the app rather than with Authlib: about 200 lines, nothing extra to install or keep up to date, and the same code will take Microsoft and LinkedIn in phase 6. A sign-in lasts 10 minutes, works once, and only finishes in the browser that started it (so nobody can sign someone else in to an account of theirs). The ID token comes straight from Google over HTTPS, which is what proves it's Google's; the app checks it's for this site, unexpired, carries the sign-in's nonce, and has an email address Google has verified. The Google account then joins the account with that address, or makes one.
+- **The admin's sign-in.** Only a Google sign-in with the account in `ADMIN_EMAIL` gives an admin session, and it lasts 12 hours. The same address signing in with an email link gets an ordinary session that can't open the admin. The app can't see whether a Google account has 2-Step Verification, so the README asks Richard to turn it on for that account. While signed in to the admin, Richard is also signed in to the comments as himself (for the same 12 hours), with a "Moderate" link on every post and an admin card on his account page.
+- **The admin page** (`admin.html`, `admin.js`, `admin.css`) is an empty frame at /admin; everything comes from `/api/admin/*` (`site-app/app/admin.py`), which answers only that admin session. Caddy (and `serve.py`) send /admin/… addresses to it, marked noindex and never cached. It isn't in the menu, the sitemap or llms.txt. Sections: an Overview of what needs doing, Comments (lists of posts waiting for approval, reported, recent and hidden, plus one post, one topic or one person's posts), Users, and the Admin log. Every change goes in the admin log, with an optional reason.
+- **Held posts and the guardrail.** Approving words that still match the publishing exclusion list needs a tick box saying the post isn't about the medicines on that list; the log records that it matched. The usual way through is to edit the words (or title) first, then approve. Editing a held post never publishes it by itself, and restoring a hidden post or editing a live one checks the words again, so the admin never publishes a match without that tick. Rejecting leaves a post hidden, from its author too.
+- **Moderating.** Hide and restore posts (hiding an opening post hides its topic); edit words and titles; delete a reply, or a whole topic, for good; pin, lock, hide and restore topics; dismiss reports, and hiding a reported post deals with its reports. Ban an account (signed out at once, optionally with all their posts hidden) and unban it; the admin's own account can't be banned.
+- **Alerts** go to `ALERT_EMAIL` (or `ADMIN_EMAIL`) for each new topic, reply, report and held post, each with a link straight to it in the admin. An alert about a held post never includes its words or its topic's title; a report's reason is left out if it matches the exclusion list. Richard's own posts don't alert him. Approving a held post doesn't send reply emails.
+- **"Continue with Google"** appears in every sign-in box on the Comments page once Google is switched on; until then the boxes offer the email link only, as before.
 
 ### Phase 6: Microsoft, LinkedIn and Facebook sign-in
 

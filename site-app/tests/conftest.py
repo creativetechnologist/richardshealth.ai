@@ -65,13 +65,17 @@ ORIGIN = "https://richardshealth.ai"
 # made-up words standing in for the publishing exclusion list (the real terms never go in the repo)
 TEST_TERMS = "# test terms\nforbiddenword\nbanned phrase\n"
 FROM_SITE = {"Origin": ORIGIN, "X-Requested-With": "richardshealth"}
-PEOPLE_TABLES = "users, login_links, sessions, identities, topics, posts, likes, reports, reply_email_log, admin_log"
+PEOPLE_TABLES = ("users, login_links, sessions, identities, topics, posts, likes, reports, reply_email_log, admin_log, "
+                 "sign_in_starts")
+# settings a test turns on itself when it needs them (dev.sh may have set them in the shell)
+SETTINGS_OFF = ("SITE_APP_DEV", "POSTMARK_SERVER_TOKEN", "PUBLISH_EXCLUSIONS_FILE", "MAIL_FROM", "GOOGLE_CLIENT_ID",
+                "GOOGLE_CLIENT_SECRET", "ADMIN_EMAIL", "ALERT_EMAIL")
 
 
 @pytest.fixture
 def sent(app_on_test_db, engine, monkeypatch):
     """The hosted site's settings, with emails caught in a list instead of sent. Tables are emptied afterwards."""
-    for name in ("SITE_APP_DEV", "POSTMARK_SERVER_TOKEN", "PUBLISH_EXCLUSIONS_FILE", "MAIL_FROM"):
+    for name in SETTINGS_OFF:
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("SITE_ORIGIN", ORIGIN)
     monkeypatch.setenv("PUBLISH_EXCLUSIONS", TEST_TERMS)
@@ -112,3 +116,26 @@ def person(sent):
     yield make
     for c in browsers:
         c.__exit__(None, None, None)
+
+
+@pytest.fixture
+def google(sent, monkeypatch):
+    """Google sign-in switched on, with Google's token endpoint faked, and ADMIN_EMAIL set."""
+    from app import oauth
+    from tests.helpers import ADMIN_EMAIL, GOOGLE_CLIENT_ID, FakeGoogle
+    monkeypatch.setenv("GOOGLE_CLIENT_ID", GOOGLE_CLIENT_ID)
+    monkeypatch.setenv("GOOGLE_CLIENT_SECRET", "test-secret")
+    monkeypatch.setenv("ADMIN_EMAIL", ADMIN_EMAIL)
+    fake = FakeGoogle()
+    monkeypatch.setattr(oauth, "post_form", fake.token)
+    return fake
+
+
+@pytest.fixture
+def admin(person, google):
+    """A browser signed in to the admin: Google, with the ADMIN_EMAIL account, named Richard."""
+    from tests.helpers import ADMIN_EMAIL, google_sign_in
+    c = person()
+    assert google_sign_in(c, google, ADMIN_EMAIL, "google-richard").status_code == 303
+    assert c.patch("/api/me", json={"display_name": "Richard"}, headers=FROM_SITE).status_code == 200
+    return c

@@ -280,7 +280,8 @@ class NewTopic(BaseModel):
 
 
 @router.post("/boards/{slug}/topics", status_code=201, dependencies=[Depends(require_site_request)])
-def new_topic(slug: str, data: NewTopic, user: User = Depends(require_poster), db: Session = Depends(get_db)):
+def new_topic(slug: str, data: NewTopic, background: BackgroundTasks, user: User = Depends(require_poster),
+              db: Session = Depends(get_db)):
     honeypot(data.website)
     b = board_or_404(db, slug)
     title, body = clean_title(data.title), clean_body(data.body)
@@ -299,6 +300,7 @@ def new_topic(slug: str, data: NewTopic, user: User = Depends(require_poster), d
     db.add(p)
     db.commit()
     db.refresh(t)
+    background.add_task(notify.post_alert, p.id)
     return {"topic": {**topic_json(t, b.slug, user.display_name, user), "first_post_id": p.id}, "held": held,
             "message": HELD_MESSAGE if held else "Your topic is up."}
 
@@ -334,6 +336,7 @@ def reply(topic_id: int, data: NewPost, background: BackgroundTasks, user: User 
     db.refresh(p)
     if not held:
         background.add_task(notify.reply_posted, p.id)
+    background.add_task(notify.post_alert, p.id)
     return {"post": one_post_json(db, p, user), "held": held,
             "message": HELD_MESSAGE if held else "Your reply is up."}
 
@@ -343,7 +346,8 @@ class EditPost(BaseModel):
 
 
 @router.patch("/posts/{post_id}", dependencies=[Depends(require_site_request)])
-def edit_post(post_id: int, data: EditPost, user: User = Depends(require_poster), db: Session = Depends(get_db)):
+def edit_post(post_id: int, data: EditPost, background: BackgroundTasks, user: User = Depends(require_poster),
+              db: Session = Depends(get_db)):
     p, t = own_post_or_404(db, post_id, user)
     body = clean_body(data.body)
     held = must_hold(body)
@@ -355,6 +359,8 @@ def edit_post(post_id: int, data: EditPost, user: User = Depends(require_poster)
         t.last_post_at = func.now()
     db.commit()
     db.refresh(p)
+    if held and not was_held:
+        background.add_task(notify.post_alert, p.id, True)
     return {"post": one_post_json(db, p, user), "held": held,
             "message": HELD_MESSAGE if held else "Your post has been updated."}
 
@@ -364,7 +370,8 @@ class EditTopic(BaseModel):
 
 
 @router.patch("/topics/{topic_id}", dependencies=[Depends(require_site_request)])
-def edit_topic(topic_id: int, data: EditTopic, user: User = Depends(require_poster), db: Session = Depends(get_db)):
+def edit_topic(topic_id: int, data: EditTopic, background: BackgroundTasks, user: User = Depends(require_poster),
+               db: Session = Depends(get_db)):
     t = db.get(Topic, topic_id)
     if not t or t.status == "hidden":
         raise HTTPException(404, "That topic isn’t here.")
@@ -373,8 +380,11 @@ def edit_topic(topic_id: int, data: EditTopic, user: User = Depends(require_post
     title = clean_title(data.title)
     first = db.get(Post, first_post_id(db, t.id))
     held = must_hold(title) or bool(first and not first.deleted_at and first.status == "held")
+    was_held = t.status == "held"
     t.title, t.status = title, "held" if held else "live"  # the address (slug) stays the same
     db.commit()
+    if held and not was_held and first:
+        background.add_task(notify.post_alert, first.id, True)
     board_slug = db.get(Board, t.board_id).slug
     return {"topic": topic_json(t, board_slug, user.display_name, user), "held": held,
             "message": HELD_MESSAGE if held else "Your title has been updated."}
@@ -426,8 +436,8 @@ class NewReport(BaseModel):
 
 
 @router.post("/posts/{post_id}/reports", status_code=201, dependencies=[Depends(require_site_request)])
-def report(post_id: int, data: NewReport, request: Request, user: User | None = Depends(current_user),
-           db: Session = Depends(get_db)):
+def report(post_id: int, data: NewReport, request: Request, background: BackgroundTasks,
+           user: User | None = Depends(current_user), db: Session = Depends(get_db)):
     """Anyone can report a post, signed in or not. Reports are only for Richard, so they aren't checked or shown."""
     honeypot(data.website)
     p, _ = live_post_or_404(db, post_id)
@@ -445,8 +455,10 @@ def report(post_id: int, data: NewReport, request: Request, user: User | None = 
         check_limits(db, Report, Report.reporter_id, user.id, REPORT_LIMITS)
     elif ip:
         check_limits(db, Report, Report.ip, ip, REPORT_LIMITS)
-    db.add(Report(post_id=p.id, reporter_id=user.id if user else None, ip=ip, reason=reason))
+    r = Report(post_id=p.id, reporter_id=user.id if user else None, ip=ip, reason=reason)
+    db.add(r)
     db.commit()
+    background.add_task(notify.report_alert, r.id)
     return {"ok": True, "message": "Thank you. Richard will take a look."}
 
 

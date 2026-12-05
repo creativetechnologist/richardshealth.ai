@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The site admin (5 Dec 2026). An empty frame: admin.js asks the site app for everything, and the site app answers
+     only the admin's own Google sign-in. Kept out of search results, the sitemap and the menu. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="same-origin">
+<base href="/">
+<title>Admin · Richard’s Health</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%237013BA'/%3E%3Cpath d='M5 20H9L12 12L18 26L25 10' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/%3E%3Crect x='22' y='4' width='6' height='6' fill='%23C4A2F8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<a class="ad-skip" href="#ad-main">Skip to the admin</a>
+<header class="ad-top">
+  <a class="ad-brand" href="/admin" data-admin-link>Richard’s Health <span>admin</span></a>
+  <div class="ad-who" id="ad-who"></div>
+</header>
+<div class="ad-frame">
+  <nav class="ad-nav" id="ad-nav" aria-label="Admin sections" hidden>
+    <ul>
+      <li><a href="/admin" data-admin-link data-section="overview">Overview</a></li>
+      <li><a href="/admin/comments" data-admin-link data-section="comments">Comments</a></li>
+      <li><a href="/admin/users" data-admin-link data-section="users">Users</a></li>
+      <li><a href="/admin/log" data-admin-link data-section="log">Admin log</a></li>
+    </ul>
+    <p class="ad-later">Later: visitor numbers, site notices, page wording, data and photos.</p>
+    <p class="ad-later"><a href="/">Back to the site</a></p>
+  </nav>
+  <main class="ad-main" id="ad-main" tabindex="-1">
+    <p class="ad-muted" id="ad-loading">Loading…</p>
+    <noscript><p>The admin needs JavaScript.</p></noscript>
+  </main>
+</div>
+<div class="ad-sr" role="status" aria-live="polite" id="ad-status"></div>
+<script src="admin.js"></script>
+</body>
+</html>

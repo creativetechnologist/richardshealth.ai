@@ -15,6 +15,7 @@
   const ADVICE = 'health-advice';
   const SITE = 'Richard’s Health';
   let me = null; // the reader, from /api/me
+  let providers = null; // the other ways to sign in that are switched on (Google), from /api/auth/providers
   let drawn = 0; // each draw's number, so a late answer for a page the reader has left is ignored
   let flash = ''; // said at the top of the next page drawn (after posting, signing out and so on)
 
@@ -197,8 +198,13 @@
         });
       },
     }, field('Email address', email), where, row(h('button', { type: 'submit', class: 'hd-cm__btn hd-cm__btn--go' }, 'Email me a sign-in link')));
-    box.append(heading ? h('h3', {}, heading) : null,
-      h('p', { class: 'hd-cm__hint' }, 'No password needed. You’ll get an email with a link that signs you in on this device for 30 days. Your email address is never shown on the site.'),
+    const back = enc(location.pathname + location.search);
+    const others = (providers || []).map((p) => h('a', { class: 'hd-cm__btn', href: `${p.start}?next=${back}` }, `Continue with ${p.name}`));
+    add(box, heading ? h('h3', {}, heading) : null,
+      others.length
+        ? [h('p', { class: 'hd-cm__hint' }, `No password needed: continue with ${providers.map((p) => p.name).join(' or ')}, or have a sign-in link emailed to you. You stay signed in on this device for 30 days. Your email address is never shown on the site.`),
+          row(...others), h('p', { class: 'hd-cm__or' }, 'Or use your email address')]
+        : h('p', { class: 'hd-cm__hint' }, 'No password needed. You’ll get an email with a link that signs you in on this device for 30 days. Your email address is never shown on the site.'),
       form);
     return box;
   };
@@ -390,6 +396,7 @@
       if (ctx.reply.quote && !p.held) acts.append(act('Quote', () => ctx.reply.quote(p)));
       if (!p.mine && !p.held) acts.append(act('Report', () => paint(p, 'report')));
       if (p.mine) acts.append(act('Edit', () => paint(p, 'edit')), act('Delete', () => paint(p, 'delete')));
+      if (me && me.admin) acts.append(h('a', { class: 'hd-cm__act', href: `/admin/comments?post=${p.id}` }, 'Moderate'));
       li.replaceChildren(...parts.filter(Boolean), h('div', { class: 'hd-cm__text' }, linked(p.body)), acts);
 
       if (mode === 'report') {
@@ -592,6 +599,9 @@
               go(HOME);
             } catch (err) { noteIn(outCard, err.message); }
           }))),
+        me.admin ? h('section', { class: 'hd-cm__card', 'aria-labelledby': 'cm-admin-h' }, h('h3', { id: 'cm-admin-h' }, 'Site admin'),
+          h('p', { class: 'hd-cm__hint' }, 'You’re signed in to the site admin until your session ends.'),
+          row(h('a', { class: 'hd-cm__btn', href: '/admin' }, 'Open the admin'))) : null,
         h('section', { class: 'hd-cm__card', 'aria-labelledby': 'cm-gone-h' }, h('h3', { id: 'cm-gone-h' }, 'Delete your account'),
           h('p', { class: 'hd-cm__hint' }, 'Deletes your account and everything you’ve posted, for good.'), gone, goneSlot),
       ],
@@ -657,6 +667,7 @@
     let out;
     try {
       if (!me) me = await api('GET', '/me');
+      if (!me.signed_in && providers === null) providers = await api('GET', '/auth/providers').then((res) => res.providers, () => []);
       out = r.name === 'missing' ? problemView(new Problem(404, '')) : await VIEWS[r.name](r);
     } catch (err) {
       out = problemView(err);

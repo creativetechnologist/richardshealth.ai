@@ -1,20 +1,24 @@
-"""Reply emails (plan phase 3), and the one-click link that turns them off.
+"""Reply emails (plan phase 3), the one-click link that turns them off, and alerts to Richard (phase 5).
 
 When a reply goes live, the topic's author and anyone it quotes get an email, if they have reply emails on.
-One email per person per topic per half hour, however busy the topic. Held posts never send emails.
+One email per person per topic per half hour, however busy the topic. Held posts never send reply emails.
+
+Alerts go to ALERT_EMAIL (or ADMIN_EMAIL) for each new topic, reply, report and held post, with a link straight to it
+in the admin. An alert about a held post never includes its words or its topic's title, and a report's reason is
+left out if it matches the publishing exclusion list. Richard's own posts don't send him alerts.
 """
 import logging
 import re
 
 from fastapi import APIRouter, Depends, Form, Request
-from sqlalchemy import select, text, update
+from sqlalchemy import func, select, text, update
 from sqlalchemy.orm import Session
 
-from . import mail
+from . import guard, mail
 from .auth import HOME, page
 from .config import settings
 from .db import engine, get_db
-from .models import Board, Post, Topic, User
+from .models import Board, Post, Report, Topic, User
 
 log = logging.getLogger("site_app.notify")
 router = APIRouter(prefix="/api/reply-emails")
@@ -68,6 +72,80 @@ def reply_posted(post_id: int) -> None:
                     "List-Unsubscribe": f"<{off_url}>", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"})
     except Exception:
         log.exception("reply email failed for post %s", post_id)
+
+
+def short(words: str, length: int = 600) -> str:
+    return words if len(words) <= length else words[:length].rstrip() + "…"
+
+
+def admin_link(post_id: int) -> str:
+    return f"{settings().site_origin}/admin/comments?post={post_id}"
+
+
+def post_alert(post_id: int, edited: bool = False) -> None:
+    """After a new topic or reply is saved, or an edit leaves a post waiting for approval."""
+    s = settings()
+    if not s.alert_email:
+        return
+    try:
+        with Session(engine()) as db:
+            post = db.get(Post, post_id)
+            topic = db.get(Topic, post.topic_id) if post else None
+            if not post or post.deleted_at or post.status == "hidden" or topic.status == "hidden":
+                return
+            author = db.get(User, post.user_id)
+            if s.admin_email and author.email == s.admin_email:
+                return
+            board = db.get(Board, topic.board_id)
+            first = db.scalar(select(func.min(Post.id)).where(Post.topic_id == topic.id)) == post.id
+            what = "edited a post" if edited else ("started a topic" if first else "replied")
+            if post.status == "held" or (first and topic.status == "held"):
+                subject = "A post is waiting for approval"
+                body = (f"{author.display_name} {what} in {board.name} on Richard’s Health. It matches the publishing "
+                        f"exclusion list, so it’s waiting for your approval and nobody else can see it. Its words "
+                        f"aren’t in this email.\n\nReview it: {admin_link(post.id)}\n")
+            elif edited:
+                return
+            else:
+                subject = f"{'New topic' if first else 'New reply'}: {topic.title}"
+                body = (f"{author.display_name} {what} in {board.name}: “{topic.title}”\n\n{short(post.body)}\n\n"
+                        f"See it on the site: {s.site_origin}/comments/{board.slug}/{topic.slug}#post-{post.id}\n"
+                        f"In the admin: {admin_link(post.id)}\n")
+            mail.send(s.alert_email, subject, body, tag="alert")
+    except Exception:
+        log.exception("alert failed for post %s", post_id)
+
+
+def report_alert(report_id: int) -> None:
+    """After someone reports a post."""
+    s = settings()
+    if not s.alert_email:
+        return
+    try:
+        with Session(engine()) as db:
+            report = db.get(Report, report_id)
+            post = db.get(Post, report.post_id) if report else None
+            if not post:
+                return
+            topic = db.get(Topic, post.topic_id)
+            board = db.get(Board, topic.board_id)
+            author = db.get(User, post.user_id)
+            reporter = db.get(User, report.reporter_id) if report.reporter_id else None
+            who = (reporter.display_name or "Someone") if reporter else "Someone who isn’t signed in"
+            try:
+                reason = None if guard.matches(report.reason) else report.reason
+            except guard.GuardNotConfigured:
+                reason = None
+            live = post.status == "live" and topic.status == "live" and not post.deleted_at
+            where = f"in “{topic.title}” ({board.name})" if live else f"in {board.name}"
+            body = (f"{who} reported a post by {author.display_name} {where}.\n\n"
+                    + (f"Their reason: {short(reason, 1000)}\n\n" if reason else
+                       "Their reason matches the publishing exclusion list, so it isn’t in this email.\n\n")
+                    + (f"The post: {short(post.body)}\n\n" if live else "")
+                    + f"Deal with it: {admin_link(post.id)}\n")
+            mail.send(s.alert_email, "A post has been reported", body, tag="alert")
+    except Exception:
+        log.exception("alert failed for report %s", report_id)
 
 
 def person_for(db: Session, token: str) -> User | None:

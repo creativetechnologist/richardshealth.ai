@@ -50,6 +50,14 @@
 	@comments path /comments/*
 	header @comments X-Robots-Tag "noindex"
 	rewrite @comments /comments.html
+	# The site admin (5 Dec 2026): /admin and /admin/<section> all load admin.html, an empty frame that asks the
+	# site app for everything (the site app answers only the admin's Google sign-in). Never indexed or cached.
+	@admin path /admin /admin/*
+	header @admin {
+		X-Robots-Tag "noindex, nofollow"
+		Cache-Control "no-store"
+	}
+	rewrite /admin/* /admin.html
 	try_files {path} {path}.html {path}/index.html
 	file_server {
 		hide .git .DS_Store Caddyfile Dockerfile page-shell.html build_pages.py serve.py

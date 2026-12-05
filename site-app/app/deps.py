@@ -12,6 +12,7 @@ from .security import hash_token, new_token
 
 COOKIE = "hd_session"
 SESSION_DAYS = 30
+ADMIN_HOURS = 12  # an admin session (Google sign-in with the admin's account) lasts 12 hours, not 30 days
 SEEN_EVERY = timedelta(minutes=10)  # how often last_used_at is brought up to date
 
 
@@ -21,12 +22,11 @@ def now() -> datetime:
 
 def start_session(db: Session, user: User, response: Response, admin: bool = False) -> None:
     token = new_token()
-    days = SESSION_DAYS
-    db.add(UserSession(user_id=user.id, token_hash=hash_token(token), is_admin=admin,
-                       expires_at=now() + timedelta(days=days)))
+    length = timedelta(hours=ADMIN_HOURS) if admin else timedelta(days=SESSION_DAYS)
+    db.add(UserSession(user_id=user.id, token_hash=hash_token(token), is_admin=admin, expires_at=now() + length))
     user.last_seen_at = now()
-    response.set_cookie(COOKIE, token, max_age=days * 86400, httponly=True, secure=settings().cookie_secure,
-                        samesite="lax", path="/")
+    response.set_cookie(COOKIE, token, max_age=int(length.total_seconds()), httponly=True,
+                        secure=settings().cookie_secure, samesite="lax", path="/")
 
 
 def end_session(response: Response) -> None:
@@ -53,3 +53,10 @@ def require_user(user: User | None = Depends(current_user)) -> User:
     if user is None:
         raise HTTPException(401, "Please sign in.")
     return user
+
+
+def is_admin_session(s: UserSession | None, user: User | None) -> bool:
+    """An admin session (from signing in with Google), for the account named in ADMIN_EMAIL, and still allowed."""
+    admin_email = settings().admin_email
+    return bool(s and user and s.is_admin and user.is_admin and admin_email and user.email == admin_email
+                and not user.banned_at)

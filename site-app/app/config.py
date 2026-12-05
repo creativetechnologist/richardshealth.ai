@@ -5,7 +5,11 @@ On Railway (site-app service):
   PORT                    8080
   POSTMARK_SERVER_TOKEN   from Postmark: Servers > (the server) > API Tokens
   PUBLISH_EXCLUSIONS      the contents of publish_exclusions.txt, one term per line (never committed to the repo)
+  GOOGLE_CLIENT_ID        from Google Cloud: APIs & Services > Credentials > the site's OAuth client
+  GOOGLE_CLIENT_SECRET    from the same place
+  ADMIN_EMAIL             the Google account that can use the site admin at /admin (with 2-Step Verification on)
 Optional:
+  ALERT_EMAIL             where alerts about new comments, reports and held posts go; default ADMIN_EMAIL
   SITE_ORIGIN             default https://richardshealth.ai
   MAIL_FROM               default Richard's Health <hello@richardshealth.ai>
 """
@@ -41,6 +45,10 @@ class Settings:
     mail_from: str
     postmark_token: str | None
     exclusions_text: str | None  # the publishing exclusion terms, or None when not set
+    google_client_id: str | None
+    google_client_secret: str | None
+    admin_email: str | None      # in lower case
+    alert_email: str | None
 
 
 def settings() -> Settings:
@@ -53,6 +61,7 @@ def settings() -> Settings:
                 exclusions = f.read()
         except OSError:
             exclusions = None
+    admin_email = os.environ.get("ADMIN_EMAIL", "").strip().lower() or None
     return Settings(
         dev=dev,
         site_origin=(os.environ.get("SITE_ORIGIN") or ("http://localhost:8000" if dev else "https://richardshealth.ai")).rstrip("/"),
@@ -60,4 +69,8 @@ def settings() -> Settings:
         mail_from=os.environ.get("MAIL_FROM") or "Richard’s Health <hello@richardshealth.ai>",
         postmark_token=os.environ.get("POSTMARK_SERVER_TOKEN") or None,
         exclusions_text=exclusions,
+        google_client_id=os.environ.get("GOOGLE_CLIENT_ID", "").strip() or None,
+        google_client_secret=os.environ.get("GOOGLE_CLIENT_SECRET", "").strip() or None,
+        admin_email=admin_email,
+        alert_email=os.environ.get("ALERT_EMAIL", "").strip() or admin_email,
     )

@@ -6,16 +6,18 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException
 
-from . import account, auth, forum, guard, notify
+from . import account, admin, auth, forum, guard, notify, oauth
 from .config import settings
 from .db import engine
 
 # No public API docs: this app only serves the site's own pages.
 app = FastAPI(title="Richard's Health site app", docs_url=None, redoc_url=None, openapi_url=None)
 app.include_router(auth.router)
+app.include_router(oauth.router)
 app.include_router(account.router)
 app.include_router(forum.router)
 app.include_router(notify.router)
+app.include_router(admin.router)
 
 
 # Errors as {"error": "..."} in plain words, for the site's pages to show as they are.
@@ -34,7 +36,10 @@ def health():
     """For Railway's health check, and for Richard to see what is set up (never the settings themselves)."""
     s = settings()
     setup = {"email": "postmark" if s.postmark_token else ("printed on this Mac" if s.dev else "not set"),
-             "exclusion_list": "set" if guard.configured() else "not set"}
+             "exclusion_list": "set" if guard.configured() else "not set",
+             "google": "set" if oauth.GOOGLE.switched_on() else "not set",
+             "admin": "set" if s.admin_email else "not set",
+             "alerts": "set" if s.alert_email else "not set"}
     try:
         with engine().connect() as conn:
             conn.execute(text("select 1"))

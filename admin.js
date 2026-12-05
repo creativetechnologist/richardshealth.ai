@@ -1,0 +1,549 @@
+/* The site admin (5 Dec 2026): draws /admin, /admin/comments, /admin/users and /admin/log from the site app's
+   /api/admin/* answers (site-app/app/admin.py). The site app answers only the admin's own Google sign-in, so this
+   page holds nothing until then. Everything people wrote is added as text, never as HTML. */
+(() => {
+  'use strict';
+
+  const main = document.getElementById('ad-main');
+  const nav = document.getElementById('ad-nav');
+  const who = document.getElementById('ad-who');
+  const status = document.getElementById('ad-status');
+  let me = null;   // the admin, from /api/admin/me
+  let drawn = 0;   // which draw is current, so a slow answer for an old page is ignored
+  let notice = ''; // shown once on the next page drawn
+
+  // ---- small helpers ------------------------------------------------------------------------------------------------
+
+  const h = (tag, attrs, ...kids) => {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v === null || v === undefined || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (const kid of kids.flat(Infinity)) {
+      if (kid === null || kid === undefined || kid === false) continue;
+      el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+    }
+    return el;
+  };
+
+  // replaceChildren() would show null as the word "null", so lists of parts are flattened and emptied of gaps first
+  const nodes = (...parts) => parts.flat(Infinity).filter((x) => x !== null && x !== undefined && x !== false);
+  const link = (href, ...kids) => h('a', { href, 'data-admin-link': true }, ...kids);
+  const btn = (label, onclick, kind) => h('button', { type: 'button', class: `ad-btn${kind ? ` ad-btn--${kind}` : ''}`, onclick }, label);
+  const tag = (text, kind) => h('span', { class: `ad-tag${kind ? ` ad-tag--${kind}` : ''}` }, text);
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || `${one}s`)}`;
+
+  const when = (iso) => iso ? new Date(iso).toLocaleString('en-GB', {
+    day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+  const time = (iso) => iso ? h('time', { datetime: iso }, when(iso)) : null;
+
+  const tell = (text) => { status.textContent = ''; setTimeout(() => { status.textContent = text; }, 50); };
+
+  class Problem extends Error {
+    constructor(code, message) { super(message); this.code = code; }
+  }
+
+  const api = async (method, path, body) => {
+    const opts = { method, credentials: 'same-origin', headers: { Accept: 'application/json' } };
+    if (method !== 'GET') opts.headers['X-Requested-With'] = 'richardshealth';
+    if (body !== undefined) {
+      opts.headers['Content-Type'] = 'application/json';
+      opts.body = JSON.stringify(body);
+    }
+    let r;
+    try {
+      r = await fetch(`/api${path}`, opts);
+    } catch (err) {
+      throw new Problem(0, 'The admin can’t reach the site app just now. Please try again.');
+    }
+    let data = null;
+    try { data = await r.json(); } catch (err) { /* not JSON */ }
+    if (!r.ok) throw new Problem(r.status, (data && data.error) || `Something went wrong (${r.status}). Please try again.`);
+    return data;
+  };
+
+  const query = (params) => {
+    const q = new URLSearchParams();
+    for (const [k, v] of Object.entries(params)) if (v !== null && v !== undefined && v !== '') q.set(k, v);
+    const s = q.toString();
+    return s ? `?${s}` : '';
+  };
+
+  // ---- where we are -------------------------------------------------------------------------------------------------
+
+  const where = () => {
+    const path = location.pathname.replace(/\/+$/, '') || '/admin';
+    const params = Object.fromEntries(new URLSearchParams(location.search));
+    const section = { '/admin': 'overview', '/admin/comments': 'comments', '/admin/users': 'users',
+      '/admin/log': 'log' }[path] || 'missing';
+    return { section, params };
+  };
+
+  const go = (url) => {
+    history.pushState(null, '', url);
+    draw({ moved: true });
+  };
+
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-admin-link]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || !url.pathname.startsWith('/admin')) return;
+    e.preventDefault();
+    go(url.pathname + url.search);
+  });
+  window.addEventListener('popstate', () => draw({ moved: true }));
+
+  // ---- the frame ----------------------------------------------------------------------------------------------------
+
+  const showWho = () => {
+    who.replaceChildren();
+    if (!me) return;
+    who.append(
+      h('span', {}, 'Signed in as ', h('b', {}, me.display_name || me.email)),
+      h('span', { class: 'ad-muted' }, `until ${new Date(me.expires_at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`),
+      btn('Sign out', async () => {
+        try { await api('POST', '/auth/sign-out'); } catch (err) { /* signed out either way */ }
+        me = null;
+        notice = 'You’re signed out.';
+        draw({ moved: true });
+      }));
+  };
+
+  const showNav = (section) => {
+    nav.hidden = !me;
+    for (const a of nav.querySelectorAll('[data-section]')) {
+      if (a.dataset.section === section) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    }
+  };
+
+  const render = (view, moved) => {
+    const title = h('h1', { tabindex: '-1' }, view.title);
+    const parts = [title];
+    if (notice) {
+      parts.push(h('p', { class: 'ad-flash', role: 'status' }, notice));
+      notice = '';
+    }
+    main.replaceChildren(...nodes(parts, view.body));
+    document.title = `${view.title} · Admin · Richard’s Health`;
+    if (moved) {
+      window.scrollTo(0, 0);
+      title.focus({ preventScroll: true });
+    }
+  };
+
+  const signInView = () => {
+    me = null;
+    showWho();
+    showNav(null);
+    const next = location.pathname + location.search;
+    return {
+      title: 'Sign in to the admin',
+      body: [
+        h('p', {}, 'Only Richard’s Google account can use the admin, and only for 12 hours at a time. Signing in with an email link doesn’t open it.'),
+        h('p', {}, h('a', { class: 'ad-btn ad-btn--go', href: `/api/auth/google/start${query({ next })}` }, 'Sign in with Google')),
+        h('p', {}, h('a', { href: '/' }, 'Back to the site')),
+      ],
+    };
+  };
+
+  const problemView = (err) => {
+    if (!(err instanceof Problem)) console.error(err); // eslint-disable-line no-console
+    return { title: 'Something went wrong', body: [h('p', { class: 'ad-error', role: 'alert' }, err instanceof Problem ? err.message : 'Something went wrong. Please try again.')] };
+  };
+
+  const draw = async ({ moved } = {}) => {
+    const n = ++drawn;
+    const { section, params } = where();
+    let view;
+    try {
+      if (!me || section === 'overview') me = await api('GET', '/admin/me');
+      view = await (VIEWS[section] || VIEWS.missing)(params);
+    } catch (err) {
+      if (n !== drawn) return;
+      if (err instanceof Problem && err.code === 401) {
+        if (me) notice = 'Your admin session has ended. Please sign in again.';
+        view = signInView();
+      } else {
+        view = problemView(err);
+      }
+    }
+    if (n !== drawn) return;
+    showWho();
+    showNav(me ? section : null);
+    render(view, moved);
+  };
+
+  // refreshes the numbers on the Comments tabs after a change
+  const recount = async () => {
+    try {
+      me = await api('GET', '/admin/me');
+    } catch (err) {
+      return;
+    }
+    for (const el of main.querySelectorAll('[data-count]')) {
+      const n = me.counts[el.dataset.count];
+      el.textContent = n ? ` (${n})` : '';
+    }
+  };
+
+  // ---- asking before a change ---------------------------------------------------------------------------------------
+
+  // Opens a small form in a card's slot: optional words to edit, a reason for the log, an optional tick box.
+  const ask = (card, opts) => {
+    const slot = card.querySelector('.ad-slot');
+    const id = `ad-f${Math.random().toString(36).slice(2, 8)}`;
+    const words = opts.text !== undefined
+      ? h(opts.multiline ? 'textarea' : 'input', { id: `${id}-t`, class: 'ad-input', rows: opts.multiline ? 8 : null, required: true, maxlength: opts.max || null })
+      : null;
+    if (words) words.value = opts.text;
+    const reason = h('input', { id: `${id}-r`, class: 'ad-input', maxlength: 500, autocomplete: 'off' });
+    const tick = opts.tick ? h('input', { id: `${id}-c`, type: 'checkbox', required: true }) : null;
+    const error = h('p', { class: 'ad-error', role: 'alert', hidden: true });
+    const submit = h('button', { type: 'submit', class: `ad-btn ad-btn--${opts.danger ? 'danger' : 'go'}` }, opts.label);
+    const form = h('form', { class: 'ad-ask', onsubmit: async (e) => {
+      e.preventDefault();
+      submit.disabled = true;
+      error.hidden = true;
+      try {
+        await opts.run({ text: words ? words.value : undefined, reason: reason.value.trim() || null, confirm: tick ? tick.checked : false, form });
+        slot.replaceChildren();
+      } catch (err) {
+        error.textContent = err instanceof Problem ? err.message : 'Something went wrong. Please try again.';
+        error.hidden = false;
+        submit.disabled = false;
+      }
+    } },
+    opts.warn ? h('p', { class: opts.danger ? 'ad-warn ad-warn--danger' : 'ad-warn' }, opts.warn) : null,
+    words ? h('div', { class: 'ad-field' }, h('label', { for: words.id }, opts.textLabel), words) : null,
+    h('div', { class: 'ad-field' }, h('label', { for: reason.id }, 'Reason, for the admin log (optional)'), reason),
+    tick ? h('div', { class: 'ad-check' }, tick, h('label', { for: tick.id }, opts.tick)) : null,
+    opts.extra ? opts.extra(id) : null,
+    error,
+    h('div', { class: 'ad-row' }, submit, btn('Cancel', () => slot.replaceChildren())));
+    slot.replaceChildren(form);
+    (words || reason).focus();
+  };
+
+  // a message beside the change, and for screen readers
+  const noteIn = (card, text) => {
+    const done = card.querySelector('.ad-done');
+    if (done) done.textContent = text;
+    tell(text);
+  };
+
+  // ---- Overview -----------------------------------------------------------------------------------------------------
+
+  const overview = async () => {
+    const c = me.counts;
+    const tile = (n, label, href, urgent) => h('li', { class: `ad-tile${urgent && n ? ' is-urgent' : ''}` },
+      link(href, h('span', { class: 'ad-tile__n' }, n), h('span', { class: 'ad-tile__label' }, label)));
+    return {
+      title: 'Overview',
+      body: [
+        h('h2', {}, 'Comments'),
+        h('ul', { class: 'ad-tiles' },
+          tile(c.held, 'Waiting for approval', '/admin/comments?show=held', true),
+          tile(c.reported, 'Reported', '/admin/comments?show=reported', true),
+          tile(c.posts_today, 'Posts in the last day', '/admin/comments?show=recent'),
+          tile(c.hidden, 'Hidden', '/admin/comments?show=hidden')),
+        h('h2', {}, 'Users'),
+        h('ul', { class: 'ad-tiles' },
+          tile(c.users, 'Accounts', '/admin/users'),
+          tile(c.banned, 'Banned', '/admin/users?show=banned')),
+        h('p', { class: 'ad-muted' }, `Your admin session ends at ${when(me.expires_at)}. Then sign in with Google again.`),
+      ],
+    };
+  };
+
+  // ---- Comments -----------------------------------------------------------------------------------------------------
+
+  const TABS = [['held', 'Waiting for approval'], ['reported', 'Reported'], ['recent', 'Recent'], ['hidden', 'Hidden']];
+  const EMPTY = { held: 'Nothing is waiting for approval.', reported: 'No open reports.', recent: 'No posts yet.',
+    hidden: 'Nothing is hidden.' };
+
+  const cards = new Map(); // post id -> { card, post }
+
+  const fillPost = (card, p) => {
+    cards.set(p.id, { card, post: p });
+    const topicHidden = p.topic.status === 'hidden';
+    const live = p.status === 'live' && p.topic.status === 'live' && !p.deleted;
+    const tags = [
+      p.first ? tag('Opening post') : null,
+      p.held ? tag('Waiting for approval', 'held') : null,
+      p.status === 'hidden' ? tag('Hidden', 'hidden') : null,
+      topicHidden && p.status !== 'hidden' ? tag('Topic hidden', 'hidden') : null,
+      p.deleted ? tag('Deleted by its author') : null,
+      p.first && p.topic.pinned ? tag('Pinned') : null,
+      p.first && p.topic.locked ? tag('Locked') : null,
+      p.author.banned ? tag('Author banned', 'hidden') : null,
+      p.reports.length ? tag(plural(p.reports.length, 'report'), 'held') : null,
+    ];
+    const head = h('div', { class: 'ad-card__head' },
+      h('p', { class: 'ad-card__where' },
+        link(`/admin/users?user=${p.author.id}`, h('b', {}, p.author.display_name || 'No name yet')),
+        ' in ', p.board.name, ': ',
+        link(`/admin/comments?topic=${p.topic.id}`, p.topic.title)),
+      h('p', { class: 'ad-muted' }, time(p.created_at), p.edited_at ? ' · edited' : '', p.likes ? ` · ${plural(p.likes, 'like')}` : '',
+        live ? [' · ', h('a', { href: p.url, target: '_blank', rel: 'noopener' }, 'See it on the site')] : null),
+      h('p', { class: 'ad-tags' }, tags));
+    const warn = !p.held ? null
+      : p.matches_list === true ? h('p', { class: 'ad-warn' }, 'These words match the publishing exclusion list. Approve only if the post isn’t about the medicines on that list. Otherwise edit the words first, or reject it.')
+        : p.matches_list === null ? h('p', { class: 'ad-warn' }, 'The publishing exclusion list isn’t set, so these words can’t be checked. Set PUBLISH_EXCLUSIONS before approving anything.')
+          : h('p', { class: 'ad-muted' }, 'The words no longer match the publishing exclusion list.');
+    const body = p.deleted ? h('p', { class: 'ad-card__body ad-muted' }, '(deleted by its author)') : h('p', { class: 'ad-card__body' }, p.body);
+    const reports = p.reports.length ? h('div', { class: 'ad-reports' },
+      h('h3', {}, 'Reports'),
+      h('ul', {}, p.reports.map((r) => h('li', {}, h('span', {}, r.reason), ' ',
+        h('span', { class: 'ad-muted' }, `(${r.signed_in ? (r.reporter || 'an account with no name') : 'not signed in'}, ${when(r.created_at)})`))))) : null;
+    card.replaceChildren(...nodes(head, warn, body, reports,
+      h('div', { class: 'ad-row ad-actions' }, postActions(card, p)),
+      h('div', { class: 'ad-slot' }),
+      h('p', { class: 'ad-done', role: 'status' })));
+  };
+
+  const afterPost = (card) => (r) => {
+    fillPost(card, r.post);
+    noteIn(card, r.message);
+    recount();
+  };
+
+  // a change to a topic redraws every card from it, fresh from the site app (whether the words still match, say)
+  const afterTopic = (card) => async (r) => {
+    const mine = [...cards.values()].filter(({ post }) => post.topic.id === r.topic.id);
+    await Promise.all(mine.map(async ({ card: c, post }) => {
+      try {
+        const fresh = await api('GET', `/admin/posts${query({ post: post.id })}`);
+        if (fresh.posts[0]) fillPost(c, fresh.posts[0]);
+      } catch (err) { /* left as it was */ }
+    }));
+    noteIn(card, r.message);
+    recount();
+  };
+
+  const gone = (card, message) => {
+    card.className = 'ad-card ad-card--gone';
+    card.replaceChildren(h('p', { role: 'status' }, message));
+    tell(message);
+    recount();
+  };
+
+  const postActions = (card, p) => {
+    const url = `/admin/posts/${p.id}`;
+    const now = (action) => async () => {
+      try { afterPost(card)(await api('POST', `${url}/${action}`, {})); } catch (err) { noteIn(card, err.message); }
+    };
+    const topicNow = (action) => async () => {
+      try { await afterTopic(card)(await api('POST', `/admin/topics/${p.topic.id}/${action}`, {})); } catch (err) { noteIn(card, err.message); }
+    };
+    const out = [];
+    if (p.held) {
+      out.push(btn('Approve', p.matches_list === false ? now('approve') : () => ask(card, {
+        label: 'Approve', warn: 'Everyone will be able to see it.',
+        tick: p.matches_list ? 'I’ve read it: it isn’t about the medicines on the publishing exclusion list.' : null,
+        run: async (f) => afterPost(card)(await api('POST', `${url}/approve`, { reason: f.reason, confirm: f.confirm })),
+      }), 'go'));
+      out.push(btn('Reject', () => ask(card, {
+        label: 'Reject', warn: 'It stays hidden, and its author can no longer see it either.',
+        run: async (f) => afterPost(card)(await api('POST', `${url}/reject`, { reason: f.reason })),
+      })));
+    } else if (p.status === 'hidden' || (p.first && p.topic.status === 'hidden')) {
+      out.push(btn('Restore', now('restore')));
+    } else {
+      out.push(btn('Hide', () => ask(card, {
+        label: 'Hide', warn: p.first ? 'Nobody else will see it. It’s the opening post, so its topic will be hidden too.' : 'Nobody else will see it.',
+        run: async (f) => afterPost(card)(await api('POST', `${url}/hide`, { reason: f.reason })),
+      })));
+    }
+    if (!p.deleted) {
+      out.push(btn('Edit', () => ask(card, {
+        label: 'Save', text: p.body, textLabel: 'The words', multiline: true, max: 10000,
+        warn: p.held ? 'It stays waiting for approval until you approve it.' : 'The new words are checked against the publishing exclusion list; if they match, the post is held.',
+        run: async (f) => afterPost(card)(await api('PATCH', url, { body: f.text, reason: f.reason })),
+      })));
+    }
+    if (p.reports.length) out.push(btn('Dismiss reports', now('dismiss-reports')));
+    if (!p.first) {
+      out.push(btn('Delete', () => ask(card, {
+        label: 'Delete for good', danger: true, warn: 'This can’t be undone. Hiding it can be.',
+        run: async (f) => { const r = await api('DELETE', url, { reason: f.reason }); gone(card, r.message); },
+      }), 'danger'));
+    } else {
+      out.push(h('span', { class: 'ad-sep', 'aria-hidden': 'true' }));
+      out.push(btn(p.topic.pinned ? 'Unpin topic' : 'Pin topic', topicNow(p.topic.pinned ? 'unpin' : 'pin')));
+      out.push(btn(p.topic.locked ? 'Unlock topic' : 'Lock topic', topicNow(p.topic.locked ? 'unlock' : 'lock')));
+      out.push(btn('Edit title', () => ask(card, {
+        label: 'Save', text: p.topic.title, textLabel: 'Title', max: 120,
+        warn: 'The topic’s address stays the same.',
+        run: async (f) => { await afterTopic(card)(await api('PATCH', `/admin/topics/${p.topic.id}`, { title: f.text, reason: f.reason })); },
+      })));
+      out.push(btn('Delete topic', () => ask(card, {
+        label: 'Delete topic for good', danger: true, warn: 'The topic and every reply in it go for good. This can’t be undone. Hiding it can be.',
+        run: async (f) => {
+          const r = await api('DELETE', `/admin/topics/${p.topic.id}`, { reason: f.reason });
+          for (const { card: c, post } of [...cards.values()]) if (post.topic.id === p.topic.id && c !== card) gone(c, 'Deleted with its topic.');
+          gone(card, r.message);
+        },
+      }), 'danger'));
+    }
+    return out;
+  };
+
+  const pager = (page, more, href) => (page > 1 || more) ? h('nav', { class: 'ad-row ad-pager', 'aria-label': 'Pages' },
+    page > 1 ? link(href(page - 1), 'Previous page') : null,
+    h('span', { class: 'ad-muted' }, `Page ${page}`),
+    more ? link(href(page + 1), 'Next page') : null) : null;
+
+  const comments = async (params) => {
+    const page = Number(params.page) || 1;
+    const focused = params.post || params.author || params.topic;
+    const show = TABS.some(([k]) => k === params.show) ? params.show : 'held';
+    const data = await api('GET', `/admin/posts${query({ show, post: params.post, author: params.author, topic: params.topic, page })}`);
+    cards.clear();
+    const list = h('ul', { class: 'ad-cards' }, data.posts.map((p) => {
+      const card = h('li', { class: 'ad-card', id: `post-${p.id}` });
+      fillPost(card, p);
+      return card;
+    }));
+    const tabs = focused
+      ? h('p', {}, link('/admin/comments', 'All comments'))
+      : h('nav', { class: 'ad-tabs', 'aria-label': 'Lists' }, h('ul', {}, TABS.map(([k, label]) => {
+        const n = data.counts[k];
+        return h('li', {}, h('a', { href: `/admin/comments${query({ show: k })}`, 'data-admin-link': true, 'aria-current': k === show ? 'page' : null },
+          label, k === 'recent' ? null : h('span', { 'data-count': k }, n ? ` (${n})` : '')));
+      })));
+    const title = params.post ? 'One post' : params.author ? 'One person’s posts'
+      : params.topic ? (data.posts[0] ? data.posts[0].topic.title : 'One topic') : 'Comments';
+    return {
+      title,
+      body: [tabs,
+        data.posts.length ? list : h('p', { class: 'ad-muted' }, focused ? 'No posts.' : EMPTY[show]),
+        pager(page, data.more, (n) => `/admin/comments${query({ ...params, show: focused ? null : show, page: n })}`)],
+    };
+  };
+
+  // ---- Users --------------------------------------------------------------------------------------------------------
+
+  const fillUser = (card, u) => {
+    const ways = ['Email link', ...u.providers.map((p) => p[0].toUpperCase() + p.slice(1))];
+    const actions = [];
+    if (u.posts) actions.push(h('a', { class: 'ad-btn', href: `/admin/comments?author=${u.id}`, 'data-admin-link': true }, 'See their posts'));
+    if (u.banned_at) {
+      actions.push(btn('Unban', async () => {
+        try {
+          const r = await api('POST', `/admin/users/${u.id}/unban`, {});
+          fillUser(card, r.user);
+          noteIn(card, r.message);
+        } catch (err) { noteIn(card, err.message); }
+      }));
+    } else if (!u.is_admin) {
+      actions.push(btn('Ban', () => ask(card, {
+        label: 'Ban', danger: true, warn: 'They’re signed out at once, and can’t sign in, post, like or report until you unban them.',
+        extra: (id) => h('div', { class: 'ad-check' }, h('input', { id: `${id}-h`, type: 'checkbox', class: 'ad-hideposts' }),
+          h('label', { for: `${id}-h` }, `Hide their posts as well${u.posts ? ` (${u.posts})` : ''}`)),
+        run: async (f) => {
+          const r = await api('POST', `/admin/users/${u.id}/ban`, { reason: f.reason, hide_posts: f.form.querySelector('.ad-hideposts').checked });
+          fillUser(card, r.user);
+          noteIn(card, r.message);
+        },
+      }), 'danger'));
+    }
+    card.replaceChildren(...nodes(
+      h('div', { class: 'ad-card__head' },
+        h('p', { class: 'ad-card__where' }, h('b', {}, u.display_name || 'No name yet'), ' ', h('span', { class: 'ad-muted' }, u.email)),
+        h('p', { class: 'ad-tags' }, u.is_admin ? tag('Admin') : null, u.banned_at ? tag('Banned', 'hidden') : null,
+          u.reply_emails ? null : tag('Reply emails off'))),
+      h('p', { class: 'ad-muted' }, 'Joined ', time(u.created_at), u.last_seen_at ? [' · last signed in ', time(u.last_seen_at)] : null,
+        ` · signs in with ${ways.join(' or ')}`),
+      h('p', {}, plural(u.posts, 'post'), u.held ? `, ${u.held} waiting for approval` : '', u.hidden ? `, ${u.hidden} hidden` : ''),
+      u.banned_at ? h('p', { class: 'ad-warn' }, `Banned ${when(u.banned_at)}.`, u.ban_reason ? ` Reason: ${u.ban_reason}` : '') : null,
+      h('div', { class: 'ad-row ad-actions' }, actions),
+      h('div', { class: 'ad-slot' }),
+      h('p', { class: 'ad-done', role: 'status' })));
+  };
+
+  const users = async (params) => {
+    const page = Number(params.page) || 1;
+    const show = params.show === 'banned' ? 'banned' : 'all';
+    const data = await api('GET', `/admin/users${query({ q: params.q, show, user: params.user, page })}`);
+    const search = h('input', { id: 'ad-q', class: 'ad-input', type: 'search', name: 'q', maxlength: 100, autocomplete: 'off', placeholder: 'Name or email address' });
+    search.value = params.q || '';
+    const form = h('form', { class: 'ad-search', role: 'search', onsubmit: (e) => {
+      e.preventDefault();
+      go(`/admin/users${query({ q: search.value.trim(), show: show === 'banned' ? 'banned' : null })}`);
+    } }, h('label', { for: 'ad-q' }, 'Search accounts'), h('div', { class: 'ad-row' }, search, h('button', { type: 'submit', class: 'ad-btn' }, 'Search')));
+    const list = h('ul', { class: 'ad-cards' }, data.users.map((u) => {
+      const card = h('li', { class: 'ad-card' });
+      fillUser(card, u);
+      return card;
+    }));
+    return {
+      title: params.user ? 'One account' : 'Users',
+      body: [
+        params.user ? h('p', {}, link('/admin/users', 'All accounts')) : [form,
+          h('nav', { class: 'ad-tabs', 'aria-label': 'Lists' }, h('ul', {},
+            h('li', {}, h('a', { href: '/admin/users', 'data-admin-link': true, 'aria-current': show === 'all' ? 'page' : null }, 'Everyone')),
+            h('li', {}, h('a', { href: '/admin/users?show=banned', 'data-admin-link': true, 'aria-current': show === 'banned' ? 'page' : null }, 'Banned'))))],
+        data.users.length ? list : h('p', { class: 'ad-muted' }, params.q ? 'Nobody matches that.' : show === 'banned' ? 'Nobody is banned.' : 'No accounts yet.'),
+        pager(page, data.more, (n) => `/admin/users${query({ ...params, page: n })}`),
+      ],
+    };
+  };
+
+  // ---- Admin log ----------------------------------------------------------------------------------------------------
+
+  const ACTIONS = {
+    'post.hide': 'Hid a post', 'post.restore': 'Restored a post', 'post.approve': 'Approved a held post',
+    'post.reject': 'Rejected a held post', 'post.dismiss_reports': 'Dismissed reports on a post', 'post.edit': 'Edited a post',
+    'post.delete': 'Deleted a post', 'topic.pin': 'Pinned a topic', 'topic.unpin': 'Unpinned a topic',
+    'topic.lock': 'Locked a topic', 'topic.unlock': 'Unlocked a topic', 'topic.hide': 'Hid a topic',
+    'topic.restore': 'Restored a topic', 'topic.edit': 'Edited a topic’s title', 'topic.delete': 'Deleted a topic',
+    'user.ban': 'Banned an account', 'user.unban': 'Unbanned an account',
+  };
+
+  const target = (e) => {
+    if (e.action.endsWith('.delete')) return `${e.target_type} ${e.target_id}`;
+    const href = { post: `/admin/comments?post=${e.target_id}`, topic: `/admin/comments?topic=${e.target_id}`,
+      user: `/admin/users?user=${e.target_id}` }[e.target_type];
+    return href ? link(href, `${e.target_type} ${e.target_id}`) : e.target_type || '';
+  };
+
+  const detailText = (e) => {
+    const d = e.details || {};
+    const out = [];
+    if (d.matched_list) out.push('the words matched the exclusion list');
+    if (d.posts_hidden) out.push(`${plural(d.posts_hidden, 'post')} hidden`);
+    if (e.action === 'topic.delete' && d.posts !== undefined) out.push(plural(d.posts, 'post'));
+    if (d.status && !e.action.endsWith('.delete')) out.push(`now ${d.status === 'live' ? 'up' : d.status === 'held' ? 'waiting for approval' : 'hidden'}`);
+    return out.join(', ');
+  };
+
+  const log = async (params) => {
+    const page = Number(params.page) || 1;
+    const data = await api('GET', `/admin/log${query({ page })}`);
+    const table = h('table', { class: 'ad-log' },
+      h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'When'), h('th', { scope: 'col' }, 'What'), h('th', { scope: 'col' }, 'Reason'))),
+      h('tbody', {}, data.entries.map((e) => h('tr', {},
+        h('td', {}, time(e.created_at)),
+        h('td', {}, ACTIONS[e.action] || e.action, ' (', target(e), ')', detailText(e) ? h('span', { class: 'ad-muted' }, `: ${detailText(e)}`) : null,
+          e.admin && e.admin !== me.display_name && e.admin !== me.email ? h('span', { class: 'ad-muted' }, ` by ${e.admin}`) : null),
+        h('td', {}, e.reason || h('span', { class: 'ad-muted' }, 'None given'))))));
+    return {
+      title: 'Admin log',
+      body: [h('p', { class: 'ad-muted' }, 'Every change made in the admin, newest first.'),
+        data.entries.length ? h('div', { class: 'ad-scroll' }, table) : h('p', { class: 'ad-muted' }, 'Nothing yet.'),
+        pager(page, data.more, (n) => `/admin/log${query({ page: n })}`)],
+    };
+  };
+
+  const VIEWS = {
+    overview, comments, users, log,
+    missing: async () => ({ title: 'Not here', body: [h('p', {}, 'That admin page isn’t here. ', link('/admin', 'Go to the overview'), '.')] }),
+  };
+
+  draw();
+})();

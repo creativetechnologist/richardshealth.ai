@@ -11,8 +11,8 @@ from sqlalchemy.orm import Session
 
 from . import guard
 from .db import get_db
-from .deps import current_user, end_session, require_user
-from .models import LoginLink, Post, Topic, User
+from .deps import current_session, current_user, end_session, is_admin_session, require_user
+from .models import LoginLink, Post, Topic, User, UserSession
 from .security import require_site_request
 
 router = APIRouter(prefix="/api/me")
@@ -23,9 +23,10 @@ RESERVED = {"richard", "richardsmith", "richardshealth", "admin", "administrator
             "support", "system", "official"}
 
 
-def account(user: User) -> dict:
+def account(user: User, s: UserSession | None) -> dict:
     return {"signed_in": True, "email": user.email, "display_name": user.display_name,
-            "needs_display_name": user.display_name is None, "reply_emails": user.reply_emails}
+            "needs_display_name": user.display_name is None, "reply_emails": user.reply_emails,
+            "admin": is_admin_session(s, user)}  # signed in to the site admin as well
 
 
 def clean_display_name(value: str, user: User) -> str:
@@ -47,8 +48,8 @@ def clean_display_name(value: str, user: User) -> str:
 
 
 @router.get("")
-def me(user: User | None = Depends(current_user)):
-    return account(user) if user else {"signed_in": False}
+def me(s: UserSession | None = Depends(current_session), user: User | None = Depends(current_user)):
+    return account(user, s) if user else {"signed_in": False}
 
 
 class Changes(BaseModel):
@@ -57,7 +58,8 @@ class Changes(BaseModel):
 
 
 @router.patch("", dependencies=[Depends(require_site_request)])
-def change(body: Changes, user: User = Depends(require_user), db: Session = Depends(get_db)):
+def change(body: Changes, s: UserSession | None = Depends(current_session), user: User = Depends(require_user),
+           db: Session = Depends(get_db)):
     if body.display_name is not None:
         name = clean_display_name(body.display_name, user)
         taken = db.scalar(select(func.count()).select_from(User)
@@ -72,7 +74,7 @@ def change(body: Changes, user: User = Depends(require_user), db: Session = Depe
     except IntegrityError:  # someone took the name a moment ago
         db.rollback()
         raise HTTPException(409, "That name is taken. Please choose another.")
-    return account(user)
+    return account(user, s)
 
 
 class Deletion(BaseModel):
