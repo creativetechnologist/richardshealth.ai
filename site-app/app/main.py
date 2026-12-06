@@ -6,9 +6,11 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException
 
-from . import account, admin, auth, forum, guard, notify, oauth
+from . import account, admin, auth, forum, guard, logs, notify, oauth
 from .config import settings
 from .db import engine
+
+logs.install()
 
 # No public API docs: this app only serves the site's own pages.
 app = FastAPI(title="Richard's Health site app", docs_url=None, redoc_url=None, openapi_url=None)
