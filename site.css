@@ -96,6 +96,11 @@
 .hd-bio__fig { min-width: 0; }
 .hd-bio__photo { aspect-ratio: 4 / 5; background-color: var(--hd-soft); background-position: center; background-size: cover; background-repeat: no-repeat; }
 .hd-bio__cap { margin-top: 8px; font-size: 12px; color: var(--color-fg-muted); }
+/* Withings Scale and Oura Ring pages (6 Dec 2026): the maker's product photo beside the model and its links.
+   A cut-out picture (the ring) sits on the page's soft panel colour. */
+.hd-device__img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.hd-device__img--cut { aspect-ratio: 1; object-fit: contain; padding: 8%; box-sizing: border-box; background: var(--hd-soft); }
+.hd-device__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
 /* ---------- Contact ---------- */
 .hd-contact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--hd-line); border-top: 2px solid var(--hd-rule); border-bottom: 1px solid var(--hd-line); }
