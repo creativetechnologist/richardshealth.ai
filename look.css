@@ -100,6 +100,18 @@
 .hd .hd-mast .hd-tip { border-radius: 12px; }
 .hd .hd-mast__notes .hd-jump { color: var(--lk-blue-bright); }
 .hd .hd-mast--page .hd-title { font: 300 clamp(36px, 5cqi, 60px)/1.06 var(--lk-serif); letter-spacing: -.02em; }
+/* Page headers (6 Dec 2026): no label line above the title, less height, and the page's menu icon set at the
+   start of the title in a finer line, its solid shape in the bright blue of the highlighted word. */
+.hd .hd-mast--page { padding: 32px 0 36px; }
+.hd .hd-mast--page .hd-lede { margin-top: 12px; }
+.hd .hd-title__ico { display: inline-block; width: 1em; height: 1em; margin: 0 .2em 0 -.06em; vertical-align: -.16em; }
+.hd .hd-title__ico .hd-ico__line { stroke-width: 1.1; }
+.hd .hd-title__ico .hd-ico__dot { fill: var(--lk-blue-bright); }
+.hd .hd-ico__pip { fill: currentColor; }
+@container hd (max-width: 900px) {
+  .hd .hd-mast--page { padding: 24px 0 28px; }
+  .hd .hd-title__ico .hd-ico__line { stroke-width: 1.2; }
+}
 
 /* ---------- Key figures: rounded cards ---------- */
 .hd .hd-kpis { gap: 16px; margin-top: 40px; background: none; border: 0; }
