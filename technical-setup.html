@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<!-- Made by build_pages.py from page-shell.html and index.html: edit those, not this file. -->
+<html lang="en-GB" data-page="technical-setup">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  // Cookies (4 Dec 2026): Google Tag Manager, and with it Google Analytics, loads by default. A visitor can turn it
+  // off with the "Turn off cookies please" button in the footer (or on the Cookie policy page); that choice is kept in
+  // localStorage, and a browser sending Global Privacy Control is treated as having turned it off. See the Cookie policy.
+  // It runs on the hosted site only, so previews on this Mac (serve.py) aren't counted.
+  window.hdConsent = (() => {
+    const KEY = 'hd-analytics-consent';
+    const GA = 'G-R1RYRQLHB1';
+    const local = ['localhost', '127.0.0.1', '[::1]', ''].includes(location.hostname);
+    let loaded = false;
+    const stored = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+    const on = () => stored() !== 'denied' && !(stored() === null && navigator.globalPrivacyControl === true);
+    const load = () => {
+      window[`ga-disable-${GA}`] = false;
+      if (loaded || local) return;
+      loaded = true;
+      const gtm = document.createElement('script');
+      gtm.async = true;
+      gtm.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K834FKSJ';
+      document.head.append(gtm);
+    };
+    const clearCookies = () => {
+      const parts = location.hostname.split('.');
+      const domains = ['', ...parts.map((_, i) => '.' + parts.slice(i).join('.'))];
+      document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^_ga/.test(n)).forEach((n) => {
+        domains.forEach((d) => { document.cookie = `${n}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${d ? '; domain=' + d : ''}`; });
+      });
+    };
+    // every [data-cookie-toggle] button says what pressing it will do
+    const paint = () => document.querySelectorAll('[data-cookie-toggle]').forEach((b) => {
+      b.textContent = on() ? 'Turn off cookies please' : 'Cookies are off: turn them back on';
+      b.setAttribute('aria-pressed', on() ? 'false' : 'true');
+    });
+    const set = (value) => {
+      try { localStorage.setItem(KEY, value); } catch (e) { /* private browsing: forgotten next visit */ }
+      if (value === 'granted') load();
+      else { window[`ga-disable-${GA}`] = true; clearCookies(); } // stops the running tag sending anything more
+      paint();
+    };
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-cookie-toggle]')) set(on() ? 'denied' : 'granted');
+    });
+    if (on()) load(); else window[`ga-disable-${GA}`] = true;
+    return { on, set, paint, local };
+  })();
+</script>
+<title>Technical setup: Railway, Claude, Python and more | Richard’s Health</title>
+<meta name="description" content="Everything this health site runs on: Claude, VS Code, Git and GitHub, Railway, Docker, Caddy, Python, FastAPI, PostgreSQL and SQLite, and what each does.">
+<link rel="canonical" href="https://richardshealth.ai/technical-setup">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Richard Smith">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Richard’s Health">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://richardshealth.ai/technical-setup">
+<meta property="og:title" content="Technical setup: Railway, Claude, Python and more | Richard’s Health">
+<meta property="og:description" content="Everything this health site runs on: Claude, VS Code, Git and GitHub, Railway, Docker, Caddy, Python, FastAPI, PostgreSQL and SQLite, and what each does.">
+<meta property="og:image" content="https://richardshealth.ai/brand/richards-health-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Richard in 2024 and in 2026. Three years ago I weighed 143 kg (22 stone) and my diabetes was out of control. I am no longer diabetic, and I’ve lost 8 stone.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Technical setup: Railway, Claude, Python and more | Richard’s Health">
+<meta name="twitter:description" content="Everything this health site runs on: Claude, VS Code, Git and GitHub, Railway, Docker, Caddy, Python, FastAPI, PostgreSQL and SQLite, and what each does.">
+<meta name="twitter:image" content="https://richardshealth.ai/brand/richards-health-share.jpg">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://richardshealth.ai/#website",
+   "url": "https://richardshealth.ai/",
+   "name": "Richard’s Health",
+   "description": "How Richard Smith lost 8 stone and came off his diabetes medicines, told with three years of his own data: Withings Scale, Oura Ring, iPhone and NHS record.",
+   "inLanguage": "en-GB",
+   "publisher": {
+    "@id": "https://richardshealth.ai/#richard"
+   },
+   "sameAs": [
+    "https://www.instagram.com/richards_health/"
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://richardshealth.ai/#richard",
+   "name": "Richard Smith",
+   "url": "https://richardshealth.ai/about-richard-smith",
+   "jobTitle": "CEO and co-founder",
+   "worksFor": {
+    "@id": "https://richardshealth.ai/#formulate"
+   },
+   "sameAs": [
+    "https://www.linkedin.com/in/richardsmithtechnologist"
+   ]
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://richardshealth.ai/#formulate",
+   "name": "Formulate",
+   "url": "https://www.formulatedigital.co.uk/",
+   "description": "Engineering-led technology consultancy based in Guildford, Surrey.",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Guildford",
+    "addressRegion": "Surrey",
+    "addressCountry": "GB"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://richardshealth.ai/technical-setup",
+   "url": "https://richardshealth.ai/technical-setup",
+   "name": "Technical setup: Railway, Claude, Python and more | Richard’s Health",
+   "description": "Everything this health site runs on: Claude, VS Code, Git and GitHub, Railway, Docker, Caddy, Python, FastAPI, PostgreSQL and SQLite, and what each does.",
+   "inLanguage": "en-GB",
+   "isPartOf": {
+    "@id": "https://richardshealth.ai/#website"
+   },
+   "author": {
+    "@id": "https://richardshealth.ai/#richard"
+   },
+   "dateModified": "2026-12-06",
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://richardshealth.ai/brand/richards-health-share.jpg",
+    "width": 1200,
+    "height": 630
+   },
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Richard’s Health",
+      "item": "https://richardshealth.ai/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Technical setup",
+      "item": "https://richardshealth.ai/technical-setup"
+     }
+    ]
+   }
+  },
+  {
+   "@type": "TechArticle",
+   "@id": "https://richardshealth.ai/technical-setup#article",
+   "headline": "Technical setup",
+   "description": "Everything this health site runs on: Claude, VS Code, Git and GitHub, Railway, Docker, Caddy, Python, FastAPI, PostgreSQL and SQLite, and what each does.",
+   "mainEntityOfPage": {
+    "@id": "https://richardshealth.ai/technical-setup"
+   },
+   "author": {
+    "@id": "https://richardshealth.ai/#richard"
+   },
+   "dateModified": "2026-12-06",
+   "image": "https://richardshealth.ai/brand/richards-health-share.jpg"
+  }
+ ]
+}
+</script>
+<script type="application/json" id="hd-routes">{"dashboard": {"path": "/", "title": "Richard’s Health: weight loss and type 2 diabetes, in data", "description": "How Richard Smith lost 8 stone and came off his diabetes medicines, told with three years of his own data: Withings Scale, Oura Ring, iPhone and NHS record.", "origin": "https://richardshealth.ai"}, "why": {"path": "/why-i-built-my-health-dashboard", "title": "Why I built a personal health dashboard | Richard’s Health", "description": "My weight, sleep, blood tests and medicines were spread across four apps. Why I put three years of my health data in one place, for anyone to see.", "origin": "https://richardshealth.ai"}, "how-it-was-built": {"path": "/how-it-was-built-with-claude", "title": "How I built a health dashboard with Claude | Richard’s Health", "description": "Built with Claude in about a week: Apple Health, a Withings Scale, an Oura Ring and the NHS App feed one dashboard that refreshes itself every day.", "origin": "https://richardshealth.ai"}, "technical-setup": {"path": "/technical-setup", "title": "Technical setup: Railway, Claude, Python and more | Richard’s Health", "description": "Everything this health site runs on: Claude, VS Code, Git and GitHub, Railway, Docker, Caddy, Python, FastAPI, PostgreSQL and SQLite, and what each does.", "origin": "https://richardshealth.ai"}, "about-richard": {"path": "/about-richard-smith", "title": "About Richard Smith, CEO of Formulate | Richard’s Health", "description": "Richard Smith is CEO and co-founder of Formulate, a technology consultancy in Guildford, Surrey, and the person behind this personal health dashboard.", "origin": "https://richardshealth.ai"}, "make-your-own": {"path": "/make-your-own-health-dashboard", "title": "Make your own health dashboard with Claude | Richard’s Health", "description": "A step-by-step guide to building your own health dashboard from Apple Health and NHS App data with Claude, with starter prompts. No coding needed.", "origin": "https://richardshealth.ai"}, "comments": {"path": "/comments", "title": "Forum: have your say | Richard’s Health", "description": "The forum on Richard’s Health: say what you think of the site, ask how it was built, or talk about health with other readers. Anyone can read; sign in to post.", "origin": "https://richardshealth.ai", "subpaths": true}, "contact": {"path": "/contact", "title": "Contact Richard Smith | Richard’s Health", "description": "Get in touch about the Richard’s Health site, how it was built with Claude, Claude training for your team, or a data project for your business.", "origin": "https://richardshealth.ai"}, "withings-scale": {"path": "/withings-scale", "title": "The Withings Scale: where my weight data comes from | Richard’s Health", "description": "How the Withings Scale at home measures my weight and body fat, how each reading reaches this dashboard, and what to bear in mind when reading the figures.", "origin": "https://richardshealth.ai"}, "oura-ring": {"path": "/oura-ring", "title": "The Oura Ring: my heart rate, breathing and sleep data | Richard’s Health", "description": "How the Oura Ring I wear day and night tracks my heart rate, breathing, sleep and steps, how its data reaches this dashboard, and its limits.", "origin": "https://richardshealth.ai"}, "nhs-app-and-website": {"path": "/nhs-app-and-website", "title": "The NHS App and website: my GP record | Richard’s Health", "description": "How my blood tests, blood pressure, medicines and conditions come from my GP record in the NHS App and on nhs.uk, what is left out, and how to see your own.", "origin": "https://richardshealth.ai"}, "privacy": {"path": "/privacy-policy", "title": "Privacy policy | Richard’s Health", "description": "What richardshealth.ai collects about visitors and people who use the forum, why, who it is shared with, and your rights under UK data protection law.", "origin": "https://richardshealth.ai"}, "cookies": {"path": "/cookie-policy", "title": "Cookie policy | Richard’s Health", "description": "The cookies richardshealth.ai uses: one to keep you signed in to the forum, and Google Analytics to count visits. What each does and how long it lasts.", "origin": "https://richardshealth.ai"}, "terms": {"path": "/terms-of-use", "title": "Terms of use | Richard’s Health", "description": "The terms for using richardshealth.ai: the rules for the forum, reporting and complaints, sharing the content, accuracy, liability and governing law.", "origin": "https://richardshealth.ai"}, "medical-disclaimer": {"path": "/medical-disclaimer", "title": "Medical disclaimer | Richard’s Health", "description": "Richard’s Health is one person’s health record, not medical advice. Talk to your GP before changing any medicine or treatment.", "origin": "https://richardshealth.ai"}, "accessibility": {"path": "/accessibility-statement", "title": "Accessibility statement | Richard’s Health", "description": "How accessible richardshealth.ai is, what it aims for (WCAG 2.2 AA), known limits, and how to report a problem.", "origin": "https://richardshealth.ai"}}</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mast.css">
+<link rel="stylesheet" href="side.css">
+<link rel="stylesheet" href="meds.css">
+<link rel="stylesheet" href="status.css">
+<link rel="stylesheet" href="polish.css">
+<link rel="stylesheet" href="share.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="bloods.css">
+<link rel="stylesheet" href="comments.css">
+<link rel="stylesheet" href="look.css">
+<link rel="stylesheet" href="top.css">
+<!-- same favicon as richardshealth.ai/favicon.svg -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%237013BA'/%3E%3Cpath d='M5 20H9L12 12L18 26L25 10' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/%3E%3Crect x='22' y='4' width='6' height='6' fill='%23C4A2F8'/%3E%3C/svg%3E">
+<style>
+  /* Stand-ins for the colours the live dashboard provides. Add ?dark to the address for the dark theme. */
+  /* the dashboard's look (dash/look, 29 Nov 2026): ground, text, muted, border, card, good, warning, bad, corners.
+     Recoloured 6 Dec 2026 from Richard's 2026 photo: navy text from the shirt's stripes, cool white cards from its collar. */
+  :root {
+    --color-bg: #ffffff; --color-fg: #1f2e45; --color-fg-muted: #586980;
+    --color-border-line: #dfe6ee; --color-panel: #f3f6f9;
+    --color-ok: #1d7a4c; --color-bad: #b4321f; --color-warn: #9a5800; --color-good: #1d7a4c;
+    --cds-radius: 8px;
+  }
+  :root.dark {
+    --color-bg: #121c2a; --color-fg: #eef2f6; --color-fg-muted: #9fb0c4;
+    --color-border-line: #2a3a50; --color-panel: #1b293b;
+    --color-ok: #4cc38a; --color-bad: #f07b6c; --color-warn: #e5a445; --color-good: #4cc38a;
+  }
+  html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); }
+  .dash-skeleton { color: transparent !important; background: color-mix(in srgb, var(--color-fg) 8%, transparent); border-radius: 2px; }
+  .local-banner { position: fixed; right: 12px; bottom: 12px; z-index: 50; padding: 6px 10px; background: #111; color: #fff; font: 12px/1.3 system-ui, sans-serif; opacity: .8; }
+  .local-error { margin: 24px; padding: 16px; border: 1px solid #d1453b; font: 14px/1.5 system-ui, sans-serif; white-space: pre-wrap; }
+</style>
+<script src="local/lib/d3.min.js"></script>
+<script src="local/dash.js"></script>
+</head>
+<body>
+<div id="dash-root"><div id="hd-static">
+<div class="hd" id="hd">
+<div class="hd-shell">
+
+  <!-- ============ Left-hand menu ============ -->
+  <aside class="hd-side" aria-label="Site menu">
+    <a class="hd-side__brand" href="/" data-page-link="dashboard"><span class="hd-mark" aria-hidden="true"><svg viewBox="18 40 232 114"><path class="hd-mark__pulse" d="M24 112H66L78 96L92 148L110 46L126 132L136 112H156" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><rect class="hd-mark__px" x="166" y="104" width="16" height="16" rx="3"/><rect class="hd-mark__px hd-mark__px--hi" x="188" y="82" width="16" height="16" rx="3"/><rect class="hd-mark__px" x="188" y="126" width="16" height="16" rx="3"/><rect class="hd-mark__px hd-mark__px--hi" x="210" y="60" width="16" height="16" rx="3"/><rect class="hd-mark__px" x="210" y="104" width="16" height="16" rx="3"/><rect class="hd-mark__px hd-mark__px--fade" x="232" y="82" width="16" height="16" rx="3"/></svg></span><span class="hd-side__name">Richard’s Health<small>Personal health record</small></span></a>
+    <nav class="hd-side__nav" aria-label="Pages">
+      <a class="hd-side__page" href="/why-i-built-my-health-dashboard" data-page-link="why"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M1.6 9.4c3-.4 6.1-.5 9.2-.2.8.1 1.6.1 2.4 0 3.1-.3 6.2-.2 9.2.2M2.7 9.6c0 3.1.6 5.2 1.8 5.9 1.4.8 3.7.7 4.9-.1 1.1-.8 1.5-2.9 1.5-5.8M21.3 9.6c0 3.1-.6 5.2-1.8 5.9-1.4.8-3.7.7-4.9-.1-1.1-.8-1.5-2.9-1.5-5.8M15.3 13.1l1.6-1.6"/></svg><span class="hd-side__txt">Why did I build this site?</span></a>
+      <a class="hd-side__page" href="/" data-page-link="dashboard"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="hd-ico__line" cx="4.4" cy="4.4" r="1.6"/><path class="hd-ico__line" d="M5.5 5.7c1.6 1.8 2.5 4.4 4.2 6.1 1.8 1.8 3.5 2.3 5.4 3.2 1.1.5 2.1.8 3 .9M3 20.4h18"/><circle class="hd-ico__dot" cx="20" cy="16" r="1.8"/></svg><span class="hd-side__txt">Health dashboard</span></a>
+      <div class="hd-nav__links hd-side__sub" data-only-page="dashboard" hidden>
+        <a href="#overview"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M19.4 8.6A8 8 0 1 1 15.4 4.8M7.4 12.4h2l1.2-2.4 1.8 4.6 1.2-2.2h3"/><circle class="hd-ico__dot" cx="18.2" cy="6.4" r="1.6"/></svg><span class="hd-side__txt">Overview</span></a>
+        <a href="#body"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M7 3.5h10c1.9 0 3.5 1.6 3.5 3.5v10c0 1.9-1.6 3.5-3.5 3.5H7c-1.9 0-3.5-1.6-3.5-3.5V7c0-1.9 1.6-3.5 3.5-3.5zM10.4 17.2h3.2"/><path class="hd-ico__dot" d="M10.4 6.4h3.2c.5 0 .8.4.8.8s-.3.8-.8.8h-3.2c-.5 0-.8-.4-.8-.8s.3-.8.8-.8z"/></svg><span class="hd-side__txt">Body</span></a>
+        <a href="#blood-sugar"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M12 3.2c3.3 4 5.6 7.4 5.6 10.6a5.6 5.6 0 1 1-11.2 0C6.4 10.6 8.7 7.2 12 3.2zM8.8 15.2c1.1-.8 2.1-.8 3.2 0s2.1.8 3.2 0"/></svg><span class="hd-side__txt">Blood sugar</span></a>
+        <a href="#heart-bloods"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M11 6.6C9.8 5 8.4 4.3 6.9 4.3 4.6 4.3 3 6.2 3 8.6c0 4.7 5.6 8.2 9 11.1 3.4-2.9 9-6.4 9-11.1 0-2.4-1.6-4.3-3.9-4.3-1.9 0-3.4 1.1-4.4 2.8"/></svg><span class="hd-side__txt">Heart</span></a>
+        <a href="#blood-tests"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M9.6 7.2h4.8v10.4a2.4 2.4 0 1 1-4.8 0V7.2zM9.6 13h4.8"/><path class="hd-ico__dot" d="M9.4 3.2h5.2c.5 0 .9.4.9.9v2.2c0 .5-.4.9-.9.9H9.4c-.5 0-.9-.4-.9-.9V4.1c0-.5.4-.9.9-.9z"/></svg><span class="hd-side__txt">Blood tests</span></a>
+        <a href="#activity"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M5.2 14.6c-.3-2.6.4-4.6 2.2-4.6 1.6 0 2.4 1.7 2.2 4.4-.1.9-.7 1.4-2.2 1.5-1.4.1-2.1-.4-2.2-1.3zM5.8 17.6c.1-.6.6-.9 1.6-.9s1.5.3 1.6.9c.1 1.2-.6 2.1-1.6 2.1s-1.7-.9-1.6-2.1zM14.6 8.2c-.3-2.6.4-4.6 2.2-4.6 1.6 0 2.4 1.7 2.2 4.4-.1.9-.7 1.4-2.2 1.5-1.4.1-2.1-.4-2.2-1.3zM15.2 11.2c.1-.6.6-.9 1.6-.9s1.5.3 1.6.9c.1 1.2-.6 2.1-1.6 2.1s-1.7-.9-1.6-2.1z"/></svg><span class="hd-side__txt">Activity</span></a>
+        <a href="#recovery"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M11.4 3.6A8.4 8.4 0 1 0 20.4 12.6 6.4 6.4 0 0 1 10.9 4.6"/><circle class="hd-ico__dot" cx="18.6" cy="5.8" r="1.3"/></svg><span class="hd-side__txt">Sleep and recovery</span></a>
+        <a href="#care"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M6 3.4H5.2v5.2a4 4 0 0 0 8 0V3.4h-.8M9.2 12.6v2.6a4.6 4.6 0 0 0 9.2 0v-1.8"/><circle class="hd-ico__line" cx="18.4" cy="11.2" r="2.2"/></svg><span class="hd-side__txt">Care</span></a>
+        <a href="#medications"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M8.4 19.4a3.9 3.9 0 0 1-5.5-5.5L13.9 2.9a3.9 3.9 0 0 1 5.5 5.5zM8.4 8.4l5.5 5.5"/><path class="hd-ico__dot" d="M13.9 2.9a3.9 3.9 0 0 1 5.5 5.5L13.9 13.9 8.4 8.4z"/></svg><span class="hd-side__txt">Medications</span></a>
+        <a href="#milestones"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M5.6 21V3.4M5.6 4.4c2.4-1.2 4.6 1 7 0s3.9-1 5.4-.2v8.4c-1.5-.8-2.9-.8-5.4.2s-4.6-1.2-7 0"/></svg><span class="hd-side__txt">Milestones</span></a>
+        <a href="#data-status"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M4.2 12a7.8 7.8 0 1 0 2.3-5.5L4.2 8.8M4.2 4.6v4.2h4.2M12 8v4.2l2.8 1.8"/></svg><span class="hd-side__txt">Data status</span></a>
+      </div>
+      <a class="hd-side__page" href="/comments" data-page-link="comments"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M4.6 13.6A6.2 6.2 0 1 1 6.6 15.7L3.4 17.4zM17.6 11.2A4 4 0 0 1 21.06 17.2L21.8 20 18.97 18.96A4 4 0 0 1 13.84 16.57"/></svg><span class="hd-side__txt">Forum</span></a>
+      <a class="hd-side__page" href="/how-it-was-built-with-claude" data-page-link="how-it-was-built"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M6.5 4.5h11c2.2 0 4 1.8 4 4v7c0 2.2-1.8 4-4 4h-11c-2.2 0-4-1.8-4-4v-7c0-2.2 1.8-4 4-4zM7.4 9.5l2.8 2.5-2.8 2.5"/><rect class="hd-ico__dot" x="12.2" y="14" width="4.8" height="1.7" rx=".85"/></svg><span class="hd-side__txt">How this was built</span></a>
+      <a class="hd-side__page" href="/technical-setup" data-page-link="technical-setup" aria-current="page"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M5.2 3.6h13.6c1 0 1.8.8 1.8 1.8v3.4c0 1-.8 1.8-1.8 1.8H5.2c-1 0-1.8-.8-1.8-1.8V5.4c0-1 .8-1.8 1.8-1.8zM5.2 13.4h13.6c1 0 1.8.8 1.8 1.8v3.4c0 1-.8 1.8-1.8 1.8H5.2c-1 0-1.8-.8-1.8-1.8v-3.4c0-1 .8-1.8 1.8-1.8zM13.6 7.1h3.8M13.6 16.9h3.8"/><circle class="hd-ico__line" cx="7.2" cy="16.9" r="1.1"/><circle class="hd-ico__dot" cx="7.2" cy="7.1" r="1.4"/></svg><span class="hd-side__txt">Technical setup</span></a>
+      <a class="hd-side__page" href="/about-richard-smith" data-page-link="about-richard"><svg class="hd-ico hd-ico--me" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M6.9 10.2c0 4.4 2 7.6 5.1 7.6s5.1-3.2 5.1-7.6M6.9 10.2C6.5 5.6 8.7 2.8 12.6 2.8c3.4 0 5.2 2.3 4.6 5.4l-.1 2M8.4 8.6c.6-2.2 2.4-3.7 5.2-3.9M7.8 10.3h3.2c.2 0 .4.2.3.4l-.3 1.7c-.1.4-.4.6-.8.6H8.5c-.4 0-.7-.2-.8-.6l-.3-1.7c0-.2.1-.4.4-.4zM16.2 10.3H13c-.2 0-.4.2-.3.4l.3 1.7c.1.4.4.6.8.6h1.7c.4 0 .7-.2.8-.6l.3-1.7c0-.2-.1-.4-.4-.4zM11.3 10.8c.4-.3 1-.3 1.4 0M10.4 17.2v1.4l1.6 2 1.6-2v-1.4M3.4 24c.5-2.9 2.8-4.6 7-5.4M20.6 24c-.5-2.9-2.8-4.6-7-5.4"/></svg><span class="hd-side__txt">About Richard</span></a>
+      <a class="hd-side__page" href="/make-your-own-health-dashboard" data-page-link="make-your-own"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M11.6 16.6l.9-3.3 6.3-6.3c.7-.7 1.8-.7 2.5 0s.7 1.8 0 2.5l-6.3 6.3zM12.5 13.3l2.5 2.5M2.4 16.6h3l1.4-3 1.8 5.2 1.3-2.2h1.7"/></svg><span class="hd-side__txt">Make your own health site</span></a>
+      <a class="hd-side__page" href="/contact" data-page-link="contact"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M4.5 5.5h15c1.1 0 2 .9 2 2v9c0 1.1-.9 2-2 2h-15c-1.1 0-2-.9-2-2v-9c0-1.1.9-2 2-2zM3 6.6l7.7 6.1c.8.6 1.8.6 2.6 0L21 6.6"/><circle class="hd-ico__dot" cx="12" cy="13.1" r="1.6"/></svg><span class="hd-side__txt">Contact</span></a>
+    </nav>
+    <div class="hd-side__share" id="share-menu">
+      <p class="hd-side__label">Share this site</p>
+      <div class="hd-share hd-share--side" role="group" aria-label="Share this site">
+        <a class="hd-share__btn hd-share__btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frichardshealth.ai%2F%3Futm_source%3Dlinkedin%26utm_medium%3Dsocial" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">LinkedIn</a>
+        <a class="hd-share__btn hd-share__btn--x" href="https://x.com/intent/post?text=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20Withings%20Scale%2C%20Oura%20Ring%2C%20iPhone%20and%20NHS%20record.&amp;url=https%3A%2F%2Frichardshealth.ai%2F%3Futm_source%3Dx%26utm_medium%3Dsocial" target="_blank" rel="noopener noreferrer" aria-label="Share on X">X</a>
+        <a class="hd-share__btn hd-share__btn--facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frichardshealth.ai%2F%3Futm_source%3Dfacebook%26utm_medium%3Dsocial" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">Facebook</a>
+        <a class="hd-share__btn hd-share__btn--whatsapp" href="https://wa.me/?text=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20Withings%20Scale%2C%20Oura%20Ring%2C%20iPhone%20and%20NHS%20record.%20https%3A%2F%2Frichardshealth.ai%2F%3Futm_source%3Dsocial%26utm_medium%3Dshare" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">WhatsApp</a>
+        <a class="hd-share__btn hd-share__btn--email" href="mailto:?subject=Richard%27s%20Health%3A%20weight%20loss%20and%20type%202%20diabetes%2C%20in%20data&amp;body=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20Withings%20Scale%2C%20Oura%20Ring%2C%20iPhone%20and%20NHS%20record.%0A%0Ahttps%3A%2F%2Frichardshealth.ai%2F%3Futm_source%3Demail%26utm_medium%3Dshare" aria-label="Share by email">Email</a>
+        <button type="button" class="hd-share__btn hd-share__copy" data-share-copy aria-label="Copy link to this site">Copy link<span class="hd-share__ok" data-share-ok hidden> ✓</span></button>
+        <p class="hd-share__fallback" data-share-fallback hidden>Copy this link: <span class="hd-share__url">https://richardshealth.ai</span></p>
+      </div>
+    </div>
+  </aside>
+
+  <div class="hd-body">
+
+  <!-- ============ Top bar (6 Dec 2026): latest figures, refresh time, Instagram, GitHub, comments and signing in ============ -->
+  <div class="hd-top" role="region" aria-label="Latest figures and your account">
+    <div class="hd-wrap hd-top__in">
+      <ul class="hd-top__stats" aria-label="Latest figures">
+        <li class="hd-top__fresh"><a class="hd-top__stat" href="#data-status" data-top-jump title="When the daily refresh last checked the data. Opens the data status."><span class="hd-top__k"><i class="hd-top__pulse" aria-hidden="true"></i>Updated</span><span class="hd-top__v"><span data-draw="v" data-source="refresh_run" data-field="checked_label" data-row="0">6 Dec, 18:11</span></span></a></li>
+        <li><a class="hd-top__stat" href="#body" data-top-jump data-draw="top-tip" data-source="top_latest" data-tip="Weighed {weight_when}"><span class="hd-top__k">Weight</span><span class="hd-top__v"><span data-draw="v" data-source="top_latest" data-field="weight" data-row="0" data-fmt="n1">90.1</span><small>kg</small></span></a></li>
+        <li><a class="hd-top__stat hd-top__stat--hot" href="#overview" data-top-jump data-draw="top-tip" data-source="top_latest" data-tip="Since the peak: from {peak} kg, {peak_when}"><span class="hd-top__k">Weight lost</span><span class="hd-top__v"><span aria-hidden="true">−</span><span data-draw="v" data-source="top_latest" data-field="lost" data-row="0" data-fmt="n1">53.7</span><small>kg</small></span></a></li>
+        <li><a class="hd-top__stat" href="#blood-sugar" data-top-jump data-draw="top-tip" data-source="top_latest" data-tip="Latest NHS result: {hba1c_band}. About {eag} mmol/L average blood sugar (ADAG formula)."><span class="hd-top__k">HbA1c <b class="hd-top__eq">≈ <span data-draw="v" data-source="top_latest" data-field="eag" data-row="0" data-fmt="n1">5.3</span> mmol/L</b></span><span class="hd-top__v"><span data-draw="v" data-source="top_latest" data-field="hba1c" data-row="0" data-fmt="n0">31</span><small>mmol/mol</small></span></a></li>
+        <li><a class="hd-top__stat" href="#heart-bloods" data-top-jump data-draw="top-tip" data-source="top_latest" data-tip="At home, {bp_when}"><span class="hd-top__k">Blood pressure</span><span class="hd-top__v"><span data-draw="v" data-source="top_latest" data-field="bp" data-row="0">124/78</span><small>mmHg</small></span></a></li>
+        <li><a class="hd-top__stat" href="#recovery" data-top-jump data-draw="top-tip" data-source="top_latest" data-tip="Time asleep, {sleep_when}"><span class="hd-top__k">Sleep</span><span class="hd-top__v"><span data-draw="v" data-source="top_latest" data-field="sleep" data-row="0">4h 39m</span></span></a></li>
+        <li><a class="hd-top__stat" href="#activity" data-top-jump data-draw="top-tip" data-source="top_latest" data-tip="Steps, {steps_when}"><span class="hd-top__k">Steps</span><span class="hd-top__v"><span data-draw="v" data-source="top_latest" data-field="steps" data-row="0" data-fmt="n0">6,706</span></span></a></li>
+        <li><a class="hd-top__stat" href="#activity" data-top-jump data-draw="top-tip" data-source="top_latest" data-tip="{workouts_when}"><span class="hd-top__k">Workouts</span><span class="hd-top__v"><span data-draw="v" data-source="top_latest" data-field="workouts" data-row="0">2h 46m</span></span></a></li>
+        <li><a class="hd-top__stat" href="#recovery" data-top-jump data-draw="top-tip" data-source="top_latest" data-tip="Lowest heart rate, {hr_when}"><span class="hd-top__k">Heart rate</span><span class="hd-top__v"><span data-draw="v" data-source="top_latest" data-field="hr" data-row="0" data-fmt="n0">68</span><small>bpm</small></span></a></li>
+      </ul>
+      <div class="hd-top__links">
+        <a class="hd-top__social hd-top__social--ig" href="https://www.instagram.com/richards_health/" target="_blank" rel="noopener me" aria-label="Richard’s Health on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="hd-ig-grad" cx="0.3" cy="1.07" r="1.3"><stop offset="0" stop-color="#fdf497"/><stop offset=".08" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285aeb"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#hd-ig-grad)"/><rect x="5" y="5" width="14" height="14" rx="4.2" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="16.3" cy="7.7" r="1.05" fill="#fff"/></svg></a>
+        <a class="hd-top__social hd-top__social--gh" href="https://github.com/creativetechnologist/richardshealth.ai" target="_blank" rel="noopener" aria-label="This site’s code on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+        <a class="hd-top__social hd-top__social--chat" href="/comments" data-page-link="comments" aria-label="Forum" title="Forum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M8 10h8M8 13h5"/></svg></a>
+        <span class="hd-top__me" data-top-me hidden></span>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <!-- ============ Site pages: Why, How this was built, About Richard, Make your own, Contact ============ -->
+  
+
+  
+
+  <section class="hd-page" id="technical-setup" aria-labelledby="tech-h">
+    <header class="hd-mast hd-mast--page"><div class="hd-wrap">
+      <h1 class="hd-title" id="tech-h"><svg class="hd-ico hd-title__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M5.2 3.6h13.6c1 0 1.8.8 1.8 1.8v3.4c0 1-.8 1.8-1.8 1.8H5.2c-1 0-1.8-.8-1.8-1.8V5.4c0-1 .8-1.8 1.8-1.8zM5.2 13.4h13.6c1 0 1.8.8 1.8 1.8v3.4c0 1-.8 1.8-1.8 1.8H5.2c-1 0-1.8-.8-1.8-1.8v-3.4c0-1 .8-1.8 1.8-1.8zM13.6 7.1h3.8M13.6 16.9h3.8"/><circle class="hd-ico__line" cx="7.2" cy="16.9" r="1.1"/><circle class="hd-ico__dot" cx="7.2" cy="7.1" r="1.4"/></svg>Technical <span class="hd-hl">setup</span></h1>
+      <p class="hd-lede" data-read lang="en-GB">Everything this site runs on, from the Mac on my desk to the servers on Railway, with what each part does and where to find out more. Claude wrote the code; these are the tools it was written with and runs on.</p>
+    </div></header>
+    <div class="hd-wrap hd-site">
+      <section class="hd-site__block" id="tech-glance" aria-labelledby="tech-glance-h">
+        <div class="hd-site__head">
+          <h2 id="tech-glance-h">At a glance</h2>
+        </div>
+        <div class="hd-stats hd-glance">
+          <div class="hd-stat"><p class="hd-stat__k">Written by</p><p class="hd-stat__v hd-stat__v--sm">Claude, with me reviewing</p></div>
+          <div class="hd-stat"><p class="hd-stat__k">Hosted on</p><p class="hd-stat__v hd-stat__v--sm">Railway: 3 services</p></div>
+          <div class="hd-stat"><p class="hd-stat__k">Languages</p><p class="hd-stat__v hd-stat__v--sm">Python and JavaScript</p></div>
+          <div class="hd-stat"><p class="hd-stat__k">Databases</p><p class="hd-stat__v hd-stat__v--sm">PostgreSQL and SQLite</p></div>
+        </div>
+      </section>
+
+      <section class="hd-site__block" id="tech-flow" aria-labelledby="tech-flow-h">
+        <div class="hd-site__head">
+          <h2 id="tech-flow-h">How the pieces fit</h2>
+          <p class="hd-site__sub">From a change on my Mac to a page in your browser.</p>
+        </div>
+        <ol class="hd-flow">
+          <li><p class="hd-flow__n">01</p><h3>My Mac</h3><p>Claude Code writes the change in the Claude desktop app. I read it in VS Code and try it in a local preview.</p></li>
+          <li><p class="hd-flow__n">02</p><h3>Git and GitHub</h3><p>The change is committed with Git and pushed to GitHub, where the whole history of the site is kept.</p></li>
+          <li><p class="hd-flow__n">03</p><h3>Railway builds</h3><p>Railway sees the new commit and builds each service that changed from its Dockerfile.</p></li>
+          <li><p class="hd-flow__n">04</p><h3>Caddy serves</h3><p>Caddy serves the pages, and passes forum and sign-in requests to the site app over a private network.</p></li>
+          <li><p class="hd-flow__n">05</p><h3>Site app and database</h3><p>The site app, written in Python with FastAPI, reads and writes the forum in PostgreSQL.</p></li>
+        </ol>
+      </section>
+
+      <figure class="hd-tech__strip" aria-label="The tools this site runs on">
+        <span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/claude.svg" width="24" height="24" loading="lazy" alt="Claude"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/visualstudiocode.svg" width="24" height="24" loading="lazy" alt="Visual Studio Code"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/git.svg" width="24" height="24" loading="lazy" alt="Git"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/github.svg" width="24" height="24" loading="lazy" alt="GitHub"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/railway.svg" width="24" height="24" loading="lazy" alt="Railway"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/docker.svg" width="24" height="24" loading="lazy" alt="Docker"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/caddy.svg" width="24" height="24" loading="lazy" alt="Caddy"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/python.svg" width="24" height="24" loading="lazy" alt="Python"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/fastapi.svg" width="24" height="24" loading="lazy" alt="FastAPI"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/postgresql.svg" width="24" height="24" loading="lazy" alt="PostgreSQL"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/sqlalchemy.svg" width="24" height="24" loading="lazy" alt="SQLAlchemy"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/sqlite.svg" width="24" height="24" loading="lazy" alt="SQLite"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/icloud.svg" width="24" height="24" loading="lazy" alt="iCloud"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/html5.svg" width="24" height="24" loading="lazy" alt="HTML"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/javascript.svg" width="24" height="24" loading="lazy" alt="JavaScript"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/googletagmanager.svg" width="24" height="24" loading="lazy" alt="Google Tag Manager"></span>
+      </figure>
+
+      <section class="hd-site__block" id="tech-build" aria-labelledby="tech-build-h">
+        <div class="hd-site__head">
+          <h2 id="tech-build-h">Building it</h2>
+          <p class="hd-site__sub">Where the code is written, checked and kept.</p>
+        </div>
+        <div class="hd-tech">
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/claude.svg" width="32" height="32" loading="lazy" alt="Claude logo"></span>
+              <div><h3>Claude</h3><p class="hd-tech__role">Writes and runs everything</p></div>
+            </div>
+            <p>I work with Claude Code in the Claude desktop app. It wrote every file in this site, from the charts to the sign-in, and every change it makes is reviewed by me before it goes live. Claude scheduled tasks on my Mac run the hourly sync and the daily refresh, and a Railway connector lets Claude check deploys and logs directly.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://claude.com/product/claude-code" target="_blank" rel="noopener noreferrer">Claude Code</a><a class="hd-link" href="https://claude.ai" target="_blank" rel="noopener noreferrer">claude.ai</a><a class="hd-link hd-tech__fm" href="https://www.formulatedigital.co.uk/services/ai-training/claude?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Claude training at Formulate</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/visualstudiocode.svg" width="32" height="32" loading="lazy" alt="Visual Studio Code logo"></span>
+              <div><h3>Visual Studio Code</h3><p class="hd-tech__role">Where I read the code</p></div>
+            </div>
+            <p>VS Code is where I open the project to read what Claude has written, look at the changes side by side and make small edits by hand. Its built-in Git view shows exactly what is about to be committed.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer">code.visualstudio.com</a><a class="hd-link hd-tech__fm" href="https://www.formulatedigital.co.uk/services/enterprise-app-engineering?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Engineering at Formulate</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/git.svg" width="32" height="32" loading="lazy" alt="Git logo"></span>
+              <div><h3>Git</h3><p class="hd-tech__role">Every change, on the record</p></div>
+            </div>
+            <p>Every change to the site is a Git commit with a message that says what changed and why, so the whole history of the site can be read back, and any change can be undone.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://git-scm.com/" target="_blank" rel="noopener noreferrer">git-scm.com</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/github.svg" width="32" height="32" loading="lazy" alt="GitHub logo"></span>
+              <div><h3>GitHub</h3><p class="hd-tech__role">Where the code lives</p></div>
+            </div>
+            <p>The code is kept on GitHub. Pushing to the main branch is what puts a change live: Railway sees the new commit and rebuilds the site.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://github.com/creativetechnologist/richardshealth.ai" target="_blank" rel="noopener noreferrer">The code on GitHub</a><a class="hd-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">github.com</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="hd-site__block" id="tech-hosting" aria-labelledby="tech-hosting-h">
+        <div class="hd-site__head">
+          <h2 id="tech-hosting-h">Hosting</h2>
+          <p class="hd-site__sub">Three services in one Railway project, talking over a private network.</p>
+        </div>
+        <div class="hd-tech">
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/railway.svg" width="32" height="32" loading="lazy" alt="Railway logo"></span>
+              <div><h3>Railway</h3><p class="hd-tech__role">Runs the live site</p></div>
+            </div>
+            <p>One Railway project holds three services: the site itself, the site app behind the forum and sign-in, and its PostgreSQL database. Each push to GitHub redeploys the site; the site app only redeploys when its own code changes, and only goes live once its health check passes. The site app has no public address at all.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://railway.com/" target="_blank" rel="noopener noreferrer">railway.com</a><a class="hd-link" href="https://docs.railway.com/" target="_blank" rel="noopener noreferrer">Railway docs</a><a class="hd-link hd-tech__fm" href="https://www.formulatedigital.co.uk/services/web-platform-development?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Web platforms at Formulate</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/docker.svg" width="32" height="32" loading="lazy" alt="Docker logo"></span>
+              <div><h3>Docker</h3><p class="hd-tech__role">How each service is packaged</p></div>
+            </div>
+            <p>Both services are built from a short Dockerfile. The site is the official Caddy image with the pages copied in; the site app is a slim Python image that runs as its own unprivileged user.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://www.docker.com/" target="_blank" rel="noopener noreferrer">docker.com</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/caddy.svg" width="32" height="32" loading="lazy" alt="Caddy logo"></span>
+              <div><h3>Caddy</h3><p class="hd-tech__role">The web server</p></div>
+            </div>
+            <p>Caddy serves the pages, gives each one its own clean address, adds security headers and compression, and passes anything under /api to the site app over Railway’s private network.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://caddyserver.com/" target="_blank" rel="noopener noreferrer">caddyserver.com</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="hd-site__block" id="tech-site-app" aria-labelledby="tech-site-app-h">
+        <div class="hd-site__head">
+          <h2 id="tech-site-app-h">The site app</h2>
+          <p class="hd-site__sub">The server side, for the <a class="hd-link" href="/comments" data-page-link="comments">forum</a>, sign-in and the site admin.</p>
+        </div>
+        <div class="hd-tech">
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/python.svg" width="32" height="32" loading="lazy" alt="Python logo"></span>
+              <div><h3>Python</h3><p class="hd-tech__role">The language behind the scenes</p></div>
+            </div>
+            <p>Python 3.13 runs nearly everything that isn’t in the browser: the scripts on my Mac that sync and clean my health data, the script that builds each page for search engines, the local preview server, and the site app.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://www.python.org/" target="_blank" rel="noopener noreferrer">python.org</a><a class="hd-link hd-tech__fm" href="https://www.formulatedigital.co.uk/services/data-migration-modernisation?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Data work at Formulate</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/fastapi.svg" width="32" height="32" loading="lazy" alt="FastAPI logo"></span>
+              <div><h3>FastAPI</h3><p class="hd-tech__role">The site app’s framework</p></div>
+            </div>
+            <p>The site app is written with FastAPI and served by Uvicorn. It handles the forum, signing in with an email link or with Google, Microsoft, LinkedIn or Facebook, reply emails, and the admin pages.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener noreferrer">fastapi.tiangolo.com</a><a class="hd-link" href="https://www.uvicorn.org/" target="_blank" rel="noopener noreferrer">uvicorn.org</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/postgresql.svg" width="32" height="32" loading="lazy" alt="PostgreSQL logo"></span>
+              <div><h3>PostgreSQL</h3><p class="hd-tech__role">The forum’s database</p></div>
+            </div>
+            <p>Accounts, forum topics, posts, likes and reports are kept in PostgreSQL. On the live site it’s Railway’s own Postgres service; on my Mac it’s Postgres.app, with a separate database just for the tests.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer">postgresql.org</a><a class="hd-link" href="https://postgresapp.com/" target="_blank" rel="noopener noreferrer">Postgres.app</a><a class="hd-link" href="https://docs.railway.com/guides/postgresql" target="_blank" rel="noopener noreferrer">Postgres on Railway</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/sqlalchemy.svg" width="32" height="32" loading="lazy" alt="SQLAlchemy and Alembic logo"></span>
+              <div><h3>SQLAlchemy and Alembic</h3><p class="hd-tech__role">Tables and changes to them</p></div>
+            </div>
+            <p>The tables are described in Python with SQLAlchemy. Alembic turns each change into a migration that runs every time the site app starts, and the tests fail if the two ever disagree.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://www.sqlalchemy.org/" target="_blank" rel="noopener noreferrer">sqlalchemy.org</a><a class="hd-link" href="https://alembic.sqlalchemy.org/" target="_blank" rel="noopener noreferrer">Alembic</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/postmark.svg" width="32" height="32" loading="lazy" alt="An envelope, standing in for Postmark"></span>
+              <div><h3>Postmark</h3><p class="hd-tech__role">Sign-in and reply emails</p></div>
+            </div>
+            <p>Sign-in links and forum reply emails go out through Postmark, from hello@richardshealth.ai, with the domain checks that keep them out of spam folders. Every reply email has a one-click way to turn them off.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://postmarkapp.com/" target="_blank" rel="noopener noreferrer">postmarkapp.com</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="hd-site__block" id="tech-data" aria-labelledby="tech-data-h">
+        <div class="hd-site__head">
+          <h2 id="tech-data-h">On my Mac: the health data</h2>
+          <p class="hd-site__sub">Where the numbers come from before they reach the <a class="hd-link" href="/" data-page-link="dashboard">dashboard</a>.</p>
+        </div>
+        <div class="hd-tech">
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/health-auto-export.svg" width="32" height="32" loading="lazy" alt="A phone with a heart on its screen, standing in for Apple Health"></span>
+              <div><h3>Apple Health and Health Auto Export</h3><p class="hd-tech__role">Collecting the readings</p></div>
+            </div>
+            <p>Apple Health gathers readings from the <a class="hd-link" href="/withings-scale" data-page-link="withings-scale">Withings Scale</a>, the <a class="hd-link" href="/oura-ring" data-page-link="oura-ring">Oura Ring</a> and my iPhone. Health Auto Export, an iPhone app, copies them out every hour.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://www.apple.com/uk/health/" target="_blank" rel="noopener noreferrer">Apple Health</a><a class="hd-link" href="https://www.healthyapps.dev/" target="_blank" rel="noopener noreferrer">Health Auto Export</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/icloud.svg" width="32" height="32" loading="lazy" alt="iCloud Drive logo"></span>
+              <div><h3>iCloud Drive</h3><p class="hd-tech__role">Getting it to the Mac</p></div>
+            </div>
+            <p>Health Auto Export saves each hour’s files to a folder in iCloud Drive, which my Mac picks up on its own. Duplicate copies that iCloud sometimes makes are spotted and dropped.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://www.apple.com/uk/icloud/" target="_blank" rel="noopener noreferrer">iCloud</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/sqlite.svg" width="32" height="32" loading="lazy" alt="SQLite logo"></span>
+              <div><h3>SQLite</h3><p class="hd-tech__role">Three years in one file</p></div>
+            </div>
+            <p>A Python script reads each new file into a SQLite database on my Mac, so three years of history sit in one place. The full database never leaves the Mac: only the daily summaries the charts need are published, after a check that nothing private slips through. More in <a class="hd-link" href="/how-it-was-built-with-claude" data-page-link="how-it-was-built">How this was built</a>.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://www.sqlite.org/" target="_blank" rel="noopener noreferrer">sqlite.org</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="hd-site__block" id="tech-pages" aria-labelledby="tech-pages-h">
+        <div class="hd-site__head">
+          <h2 id="tech-pages-h">The pages</h2>
+          <p class="hd-site__sub">What runs in your browser.</p>
+        </div>
+        <div class="hd-tech">
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/html5.svg" width="32" height="32" loading="lazy" alt="HTML and CSS logo"></span>
+              <div><h3>HTML and CSS</h3><p class="hd-tech__role">No framework</p></div>
+            </div>
+            <p>Every page is plain HTML and CSS, written by hand rather than by a website builder. One file holds the markup for every page, and a short Python script turns it into a separate file per page, each with its own title, description and a plain copy of its words for search engines.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer">HTML on MDN</a><a class="hd-link" href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener noreferrer">CSS on MDN</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/javascript.svg" width="32" height="32" loading="lazy" alt="JavaScript logo"></span>
+              <div><h3>JavaScript</h3><p class="hd-tech__role">Drawing the charts</p></div>
+            </div>
+            <p>Every chart on the dashboard is drawn by the site’s own JavaScript, with no charting library. Each figure is worked out in the browser from the published data, so it can be traced back to the file it came from.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer">JavaScript on MDN</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/googletagmanager.svg" width="32" height="32" loading="lazy" alt="Google Tag Manager and Analytics logo"></span>
+              <div><h3>Google Tag Manager and Analytics</h3><p class="hd-tech__role">Counting visits</p></div>
+            </div>
+            <p>Google Analytics, loaded through Google Tag Manager, counts how many people visit and which pages they read. The footer’s button turns it off, and a Global Privacy Control signal does the same. See the <a class="hd-link" href="/cookie-policy" data-page-link="cookies">Cookie policy</a>.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://tagmanager.google.com/" target="_blank" rel="noopener noreferrer">Tag Manager</a><a class="hd-link" href="https://marketingplatform.google.com/about/analytics/" target="_blank" rel="noopener noreferrer">Google Analytics</a></p>
+          </article>
+        </div>
+      </section>
+
+      <div class="hd-essay" id="tech-safe">
+        <div class="hd-essay__row">
+          <h2>Keeping it safe</h2>
+          <div class="hd-prose">
+            <ul>
+              <li>Passwords, keys and tokens live in Railway’s settings, never in the code on GitHub.</li>
+              <li>Before any health data is copied to the site, a check runs over every file. If anything matches the list of things I keep private, nothing is copied.</li>
+              <li>The site app can only be reached through the site, never directly, and it runs without administrator rights.</li>
+              <li>Every page sends headers that stop browsers guessing file types and limit what is shared with other sites.</li>
+            </ul>
+            <p class="hd-site__links"><a class="hd-link" href="/privacy-policy" data-page-link="privacy">Privacy policy</a><a class="hd-link hd-tech__fm" href="https://www.formulatedigital.co.uk/security?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Security at Formulate</a></p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hd-offer" id="tech-offer" aria-labelledby="tech-offer-h">
+        <div>
+          <p class="hd-offer__kicker">Formulate</p>
+          <h2 id="tech-offer-h">A setup like this, for your team</h2>
+          <p>This is a small version of what my team at Formulate builds every day: web platforms and apps that are quick to change, cheap to run and safe with data, and teams that know how to get the most out of Claude.</p>
+        </div>
+        <div class="hd-offer__links">
+          <a class="hd-btn hd-btn--primary" href="/contact" data-page-link="contact">Talk to me about it</a>
+          <a class="hd-btn" href="https://www.formulatedigital.co.uk/services/ai-training/claude?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Claude training at Formulate</a>
+          <a class="hd-btn" href="https://www.formulatedigital.co.uk/services/web-platform-development?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Web platform development</a>
+          <a class="hd-btn" href="https://www.formulatedigital.co.uk/services/technology-consultancy?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Technology consultancy</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  
+
+  
+
+  
+
+  <!-- ============ Forum (4 Dec 2026): comments.js draws it from the site app (/api/...) ============ -->
+  
+
+  <!-- ============ Where the data comes from (6 Dec 2026): the Withings Scale, the Oura Ring, and the NHS App and website ============
+       Every mention of these on the site links here. Links to a dashboard section use href="/#section" with
+       data-top-jump (top.js opens the section in place; without JavaScript the address still works). -->
+  
+
+  
+
+  
+
+  <!-- ============ Footer pages (4 Dec 2026): Privacy, Cookies, Terms, Medical disclaimer, Accessibility ============ -->
+  
+
+  
+
+  
+
+  
+
+  
+
+  <!-- Forum band (4 Dec 2026): on every page except the forum itself -->
+  <aside class="hd-wrap hd-say" data-not-page="comments" aria-labelledby="say-h">
+    <div class="hd-say__in">
+      <div class="hd-say__text">
+        <p class="hd-kicker">Forum</p>
+        <h2 id="say-h">What do you think?</h2>
+        <p>Use the forum to say what you think of the site, ask questions about how it was built or talk about health. Anyone can read the posts.</p>
+      </div>
+      <a class="hd-btn hd-btn--primary" href="/comments" data-page-link="comments">Go to the forum</a>
+    </div>
+  </aside>
+
+  <footer class="hd-foot">
+    <div class="hd-wrap hd-foot__in">
+      <span class="hd-mark" aria-hidden="true"><svg viewBox="18 40 232 114"><path class="hd-mark__pulse" d="M24 112H66L78 96L92 148L110 46L126 132L136 112H156" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><rect class="hd-mark__px" x="166" y="104" width="16" height="16" rx="3"/><rect class="hd-mark__px hd-mark__px--hi" x="188" y="82" width="16" height="16" rx="3"/><rect class="hd-mark__px" x="188" y="126" width="16" height="16" rx="3"/><rect class="hd-mark__px hd-mark__px--hi" x="210" y="60" width="16" height="16" rx="3"/><rect class="hd-mark__px" x="210" y="104" width="16" height="16" rx="3"/><rect class="hd-mark__px hd-mark__px--fade" x="232" y="82" width="16" height="16" rx="3"/></svg></span>
+      <span class="hd-foot__name">Richard’s Health</span>
+      <span>Personal health record, built with Claude. Not medical advice.</span>
+      <nav class="hd-foot__links" aria-label="About the site"><a href="/how-it-was-built-with-claude" data-page-link="how-it-was-built">How this was built</a><a href="/contact" data-page-link="contact">Contact</a></nav>
+      <nav class="hd-foot__legal" aria-label="The small print"><a href="/privacy-policy" data-page-link="privacy">Privacy policy</a><a href="/cookie-policy" data-page-link="cookies">Cookie policy</a><a href="/terms-of-use" data-page-link="terms">Terms of use</a><a href="/medical-disclaimer" data-page-link="medical-disclaimer">Medical disclaimer</a><a href="/accessibility-statement" data-page-link="accessibility">Accessibility</a><button type="button" class="hd-foot__cookies" data-cookie-toggle aria-pressed="false">Turn off cookies please</button></nav>
+      <p class="hd-foot__copy">© 2026 Richard Smith (Creative Technologist Ltd)</p>
+      <div class="hd-foot__share" id="share-footer">
+        <span class="hd-foot__share-label">Share</span>
+        <div class="hd-share hd-share--foot" role="group" aria-label="Share this site">
+          <a class="hd-share__btn hd-share__btn--linkedin" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frichardshealth.ai%2F%3Futm_source%3Dlinkedin%26utm_medium%3Dsocial" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">LinkedIn</a>
+          <a class="hd-share__btn hd-share__btn--x" href="https://x.com/intent/post?text=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20Withings%20Scale%2C%20Oura%20Ring%2C%20iPhone%20and%20NHS%20record.&amp;url=https%3A%2F%2Frichardshealth.ai%2F%3Futm_source%3Dx%26utm_medium%3Dsocial" target="_blank" rel="noopener noreferrer" aria-label="Share on X">X</a>
+          <a class="hd-share__btn hd-share__btn--facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frichardshealth.ai%2F%3Futm_source%3Dfacebook%26utm_medium%3Dsocial" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">Facebook</a>
+          <a class="hd-share__btn hd-share__btn--whatsapp" href="https://wa.me/?text=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20Withings%20Scale%2C%20Oura%20Ring%2C%20iPhone%20and%20NHS%20record.%20https%3A%2F%2Frichardshealth.ai%2F%3Futm_source%3Dsocial%26utm_medium%3Dshare" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">WhatsApp</a>
+          <a class="hd-share__btn hd-share__btn--bluesky" href="https://bsky.app/intent/compose?text=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20Withings%20Scale%2C%20Oura%20Ring%2C%20iPhone%20and%20NHS%20record.%20https%3A%2F%2Frichardshealth.ai%2F%3Futm_source%3Dsocial%26utm_medium%3Dshare" target="_blank" rel="noopener noreferrer" aria-label="Share on Bluesky">Bluesky</a>
+          <a class="hd-share__btn hd-share__btn--threads" href="https://www.threads.net/intent/post?text=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20Withings%20Scale%2C%20Oura%20Ring%2C%20iPhone%20and%20NHS%20record.%20https%3A%2F%2Frichardshealth.ai%2F%3Futm_source%3Dsocial%26utm_medium%3Dshare" target="_blank" rel="noopener noreferrer" aria-label="Share on Threads">Threads</a>
+          <a class="hd-share__btn hd-share__btn--reddit" href="https://www.reddit.com/submit?url=https%3A%2F%2Frichardshealth.ai%2F%3Futm_source%3Dreddit%26utm_medium%3Dsocial&amp;title=Richard%27s%20Health%3A%20weight%20loss%20and%20type%202%20diabetes%2C%20in%20data" target="_blank" rel="noopener noreferrer" aria-label="Share on Reddit">Reddit</a>
+          <a class="hd-share__btn hd-share__btn--email" href="mailto:?subject=Richard%27s%20Health%3A%20weight%20loss%20and%20type%202%20diabetes%2C%20in%20data&amp;body=How%20I%20came%20off%20diabetes%20medicines%20and%20lost%20the%20weight%2C%20told%20with%20three%20years%20of%20my%20own%20data%3A%20Withings%20Scale%2C%20Oura%20Ring%2C%20iPhone%20and%20NHS%20record.%0A%0Ahttps%3A%2F%2Frichardshealth.ai%2F%3Futm_source%3Demail%26utm_medium%3Dshare" aria-label="Share by email">Email</a>
+          <button type="button" class="hd-share__btn hd-share__copy" data-share-copy aria-label="Copy link to this site">Copy link<span class="hd-share__ok" data-share-ok hidden> ✓</span></button>
+          <p class="hd-share__fallback" data-share-fallback hidden>Copy this link: <span class="hd-share__url">https://richardshealth.ai</span></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  </div>
+</div>
+</div>
+</div></div>
+<div class="local-banner" hidden>Local preview, not the live site</div>
+<script>
+  // The hosted site serves these same files, so the banner only shows on this Mac.
+  if (window.hdConsent.local) document.querySelector('.local-banner').hidden = false;
+</script>
+<script>
+(async () => {
+  if (location.search.includes('dark')) document.documentElement.classList.add('dark');
+  const root = document.getElementById('dash-root');
+  try {
+    const html = await (await fetch('index.html', { cache: 'no-store' })).text();
+    const doc = new DOMParser().parseFromString(`<body>${html}</body>`, 'text/html');
+    // stylesheets go in the head, in the page's order
+    // (each page's head already links them, so the pre-rendered copy is styled; only missing ones are added)
+    const have = new Set([...document.querySelectorAll('link[rel="stylesheet"]')].map((l) => l.getAttribute('href').split('?')[0]));
+    doc.querySelectorAll('link[rel="stylesheet"]').forEach((l) => {
+      const href = l.getAttribute('href');
+      if (!have.has(href)) {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = `${href}?v=${Date.now()}`;
+        document.head.append(link);
+      }
+      l.remove();
+    });
+    // chart colours from the dashboard's look (dash/look), light or dark
+    dash.colors = document.documentElement.classList.contains('dark')
+      ? ['#5c9de0', '#e3cfa6', '#ff8a5c', '#3ccf9c', '#a3b1c4', '#d9b84a']
+      : ['#1f2e45', '#3577b8', '#e0663d', '#1e9e74', '#8593a6', '#8a6d00'];
+    const scripts = [...doc.querySelectorAll('script[src]')].map((s) => { s.remove(); return s.getAttribute('src'); });
+    doc.querySelectorAll('meta').forEach((m) => m.remove());
+    // Each menu page has its own address (4 Dec 2026). The routes come from build_pages.py.
+    const routes = JSON.parse(document.getElementById('hd-routes').textContent);
+    window.HD_ROUTES = routes;
+    window.HD_PAGE = document.documentElement.dataset.page || 'dashboard';
+    doc.querySelectorAll('a[data-page-link]').forEach((a) => { const r = routes[a.dataset.pageLink]; if (r) a.href = r.path; });
+    // the live page replaces the copy pre-rendered for search engines and AI crawlers
+    root.replaceChildren(...doc.body.childNodes);
+    window.hdConsent.paint();
+    // a dashboard section keeps its #anchor on the page's own address
+    dash.setLink = (id) => {
+      const el = document.getElementById(id);
+      const page = el && el.closest('.hd-page');
+      if (!routes[id] && page && page.hidden) return; // a section of a page that isn't showing
+      const url = routes[id] ? routes[id].path : `${location.pathname}#${id}`;
+      try { history.replaceState(history.state, '', url); } catch (e) { /* ignore */ }
+    };
+    // each script runs in its own scope, as it does on the live dashboard
+    for (const src of scripts) {
+      const code = await (await fetch(src, { cache: 'no-store' })).text();
+      try { new Function(`${code}\n//# sourceURL=${location.origin}/${src}`)(); }
+      catch (err) { console.error(`[local preview] ${src}:`, err); }
+    }
+    dash._start();
+    // On this Mac only: once every figure has loaded, send their values to serve.py, which keeps them in
+    // page-figures.json. build_pages.py writes them into each page's pre-rendered copy, so readers that
+    // don't run JavaScript (most AI crawlers) see real figures instead of dashes (4 Dec 2026).
+    if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+      let t;
+      const save = () => {
+        const els = [...document.querySelectorAll('[data-draw="v"], [data-draw="ref"]')];
+        if (!els.length || els.some((el) => el.classList.contains('dash-skeleton'))) return; // still loading
+        const figures = {};
+        els.forEach((el) => {
+          const d = el.dataset, v = el.textContent.trim();
+          const key = d.draw === 'ref' ? `ref|${d.ref}${d.fmt ? `|${d.fmt}` : ''}` : [d.source, d.field, d.where || '', d.row || '', d.fmt || ''].join('|');
+          if (v && v !== '—') figures[key] = v;
+        });
+        fetch('/__figures', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(figures) }).catch(() => {});
+      };
+      dash.onData(() => { clearTimeout(t); t = setTimeout(save, 1500); });
+    }
+  } catch (err) {
+    const box = document.createElement('div');
+    box.className = 'local-error';
+    box.textContent = `The preview could not start: ${err.message}\nOpen it through serve.py (http://localhost:8000/), not by double-clicking the file.`;
+    root.append(box);
+  }
+})();
+</script>
+</body>
+</html>
