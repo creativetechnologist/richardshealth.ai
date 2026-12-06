@@ -23,6 +23,7 @@
 - [Terms of use](https://richardshealth.ai/terms-of-use): The terms for using richardshealth.ai: the rules for the forum, reporting and complaints, sharing the content, accuracy, liability and governing law.
 - [Medical disclaimer](https://richardshealth.ai/medical-disclaimer): Richard’s Health is one person’s health record, not medical advice. Talk to your GP before changing any medicine or treatment.
 - [Accessibility statement](https://richardshealth.ai/accessibility-statement): How accessible richardshealth.ai is, what it aims for (WCAG 2.2 AA), known limits, and how to report a problem.
+- [Licences](https://richardshealth.ai/licences): What you can reuse from richardshealth.ai and how to credit it: the code is MIT, the writing and charts are CC BY-NC 4.0, and the health data is CC BY 4.0.
 
 ## About the author
 

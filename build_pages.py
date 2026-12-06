@@ -132,6 +132,12 @@ PAGES = [
         "title": "Accessibility statement | Richard’s Health",
         "description": "How accessible richardshealth.ai is, what it aims for (WCAG 2.2 AA), known limits, and how to report a problem.",
     },
+    {
+        "id": "licences", "path": "/licences", "type": "WebPage", "footer": True,
+        "name": "Licences",
+        "title": "Open source licences | Richard’s Health",
+        "description": "What you can reuse from richardshealth.ai and how to credit it: the code is MIT, the writing and charts are CC BY-NC 4.0, and the health data is CC BY 4.0.",
+    },
 ]
 for p in PAGES:
     p.setdefault("file", p["path"].strip("/") + ".html")
