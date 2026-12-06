@@ -90,7 +90,7 @@
  "recovery_kpis|extra|metric=hr_low||n1": "60.8",
  "recovery_kpis|now|metric=hr_low||n1": "69.2",
  "recovery_kpis|now|metric=sleep||n1": "6.0",
- "refresh_run|checked_label||0|": "6 Dec, 09:11",
+ "refresh_run|checked_label||0|": "6 Dec, 16:11",
  "ref|bmi_obese": "30",
  "ref|bmi_overweight": "25",
  "ref|bp_high_dia": "90",
@@ -101,5 +101,14 @@
  "ref|remission_months": "3",
  "ref|steps_goal": "10,000",
  "site_stats|rows||0|n0": "4,976",
- "site_stats|sources||0|n0": "10"
+ "site_stats|sources||0|n0": "10",
+ "top_latest|bp||0|": "124/78",
+ "top_latest|eag||0|n1": "5.3",
+ "top_latest|hba1c||0|n0": "31",
+ "top_latest|hr||0|n0": "68",
+ "top_latest|lost||0|n1": "53.7",
+ "top_latest|sleep||0|": "4h 39m",
+ "top_latest|steps||0|n0": "6,706",
+ "top_latest|weight||0|n1": "90.1",
+ "top_latest|workouts||0|": "2h 46m"
 }

@@ -25,6 +25,7 @@ SITE_NAME = "Richard’s Health"
 SHARE_FILE = "brand/richards-health-share.jpg"  # 1200 x 630, made by: python3 build_pages.py --share-image
 SHARE_IMAGE = f"{SITE}/{SHARE_FILE}"
 LINKEDIN = "https://www.linkedin.com/in/richardsmithtechnologist"
+INSTAGRAM = "https://www.instagram.com/richards_health/"  # the site's own account (6 Dec 2026)
 FORMULATE = "https://www.formulatedigital.co.uk/"
 
 # The menu pages. id is the section id in index.html. Titles stay under about 60 characters and descriptions
@@ -220,7 +221,8 @@ def structured_data(page, markup, today):
     url = SITE + page["path"]
     graph = [
         {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": SITE_NAME,
-         "description": PAGES[0]["description"], "inLanguage": "en-GB", "publisher": {"@id": f"{SITE}/#richard"}},
+         "description": PAGES[0]["description"], "inLanguage": "en-GB", "publisher": {"@id": f"{SITE}/#richard"},
+         "sameAs": [INSTAGRAM]},
         person(),
         {"@type": "Organization", "@id": f"{SITE}/#formulate", "name": "Formulate", "url": FORMULATE,
          "description": "Engineering-led technology consultancy based in Guildford, Surrey.",
@@ -351,7 +353,7 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 def share_image():
     """Make the picture link previews show (LinkedIn, WhatsApp, X and so on): the 2024 and 2026 photos and the
-    headline, in the site's navy and yellow. Uses Google Chrome to draw it. Only the facts already written into the
+    headline, in the site's navy and blue. Uses Google Chrome to draw it. Only the facts already written into the
     page's headline are used, so the picture never goes out of date."""
     import base64
     import csv
@@ -369,21 +371,21 @@ def share_image():
         f"src:url(data:font/woff2;base64,{f['data']}) format('woff2');}}" for f in fonts)
     mark = re.search(r'<span class="hd-mark" aria-hidden="true">(<svg.*?</svg>)</span>', read("index.html"), re.S).group(1)
     card = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{faces}
-html,body{{margin:0;width:1200px;height:630px;overflow:hidden;background:#2e3348;color:#fff;font-family:'DM Sans',sans-serif}}
+html,body{{margin:0;width:1200px;height:630px;overflow:hidden;background:#1f2e45;color:#fff;font-family:'DM Sans',sans-serif}}
 .c{{display:grid;grid-template-columns:1fr 520px;gap:48px;height:630px;box-sizing:border-box;padding:56px 64px}}
 .t{{display:flex;flex-direction:column}}
 .b{{display:flex;align-items:center;gap:14px;font-weight:600;font-size:26px}}
 .b svg{{height:34px;width:auto}}
-.hd-mark__pulse{{stroke:#fff}}.hd-mark__px{{fill:rgba(255,255,255,.62)}}.hd-mark__px--hi{{fill:#ffd000}}.hd-mark__px--fade{{fill:rgba(255,255,255,.3)}}
+.hd-mark__pulse{{stroke:#fff}}.hd-mark__px{{fill:rgba(255,255,255,.62)}}.hd-mark__px--hi{{fill:#5c9de0}}.hd-mark__px--fade{{fill:rgba(255,255,255,.3)}}
 .s{{margin:44px 0 0;font:300 29px/1.35 'Fraunces',serif;color:rgba(255,255,255,.84)}}
 .m{{margin:22px 0 0;font-weight:600;font-size:50px;line-height:1.06;letter-spacing:-.015em}}
-.m em{{font-style:normal;color:#ffd000}}
+.m em{{font-style:normal;color:#5c9de0}}
 .f{{margin-top:auto;font-size:21px;color:rgba(255,255,255,.7)}}.f b{{color:#fff;font-weight:600}}
 .p{{display:grid;grid-template-columns:1fr 1fr;gap:20px}}
 .p figure{{margin:0;display:flex;flex-direction:column;gap:12px}}
 .p div{{flex:1;border-radius:18px;background:center/cover no-repeat}}
 .p figcaption{{font-size:20px;color:rgba(255,255,255,.7)}}.p figcaption b{{color:#fff;font-weight:600;margin-right:8px}}
-.now div{{outline:5px solid #ffd000;outline-offset:-5px}}
+.now div{{outline:5px solid #5c9de0;outline-offset:-5px}}
 </style></head><body><div class="c">
 <div class="t"><div class="b">{mark}<span>Richard’s Health</span></div>
 <p class="s">Three years ago I weighed 143&nbsp;kg (22&nbsp;stone) and my diabetes was out of control.</p>

@@ -27,7 +27,7 @@
   HD.motion = () => !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   HD.color = (i) => {
     const c = typeof dash !== 'undefined' && dash.colors;
-    return c && c.length ? c[i % c.length] : ['#2e3348', '#3d7fd9', '#e0663d', '#1e9e74', '#8c91a7', '#8a6d00'][i % 6];
+    return c && c.length ? c[i % c.length] : ['#1f2e45', '#3577b8', '#e0663d', '#1e9e74', '#8593a6', '#8a6d00'][i % 6];
   };
   HD.bus = HD.bus || new EventTarget();
   HD.byMetric = (rows) => Object.fromEntries((rows || []).map((r) => [r.metric, r]));

@@ -37,7 +37,7 @@
 .hd .hd-cm__crumbs [aria-current] { color: var(--color-fg); }
 .hd .hd-cm__me { margin-left: auto; color: var(--color-fg-muted); }
 .hd .hd-cm__me b { color: var(--color-fg); }
-.hd .hd-cm__flash { margin-bottom: 24px; padding: 14px 20px; border-radius: 16px; background: var(--lk-yellow-soft); font-weight: 500; }
+.hd .hd-cm__flash { margin-bottom: 24px; padding: 14px 20px; border-radius: 16px; background: var(--lk-blue-soft); font-weight: 500; }
 
 /* headings */
 .hd .hd-cm__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; }
@@ -48,7 +48,7 @@
   display: inline-block; margin-right: 8px; padding: 1px 10px; border-radius: 999px; background: var(--hd-soft);
   font-size: 12px; font-weight: 600; line-height: 1.6; color: var(--color-fg); vertical-align: 1px;
 }
-.hd .hd-cm__tag--held { background: var(--lk-yellow-soft); }
+.hd .hd-cm__tag--held { background: var(--lk-blue-soft); }
 
 /* buttons */
 .hd .hd-cm__btn {
@@ -57,8 +57,8 @@
   color: var(--color-fg); font: 600 14px/1.3 var(--hd-text); text-decoration: none; cursor: pointer;
 }
 .hd .hd-cm__btn:hover { background: var(--hd-soft); }
-.hd .hd-cm__btn--go { border-color: var(--lk-yellow); background: var(--lk-yellow); color: var(--lk-on-yellow); }
-.hd .hd-cm__btn--go:hover { border-color: var(--lk-yellow-hover); background: var(--lk-yellow-hover); }
+.hd .hd-cm__btn--go { border-color: var(--lk-blue); background: var(--lk-blue); color: var(--lk-on-blue); }
+.hd .hd-cm__btn--go:hover { border-color: var(--lk-blue-hover); background: var(--lk-blue-hover); }
 .hd .hd-cm__btn--danger { border-color: var(--color-bad); background: var(--color-bad); color: var(--color-bg); }
 .hd .hd-cm__btn--danger:hover { background: color-mix(in srgb, var(--color-bad) 88%, var(--color-fg)); }
 .hd .hd-cm [aria-busy="true"] .hd-cm__btn, .hd .hd-cm .hd-cm__btn[aria-busy="true"] { opacity: .6; cursor: progress; }
@@ -73,13 +73,13 @@
 .hd .hd-cm__or::before, .hd .hd-cm__or::after { content: ""; flex: 1; height: 1px; background: var(--hd-line); }
 .hd .hd-cm__like { padding: 3px 12px; border: 1px solid var(--hd-line); border-radius: 999px; color: var(--color-fg); text-decoration: none; }
 .hd .hd-cm__like:hover { border-color: var(--color-fg-muted); }
-.hd .hd-cm__like[aria-pressed="true"] { border-color: var(--lk-yellow); background: var(--lk-yellow); color: var(--lk-on-yellow); }
+.hd .hd-cm__like[aria-pressed="true"] { border-color: var(--lk-blue); background: var(--lk-blue); color: var(--lk-on-blue); }
 .hd .hd-cm__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 /* the "Continue with ..." buttons: two to a row, one on a narrow screen */
 .hd .hd-cm__providers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 8px 12px; width: 100%; min-width: 0; max-width: 452px; }
 /* "Coming soon" beside a way to sign in that isn't open to everyone yet */
 .hd .hd-cm__providers .hd-cm__btn { flex-wrap: wrap; column-gap: 8px; row-gap: 4px; }
-.hd .hd-cm__tag--soon { margin-right: 0; background: var(--lk-yellow-soft); font-weight: 600; }
+.hd .hd-cm__tag--soon { margin-right: 0; background: var(--lk-blue-soft); font-weight: 600; }
 
 /* forms */
 .hd .hd-cm__card { display: grid; gap: 12px; max-width: 46em; padding: 24px; border-radius: 24px; background: var(--lk-surface); }
@@ -100,7 +100,7 @@
 .hd .hd-cm__start { display: grid; justify-items: start; gap: 16px; }
 .hd .hd-cm__start > .hd-cm__card { width: 100%; }
 .hd .hd-cm__ask { font-weight: 600; }
-.hd .hd-cm__done { justify-self: start; padding: 8px 14px; border-radius: 12px; background: var(--lk-yellow-soft); font-size: 14px; font-weight: 500; }
+.hd .hd-cm__done { justify-self: start; padding: 8px 14px; border-radius: 12px; background: var(--lk-blue-soft); font-size: 14px; font-weight: 500; }
 
 /* the search box */
 .hd .hd-cm__search { display: flex; gap: 8px; width: min(100%, 420px); }
@@ -109,7 +109,7 @@
 /* the boards: rounded cards, the whole card a link */
 .hd .hd-cm__boards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .hd .hd-cm__board { position: relative; display: grid; align-content: start; gap: 8px; padding: 24px; border-radius: 24px; background: var(--lk-surface); }
-.hd .hd-cm__board:hover { background: var(--lk-yellow-soft); }
+.hd .hd-cm__board:hover { background: var(--lk-blue-soft); }
 .hd .hd-cm__board h3 { font: 300 26px/1.15 var(--lk-serif); letter-spacing: -.02em; }
 .hd .hd-cm .hd-cm__board h3 a { text-decoration: none; }
 .hd .hd-cm .hd-cm__board h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
@@ -123,20 +123,20 @@
 .hd .hd-cm .hd-cm__topic h3 a { text-decoration: none; }
 .hd .hd-cm .hd-cm__topic h3 a:hover { text-decoration: underline; }
 .hd .hd-cm__excerpt { max-width: 46em; font-size: 14px; color: var(--color-fg-muted); overflow-wrap: anywhere; }
-.hd .hd-cm mark { padding: 0 2px; border-radius: 3px; background: var(--lk-yellow-soft); color: var(--color-fg); }
+.hd .hd-cm mark { padding: 0 2px; border-radius: 3px; background: var(--lk-blue-soft); color: var(--color-fg); }
 
 /* posts */
 .hd .hd-cm__posts { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
 .hd .hd-cm__post { display: grid; gap: 12px; min-width: 0; padding: 20px 24px; border-radius: 24px; background: var(--lk-surface); scroll-margin-top: 24px; }
 .hd .hd-cm__post:focus { outline: none; }
-.hd .hd-cm__post:focus-visible, .hd .hd-cm__post.is-target { box-shadow: 0 0 0 3px var(--lk-yellow); }
+.hd .hd-cm__post:focus-visible, .hd .hd-cm__post.is-target { box-shadow: 0 0 0 3px var(--lk-blue); }
 .hd .hd-cm__post.is-deleted { padding-block: 12px; background: none; border: 1px dashed var(--hd-line); }
 .hd .hd-cm__by { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; font-size: 13px; color: var(--color-fg-muted); }
 .hd .hd-cm__by h3 { font-size: 15px; font-weight: 600; color: var(--color-fg); overflow-wrap: anywhere; }
 .hd .hd-cm__by .hd-cm__tag { margin-right: 0; }
 .hd .hd-cm__text { max-width: 44em; font-size: 16px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
 .hd .hd-cm__quote {
-  display: grid; gap: 2px; max-width: 44em; margin: 0; padding: 6px 0 6px 16px; border-left: 3px solid var(--lk-yellow);
+  display: grid; gap: 2px; max-width: 44em; margin: 0; padding: 6px 0 6px 16px; border-left: 3px solid var(--lk-blue);
   font-size: 14px; color: var(--color-fg-muted); white-space: pre-wrap; overflow-wrap: anywhere;
 }
 .hd .hd-cm__quoteby { font-weight: 600; white-space: normal; }

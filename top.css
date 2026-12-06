@@ -1,0 +1,124 @@
+/* Top bar (6 Dec 2026): one slim navy row above every page, the same navy as the masthead. On the left, when the data
+   was updated and the latest figures (each opens its section; hovering says when it is from); on the right, Instagram
+   and GitHub in their own colours, the comments and signing in. Its edges line up with the page's own (.hd-wrap).
+   Where the figures don't fit they scroll sideways. Loaded after look.css. Always dark, whatever the page theme. */
+.hd .hd-top {
+  --tb-ink: #ffffff; --tb-muted: rgba(255, 255, 255, .62); --tb-line: rgba(255, 255, 255, .14); --tb-good: #5fe0a1;
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(60% 260% at 0% 0%, rgba(92, 157, 224, .2), transparent 60%),
+    radial-gradient(50% 240% at 100% 100%, rgba(53, 119, 184, .3), transparent 65%),
+    var(--lk-navy);
+  color: var(--tb-ink); border-bottom: 1px solid var(--tb-line);
+  font: 400 13px/1.25 var(--hd-text);
+}
+/* a thin blue line along the bottom that glows from the left */
+.hd .hd-top::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: linear-gradient(90deg, var(--lk-blue-bright), rgba(92, 157, 224, .35) 40%, transparent 85%);
+}
+.hd .hd-top__in { display: flex; align-items: center; gap: 16px; padding-block: 7px; }
+.hd .hd-top a { color: inherit; text-decoration: none; }
+.hd .hd-top a:focus-visible, .hd .hd-top button:focus-visible { outline: 2px solid var(--lk-blue-bright); outline-offset: -2px; border-radius: 8px; }
+.hd .hd-top .dash-skeleton { display: inline-block; min-width: 2em; background: rgba(255, 255, 255, .12); }
+
+/* ---------- the figures: a label over each, thin rules between ---------- */
+.hd .hd-top__strip { position: relative; display: flex; flex: 1 1 auto; min-width: 0; }
+.hd .hd-top__nudge {
+  position: absolute; top: 50%; z-index: 1; display: none; place-items: center; width: 26px; height: 26px; margin-top: -13px; padding: 0;
+  border: 1px solid rgba(255, 255, 255, .22); border-radius: 50%; background: var(--lk-navy); color: #fff; cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .3); transition: background .2s ease, border-color .2s ease;
+}
+.hd .hd-top__nudge:hover { background: #2b3d58; border-color: var(--lk-blue-bright); }
+.hd .hd-top__nudge svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.hd .hd-top__nudge--right { right: 0; }
+.hd .hd-top__nudge--left { left: 0; }
+.hd .hd-top__nudge--left svg { transform: scaleX(-1); }
+@media (hover: hover) {
+  .hd .hd-top__strip[data-more="right"] .hd-top__nudge--right, .hd .hd-top__strip[data-more="both"] .hd-top__nudge--right,
+  .hd .hd-top__strip[data-more="left"] .hd-top__nudge--left, .hd .hd-top__strip[data-more="both"] .hd-top__nudge--left { display: grid; }
+}
+.hd .hd-top__stats {
+  display: flex; align-items: center; flex: 1 1 auto; min-width: 0; margin: 0; padding: 0; list-style: none;
+  overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity;
+}
+.hd .hd-top__stats::-webkit-scrollbar { display: none; }
+.hd .hd-top__stats > li { display: flex; flex: none; scroll-snap-align: start; }
+.hd .hd-top__stats > li + li { border-left: 1px solid var(--tb-line); }
+.hd .hd-top__stats[data-more="right"] { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent); }
+.hd .hd-top__stats[data-more="left"] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px); mask-image: linear-gradient(90deg, transparent, #000 48px); }
+.hd .hd-top__stats[data-more="both"] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent); }
+
+.hd .hd-top__stat { display: flex; flex-direction: column; gap: 2px; padding: 2px 12px; border-radius: 8px; transition: background .2s ease; }
+.hd .hd-top__stats > li:first-child .hd-top__stat { padding-left: 0; }
+.hd .hd-top__stat:hover { background: rgba(255, 255, 255, .07); }
+.hd .hd-top__stats > li:first-child .hd-top__stat:hover { background: none; }
+.hd .hd-top__k { display: flex; align-items: center; gap: 5px; font-size: 9.5px; line-height: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--tb-muted); white-space: nowrap; transition: color .2s ease; }
+.hd .hd-top__stat:hover .hd-top__k { color: var(--tb-ink); }
+.hd .hd-top__v { display: flex; align-items: baseline; gap: 3px; font: 700 15px/18px var(--hd-text); letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hd .hd-top__v > [aria-hidden="true"] { margin-right: -2px; } /* the minus sign sits against its figure */
+.hd .hd-top__v small { font-size: 11px; font-weight: 500; letter-spacing: 0; color: var(--tb-muted); }
+/* HbA1c's average blood sugar, in green beside its label */
+.hd .hd-top__eq { font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--tb-good); }
+.hd .hd-top__eq .dash-skeleton { min-width: 1.6em; }
+
+/* the figure that matters: bright blue, with a light that runs across it once */
+.hd .hd-top__stat--hot .hd-top__v { color: var(--lk-blue-bright); }
+.hd .hd-top__stat--hot .hd-top__v > span:not(.dash-skeleton) {
+  background: linear-gradient(100deg, var(--lk-blue-bright) 40%, #e3f0ff 50%, var(--lk-blue-bright) 60%) 100% 0 / 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: hd-top-shine 1.8s ease .8s 1 both;
+}
+@keyframes hd-top-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+/* updated: a live dot */
+.hd .hd-top__pulse { position: relative; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--tb-good); }
+.hd .hd-top__pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--tb-good); animation: hd-top-pulse 2s ease-out infinite; }
+@keyframes hd-top-pulse { from { transform: scale(1); opacity: .7; } to { transform: scale(3); opacity: 0; } }
+.hd .hd-top__fresh .hd-top__v { font-size: 13.5px; font-weight: 600; }
+
+/* ---------- the links ---------- */
+.hd .hd-top__links { display: flex; align-items: center; gap: 2px; flex: none; }
+.hd .hd-top__social { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; transition: background .2s ease; }
+.hd .hd-top__social svg { width: 22px; height: 22px; border-radius: 6px; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+.hd .hd-top__social:hover { background: rgba(255, 255, 255, .08); }
+.hd .hd-top__social:hover svg { transform: rotate(-8deg) scale(1.12); }
+.hd .hd-top__social--ig svg { box-shadow: 0 3px 12px rgba(214, 36, 159, .45); }
+.hd .hd-top__social--gh svg { color: #fff; border-radius: 50%; }
+.hd .hd-top__social--chat svg { fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; border-radius: 0; }
+
+.hd .hd-top__me { display: inline-flex; align-items: center; gap: 2px; margin-left: 6px; }
+.hd .hd-top__me[hidden] { display: none; }
+.hd .hd-top__me a { display: inline-flex; align-items: center; gap: 7px; max-width: 14em; padding: 2px 11px 2px 2px; border: 1px solid var(--tb-line); border-radius: 999px; font: 600 12.5px/1.2 var(--hd-text); }
+.hd .hd-top__me a:hover { background: rgba(255, 255, 255, .1); }
+.hd .hd-top__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hd .hd-top__avatar { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, var(--lk-blue-bright), var(--lk-blue)); color: var(--lk-on-blue); font: 800 12px/1 var(--hd-text); }
+.hd .hd-top__me a.hd-top__signin {
+  padding: 7px 16px; border: 0; background: var(--lk-blue); color: var(--lk-on-blue); font-weight: 700;
+  box-shadow: 0 4px 14px rgba(53, 119, 184, .45); transition: transform .2s ease, box-shadow .2s ease;
+}
+.hd .hd-top__me a.hd-top__signin:hover { background: var(--lk-blue); transform: translateY(-1px); box-shadow: 0 0 0 3px rgba(92, 157, 224, .3), 0 6px 18px rgba(53, 119, 184, .5); }
+.hd .hd-top__btn { padding: 7px 8px; border: 0; border-radius: 9px; background: none; cursor: pointer; font: 500 12.5px/1.2 var(--hd-text); color: var(--tb-muted); white-space: nowrap; }
+.hd .hd-top__btn:hover { color: var(--tb-ink); background: rgba(255, 255, 255, .08); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hd .hd-top__pulse::after { animation: none; display: none; }
+  .hd .hd-top__stat--hot .hd-top__v > span:not(.dash-skeleton) { animation: none; background: none; color: inherit; }
+  .hd .hd-top__stat, .hd .hd-top__social svg, .hd .hd-top__me a.hd-top__signin { transition: none; }
+}
+
+/* ---------- narrower: still one row ---------- */
+@container hd (max-width: 600px) {
+  .hd .hd-top__in { gap: 10px; padding-block: 6px; }
+  .hd .hd-top__stat { padding-inline: 11px; }
+  /* on a phone the figures come first and "Updated" last */
+  .hd .hd-top__fresh { order: 1; border-left: 1px solid var(--tb-line); }
+  .hd .hd-top__stats > li.hd-top__fresh .hd-top__stat { padding-left: 11px; }
+  .hd .hd-top__stats > li:nth-child(2) { border-left: 0; }
+  .hd .hd-top__stats > li:nth-child(2) .hd-top__stat { padding-left: 0; }
+  .hd .hd-top__social--chat { display: none; } /* the comments are in the menu */
+  .hd .hd-top__social { width: 30px; height: 30px; }
+  .hd .hd-top__name { display: none; }
+  .hd .hd-top__me a { padding-right: 2px; }
+  .hd .hd-top__me a.hd-top__signin { padding: 6px 12px; }
+}

@@ -1,20 +1,23 @@
 /* The site's look (29 Nov 2026). Loaded last, after every other stylesheet.
-   The style takes its cue from zoe.com: navy ink on white, one bright yellow for actions and highlights, warm
-   off-white cards with large rounded corners, a grotesque sans for text and figures and a light serif (Fraunces,
+   The style takes its cue from zoe.com: navy ink on white, one bright colour for actions and highlights, pale
+   cards with large rounded corners, a grotesque sans for text and figures and a light serif (Fraunces,
    shipped in brand_fonts) for section headings. Richard's own logo and name stay, recoloured; no ZOE logo, name,
    fonts or images are used.
    Page, card, text and line colours come from the dashboard's look (dash/look), which follows each reader's light
-   or dark theme; only the navy band and the yellow are fixed here. */
+   or dark theme; only the navy band and the blues are fixed here.
+   Colours (6 Dec 2026) come from Richard's 2026 photo: the navy of the rugby shirt's stripes, the shirt's blue and the
+   white of its collar (the page and card colours are in page-shell.html). */
 
 .hd .hd-shell {
   --lk-bg: var(--color-bg);
   --lk-ink: var(--color-fg);
   --lk-surface: var(--color-panel);
-  --lk-navy: #2e3348;
-  --lk-yellow: #ffd000;
-  --lk-yellow-hover: #f2c400;
-  --lk-yellow-soft: color-mix(in srgb, #ffd000 22%, var(--color-bg));
-  --lk-on-yellow: #2e3348;
+  --lk-navy: #1f2e45;        /* the shirt's stripes */
+  --lk-blue: #3577b8;        /* the shirt: buttons, the current page, highlights (white text on it passes AA) */
+  --lk-blue-hover: #2d66a1;  /* the shirt in shadow */
+  --lk-blue-bright: #5c9de0; /* the shirt in the light: figures, links and lines on the navy (AA on the navy) */
+  --lk-blue-soft: color-mix(in srgb, #3577b8 14%, var(--color-bg));
+  --lk-on-blue: #ffffff;
   --lk-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
 
   --hd-line: var(--color-border-line);
@@ -29,38 +32,39 @@
 
 /* ---------- Logo (4 Dec 2026): a heartbeat that resolves into data pixels ----------
    Wide mark, so its width follows its height. Ink colours come from the page's text colour so the mark
-   reads in light and dark themes; the highlight pixels are the site yellow. */
+   reads in light and dark themes; the highlight pixels are the site blue (brighter on the navy). */
 .hd .hd-mark { width: auto; aspect-ratio: 232 / 114; border-radius: 0; background: none; }
 .hd .hd-side__brand { gap: 9px; }
 .hd .hd-side__brand .hd-mark { height: 24px; }
 .hd .hd-foot__in .hd-mark { height: 18px; }
 .hd .hd-mark__pulse { stroke: var(--color-fg); }
 .hd .hd-mark__px { fill: color-mix(in srgb, var(--color-fg) 62%, transparent); }
-.hd .hd-mark__px--hi { fill: var(--lk-yellow); }
+.hd .hd-mark__px--hi { fill: var(--lk-blue); }
+.hd .hd-mast .hd-mark__px--hi { fill: var(--lk-blue-bright); }
 .hd .hd-mark__px--fade { fill: color-mix(in srgb, var(--color-fg) 30%, transparent); }
 
-/* ---------- Menu: light, navy text, the current page on yellow ---------- */
+/* ---------- Menu: light, navy text, the current page on blue ---------- */
 .hd .hd-side {
   --color-fg: var(--lk-ink); --color-fg-muted: color-mix(in srgb, var(--lk-ink) 68%, transparent); --color-bg: var(--lk-bg);
   --hd-line: color-mix(in srgb, var(--lk-ink) 12%, transparent); --hd-soft: color-mix(in srgb, var(--lk-ink) 6%, transparent);
-  --hd-side-accent: var(--lk-yellow); --hd-accent: var(--lk-ink);
+  --hd-side-accent: var(--lk-blue); --hd-accent: var(--lk-ink);
   background: var(--lk-bg); color: var(--lk-ink); border-right: 1px solid var(--hd-line);
 }
 .hd .hd-side__label { color: color-mix(in srgb, var(--lk-ink) 55%, transparent); }
 .hd .hd-side__page { border-left: 0; border-radius: 8px; color: color-mix(in srgb, var(--lk-ink) 78%, transparent); }
 .hd .hd-side__page:hover { background: var(--hd-soft); color: var(--lk-ink); }
-.hd .hd-side__page[aria-current="page"] { background: var(--lk-yellow); color: var(--lk-on-yellow); font-weight: 600; }
+.hd .hd-side__page[aria-current="page"] { background: var(--lk-blue); color: var(--lk-on-blue); font-weight: 600; }
 .hd .hd-side .hd-side__sub { border-left-color: var(--hd-line); }
-.hd .hd-side .hd-side__sub a.is-current { color: var(--lk-ink); font-weight: 600; box-shadow: inset 3px 0 0 var(--lk-yellow); }
+.hd .hd-side .hd-side__sub a.is-current { color: var(--lk-ink); font-weight: 600; box-shadow: inset 3px 0 0 var(--lk-blue); }
 .hd .hd-side__page:focus-visible, .hd .hd-side .hd-side__sub a:focus-visible, .hd .hd-side__brand:focus-visible { outline-color: var(--lk-ink); }
 .hd .hd-side__share { border-top-color: var(--hd-line); }
 .hd .hd-side__share .hd-share__btn,
 .hd .hd-side__share .hd-share__btn--linkedin { background: transparent; border-color: var(--hd-line); border-radius: 8px; color: var(--lk-ink); }
-.hd .hd-side__share .hd-share__btn:hover { background: var(--lk-yellow); border-color: var(--lk-yellow); color: var(--lk-on-yellow); }
+.hd .hd-side__share .hd-share__btn:hover { background: var(--lk-blue); border-color: var(--lk-blue); color: var(--lk-on-blue); }
 
-/* ---------- Masthead: a navy band, yellow for the figure that matters ---------- */
+/* ---------- Masthead: a navy band, bright blue for the figure that matters ---------- */
 .hd .hd-mast {
-  --hd-mast-bg: var(--lk-navy); --hd-mast-accent: var(--lk-yellow); --hd-mast-line: var(--lk-yellow);
+  --hd-mast-bg: var(--lk-navy); --hd-mast-accent: var(--lk-blue-bright); --hd-mast-line: var(--lk-blue-bright);
   --hd-mast-2: rgba(255, 255, 255, .84); --color-fg-muted: rgba(255, 255, 255, .7);
   background: var(--lk-navy);
 }
@@ -72,7 +76,7 @@
 .hd .hd-mast__fig { padding: 28px 28px 16px; border: 0; border-radius: 24px; background: rgba(255, 255, 255, .07); }
 .hd .hd-mast__fig > .hd-hero__big { font-family: var(--hd-text); letter-spacing: -.02em; }
 .hd .hd-mast .hd-tip { border-radius: 12px; }
-.hd .hd-mast__notes .hd-jump { color: var(--lk-yellow); }
+.hd .hd-mast__notes .hd-jump { color: var(--lk-blue-bright); }
 .hd .hd-mast--page .hd-title { font: 300 clamp(36px, 5cqi, 60px)/1.06 var(--lk-serif); letter-spacing: -.02em; }
 
 /* ---------- Key figures: rounded cards ---------- */
@@ -81,11 +85,11 @@
 .hd .hd-kpi__label { font-size: 14px; font-weight: 600; }
 .hd .hd-kpi__value { font-family: var(--hd-text); font-weight: 600; letter-spacing: -.02em; }
 
-/* ---------- Sections: light serif headings, yellow dot labels, no rules ---------- */
+/* ---------- Sections: light serif headings, blue dot labels, no rules ---------- */
 .hd .hd-section { padding-top: 96px; }
 .hd .hd-section__head { padding-top: 0; border-top: 0; }
 .hd .hd-kicker { gap: 8px; font-size: 14px; font-weight: 500; }
-.hd .hd-kicker::before { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--lk-yellow); }
+.hd .hd-kicker::before { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--lk-blue); }
 .hd .hd-section h2 { font: 300 clamp(30px, 3.6cqi, 46px)/1.08 var(--lk-serif); letter-spacing: -.02em; }
 .hd .hd-section h2 .hd-hl { color: inherit; }
 
@@ -94,16 +98,16 @@
 .hd .hd-card { --hd-surface: var(--lk-surface); gap: 16px; padding: 24px; border-top: 0; border-radius: 24px; background: var(--lk-surface); }
 .hd .hd-card h3 { font-family: var(--hd-text); font-weight: 600; font-size: 17px; }
 .hd .hd-stat__v, .hd .hd-med__name, .hd .hd-med__facts dd, .hd .hd-tl.is-year .hd-tl__date, .hd .hd-tl.is-key .hd-tl__t { font-family: var(--hd-text); }
-.hd .hd-callout { padding: 16px 20px; border-left: 0; border-radius: 16px; background: var(--lk-yellow-soft); }
+.hd .hd-callout { padding: 16px 20px; border-left: 0; border-radius: 16px; background: var(--lk-blue-soft); }
 .hd .hd-tip { border-radius: 12px; }
 
-/* ---------- Controls and buttons: yellow when chosen, 8px corners ---------- */
+/* ---------- Controls and buttons: blue when chosen, 8px corners ---------- */
 .hd .hd-range, .hd .hd-seg, .hd .hd-filter { border-radius: 8px; background: var(--lk-bg); }
-.hd .hd-chip[aria-pressed="true"], .hd .hd-seg button[aria-pressed="true"], .hd .hd-filter button[aria-pressed="true"] { background: var(--lk-yellow); color: var(--lk-on-yellow); }
+.hd .hd-chip[aria-pressed="true"], .hd .hd-seg button[aria-pressed="true"], .hd .hd-filter button[aria-pressed="true"] { background: var(--lk-blue); color: var(--lk-on-blue); }
 .hd .hd-med__buy, .hd .hd-btn--primary {
-  padding: 12px 20px; border: 0; border-radius: 8px; background: var(--lk-yellow); color: var(--lk-on-yellow); font-weight: 600;
+  padding: 12px 20px; border: 0; border-radius: 8px; background: var(--lk-blue); color: var(--lk-on-blue); font-weight: 600;
 }
-.hd .hd-med__buy:hover, .hd .hd-btn--primary:hover { background: var(--lk-yellow-hover); color: var(--lk-on-yellow); }
+.hd .hd-med__buy:hover, .hd .hd-btn--primary:hover { background: var(--lk-blue-hover); color: var(--lk-on-blue); }
 .hd .hd-btn { border-radius: 8px; }
 .hd .hd-share__btn { border-radius: 8px; }
 .hd .hd-share__btn--linkedin { background: var(--lk-navy); border-color: var(--lk-navy); color: #fff; }
@@ -111,27 +115,27 @@
 
 /* ---------- Medicines: each one a card ---------- */
 .hd .hd-meds { gap: 24px; }
-.hd .hd-meds__group h3::before { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--lk-yellow); }
+.hd .hd-meds__group h3::before { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--lk-blue); }
 .hd .hd-med { --hd-surface: var(--lk-surface); padding: 20px; border-top: 0; border-radius: 24px; background: var(--lk-surface); }
 .hd .hd-med__pic { border: 0; border-radius: 12px; }
 .hd .hd-med__tag { padding: 2px 10px; border-radius: 999px; background: var(--lk-bg); }
-.hd .hd-med__link:hover { background: var(--lk-yellow-soft); }
+.hd .hd-med__link:hover { background: var(--lk-blue-soft); }
 
-/* ---------- Pass it on: a yellow band ---------- */
+/* ---------- Pass it on: a blue band ---------- */
 .hd .hd-share-band {
-  --color-fg: var(--lk-on-yellow); --color-fg-muted: rgba(46, 51, 72, .78); --hd-line: rgba(46, 51, 72, .2);
-  padding: 40px; border-left: 0; border-radius: 24px; background: var(--lk-yellow); color: var(--lk-on-yellow);
+  --color-fg: var(--lk-on-blue); --color-fg-muted: rgba(255, 255, 255, .84); --hd-line: rgba(255, 255, 255, .28);
+  padding: 40px; border-left: 0; border-radius: 24px; background: var(--lk-blue); color: var(--lk-on-blue);
 }
-.hd .hd-share-band .hd-kicker::before { background: var(--lk-on-yellow); }
+.hd .hd-share-band .hd-kicker::before { background: var(--lk-on-blue); }
 .hd .hd-share-band h2 { font: 300 clamp(26px, 3cqi, 36px)/1.1 var(--lk-serif); letter-spacing: -.02em; }
-.hd .hd-share-band .hd-share__btn { border-color: transparent; background: #fff; color: var(--lk-on-yellow); }
+.hd .hd-share-band .hd-share__btn { border-color: transparent; background: #fff; color: var(--lk-navy); }
 .hd .hd-share-band .hd-share__btn--linkedin { background: var(--lk-navy); color: #fff; }
 
 /* ---------- The site pages ---------- */
 .hd .hd-site__head { padding-top: 0; border-top: 0; }
 .hd .hd-site__head h2, .hd .hd-offer h2 { font: 300 clamp(26px, 3cqi, 38px)/1.1 var(--lk-serif); letter-spacing: -.02em; }
 .hd .hd-offer { border-radius: 24px; background: var(--lk-navy); }
-.hd .hd-offer__kicker { color: var(--lk-yellow); }
+.hd .hd-offer__kicker { color: var(--lk-blue-bright); }
 .hd .hd-contact { gap: 16px; background: none; border: 0; }
 .hd .hd-contact a, .hd .hd-contact a:first-child { padding: 24px; border-radius: 24px; background: var(--lk-surface); }
 .hd .hd-prompt { border: 0; border-radius: 16px; background: var(--lk-surface); }

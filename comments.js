@@ -15,6 +15,7 @@
   const ADVICE = 'health-advice';
   const SITE = 'Richard’s Health';
   let me = null; // the reader, from /api/me
+  const told = (who) => { document.dispatchEvent(new CustomEvent('hd:me', { detail: who })); return who; }; // the top bar (top.js) shows who is signed in
   let providers = null; // the other ways to sign in that are switched on (Google, Microsoft, LinkedIn, Facebook), from /api/auth/providers
   // Ways to sign in labelled "Coming soon" and left out of the "continue with ..." sentence. Facebook until Meta
   // approves the app for Live (6 Dec 2026): take it out of this list then.
@@ -228,7 +229,7 @@
       onsubmit: (e) => {
         e.preventDefault();
         send(form, where, async () => {
-          me = await api('PATCH', '/me', { display_name: name.value });
+          me = told(await api('PATCH', '/me', { display_name: name.value }));
           done();
         });
       },
@@ -563,7 +564,7 @@
     const outCard = h('section', { class: 'hd-cm__card', 'aria-labelledby': 'cm-out-h' });
     emails.addEventListener('change', async () => {
       try {
-        me = await api('PATCH', '/me', { reply_emails: emails.checked });
+        me = told(await api('PATCH', '/me', { reply_emails: emails.checked }));
         noteIn(emailsCard, me.reply_emails ? 'Reply emails are on.' : 'Reply emails are off.');
       } catch (err) {
         emails.checked = !emails.checked;
@@ -576,7 +577,7 @@
       const yes = btn('Yes, delete my account', async () => {
         try {
           const res = await api('DELETE', '/me', { confirm: true });
-          me = { signed_in: false };
+          me = told({ signed_in: false });
           flash = res.message;
           go(HOME);
         } catch (err) { fail(goneSlot, err.message); }
@@ -605,7 +606,7 @@
           row(btn('Sign out', async () => {
             try {
               await api('POST', '/auth/sign-out');
-              me = { signed_in: false };
+              me = told({ signed_in: false });
               flash = 'You’ve signed out.';
               go(HOME);
             } catch (err) { noteIn(outCard, err.message); }
@@ -677,7 +678,7 @@
     root.setAttribute('aria-busy', 'true');
     let out;
     try {
-      if (!me) me = await api('GET', '/me');
+      if (!me) me = told(await api('GET', '/me'));
       if (!me.signed_in && providers === null) providers = await api('GET', '/auth/providers').then((res) => res.providers, () => []);
       out = r.name === 'missing' ? problemView(new Problem(404, '')) : await VIEWS[r.name](r);
     } catch (err) {

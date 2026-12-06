@@ -66,7 +66,13 @@
     const a = e.target.closest('.hd-side__sub a');
     if (!a) return;
     const p = pageOf(a.getAttribute('href').slice(1));
-    if (p) show(p, { link: false });
+    if (!p) return;
+    // from another page (/comments/account, say), the address moves to the dashboard's own first (6 Dec 2026)
+    if (routes && routes[p] && location.pathname !== routes[p].path) {
+      try { history.pushState({ hdPage: p }, '', routes[p].path); } catch (err) { /* ignore */ }
+      setMeta(p);
+    }
+    show(p, { link: false });
   }, true);
   // a page with subpaths (Comments, 4 Dec 2026) also owns the addresses under its own: /comments/site/...
   const fromPath = () => {

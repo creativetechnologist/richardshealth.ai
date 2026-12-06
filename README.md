@@ -3,18 +3,19 @@
 TODO
 ====
 
-1.5 Instagram
+1.5 Add a header with Instagram link, github link and sign in and out + anything else which is cool such as some latest stats on my health and update status
 1.6 Licences open source etc
 1.7 Link to GitHub
+1.75 Daily and weekly email updates - perhaps allow the user to type in the sort of info they want to see and let AI gnerate a personalised message
 1.8 Show normal blood sugar levels like 5 etc
+1.85 Before and after pics
 1.9 Add audit history
-1.91 Google Search Console
 1.92 imporove email branding
 2. Put in influencers Dr Boodhooa and Jamie
-3. Put in Forum
+3. Improve Forum
 4. Put in marketing connections
 5. Automate Social Media
-6. Email updates
+6. Click on a health item and comment about that specifically. 
 
 Where the data comes from:
 
