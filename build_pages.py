@@ -50,6 +50,13 @@ PAGES = [
         "description": "Built with Claude in about a week: Apple Health, a Withings Scale, an Oura Ring and the NHS App feed one dashboard that refreshes itself every day.",
     },
     {
+        # 6 Dec 2026: every tool the site is built with and runs on, with links to each and to Formulate
+        "id": "technical-setup", "path": "/technical-setup", "type": "TechArticle",
+        "name": "Technical setup",
+        "title": "Technical setup: Railway, Claude, Python and more | Richard’s Health",
+        "description": "Everything this health site runs on: Claude, VS Code, Git and GitHub, Railway, Docker, Caddy, Python, FastAPI, PostgreSQL and SQLite, and what each does.",
+    },
+    {
         "id": "about-richard", "path": "/about-richard-smith", "type": "ProfilePage",
         "name": "About Richard",
         "title": "About Richard Smith, CEO of Formulate | Richard’s Health",
@@ -165,7 +172,8 @@ def save_figures(new):
 def figure_key(attrs):
     a = dict(re.findall(r'([\w-]+)="([^"]*)"', attrs))
     if a.get("data-draw") == "ref":
-        return f'ref|{a.get("data-ref", "")}'
+        # a reference drawn in another form (data-fmt="eag": an HbA1c as mmol/L) is its own figure
+        return f'ref|{a.get("data-ref", "")}' + (f'|{a["data-fmt"]}' if a.get("data-fmt") else "")
     return "|".join(html.unescape(a.get(k, "")) for k in
                     ["data-source", "data-field", "data-where", "data-row", "data-fmt"])
 

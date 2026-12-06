@@ -71,7 +71,8 @@ dash.draw('v', (el) => {
 
 dash.draw('ref', (el) => {
   const v = REFS[el.dataset.ref];
-  el.textContent = v === undefined ? '—' : d3.format(',')(v);
+  // data-fmt="eag": an HbA1c reference as the average blood sugar it works out to, in mmol/L (HD.eag)
+  el.textContent = v === undefined ? '—' : el.dataset.fmt === 'eag' ? HD.f1(HD.eag(v)) : d3.format(',')(v);
 });
 
 // change chips: arrow from the direction, colour from whether that direction is good
@@ -299,11 +300,11 @@ chartDraw('sugar-chart', (el, c) => {
       { y0: 0, y1: REFS.hba1c_normal, cls: 'hd-band--ok', label: 'Non-diabetic' },
     ],
     bandLabels: 'outside',
-    series: [{ id: 'hba1c', label: 'HbA1c', type: 'line', points: pts, color, dots: 4.5, dotStroke: 2, fmt: (v) => `${v} mmol/mol` }],
+    series: [{ id: 'hba1c', label: 'HbA1c', type: 'line', points: pts, color, dots: 4.5, dotStroke: 2, fmt: (v) => `${v} mmol/mol (${HD.eagText(v)})` }],
     labels,
     tip: (near, best) => ({
       title: HD.fDay(best.p.d),
-      rows: [{ label: 'HbA1c', value: `${best.p.v} mmol/mol`, color }],
+      rows: [{ label: 'HbA1c', value: `${best.p.v} mmol/mol`, color }, { label: 'Average blood sugar', value: HD.eagText(best.p.v) }],
       note: best.p.v < REFS.hba1c_normal ? 'Non-diabetic range' : best.p.v < REFS.hba1c_diabetes ? 'Raised, below the diabetes range' : 'Diabetes range',
     }),
     lanes: {
@@ -520,7 +521,7 @@ dash.draw('conditions', (ul) => {
     const li = document.createElement('li');
     const t = document.createElement('span'); t.className = 'hd-li-t'; t.textContent = r.condition;
     const s = document.createElement('span'); s.className = `hd-li-s hd-pill ${tone(r.status || '')}`; s.textContent = r.status;
-    const d = document.createElement('span'); d.className = 'hd-li-d'; d.textContent = [r.since ? `Since ${r.since}` : null, r.detail].filter(Boolean).join('. ');
+    const d = document.createElement('span'); d.className = 'hd-li-d'; d.textContent = [r.since ? `Since ${r.since}` : null, HD.eagWords(r.detail)].filter(Boolean).join('. ');
     li.append(t, s, d);
     return li;
   }));

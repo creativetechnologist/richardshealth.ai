@@ -21,11 +21,13 @@ The code behind [richardshealth.ai](https://richardshealth.ai): a public health 
 
 - [ ] Licences, open source and so on
 - [ ] Link to GitHub
-- [ ] Everywhere an HbA1c is quoted, show the equivalent in mmol/L
 - [ ] Before and after pictures
 - [ ] Add an audit history
 - [ ] Click on a health item and comment on that item specifically
 - [ ] Page about RailWay
+- [ ] New feature request which can be made but does require the user to be logged in
+- [ ] Increase GEO and SEO optimisation and get stats about this in the dashboard
+- [ ] Make a store! 
 
 ### Email
 
@@ -41,6 +43,7 @@ The code behind [richardshealth.ai](https://richardshealth.ai): a public health 
 
 ### Done
 
+- [x] Everywhere an HbA1c is quoted, the average blood sugar it works out to in mmol/L beside it (6 Dec 2026)
 - [x] A slim top bar with Instagram, GitHub, sign in and out, and the latest figures (6 Dec 2026)
 
 ## Running it locally
@@ -92,6 +95,7 @@ Updated 4 Dec 2026.
 | `/` (the health dashboard) | `/privacy-policy` |
 | `/why-i-built-my-health-dashboard` | `/cookie-policy` |
 | `/how-it-was-built-with-claude` | `/terms-of-use` |
+| `/technical-setup` (6 Dec 2026) | |
 | `/about-richard-smith` | `/medical-disclaimer` |
 | `/make-your-own-health-dashboard` | `/accessibility-statement` |
 | `/contact` | |

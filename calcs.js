@@ -74,7 +74,7 @@ dash.calc('body_kpis', {
 
 dash.calc('clinical_kpis', {
   title: 'Clinical headline figures',
-  description: 'First and latest NHS results for HbA1c, clinic blood pressure (the lower of the first visit’s two readings), cholesterol, liver and alcohol, and how many diabetes medicines were taken when the story starts (1 November 2023) and now.',
+  description: 'First and latest NHS results for HbA1c (with the average blood sugar each works out to, in mmol/L), clinic blood pressure (the lower of the first visit’s two readings), cholesterol, liver and alcohol, and how many diabetes medicines were taken when the story starts (1 November 2023) and now.',
   inputs: ['nhs_results', 'nhs_medicines', 'period'],
   fn: (results, medicines, period) => {
     const p = period[0];
@@ -97,7 +97,8 @@ dash.calc('clinical_kpis', {
     };
     const out = [];
     // HbA1c bands: under 42 non-diabetic, 42 to 47 raised, 48 and over diabetes range
-    out.push(firstLast('HbA1c', 'hba1c', (b) => ({ now_class: b.v < 42 ? 'Non-diabetic range' : b.v < 48 ? 'Raised, below the diabetes range' : 'Diabetes range' })));
+    // with each one's average blood sugar in mmol/L (HD.eag), shown beside it wherever an HbA1c is quoted
+    out.push(firstLast('HbA1c', 'hba1c', (b) => ({ eag_now: HD.eag(b.v), eag_base: HD.eag(series('HbA1c')[0].v), now_class: b.v < 42 ? 'Non-diabetic range' : b.v < 48 ? 'Raised, below the diabetes range' : 'Diabetes range' })));
     const clinic = series('Blood pressure').filter((r) => r.setting === 'Clinic');
     if (clinic.length) {
       const a = clinic.filter((r) => r.date === clinic[0].date).reduce((x, y) => (y.v < x.v ? y : x));
@@ -288,7 +289,7 @@ dash.calc('milestones', {
     const f1 = d3.format('.1f'), f2 = d3.format('.2f'), f0 = d3.format(',');
     const key = /lowest on record|no diabetes medication|Goal set/;
     const highlight = /HbA1c|stopped|Goal set|lost in|Baseline/;
-    const out = events.map((e) => ({ date: e.date, category: e.category, title: e.title, detail: e.detail || '', source: 'NHS App record', key: key.test(e.title), highlight: highlight.test(e.title) && e.category !== 'Prevention' }));
+    const out = events.map((e) => ({ date: e.date, category: e.category, title: HD.eagWords(e.title), detail: HD.eagWords(e.detail || ''), source: 'NHS App record', key: key.test(e.title), highlight: highlight.test(e.title) && e.category !== 'Prevention' }));
     const w = withings.filter((r) => r.weight_kg !== null && r.weight_kg !== '' && r.date >= p.story_start)
       .map((r) => ({ date: r.date, w: +r.weight_kg, bmi: r.bmi === null || r.bmi === '' ? null : +r.bmi })).sort((a, b) => d3.ascending(a.date, b.date));
     if (w.length) {

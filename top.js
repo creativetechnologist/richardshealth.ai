@@ -28,8 +28,7 @@ dash.calc('top_latest', {
 
     const h = HD.byMetric(clinical).hba1c;
     if (h && num(h.now) !== null) {
-      const pct = +h.now / 10.929 + 2.15;
-      Object.assign(out, { hba1c: +h.now, eag: r1(1.59 * pct - 2.59), hba1c_band: +h.now < 42 ? 'non-diabetic range' : +h.now < 48 ? 'raised, below the diabetes range' : 'diabetes range' });
+      Object.assign(out, { hba1c: +h.now, eag: HD.eag(h.now), hba1c_band: +h.now < 42 ? 'non-diabetic range' : +h.now < 48 ? 'raised, below the diabetes range' : 'diabetes range' });
     }
 
     const bp = latest(homeBp, 'systolic');

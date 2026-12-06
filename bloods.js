@@ -88,7 +88,7 @@ const btMotion = () => !(window.matchMedia && window.matchMedia('(prefers-reduce
 
 dash.calc('bloods_results', {
   title: 'Blood and urine test results, with their status',
-  description: 'Every GP blood and urine test result, and whether it was in range: inside the normal range the lab printed with it, as the NHS App flags it. HbA1c has no lab range, so it uses the diabetes bands (under 42 normal, 42 to 47 raised, 48 and over the diabetes range); non-HDL cholesterol uses the target of under 2.5 for people on a statin.',
+  description: 'Every GP blood and urine test result, and whether it was in range: inside the normal range the lab printed with it, as the NHS App flags it. HbA1c has no lab range, so it uses the diabetes bands (under 42 normal, 42 to 47 raised, 48 and over the diabetes range), and each HbA1c also carries the average blood sugar it works out to, in mmol/L (eq); non-HDL cholesterol uses the target of under 2.5 for people on a statin.',
   inputs: ['nhs_results'],
   fn: (results) => {
     const refs = btRefs();
@@ -98,7 +98,7 @@ dash.calc('bloods_results', {
       const v = num(r.value), lo = num(r.ref_low), hi = num(r.ref_high), q = r.qualifier || '';
       let range = span(lo, hi), tone = 'none', status = 'No range given';
       if (r.marker === 'HbA1c' && v !== null) {
-        range = `under ${refs.hba1c_normal}`;
+        range = `under ${refs.hba1c_normal} (${HD.eagText(refs.hba1c_normal)})`;
         [tone, status] = v >= refs.hba1c_diabetes ? ['bad', 'Diabetes range'] : v >= refs.hba1c_normal ? ['warn', 'Raised'] : ['ok', 'Normal'];
       } else if (r.marker === 'Non-HDL cholesterol' && v !== null) {
         range = `target under ${refs.non_hdl_target}`;
@@ -116,7 +116,7 @@ dash.calc('bloods_results', {
       }
       return {
         date: r.date, marker: r.marker, value: v, text: v === null ? 'Not calculated' : `${q ? `${q} ` : ''}${r.value}`,
-        unit: r.unit || '', ref_low: lo, ref_high: hi, range, qualifier: q, tone, status, note: r.note || '',
+        unit: r.unit || '', eq: r.marker === 'HbA1c' && v !== null ? HD.eagText(v) : '', ref_low: lo, ref_high: hi, range, qualifier: q, tone, status, note: r.note || '',
       };
     }).sort((a, b) => d3.ascending(a.date, b.date) || d3.ascending(a.marker, b.marker));
   },
@@ -132,8 +132,8 @@ dash.calc('bloods_tests', {
       const a = rs[0], b = rs[rs.length - 1]; // results are in date order
       return {
         marker, tests: rs.length, unit: b.unit, range: b.range,
-        latest: b.text, latest_value: b.value, latest_date: b.date, latest_label: day(parse(b.date)), tone: b.tone, status: b.status,
-        first: a.text, first_date: a.date, first_label: mon(parse(a.date)), first_status: a.status,
+        latest: b.text, latest_eq: b.eq, latest_value: b.value, latest_date: b.date, latest_label: day(parse(b.date)), tone: b.tone, status: b.status,
+        first: a.text, first_eq: a.eq, first_date: a.date, first_label: mon(parse(a.date)), first_status: a.status,
         outside: rs.filter((r) => r.tone === 'bad').length,
       };
     });
@@ -218,7 +218,7 @@ const btTip = (box, tip, px, py, content) => {
 const btResultTip = (r) => ({
   title: btInfo(r.marker).name,
   rows: [
-    { label: btDay(btParse(r.date)), value: `${r.text}${r.unit ? ` ${r.unit}` : ''}` },
+    { label: btDay(btParse(r.date)), value: `${r.text}${r.unit ? ` ${r.unit}` : ''}${r.eq ? ` (${r.eq})` : ''}` },
     { label: r.marker === 'Non-HDL cholesterol' ? 'Target' : 'Normal range', value: r.range || 'none given' },
     { label: r.status, value: '', color: BT_TONE[r.tone], shape: r.tone },
   ],
@@ -525,6 +525,7 @@ dash.draw('bt-rows', (tbody) => {
     const val = latest.append('span').attr('class', 'hd-bt-value');
     val.append('span').attr('class', 'hd-bt-num');
     val.append('span').attr('class', 'hd-bt-unit');
+    latest.append('span').attr('class', 'hd-bt-eq');
     latest.append('span').attr('class', 'hd-bt-when');
     const state = tr.append('td').attr('class', 'hd-bt-state');
     state.append('span').attr('class', 'hd-pill');
@@ -541,10 +542,11 @@ dash.draw('bt-rows', (tbody) => {
   rows.select('.hd-bt-num').text((t) => t.latest).classed('is-text', (t) => t.latest_value === null)
     .attr('data-source', 'bloods_tests').attr('data-field', 'latest').attr('data-where', where);
   rows.select('.hd-bt-unit').text((t) => (t.latest_value !== null ? t.unit : ''));
+  rows.select('.hd-bt-eq').text((t) => (t.latest_value !== null ? t.latest_eq || '' : ''));
   rows.select('.hd-bt-when').text((t) => t.latest_label).attr('data-source', 'bloods_tests').attr('data-field', 'latest_label').attr('data-where', where);
   rows.select('.hd-pill').attr('class', (t) => `hd-pill ${BT_PILL[t.tone] || ''}`).text((t) => t.status)
     .attr('data-source', 'bloods_tests').attr('data-field', 'status').attr('data-where', where);
-  rows.select('.hd-bt-first').text((t) => (t.tests > 1 ? `First ${t.first} in ${t.first_label}` : 'Tested once'));
+  rows.select('.hd-bt-first').text((t) => (t.tests > 1 ? `First ${t.first}${t.first_eq ? ` (${t.first_eq})` : ''} in ${t.first_label}` : 'Tested once'));
   rows.each(function (t) { btSpark(this.querySelector('.hd-bt-spark'), t, byMarker.get(t.marker) || [], xd); });
   if (!tests.length) {
     const tr = document.createElement('tr');
@@ -620,7 +622,7 @@ dash.draw('bt-table', (tbody) => {
     td(btDay(btParse(r.date)), first ? 'hd-bt-tdate' : 'hd-bt-tdate is-repeat');
     td(btInfo(r.marker).name, 'hd-td-test');
     td(r.text, 'hd-num');
-    td(r.unit, 'hd-bt-tunit');
+    td(r.eq ? `${r.unit} (${r.eq})` : r.unit, 'hd-bt-tunit');
     td(r.range || '—', 'hd-bt-trange');
     const s = td('', 'hd-bt-tstatus');
     const pill = document.createElement('span');

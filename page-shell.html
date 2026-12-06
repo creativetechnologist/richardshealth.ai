@@ -146,7 +146,7 @@
         const figures = {};
         els.forEach((el) => {
           const d = el.dataset, v = el.textContent.trim();
-          const key = d.draw === 'ref' ? `ref|${d.ref}` : [d.source, d.field, d.where || '', d.row || '', d.fmt || ''].join('|');
+          const key = d.draw === 'ref' ? `ref|${d.ref}${d.fmt ? `|${d.fmt}` : ''}` : [d.source, d.field, d.where || '', d.row || '', d.fmt || ''].join('|');
           if (v && v !== '—') figures[key] = v;
         });
         fetch('/__figures', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(figures) }).catch(() => {});

@@ -23,6 +23,8 @@
 .hd-kpi__label { font-size: 13px; }
 .hd-kpi__value { margin-top: 8px; font-size: 28px; letter-spacing: -.02em; }
 .hd-kpi__class, .hd-kpi__ctx { font-size: 12px; }
+/* HbA1c's average blood sugar in mmol/L, on its own line under the band (6 Dec 2026) */
+.hd-kpi__eq { display: block; }
 .hd-delta { margin: 8px 0 4px; font-size: 13px; }
 
 /* ---------- So far today ---------- */

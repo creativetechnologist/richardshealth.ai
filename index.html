@@ -35,6 +35,7 @@
       </div>
       <a class="hd-side__page" href="#comments" data-page-link="comments"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M4.6 13.6A6.2 6.2 0 1 1 6.6 15.7L3.4 17.4zM17.6 11.2A4 4 0 0 1 21.06 17.2L21.8 20 18.97 18.96A4 4 0 0 1 13.84 16.57"/></svg><span class="hd-side__txt">Forum</span></a>
       <a class="hd-side__page" href="#how-it-was-built" data-page-link="how-it-was-built"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M6.5 4.5h11c2.2 0 4 1.8 4 4v7c0 2.2-1.8 4-4 4h-11c-2.2 0-4-1.8-4-4v-7c0-2.2 1.8-4 4-4zM7.4 9.5l2.8 2.5-2.8 2.5"/><rect class="hd-ico__dot" x="12.2" y="14" width="4.8" height="1.7" rx=".85"/></svg><span class="hd-side__txt">How this was built</span></a>
+      <a class="hd-side__page" href="#technical-setup" data-page-link="technical-setup"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M5.2 3.6h13.6c1 0 1.8.8 1.8 1.8v3.4c0 1-.8 1.8-1.8 1.8H5.2c-1 0-1.8-.8-1.8-1.8V5.4c0-1 .8-1.8 1.8-1.8zM5.2 13.4h13.6c1 0 1.8.8 1.8 1.8v3.4c0 1-.8 1.8-1.8 1.8H5.2c-1 0-1.8-.8-1.8-1.8v-3.4c0-1 .8-1.8 1.8-1.8zM13.6 7.1h3.8M13.6 16.9h3.8"/><circle class="hd-ico__line" cx="7.2" cy="16.9" r="1.1"/><circle class="hd-ico__dot" cx="7.2" cy="7.1" r="1.4"/></svg><span class="hd-side__txt">Technical setup</span></a>
       <a class="hd-side__page" href="#about-richard" data-page-link="about-richard"><svg class="hd-ico hd-ico--me" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M6.9 10.2c0 4.4 2 7.6 5.1 7.6s5.1-3.2 5.1-7.6M6.9 10.2C6.5 5.6 8.7 2.8 12.6 2.8c3.4 0 5.2 2.3 4.6 5.4l-.1 2M8.4 8.6c.6-2.2 2.4-3.7 5.2-3.9M7.8 10.3h3.2c.2 0 .4.2.3.4l-.3 1.7c-.1.4-.4.6-.8.6H8.5c-.4 0-.7-.2-.8-.6l-.3-1.7c0-.2.1-.4.4-.4zM16.2 10.3H13c-.2 0-.4.2-.3.4l.3 1.7c.1.4.4.6.8.6h1.7c.4 0 .7-.2.8-.6l.3-1.7c0-.2-.1-.4-.4-.4zM11.3 10.8c.4-.3 1-.3 1.4 0M10.4 17.2v1.4l1.6 2 1.6-2v-1.4M3.4 24c.5-2.9 2.8-4.6 7-5.4M20.6 24c-.5-2.9-2.8-4.6-7-5.4"/></svg><span class="hd-side__txt">About Richard</span></a>
       <a class="hd-side__page" href="#make-your-own" data-page-link="make-your-own"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M11.6 16.6l.9-3.3 6.3-6.3c.7-.7 1.8-.7 2.5 0s.7 1.8 0 2.5l-6.3 6.3zM12.5 13.3l2.5 2.5M2.4 16.6h3l1.4-3 1.8 5.2 1.3-2.2h1.7"/></svg><span class="hd-side__txt">Make your own health site</span></a>
       <a class="hd-side__page" href="#contact" data-page-link="contact"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M4.5 5.5h15c1.1 0 2 .9 2 2v9c0 1.1-.9 2-2 2h-15c-1.1 0-2-.9-2-2v-9c0-1.1.9-2 2-2zM3 6.6l7.7 6.1c.8.6 1.8.6 2.6 0L21 6.6"/><circle class="hd-ico__dot" cx="12" cy="13.1" r="1.6"/></svg><span class="hd-side__txt">Contact</span></a>
@@ -112,7 +113,7 @@
           <div class="hd-hero__chart hd-chart dash-skeleton" id="hero-chart" data-draw="hero-chart" data-source="withings body_kpis period" role="img" aria-label="Weight from every Withings Scale reading since the story starts, with BMI bands"></div>
       </figure>
       <div class="hd-mast__foot">
-        <p class="hd-lede" data-read lang="en-GB">Weight is down <b data-draw="v" data-source="body_kpis" data-field="delta_abs" data-where="metric=weight" data-fmt="n1" class="dash-skeleton">—</b> kg from its <span data-draw="v" data-source="body_kpis" data-field="base_label" data-where="metric=weight" class="dash-skeleton">—</span> peak, and BMI has moved from <span data-draw="v" data-source="body_kpis" data-field="base_class" data-where="metric=bmi" class="dash-skeleton">—</span> to <span data-draw="v" data-source="body_kpis" data-field="now_class" data-where="metric=bmi" class="dash-skeleton">—</span>. HbA1c has fallen from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hba1c" data-fmt="n0" class="dash-skeleton">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=hba1c" data-fmt="n0" class="dash-skeleton">—</b> mmol/mol, diabetes medicines have gone from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0" class="dash-skeleton">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=diabetes_meds" data-fmt="n0" class="dash-skeleton">—</b>, and daily walking distance is up <b data-draw="v" data-source="activity_kpis" data-field="ratio" data-where="metric=distance" data-fmt="n1" class="dash-skeleton">—</b> times.</p>
+        <p class="hd-lede" data-read lang="en-GB">Weight is down <b data-draw="v" data-source="body_kpis" data-field="delta_abs" data-where="metric=weight" data-fmt="n1" class="dash-skeleton">—</b> kg from its <span data-draw="v" data-source="body_kpis" data-field="base_label" data-where="metric=weight" class="dash-skeleton">—</span> peak, and BMI has moved from <span data-draw="v" data-source="body_kpis" data-field="base_class" data-where="metric=bmi" class="dash-skeleton">—</span> to <span data-draw="v" data-source="body_kpis" data-field="now_class" data-where="metric=bmi" class="dash-skeleton">—</span>. HbA1c has fallen from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hba1c" data-fmt="n0" class="dash-skeleton">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=hba1c" data-fmt="n0" class="dash-skeleton">—</b> mmol/mol (≈ <span data-draw="v" data-source="clinical_kpis" data-field="eag_base" data-where="metric=hba1c" data-fmt="n1" class="dash-skeleton">—</span> to <span data-draw="v" data-source="clinical_kpis" data-field="eag_now" data-where="metric=hba1c" data-fmt="n1" class="dash-skeleton">—</span> mmol/L), diabetes medicines have gone from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0" class="dash-skeleton">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=diabetes_meds" data-fmt="n0" class="dash-skeleton">—</b>, and daily walking distance is up <b data-draw="v" data-source="activity_kpis" data-field="ratio" data-where="metric=distance" data-fmt="n1" class="dash-skeleton">—</b> times.</p>
         <div class="hd-mast__notes">
           <div class="hd-share-wrap hd-share-wrap--mast" id="share-top">
             <p class="hd-share__label">Share my story</p>
@@ -152,9 +153,9 @@
       <article class="hd-kpi" id="kpi-hba1c">
         <h3 class="hd-kpi__label">HbA1c (blood sugar)</h3>
         <p class="hd-kpi__value"><span data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=hba1c" data-fmt="n0" class="dash-skeleton">—</span><span class="hd-unit">mmol/mol</span></p>
-        <p class="hd-kpi__class" data-draw="v" data-source="clinical_kpis" data-field="now_class" data-where="metric=hba1c">—</p>
+        <p class="hd-kpi__class"><span data-draw="v" data-source="clinical_kpis" data-field="now_class" data-where="metric=hba1c">—</span><span class="hd-kpi__eq">≈ <span data-draw="v" data-source="clinical_kpis" data-field="eag_now" data-where="metric=hba1c" data-fmt="n1">—</span> mmol/L average blood sugar</span></p>
         <p class="hd-delta" data-tone-src="clinical_kpis" data-tone-where="metric=hba1c" data-better="down"><span data-draw="v" data-source="clinical_kpis" data-field="delta_abs" data-where="metric=hba1c" data-fmt="n0">—</span> lower</p>
-        <p class="hd-kpi__ctx">From <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hba1c" data-fmt="n0">—</b> in <span data-draw="v" data-source="clinical_kpis" data-field="base_label" data-where="metric=hba1c">—</span></p>
+        <p class="hd-kpi__ctx">From <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hba1c" data-fmt="n0">—</b> (≈ <span data-draw="v" data-source="clinical_kpis" data-field="eag_base" data-where="metric=hba1c" data-fmt="n1">—</span> mmol/L) in <span data-draw="v" data-source="clinical_kpis" data-field="base_label" data-where="metric=hba1c">—</span></p>
         <div class="hd-spark" data-draw="spark" data-spark="hba1c" data-source="nhs_results period" aria-hidden="true"></div>
       </article>
       <article class="hd-kpi" id="kpi-blood-tests">
@@ -245,23 +246,23 @@
       <div class="hd-section__head">
         <p class="hd-kicker hd-kicker--ico"><svg class="hd-ico hd-kicker__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M12 3.2c3.3 4 5.6 7.4 5.6 10.6a5.6 5.6 0 1 1-11.2 0C6.4 10.6 8.7 7.2 12 3.2zM8.8 15.2c1.1-.8 2.1-.8 3.2 0s2.1.8 3.2 0"/></svg>Blood sugar</p>
         <h2 id="sugar-h"><span class="hd-hl">HbA1c</span> and diabetes medicines</h2>
-        <p class="hd-sub">HbA1c, a measure of average blood sugar over two to three months, has fallen from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hba1c" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=hba1c" data-fmt="n0">—</b> mmol/mol. Diabetes medicines went from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=diabetes_meds" data-fmt="n0">—</b>.</p>
+        <p class="hd-sub">HbA1c, a measure of average blood sugar over two to three months, has fallen from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hba1c" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=hba1c" data-fmt="n0">—</b> mmol/mol (≈ <span data-draw="v" data-source="clinical_kpis" data-field="eag_base" data-where="metric=hba1c" data-fmt="n1">—</span> to <span data-draw="v" data-source="clinical_kpis" data-field="eag_now" data-where="metric=hba1c" data-fmt="n1">—</span> mmol/L). Diabetes medicines went from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=diabetes_meds" data-fmt="n0">—</b>.</p>
       </div>
       <div class="hd-grid">
         <figure class="hd-card hd-card--wide" id="sugar-card">
           <div class="hd-card__head">
             <h3>Every HbA1c test, with the medicines taken at the time</h3>
             <ul class="hd-legend" aria-label="Key">
-              <li><span class="hd-sw hd-sw--band hd-sw--bad"></span><span class="hd-lt">Diabetes range, <span data-draw="ref" data-ref="hba1c_diabetes">—</span> and over</span></li>
+              <li><span class="hd-sw hd-sw--band hd-sw--bad"></span><span class="hd-lt">Diabetes range, <span data-draw="ref" data-ref="hba1c_diabetes">—</span> and over (≈ <span data-draw="ref" data-ref="hba1c_diabetes" data-fmt="eag">—</span> mmol/L)</span></li>
               <li><span class="hd-sw hd-sw--band hd-sw--warn"></span><span class="hd-lt">Raised</span></li>
-              <li><span class="hd-sw hd-sw--band hd-sw--ok"></span><span class="hd-lt">Non-diabetic, under <span data-draw="ref" data-ref="hba1c_normal">—</span></span></li>
+              <li><span class="hd-sw hd-sw--band hd-sw--ok"></span><span class="hd-lt">Non-diabetic, under <span data-draw="ref" data-ref="hba1c_normal">—</span> (≈ <span data-draw="ref" data-ref="hba1c_normal" data-fmt="eag">—</span> mmol/L)</span></li>
               <li><span class="hd-sw hd-sw--c1"></span><span class="hd-lt">Diabetes medicine</span></li>
               <li><span class="hd-sw hd-sw--c2"></span><span class="hd-lt">Cholesterol</span></li>
               <li><span class="hd-sw hd-sw--c3"></span><span class="hd-lt">Nerve pain</span></li>
             </ul>
           </div>
           <div class="hd-chart hd-chart--tall dash-skeleton" id="sugar-chart" data-draw="sugar-chart" data-source="nhs_results nhs_medicines period" role="img" aria-label="HbA1c test results over time above a timeline of medicines and doses"></div>
-          <p class="hd-callout">Remission of type 2 diabetes is usually confirmed by an HbA1c under <span data-draw="ref" data-ref="hba1c_diabetes">—</span> mmol/mol at least <span data-draw="ref" data-ref="remission_months">—</span> months after the last diabetes medicine stops. The last one stopped on <b data-draw="v" data-source="clinical_kpis" data-field="now_label" data-where="metric=diabetes_meds">—</b>, so that test is due from <b data-draw="v" data-source="clinical_kpis" data-field="extra" data-where="metric=diabetes_meds">—</b>.</p>
+          <p class="hd-callout">Remission of type 2 diabetes is usually confirmed by an HbA1c under <span data-draw="ref" data-ref="hba1c_diabetes">—</span> mmol/mol (≈ <span data-draw="ref" data-ref="hba1c_diabetes" data-fmt="eag">—</span> mmol/L average blood sugar) at least <span data-draw="ref" data-ref="remission_months">—</span> months after the last diabetes medicine stops. The last one stopped on <b data-draw="v" data-source="clinical_kpis" data-field="now_label" data-where="metric=diabetes_meds">—</b>, so that test is due from <b data-draw="v" data-source="clinical_kpis" data-field="extra" data-where="metric=diabetes_meds">—</b>.</p>
         </figure>
       </div>
     </section>
@@ -683,7 +684,7 @@
         <div>
           <h4>Definitions</h4>
           <ul>
-            <li>HbA1c is average blood sugar over the previous two to three months. Under <span data-draw="ref" data-ref="hba1c_normal">—</span> mmol/mol is the non-diabetic range; <span data-draw="ref" data-ref="hba1c_diabetes">—</span> or more is the diabetes range.</li>
+            <li>HbA1c is average blood sugar over the previous two to three months. Under <span data-draw="ref" data-ref="hba1c_normal">—</span> mmol/mol (≈ <span data-draw="ref" data-ref="hba1c_normal" data-fmt="eag">—</span> mmol/L) is the non-diabetic range; <span data-draw="ref" data-ref="hba1c_diabetes">—</span> (≈ <span data-draw="ref" data-ref="hba1c_diabetes" data-fmt="eag">—</span> mmol/L) or more is the diabetes range. The mmol/L figures are the average blood sugar each HbA1c works out to (the ADAG study formula), the same units as a finger-prick or sensor reading.</li>
             <li>BMI is weight divided by height squared: under <span data-draw="ref" data-ref="bmi_overweight">—</span> is a healthy weight and <span data-draw="ref" data-ref="bmi_obese">—</span> or more is obese.</li>
             <li>A blood test counts as in range when it sits inside the normal range the lab printed with it, as the <a class="hd-link" href="#nhs-app-and-website" data-page-link="nhs-app-and-website">NHS App</a> flags it. Labs change their ranges from time to time, so each result is judged against its own. HbA1c has no lab range and uses the bands above; non-HDL cholesterol uses the target of under <span data-draw="ref" data-ref="non_hdl_target">—</span> mmol/L for people taking a statin.</li>
             <li>The cholesterol ratio is total cholesterol divided by HDL (“good”) cholesterol; lower is better.</li>
@@ -726,7 +727,7 @@
         <div class="hd-essay__row" id="why-see">
           <h2>I wanted to see what changed</h2>
           <div class="hd-prose">
-            <p>Side by side, the picture is clear. My HbA1c, the blood test used to diagnose diabetes, went from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hba1c" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=hba1c" data-fmt="n0">—</b> mmol/mol, and my diabetes medicines went from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=diabetes_meds" data-fmt="n0">—</b>, on the same timeline as the weight.</p>
+            <p>Side by side, the picture is clear. My HbA1c, the blood test used to diagnose diabetes, went from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hba1c" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=hba1c" data-fmt="n0">—</b> mmol/mol (≈ <span data-draw="v" data-source="clinical_kpis" data-field="eag_base" data-where="metric=hba1c" data-fmt="n1">—</span> to <span data-draw="v" data-source="clinical_kpis" data-field="eag_now" data-where="metric=hba1c" data-fmt="n1">—</span> mmol/L), and my diabetes medicines went from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=diabetes_meds" data-fmt="n0">—</b>, on the same timeline as the weight.</p>
             <p>Seeing it laid out like that has kept me going more than any single number.</p>
           </div>
         </div>
@@ -850,6 +851,7 @@
             </tbody>
           </table>
         </div>
+        <p class="hd-site__links"><a class="hd-link" href="#technical-setup" data-page-link="technical-setup">The full technical setup</a></p>
       </section>
 
       <aside class="hd-offer" id="how-offer" aria-labelledby="how-offer-h">
@@ -862,6 +864,262 @@
           <a class="hd-btn hd-btn--primary" href="#contact" data-page-link="contact">Talk to me about it</a>
           <a class="hd-btn" href="https://www.formulatedigital.co.uk/services/ai-implementation?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">AI implementation at Formulate</a>
           <a class="hd-btn" href="https://www.formulatedigital.co.uk/technology/power-bi?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Power BI and reporting</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="hd-page" id="technical-setup" aria-labelledby="tech-h" hidden>
+    <header class="hd-mast hd-mast--page"><div class="hd-wrap">
+      <h1 class="hd-title" id="tech-h"><svg class="hd-ico hd-title__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M5.2 3.6h13.6c1 0 1.8.8 1.8 1.8v3.4c0 1-.8 1.8-1.8 1.8H5.2c-1 0-1.8-.8-1.8-1.8V5.4c0-1 .8-1.8 1.8-1.8zM5.2 13.4h13.6c1 0 1.8.8 1.8 1.8v3.4c0 1-.8 1.8-1.8 1.8H5.2c-1 0-1.8-.8-1.8-1.8v-3.4c0-1 .8-1.8 1.8-1.8zM13.6 7.1h3.8M13.6 16.9h3.8"/><circle class="hd-ico__line" cx="7.2" cy="16.9" r="1.1"/><circle class="hd-ico__dot" cx="7.2" cy="7.1" r="1.4"/></svg>Technical <span class="hd-hl">setup</span></h1>
+      <p class="hd-lede" data-read lang="en-GB">Everything this site runs on, from the Mac on my desk to the servers on Railway, with what each part does and where to find out more. Claude wrote the code; these are the tools it was written with and runs on.</p>
+    </div></header>
+    <div class="hd-wrap hd-site">
+      <section class="hd-site__block" id="tech-glance" aria-labelledby="tech-glance-h">
+        <div class="hd-site__head">
+          <h2 id="tech-glance-h">At a glance</h2>
+        </div>
+        <div class="hd-stats hd-glance">
+          <div class="hd-stat"><p class="hd-stat__k">Written by</p><p class="hd-stat__v hd-stat__v--sm">Claude, with me reviewing</p></div>
+          <div class="hd-stat"><p class="hd-stat__k">Hosted on</p><p class="hd-stat__v hd-stat__v--sm">Railway: 3 services</p></div>
+          <div class="hd-stat"><p class="hd-stat__k">Languages</p><p class="hd-stat__v hd-stat__v--sm">Python and JavaScript</p></div>
+          <div class="hd-stat"><p class="hd-stat__k">Databases</p><p class="hd-stat__v hd-stat__v--sm">PostgreSQL and SQLite</p></div>
+        </div>
+      </section>
+
+      <section class="hd-site__block" id="tech-flow" aria-labelledby="tech-flow-h">
+        <div class="hd-site__head">
+          <h2 id="tech-flow-h">How the pieces fit</h2>
+          <p class="hd-site__sub">From a change on my Mac to a page in your browser.</p>
+        </div>
+        <ol class="hd-flow">
+          <li><p class="hd-flow__n">01</p><h3>My Mac</h3><p>Claude Code writes the change in the Claude desktop app. I read it in VS Code and try it in a local preview.</p></li>
+          <li><p class="hd-flow__n">02</p><h3>Git and GitHub</h3><p>The change is committed with Git and pushed to GitHub, where the whole history of the site is kept.</p></li>
+          <li><p class="hd-flow__n">03</p><h3>Railway builds</h3><p>Railway sees the new commit and builds each service that changed from its Dockerfile.</p></li>
+          <li><p class="hd-flow__n">04</p><h3>Caddy serves</h3><p>Caddy serves the pages, and passes forum and sign-in requests to the site app over a private network.</p></li>
+          <li><p class="hd-flow__n">05</p><h3>Site app and database</h3><p>The site app, written in Python with FastAPI, reads and writes the forum in PostgreSQL.</p></li>
+        </ol>
+      </section>
+
+      <figure class="hd-tech__strip" aria-label="The tools this site runs on">
+        <span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/claude.svg" width="24" height="24" loading="lazy" alt="Claude"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/visualstudiocode.svg" width="24" height="24" loading="lazy" alt="Visual Studio Code"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/git.svg" width="24" height="24" loading="lazy" alt="Git"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/github.svg" width="24" height="24" loading="lazy" alt="GitHub"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/railway.svg" width="24" height="24" loading="lazy" alt="Railway"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/docker.svg" width="24" height="24" loading="lazy" alt="Docker"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/caddy.svg" width="24" height="24" loading="lazy" alt="Caddy"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/python.svg" width="24" height="24" loading="lazy" alt="Python"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/fastapi.svg" width="24" height="24" loading="lazy" alt="FastAPI"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/postgresql.svg" width="24" height="24" loading="lazy" alt="PostgreSQL"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/sqlalchemy.svg" width="24" height="24" loading="lazy" alt="SQLAlchemy"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/sqlite.svg" width="24" height="24" loading="lazy" alt="SQLite"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/icloud.svg" width="24" height="24" loading="lazy" alt="iCloud"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/html5.svg" width="24" height="24" loading="lazy" alt="HTML"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/javascript.svg" width="24" height="24" loading="lazy" alt="JavaScript"></span><span class="hd-tech__logo hd-tech__logo--sm"><img src="/brand/tech/googletagmanager.svg" width="24" height="24" loading="lazy" alt="Google Tag Manager"></span>
+      </figure>
+
+      <section class="hd-site__block" id="tech-build" aria-labelledby="tech-build-h">
+        <div class="hd-site__head">
+          <h2 id="tech-build-h">Building it</h2>
+          <p class="hd-site__sub">Where the code is written, checked and kept.</p>
+        </div>
+        <div class="hd-tech">
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/claude.svg" width="32" height="32" loading="lazy" alt="Claude logo"></span>
+              <div><h3>Claude</h3><p class="hd-tech__role">Writes and runs everything</p></div>
+            </div>
+            <p>I work with Claude Code in the Claude desktop app. It wrote every file in this site, from the charts to the sign-in, and every change it makes is reviewed by me before it goes live. Claude scheduled tasks on my Mac run the hourly sync and the daily refresh, and a Railway connector lets Claude check deploys and logs directly.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://claude.com/product/claude-code" target="_blank" rel="noopener noreferrer">Claude Code</a><a class="hd-link" href="https://claude.ai" target="_blank" rel="noopener noreferrer">claude.ai</a><a class="hd-link hd-tech__fm" href="https://www.formulatedigital.co.uk/services/ai-training/claude?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Claude training at Formulate</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/visualstudiocode.svg" width="32" height="32" loading="lazy" alt="Visual Studio Code logo"></span>
+              <div><h3>Visual Studio Code</h3><p class="hd-tech__role">Where I read the code</p></div>
+            </div>
+            <p>VS Code is where I open the project to read what Claude has written, look at the changes side by side and make small edits by hand. Its built-in Git view shows exactly what is about to be committed.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer">code.visualstudio.com</a><a class="hd-link hd-tech__fm" href="https://www.formulatedigital.co.uk/services/enterprise-app-engineering?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Engineering at Formulate</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/git.svg" width="32" height="32" loading="lazy" alt="Git logo"></span>
+              <div><h3>Git</h3><p class="hd-tech__role">Every change, on the record</p></div>
+            </div>
+            <p>Every change to the site is a Git commit with a message that says what changed and why, so the whole history of the site can be read back, and any change can be undone.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://git-scm.com/" target="_blank" rel="noopener noreferrer">git-scm.com</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/github.svg" width="32" height="32" loading="lazy" alt="GitHub logo"></span>
+              <div><h3>GitHub</h3><p class="hd-tech__role">Where the code lives</p></div>
+            </div>
+            <p>The code is kept on GitHub. Pushing to the main branch is what puts a change live: Railway sees the new commit and rebuilds the site.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://github.com/creativetechnologist/richardshealth.ai" target="_blank" rel="noopener noreferrer">The code on GitHub</a><a class="hd-link" href="https://github.com/" target="_blank" rel="noopener noreferrer">github.com</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="hd-site__block" id="tech-hosting" aria-labelledby="tech-hosting-h">
+        <div class="hd-site__head">
+          <h2 id="tech-hosting-h">Hosting</h2>
+          <p class="hd-site__sub">Three services in one Railway project, talking over a private network.</p>
+        </div>
+        <div class="hd-tech">
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/railway.svg" width="32" height="32" loading="lazy" alt="Railway logo"></span>
+              <div><h3>Railway</h3><p class="hd-tech__role">Runs the live site</p></div>
+            </div>
+            <p>One Railway project holds three services: the site itself, the site app behind the forum and sign-in, and its PostgreSQL database. Each push to GitHub redeploys the site; the site app only redeploys when its own code changes, and only goes live once its health check passes. The site app has no public address at all.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://railway.com/" target="_blank" rel="noopener noreferrer">railway.com</a><a class="hd-link" href="https://docs.railway.com/" target="_blank" rel="noopener noreferrer">Railway docs</a><a class="hd-link hd-tech__fm" href="https://www.formulatedigital.co.uk/services/web-platform-development?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Web platforms at Formulate</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/docker.svg" width="32" height="32" loading="lazy" alt="Docker logo"></span>
+              <div><h3>Docker</h3><p class="hd-tech__role">How each service is packaged</p></div>
+            </div>
+            <p>Both services are built from a short Dockerfile. The site is the official Caddy image with the pages copied in; the site app is a slim Python image that runs as its own unprivileged user.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://www.docker.com/" target="_blank" rel="noopener noreferrer">docker.com</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/caddy.svg" width="32" height="32" loading="lazy" alt="Caddy logo"></span>
+              <div><h3>Caddy</h3><p class="hd-tech__role">The web server</p></div>
+            </div>
+            <p>Caddy serves the pages, gives each one its own clean address, adds security headers and compression, and passes anything under /api to the site app over Railway’s private network.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://caddyserver.com/" target="_blank" rel="noopener noreferrer">caddyserver.com</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="hd-site__block" id="tech-site-app" aria-labelledby="tech-site-app-h">
+        <div class="hd-site__head">
+          <h2 id="tech-site-app-h">The site app</h2>
+          <p class="hd-site__sub">The server side, for the <a class="hd-link" href="#comments" data-page-link="comments">forum</a>, sign-in and the site admin.</p>
+        </div>
+        <div class="hd-tech">
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/python.svg" width="32" height="32" loading="lazy" alt="Python logo"></span>
+              <div><h3>Python</h3><p class="hd-tech__role">The language behind the scenes</p></div>
+            </div>
+            <p>Python 3.13 runs nearly everything that isn’t in the browser: the scripts on my Mac that sync and clean my health data, the script that builds each page for search engines, the local preview server, and the site app.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://www.python.org/" target="_blank" rel="noopener noreferrer">python.org</a><a class="hd-link hd-tech__fm" href="https://www.formulatedigital.co.uk/services/data-migration-modernisation?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Data work at Formulate</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/fastapi.svg" width="32" height="32" loading="lazy" alt="FastAPI logo"></span>
+              <div><h3>FastAPI</h3><p class="hd-tech__role">The site app’s framework</p></div>
+            </div>
+            <p>The site app is written with FastAPI and served by Uvicorn. It handles the forum, signing in with an email link or with Google, Microsoft, LinkedIn or Facebook, reply emails, and the admin pages.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener noreferrer">fastapi.tiangolo.com</a><a class="hd-link" href="https://www.uvicorn.org/" target="_blank" rel="noopener noreferrer">uvicorn.org</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/postgresql.svg" width="32" height="32" loading="lazy" alt="PostgreSQL logo"></span>
+              <div><h3>PostgreSQL</h3><p class="hd-tech__role">The forum’s database</p></div>
+            </div>
+            <p>Accounts, forum topics, posts, likes and reports are kept in PostgreSQL. On the live site it’s Railway’s own Postgres service; on my Mac it’s Postgres.app, with a separate database just for the tests.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://www.postgresql.org/" target="_blank" rel="noopener noreferrer">postgresql.org</a><a class="hd-link" href="https://postgresapp.com/" target="_blank" rel="noopener noreferrer">Postgres.app</a><a class="hd-link" href="https://docs.railway.com/guides/postgresql" target="_blank" rel="noopener noreferrer">Postgres on Railway</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/sqlalchemy.svg" width="32" height="32" loading="lazy" alt="SQLAlchemy and Alembic logo"></span>
+              <div><h3>SQLAlchemy and Alembic</h3><p class="hd-tech__role">Tables and changes to them</p></div>
+            </div>
+            <p>The tables are described in Python with SQLAlchemy. Alembic turns each change into a migration that runs every time the site app starts, and the tests fail if the two ever disagree.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://www.sqlalchemy.org/" target="_blank" rel="noopener noreferrer">sqlalchemy.org</a><a class="hd-link" href="https://alembic.sqlalchemy.org/" target="_blank" rel="noopener noreferrer">Alembic</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/postmark.svg" width="32" height="32" loading="lazy" alt="An envelope, standing in for Postmark"></span>
+              <div><h3>Postmark</h3><p class="hd-tech__role">Sign-in and reply emails</p></div>
+            </div>
+            <p>Sign-in links and forum reply emails go out through Postmark, from hello@richardshealth.ai, with the domain checks that keep them out of spam folders. Every reply email has a one-click way to turn them off.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://postmarkapp.com/" target="_blank" rel="noopener noreferrer">postmarkapp.com</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="hd-site__block" id="tech-data" aria-labelledby="tech-data-h">
+        <div class="hd-site__head">
+          <h2 id="tech-data-h">On my Mac: the health data</h2>
+          <p class="hd-site__sub">Where the numbers come from before they reach the <a class="hd-link" href="#dashboard" data-page-link="dashboard">dashboard</a>.</p>
+        </div>
+        <div class="hd-tech">
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/health-auto-export.svg" width="32" height="32" loading="lazy" alt="A phone with a heart on its screen, standing in for Apple Health"></span>
+              <div><h3>Apple Health and Health Auto Export</h3><p class="hd-tech__role">Collecting the readings</p></div>
+            </div>
+            <p>Apple Health gathers readings from the <a class="hd-link" href="#withings-scale" data-page-link="withings-scale">Withings Scale</a>, the <a class="hd-link" href="#oura-ring" data-page-link="oura-ring">Oura Ring</a> and my iPhone. Health Auto Export, an iPhone app, copies them out every hour.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://www.apple.com/uk/health/" target="_blank" rel="noopener noreferrer">Apple Health</a><a class="hd-link" href="https://www.healthyapps.dev/" target="_blank" rel="noopener noreferrer">Health Auto Export</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/icloud.svg" width="32" height="32" loading="lazy" alt="iCloud Drive logo"></span>
+              <div><h3>iCloud Drive</h3><p class="hd-tech__role">Getting it to the Mac</p></div>
+            </div>
+            <p>Health Auto Export saves each hour’s files to a folder in iCloud Drive, which my Mac picks up on its own. Duplicate copies that iCloud sometimes makes are spotted and dropped.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://www.apple.com/uk/icloud/" target="_blank" rel="noopener noreferrer">iCloud</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/sqlite.svg" width="32" height="32" loading="lazy" alt="SQLite logo"></span>
+              <div><h3>SQLite</h3><p class="hd-tech__role">Three years in one file</p></div>
+            </div>
+            <p>A Python script reads each new file into a SQLite database on my Mac, so three years of history sit in one place. The full database never leaves the Mac: only the daily summaries the charts need are published, after a check that nothing private slips through. More in <a class="hd-link" href="#how-it-was-built" data-page-link="how-it-was-built">How this was built</a>.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://www.sqlite.org/" target="_blank" rel="noopener noreferrer">sqlite.org</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="hd-site__block" id="tech-pages" aria-labelledby="tech-pages-h">
+        <div class="hd-site__head">
+          <h2 id="tech-pages-h">The pages</h2>
+          <p class="hd-site__sub">What runs in your browser.</p>
+        </div>
+        <div class="hd-tech">
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/html5.svg" width="32" height="32" loading="lazy" alt="HTML and CSS logo"></span>
+              <div><h3>HTML and CSS</h3><p class="hd-tech__role">No framework</p></div>
+            </div>
+            <p>Every page is plain HTML and CSS, written by hand rather than by a website builder. One file holds the markup for every page, and a short Python script turns it into a separate file per page, each with its own title, description and a plain copy of its words for search engines.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer">HTML on MDN</a><a class="hd-link" href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener noreferrer">CSS on MDN</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/javascript.svg" width="32" height="32" loading="lazy" alt="JavaScript logo"></span>
+              <div><h3>JavaScript</h3><p class="hd-tech__role">Drawing the charts</p></div>
+            </div>
+            <p>Every chart on the dashboard is drawn by the site’s own JavaScript, with no charting library. Each figure is worked out in the browser from the published data, so it can be traced back to the file it came from.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer">JavaScript on MDN</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/googletagmanager.svg" width="32" height="32" loading="lazy" alt="Google Tag Manager and Analytics logo"></span>
+              <div><h3>Google Tag Manager and Analytics</h3><p class="hd-tech__role">Counting visits</p></div>
+            </div>
+            <p>Google Analytics, loaded through Google Tag Manager, counts how many people visit and which pages they read. The footer’s button turns it off, and a Global Privacy Control signal does the same. See the <a class="hd-link" href="#cookies" data-page-link="cookies">Cookie policy</a>.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://tagmanager.google.com/" target="_blank" rel="noopener noreferrer">Tag Manager</a><a class="hd-link" href="https://marketingplatform.google.com/about/analytics/" target="_blank" rel="noopener noreferrer">Google Analytics</a></p>
+          </article>
+        </div>
+      </section>
+
+      <div class="hd-essay" id="tech-safe">
+        <div class="hd-essay__row">
+          <h2>Keeping it safe</h2>
+          <div class="hd-prose">
+            <ul>
+              <li>Passwords, keys and tokens live in Railway’s settings, never in the code on GitHub.</li>
+              <li>Before any health data is copied to the site, a check runs over every file. If anything matches the list of things I keep private, nothing is copied.</li>
+              <li>The site app can only be reached through the site, never directly, and it runs without administrator rights.</li>
+              <li>Every page sends headers that stop browsers guessing file types and limit what is shared with other sites.</li>
+            </ul>
+            <p class="hd-site__links"><a class="hd-link" href="#privacy" data-page-link="privacy">Privacy policy</a><a class="hd-link hd-tech__fm" href="https://www.formulatedigital.co.uk/security?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Security at Formulate</a></p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hd-offer" id="tech-offer" aria-labelledby="tech-offer-h">
+        <div>
+          <p class="hd-offer__kicker">Formulate</p>
+          <h2 id="tech-offer-h">A setup like this, for your team</h2>
+          <p>This is a small version of what my team at Formulate builds every day: web platforms and apps that are quick to change, cheap to run and safe with data, and teams that know how to get the most out of Claude.</p>
+        </div>
+        <div class="hd-offer__links">
+          <a class="hd-btn hd-btn--primary" href="#contact" data-page-link="contact">Talk to me about it</a>
+          <a class="hd-btn" href="https://www.formulatedigital.co.uk/services/ai-training/claude?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Claude training at Formulate</a>
+          <a class="hd-btn" href="https://www.formulatedigital.co.uk/services/web-platform-development?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Web platform development</a>
+          <a class="hd-btn" href="https://www.formulatedigital.co.uk/services/technology-consultancy?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Technology consultancy</a>
         </div>
       </aside>
     </div>
@@ -890,7 +1148,7 @@
             <h2>My health</h2>
             <div class="hd-prose">
               <p>My weight peaked at <b data-draw="v" data-source="body_kpis" data-field="base" data-where="metric=weight" data-fmt="n1">—</b> kg in <span data-draw="v" data-source="body_kpis" data-field="base_label" data-where="metric=weight">—</span>. In <span data-draw="v" data-source="clinical_kpis" data-field="base_label" data-where="metric=diabetes_meds">—</span> I was taking <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0">—</b> medicines for type 2 diabetes.</p>
-              <p>Since then I’ve lost <b data-draw="v" data-source="headline" data-field="kg" data-row="0" data-fmt="n0">—</b> kg, my HbA1c has come down from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hba1c" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=hba1c" data-fmt="n0">—</b> mmol/mol, and my diabetes medicines have gone from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=diabetes_meds" data-fmt="n0">—</b>. The <a class="hd-link" href="#dashboard" data-page-link="dashboard">health dashboard</a> tells the whole story, reading by reading.</p>
+              <p>Since then I’ve lost <b data-draw="v" data-source="headline" data-field="kg" data-row="0" data-fmt="n0">—</b> kg, my HbA1c has come down from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hba1c" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=hba1c" data-fmt="n0">—</b> mmol/mol (≈ <span data-draw="v" data-source="clinical_kpis" data-field="eag_base" data-where="metric=hba1c" data-fmt="n1">—</span> to <span data-draw="v" data-source="clinical_kpis" data-field="eag_now" data-where="metric=hba1c" data-fmt="n1">—</span> mmol/L), and my diabetes medicines have gone from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=diabetes_meds" data-fmt="n0">—</b>. The <a class="hd-link" href="#dashboard" data-page-link="dashboard">health dashboard</a> tells the whole story, reading by reading.</p>
             </div>
           </div>
           <div class="hd-essay__row hd-essay__row--stack" id="about-find">

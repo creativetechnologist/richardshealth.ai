@@ -31,6 +31,18 @@
   };
   HD.bus = HD.bus || new EventTarget();
   HD.byMetric = (rows) => Object.fromEntries((rows || []).map((r) => [r.metric, r]));
+  // HbA1c in mmol/mol as the average blood sugar it works out to, in mmol/L (6 Dec 2026): first to a percentage
+  // (mmol/mol ÷ 10.929 + 2.15, the IFCC to NGSP master equation), then the ADAG study formula (1.59 × percentage − 2.59).
+  HD.eag = (v) => (HD.num(v) === null ? null : Math.round((1.59 * (+v / 10.929 + 2.15) - 2.59) * 10) / 10);
+  HD.eagText = (v) => (HD.eag(v) === null ? '' : `≈ ${HD.f1(HD.eag(v))} mmol/L`);
+  // "HbA1c 61" in words from the NHS record gets its mmol/L beside it: "HbA1c 61 (≈ 9.7 mmol/L)", and a bracket
+  // already there takes it in: "latest 31 (October 2026)" becomes "latest 31 (≈ 5.3 mmol/L, October 2026)".
+  // "the 48 target" (in an HbA1c event) is an HbA1c too.
+  HD.eagWords = (text) => {
+    const s = String(text || '');
+    if (!/HbA1c/.test(s)) return s;
+    return s.replace(/\b(HbA1c (?:of |was |is )?|latest |the )(\d{2,3})\b( \((?!≈))?/g, (m, lead, n, br) => `${lead}${n} (${HD.eagText(n)}${br ? ', ' : ')'}`);
+  };
 
   // status of several sources read together
   HD.status = (...ids) => {

@@ -146,3 +146,6 @@
 @media (prefers-reduced-motion: reduce) {
   .hd-bt-sq, .hd-bt-row > *, .hd-bt-group__name { transition: none; }
 }
+/* an HbA1c's average blood sugar in mmol/L, under its figure (6 Dec 2026) */
+.hd-bt-eq { display: block; margin-top: 2px; font-size: 12px; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.hd-bt-eq:empty { display: none; }
