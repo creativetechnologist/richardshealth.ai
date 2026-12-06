@@ -1,12 +1,12 @@
 # Online safety: running the comments
 
-Richard's working notes for the Online Safety Act duties on the comments. Written 5 Dec 2026, with the draft risk assessment and children's access assessment (a Claude doc: https://claude.ai/artifact/EJzmzbxzjJHqdk4e1KkSzN). Not legal advice.
+Richard's working notes for the Online Safety Act duties on the comments. Written 5 Dec 2026, with the risk assessment and children's access assessment (a Claude doc: https://claude.ai/artifact/EJzmzbxzjJHqdk4e1KkSzN), which Richard signed off on 6 Dec 2026. The comments opened to the public on 5 Dec 2026, when the site's password came off. Not legal advice.
 
-The assessment finds the comments low risk for most kinds of illegal content and medium risk for fraud. That makes them a "single-risk" service under Ofcom's codes, so the measures for all services apply, plus acknowledging complaints with a timeframe (ICU D4) and letting complainants opt out of further messages (ICU D6). The measure numbers below are from Ofcom's Illegal content Codes of Practice for user-to-user services.
+The assessment finds the comments low risk for most kinds of illegal content, including encouraging or assisting suicide and serious self-harm, and medium risk for fraud. That makes them a "single-risk" service under Ofcom's codes, so the measures for all services apply, plus acknowledging complaints with a timeframe (ICU D4) and letting complainants opt out of further messages (ICU D6). The measure numbers below are from Ofcom's Illegal content Codes of Practice for user-to-user services.
 
 ## Targets
 
-Proposed by Claude; Richard to confirm or change. Wherever a number changes, change it in all three places: here, the Terms of use (`terms-reports` in index.html) and the message after a report (`report()` in site-app/app/forum.py).
+Confirmed at sign-off on 6 Dec 2026. Wherever a number changes, change it in all three places: here, the Terms of use (`terms-reports` in index.html) and the message after a report (`report()` in site-app/app/forum.py).
 
 | What | Target | Where it's promised |
 | --- | --- | --- |
@@ -80,3 +80,8 @@ When an appeal succeeds, restore the post or unban the account in the site admin
 ## Review
 
 Review the risk assessment and the children's access assessment by 5 December 2027, and sooner before any big change to the comments (images, messages, profile pages or selling), if Ofcom changes its Risk Profiles or codes, if a kind of harm turns up more than expected, or if there are signs children use the comments.
+
+Two earlier checks, decided at sign-off:
+
+- **Fraud, March 2027:** after three months of reports, look again at the medium rating. If scams have been rare and caught quickly, it can come down to low, which would also make ICU D4 and D6 optional.
+- **Suicide and serious self-harm, any time:** if a post encouraging or assisting suicide or serious self-harm ever appears, rate it medium. That makes the comments multi-risk and brings in more measures (ICU A3 to A7, C3 to C8, D8), so update the assessment straight away.
