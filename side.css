@@ -2,7 +2,7 @@
 .hd [hidden] { display: none !important; }
 
 /* the content column is the width the page's own size rules measure */
-.hd-shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); align-items: start; }
+.hd-shell { display: grid; grid-template-columns: 264px minmax(0, 1fr); align-items: start; }
 .hd-body { min-width: 0; min-height: 100vh; display: flex; flex-direction: column; container: hd / inline-size; }
 .hd-body > .hd-foot { margin-top: auto; padding-top: 56px; border-top: 0; }
 .hd-body > .hd-foot .hd-foot__in { border-top: 1px solid var(--hd-line); }
