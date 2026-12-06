@@ -35,7 +35,7 @@ PAGES = [
         "id": "dashboard", "path": "/", "file": "preview.html", "type": "WebPage",
         "name": "Health dashboard",
         "title": "Richard’s Health: weight loss and type 2 diabetes, in data",
-        "description": "How Richard Smith lost 8 stone and came off his diabetes medicines, told with three years of his own data: Withings Scale, Oura Ring, iPhone and NHS record.",
+        "description": "How Richard Smith lost 54 kg (8 stone) and came off his diabetes medicines, told with three years of his own data: Withings Scale, Oura Ring, iPhone and NHS record.",
     },
     {
         "id": "why", "path": "/why-i-built-my-health-dashboard", "type": "WebPage",
@@ -380,7 +380,7 @@ def build():
 
 
 SHARE_ALT = ("Richard in 2024 and in 2026. Three years ago I weighed 143 kg (22 stone) and my diabetes was out "
-             "of control. I am no longer diabetic, and I’ve lost 8 stone.")
+             "of control. I am no longer diabetic, and I’ve lost 54 kg (8 stone).")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 
@@ -422,7 +422,7 @@ html,body{{margin:0;width:1200px;height:630px;overflow:hidden;background:#1f2e45
 </style></head><body><div class="c">
 <div class="t"><div class="b">{mark}<span>Richard’s Health</span></div>
 <p class="s">Three years ago I weighed 143&nbsp;kg (22&nbsp;stone) and my diabetes was out of control.</p>
-<p class="m">I am no longer diabetic, and I’ve lost <em>8&nbsp;stone</em>.</p>
+<p class="m">I am no longer diabetic, and I’ve lost <em>54&nbsp;kg</em> (8&nbsp;stone).</p>
 <p class="f">Told with three years of my own data<br><b>richardshealth.ai</b></p></div>
 <div class="p"><figure><div style="background-image:url(data:image/jpeg;base64,{photos['2024']})"></div><figcaption><b>2024</b>Then</figcaption></figure>
 <figure class="now"><div style="background-image:url(data:image/jpeg;base64,{photos['2026']})"></div><figcaption><b>2026</b>Now</figcaption></figure></div>

@@ -96,7 +96,7 @@
  "recovery_kpis|extra|metric=hr_low||n1": "60.8",
  "recovery_kpis|now|metric=hr_low||n1": "69.2",
  "recovery_kpis|now|metric=sleep||n1": "6.0",
- "refresh_run|checked_label||0|": "6 Dec, 18:11",
+ "refresh_run|checked_label||0|": "6 Dec, 19:11",
  "ref|bmi_obese": "30",
  "ref|bmi_overweight": "25",
  "ref|bp_high_dia": "90",

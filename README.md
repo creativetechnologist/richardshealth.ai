@@ -1,4 +1,4 @@
-<img width="1200" height="630" alt="Richard's Health: three years ago I weighed 143 kg and my diabetes was out of control. I am no longer diabetic, and I've lost 8 stone." src="brand/richards-health-share.jpg" />
+<img width="1200" height="630" alt="Richard's Health: three years ago I weighed 143 kg and my diabetes was out of control. I am no longer diabetic, and I've lost 54 kg (8 stone)." src="brand/richards-health-share.jpg" />
 
 # Richard's Health: dashboard code
 
@@ -6,7 +6,7 @@
 
 The code behind [richardshealth.ai](https://richardshealth.ai): a public health dashboard built from three years of Richard Smith's own data. Wearables, NHS test results, medicines and photos, all in one place.
 
-> Three years ago I weighed 143 kg (22 stone) and my diabetes was out of control. I am no longer diabetic, and I've lost **8 stone**.
+> Three years ago I weighed 143 kg (22 stone) and my diabetes was out of control. I am no longer diabetic, and I've lost **54 kg** (8 stone).
 
 ## What it does
 

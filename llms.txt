@@ -1,10 +1,10 @@
 # Richard’s Health
 
-> How Richard Smith lost 8 stone and came off his diabetes medicines, told with three years of his own data: Withings Scale, Oura Ring, iPhone and NHS record. Built by Richard Smith with Claude. A personal record, not medical advice.
+> How Richard Smith lost 54 kg (8 stone) and came off his diabetes medicines, told with three years of his own data: Withings Scale, Oura Ring, iPhone and NHS record. Built by Richard Smith with Claude. A personal record, not medical advice.
 
 ## Pages
 
-- [Health dashboard](https://richardshealth.ai/): How Richard Smith lost 8 stone and came off his diabetes medicines, told with three years of his own data: Withings Scale, Oura Ring, iPhone and NHS record.
+- [Health dashboard](https://richardshealth.ai/): How Richard Smith lost 54 kg (8 stone) and came off his diabetes medicines, told with three years of his own data: Withings Scale, Oura Ring, iPhone and NHS record.
 - [Why did I build this site?](https://richardshealth.ai/why-i-built-my-health-dashboard): My weight, sleep, blood tests and medicines were spread across four apps. Why I put three years of my health data in one place, for anyone to see.
 - [How this was built](https://richardshealth.ai/how-it-was-built-with-claude): Built with Claude in about a week: Apple Health, a Withings Scale, an Oura Ring and the NHS App feed one dashboard that refreshes itself every day.
 - [Technical setup](https://richardshealth.ai/technical-setup): Everything this health site runs on: Claude, VS Code, Git and GitHub, Railway, Docker, Caddy, Python, FastAPI, PostgreSQL and SQLite, and what each does.
