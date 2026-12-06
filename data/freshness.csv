@@ -1,9 +1,9 @@
 id,data_type,source,latest,expect_lag_days,note,updated_at,checked_at
-activity,Steps and walking,iPhone and Oura ring,2026-12-03,1,"Each day is added the morning after, once complete",2026-12-04T07:08:18+00:00,2026-12-04T12:11:32+00:00
-heart,Heart rate and breathing,Oura ring,2026-12-01,1,"Each day is added the morning after, once complete",2026-12-02T05:12:19+00:00,2026-12-04T12:11:32+00:00
-sleep,Sleep,Oura ring,2026-12-04,0,Each night is dated by the morning you wake,2026-12-04T07:08:18+00:00,2026-12-04T12:11:32+00:00
-withings,Weight and body composition,Withings scale,2026-11-24,,Only on days you weigh in,2026-11-24T10:05:53+00:00,2026-12-04T12:11:32+00:00
-workouts,Workouts,Oura and Peloton,2026-12-01,,Only on days with a workout,2026-12-02T05:12:19+00:00,2026-12-04T12:11:32+00:00
-home_bp,Home blood pressure,Apple Health,2025-12-02,,Only when a reading is logged,2026-11-16T15:59:00+00:00,2026-12-04T12:11:32+00:00
-medicines,Medicines and orders,Medicines folder,2026-11-10,,Latest order date,2026-11-29T07:12:13+00:00,2026-12-04T12:11:32+00:00
-sync,Phone export to the Mac,"Health Auto Export, synced hourly",2026-12-04 04:00,0,Latest hour of data received when the dashboard was refreshed,2026-12-04T12:11:32+00:00,2026-12-04T12:11:32+00:00
+activity,Steps and walking,iPhone and Oura ring,2026-12-05,1,"Each day is added the morning after, once complete",2026-12-06T07:40:45+00:00,2026-12-06T07:40:45+00:00
+heart,Heart rate and breathing,Oura ring,2026-12-05,1,"Each day is added the morning after, once complete",2026-12-06T07:40:45+00:00,2026-12-06T07:40:45+00:00
+sleep,Sleep,Oura ring,2026-12-06,0,Each night is dated by the morning you wake,2026-12-06T04:51:23+00:00,2026-12-06T07:40:45+00:00
+withings,Weight and body composition,Withings scale,2026-12-06,,Only on days you weigh in,2026-12-06T04:51:23+00:00,2026-12-06T07:40:45+00:00
+workouts,Workouts,Oura and Peloton,2026-12-04,,Only on days with a workout,2026-12-06T04:51:23+00:00,2026-12-06T07:40:45+00:00
+home_bp,Home blood pressure,Apple Health,2026-12-05,,Only when a reading is logged,2026-12-06T04:51:23+00:00,2026-12-06T07:40:45+00:00
+medicines,Medicines and orders,Medicines folder,2026-11-10,,Latest order date,2026-11-29T07:12:13+00:00,2026-12-06T07:40:45+00:00
+sync,Phone export to the Mac,"Health Auto Export, synced hourly",2026-12-06 04:00,0,Latest hour of data received when the dashboard was refreshed,2026-12-06T07:40:45+00:00,2026-12-06T07:40:45+00:00
