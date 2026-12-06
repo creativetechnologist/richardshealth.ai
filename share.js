@@ -3,7 +3,7 @@
 (() => {
   const SHARE_URL = 'https://richardshealth.ai';
   const SHARE_TITLE = "Richard's Health: weight loss and type 2 diabetes, in data";
-  const SHARE_TEXT = 'How I came off diabetes medicines and lost the weight, told with three years of my own data: scale, Oura ring, iPhone and NHS record.';
+  const SHARE_TEXT = 'How I came off diabetes medicines and lost the weight, told with three years of my own data: Withings Scale, Oura Ring, iPhone and NHS record.';
 
   const flash = (bar, sel, ms) => {
     bar.querySelectorAll(sel).forEach((el) => {

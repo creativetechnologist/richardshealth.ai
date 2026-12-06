@@ -1,16 +1,19 @@
 # Richard’s Health
 
-> How Richard Smith lost 8 stone and came off his diabetes medicines, told with three years of his own data: Withings scale, Oura ring, iPhone and NHS record. Built by Richard Smith with Claude. A personal record, not medical advice.
+> How Richard Smith lost 8 stone and came off his diabetes medicines, told with three years of his own data: Withings Scale, Oura Ring, iPhone and NHS record. Built by Richard Smith with Claude. A personal record, not medical advice.
 
 ## Pages
 
-- [Health dashboard](https://richardshealth.ai/): How Richard Smith lost 8 stone and came off his diabetes medicines, told with three years of his own data: Withings scale, Oura ring, iPhone and NHS record.
+- [Health dashboard](https://richardshealth.ai/): How Richard Smith lost 8 stone and came off his diabetes medicines, told with three years of his own data: Withings Scale, Oura Ring, iPhone and NHS record.
 - [Why did I build this site?](https://richardshealth.ai/why-i-built-my-health-dashboard): My weight, sleep, blood tests and medicines were spread across four apps. Why I put three years of my health data in one place, for anyone to see.
-- [How this was built](https://richardshealth.ai/how-it-was-built-with-claude): Built with Claude in about a week: Apple Health, a Withings scale, an Oura ring and the NHS App feed one dashboard that refreshes itself every day.
+- [How this was built](https://richardshealth.ai/how-it-was-built-with-claude): Built with Claude in about a week: Apple Health, a Withings Scale, an Oura Ring and the NHS App feed one dashboard that refreshes itself every day.
 - [About Richard](https://richardshealth.ai/about-richard-smith): Richard Smith is CEO and co-founder of Formulate, a technology consultancy in Guildford, Surrey, and the person behind this personal health dashboard.
 - [Make your own health site](https://richardshealth.ai/make-your-own-health-dashboard): A step-by-step guide to building your own health dashboard from Apple Health and NHS App data with Claude, with starter prompts. No coding needed.
 - [Comments](https://richardshealth.ai/comments): Comment on Richard’s Health: say what you think of the site, ask how it was built, or talk about health with other readers. Anyone can read; sign in to post.
 - [Contact](https://richardshealth.ai/contact): Get in touch about the Richard’s Health site, how it was built with Claude, Claude training for your team, or a data project for your business.
+- [Withings Scale](https://richardshealth.ai/withings-scale): How the Withings Scale at home measures my weight and body fat, how each reading reaches this dashboard, and what to bear in mind when reading the figures.
+- [Oura Ring](https://richardshealth.ai/oura-ring): How the Oura Ring I wear day and night tracks my heart rate, breathing, sleep and steps, how its data reaches this dashboard, and its limits.
+- [NHS App and website](https://richardshealth.ai/nhs-app-and-website): How my blood tests, blood pressure, medicines and conditions come from my GP record in the NHS App and on nhs.uk, what is left out, and how to see your own.
 
 ## Policies
 

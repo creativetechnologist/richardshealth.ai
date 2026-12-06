@@ -35,7 +35,7 @@ PAGES = [
         "id": "dashboard", "path": "/", "file": "preview.html", "type": "WebPage",
         "name": "Health dashboard",
         "title": "Richard’s Health: weight loss and type 2 diabetes, in data",
-        "description": "How Richard Smith lost 8 stone and came off his diabetes medicines, told with three years of his own data: Withings scale, Oura ring, iPhone and NHS record.",
+        "description": "How Richard Smith lost 8 stone and came off his diabetes medicines, told with three years of his own data: Withings Scale, Oura Ring, iPhone and NHS record.",
     },
     {
         "id": "why", "path": "/why-i-built-my-health-dashboard", "type": "WebPage",
@@ -47,7 +47,7 @@ PAGES = [
         "id": "how-it-was-built", "path": "/how-it-was-built-with-claude", "type": "TechArticle",
         "name": "How this was built",
         "title": "How I built a health dashboard with Claude | Richard’s Health",
-        "description": "Built with Claude in about a week: Apple Health, a Withings scale, an Oura ring and the NHS App feed one dashboard that refreshes itself every day.",
+        "description": "Built with Claude in about a week: Apple Health, a Withings Scale, an Oura Ring and the NHS App feed one dashboard that refreshes itself every day.",
     },
     {
         "id": "about-richard", "path": "/about-richard-smith", "type": "ProfilePage",
@@ -74,6 +74,25 @@ PAGES = [
         "name": "Contact",
         "title": "Contact Richard Smith | Richard’s Health",
         "description": "Get in touch about the Richard’s Health site, how it was built with Claude, Claude training for your team, or a data project for your business.",
+    },
+    # where the data comes from (6 Dec 2026): every mention of these on the site links to its page
+    {
+        "id": "withings-scale", "path": "/withings-scale", "type": "WebPage",
+        "name": "Withings Scale",
+        "title": "The Withings Scale: where my weight data comes from | Richard’s Health",
+        "description": "How the Withings Scale at home measures my weight and body fat, how each reading reaches this dashboard, and what to bear in mind when reading the figures.",
+    },
+    {
+        "id": "oura-ring", "path": "/oura-ring", "type": "WebPage",
+        "name": "Oura Ring",
+        "title": "The Oura Ring: my heart rate, breathing and sleep data | Richard’s Health",
+        "description": "How the Oura Ring I wear day and night tracks my heart rate, breathing, sleep and steps, how its data reaches this dashboard, and its limits.",
+    },
+    {
+        "id": "nhs-app-and-website", "path": "/nhs-app-and-website", "type": "WebPage",
+        "name": "NHS App and website",
+        "title": "The NHS App and website: my GP record | Richard’s Health",
+        "description": "How my blood tests, blood pressure, medicines and conditions come from my GP record in the NHS App and on nhs.uk, what is left out, and how to see your own.",
     },
     # footer pages: the small print
     {

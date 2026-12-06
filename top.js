@@ -5,7 +5,7 @@
 // The latest figures for the top bar, each with when it is from.
 dash.calc('top_latest', {
   title: 'Top bar: the latest figures',
-  description: 'Weight: the latest scale reading, and the kilograms lost from the heaviest reading since the story starts (as in the weight figures). HbA1c: the latest NHS result and the average blood sugar it works out to, in mmol/L: first to a percentage (mmol/mol ÷ 10.929 + 2.15, the IFCC to NGSP master equation), then the ADAG study formula (1.59 × percentage − 2.59), with the band (under 42 non-diabetic, 42 to 47 raised, 48 and over the diabetes range). Blood pressure: the latest home reading (that day’s average), to the nearest whole number. Sleep: time asleep (deep, REM and light sleep) on the latest night, cleaned as in the sleep chart. Steps and lowest heart rate: the latest whole day (today is left out until it is over). Workouts: how many, and their total time, in the 7 days up to the latest day of data. “Today” and “yesterday” are UK days.',
+  description: 'Weight: the latest Withings Scale reading, and the kilograms lost from the heaviest reading since the story starts (as in the weight figures). HbA1c: the latest NHS result and the average blood sugar it works out to, in mmol/L: first to a percentage (mmol/mol ÷ 10.929 + 2.15, the IFCC to NGSP master equation), then the ADAG study formula (1.59 × percentage − 2.59), with the band (under 42 non-diabetic, 42 to 47 raised, 48 and over the diabetes range). Blood pressure: the latest home reading (that day’s average), to the nearest whole number. Sleep: time asleep (deep, REM and light sleep) on the latest night, cleaned as in the sleep chart. Steps and lowest heart rate: the latest whole day (today is left out until it is over). Workouts: how many, and their total time, in the 7 days up to the latest day of data. “Today” and “yesterday” are UK days.',
   inputs: ['withings', 'body_kpis', 'clinical_kpis', 'home_bp', 'sleep', 'activity', 'workouts', 'heart', 'period'],
   fn: (withings, body, clinical, homeBp, sleep, activity, workouts, heart, period) => {
     const p = period[0];
@@ -134,11 +134,14 @@ dash.draw('top-tip', (el) => {
     .then((me) => { if (me && typeof me.signed_in === 'boolean') paint(me); })
     .catch(() => { /* no site app: leave the account part hidden */ });
 
-  // a figure (or "Updated") opens the dashboard at its section, from any page, as the menu's own section links do
-  bar.addEventListener('click', (e) => {
+  // a figure (or "Updated"), or a link to a dashboard section on another page (the Withings Scale, Oura Ring and
+  // NHS App pages, 6 Dec 2026), opens the dashboard at that section, as the menu's own section links do.
+  // Those links' href is /#section, so they work without JavaScript too.
+  document.addEventListener('click', (e) => {
     const a = e.target.closest('a[data-top-jump]');
     if (!a || !inPlace(e)) return;
-    const menuLink = document.querySelector(`.hd-side__sub a[href="${a.getAttribute('href')}"]`);
+    const hash = (a.getAttribute('href') || '').replace(/^[^#]*/, '');
+    const menuLink = hash && document.querySelector(`.hd-side__sub a[href="${hash}"]`);
     if (!menuLink) return;
     e.preventDefault();
     menuLink.click();

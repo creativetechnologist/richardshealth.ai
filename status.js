@@ -82,7 +82,7 @@ dash.draw('status-rows', (tbody) => {
     const td = (text, cls) => { const t = document.createElement('td'); if (cls) t.className = cls; if (text !== null) t.textContent = text; tr.append(t); return t; };
     const first = td(r.data_type, 'hd-td-test');
     if (r.note) { const n = document.createElement('span'); n.className = 'hd-status-note'; n.textContent = r.note; first.append(n); }
-    td(r.source);
+    td(null).append(HD.sourceLinks(r.source));
     td(r.latest_label, 'hd-nowrap');
     td(r.updated_label, 'hd-nowrap');
     const st = td(null);

@@ -4,7 +4,7 @@
 
 dash.calc('period', {
   title: 'Reporting period',
-  description: 'The latest day of scale or activity data, and the start of the 1, 2 and 3-year windows that end on it (the charts show the last three years). The story starts on 1 November 2023 and stays there: the headline figures, the first year of activity and the milestones count from it, so they keep their baseline as time goes on.',
+  description: 'The latest day of Withings Scale or activity data, and the start of the 1, 2 and 3-year windows that end on it (the charts show the last three years). The story starts on 1 November 2023 and stays there: the headline figures, the first year of activity and the milestones count from it, so they keep their baseline as time goes on.',
   inputs: ['withings', 'activity'],
   fn: (withings, activity) => {
     const last = [...withings, ...activity].reduce((m, r) => (r.date > m ? r.date : m), '');
@@ -26,7 +26,7 @@ dash.calc('period', {
 
 dash.calc('body_kpis', {
   title: 'Body headline figures',
-  description: 'The latest scale reading against the heaviest since the story starts (1 November 2023), and body composition from the first and last 60 days of body-fat readings since then.',
+  description: 'The latest Withings Scale reading against the heaviest since the story starts (1 November 2023), and body composition from the first and last 60 days of body-fat readings since then.',
   inputs: ['withings', 'period'],
   fn: (withings, period) => {
     const p = period[0];
@@ -163,7 +163,7 @@ dash.calc('activity_kpis', {
 
 dash.calc('recovery_kpis', {
   title: 'Sleep and recovery headline figures',
-  description: 'Lowest daily heart rate and breathing rate in the first and last 30 days of Oura data and the best month, and median time asleep in the first and last 90 nights, cleaned as in the sleep chart.',
+  description: 'Lowest daily heart rate and breathing rate in the first and last 30 days of Oura Ring data and the best month, and median time asleep in the first and last 90 nights, cleaned as in the sleep chart.',
   inputs: ['heart', 'sleep'],
   fn: (heart, sleep) => {
     const num = (v) => (v === null || v === undefined || v === '' ? null : +v);
@@ -197,7 +197,7 @@ dash.calc('recovery_kpis', {
 });
 
 dash.calc('body_monthly', {
-  title: 'Scale readings by month',
+  title: 'Withings Scale readings by month',
   description: 'Monthly averages of weight and body fat, and the fat mass (weight × body fat %) and lean mass they give.',
   inputs: ['withings'],
   fn: (withings) => {
@@ -280,7 +280,7 @@ dash.calc('sleep_monthly', {
 
 dash.calc('milestones', {
   title: 'Milestones',
-  description: 'Events from the NHS record, plus milestones worked out from the readings: the peak weight, the first reading under each 10 kg mark and each BMI boundary, the first day over 10,000 steps, the best day, when the Oura ring started, and each blood test that came back into its normal range.',
+  description: 'Events from the NHS record, plus milestones worked out from the readings: the peak weight, the first reading under each 10 kg mark and each BMI boundary, the first day over 10,000 steps, the best day, when the Oura Ring started, and each blood test that came back into its normal range.',
   inputs: ['nhs_events', 'withings', 'heart', 'activity', 'period', 'bloods_results'],
   fn: (events, withings, heart, activity, period, bloods) => {
     const p = period[0];
@@ -293,25 +293,25 @@ dash.calc('milestones', {
       .map((r) => ({ date: r.date, w: +r.weight_kg, bmi: r.bmi === null || r.bmi === '' ? null : +r.bmi })).sort((a, b) => d3.ascending(a.date, b.date));
     if (w.length) {
       const peak = w.reduce((a, b) => (b.w > a.w ? b : a));
-      out.push({ date: peak.date, category: 'Body', title: `Peak weight: ${f1(peak.w)} kg`, detail: peak.bmi ? `BMI ${f1(peak.bmi)}` : '', source: 'Withings scale', key: true, highlight: true });
+      out.push({ date: peak.date, category: 'Body', title: `Peak weight: ${f1(peak.w)} kg`, detail: peak.bmi ? `BMI ${f1(peak.bmi)}` : '', source: 'Withings Scale', key: true, highlight: true });
       const after = w.filter((r) => r.date > peak.date);
       [130, 120, 110, 100].forEach((t) => {
         const r = after.find((x) => x.w < t);
-        if (r) out.push({ date: r.date, category: 'Body', title: `First reading under ${t} kg`, detail: `${f2(r.w)} kg`, source: 'Withings scale', key: t === 100, highlight: t === 100 || t === 120 });
+        if (r) out.push({ date: r.date, category: 'Body', title: `First reading under ${t} kg`, detail: `${f2(r.w)} kg`, source: 'Withings Scale', key: t === 100, highlight: t === 100 || t === 120 });
       });
       [[30, 'BMI out of the obese range'], [25, 'BMI into the healthy range']].forEach(([b, title]) => {
         const r = after.find((x) => x.bmi !== null && x.bmi < b);
-        if (r) out.push({ date: r.date, category: 'Body', title, detail: `BMI ${f1(r.bmi)} at ${f1(r.w)} kg`, source: 'Withings scale', key: b === 25, highlight: true });
+        if (r) out.push({ date: r.date, category: 'Body', title, detail: `BMI ${f1(r.bmi)} at ${f1(r.w)} kg`, source: 'Withings Scale', key: b === 25, highlight: true });
       });
     }
     const firstOura = d3.min(heart, (r) => r.date);
-    if (firstOura) out.push({ date: firstOura, category: 'Activity', title: 'Oura ring starts tracking', detail: 'Heart rate, breathing, sleep and extra steps', source: 'Oura ring', key: false, highlight: false });
+    if (firstOura) out.push({ date: firstOura, category: 'Activity', title: 'Oura Ring starts tracking', detail: 'Heart rate, breathing, sleep and extra steps', source: 'Oura Ring', key: false, highlight: false });
     const win = activity.filter((r) => r.date >= p.story_start);
     const ten = win.find((r) => +r.steps >= 10000);
     if (ten) out.push({ date: ten.date, category: 'Activity', title: 'First 10,000-step day', detail: `${f0(+ten.steps)} steps`, source: 'iPhone', key: false, highlight: false });
     if (win.length) {
       const best = win.reduce((a, b) => (+b.steps > +a.steps ? b : a));
-      out.push({ date: best.date, category: 'Activity', title: `Most steps in a day: ${f0(+best.steps)}`, detail: `${f1(+best.distance_km)} km walked`, source: 'iPhone and Oura ring', key: false, highlight: true });
+      out.push({ date: best.date, category: 'Activity', title: `Most steps in a day: ${f0(+best.steps)}`, detail: `${f1(+best.distance_km)} km walked`, source: 'iPhone and Oura Ring', key: false, highlight: true });
     }
     // a blood test back inside its normal range after one or more results outside it (HbA1c has its own events above)
     d3.groups((bloods || []).filter((r) => r.marker !== 'HbA1c'), (r) => r.marker).forEach(([marker, rs]) => {
@@ -339,11 +339,11 @@ dash.calc('coverage', {
       return { source, what, first: d.length ? mon(parse(d[0])) : '', last: d.length ? mon(parse(d[d.length - 1])) : '', rows: rows.length };
     };
     return [
-      row('Withings scale', 'Weight, BMI, body fat and lean mass', withings),
-      row('iPhone and Oura ring', 'Steps, walking distance, floors, walking speed and step length', activity),
-      row('Oura ring: heart', 'Daily lowest, average and highest heart rate; breathing rate', heart),
-      row('Oura ring: sleep', 'Time in bed, awake and in each sleep stage', sleep),
-      row('Oura and Peloton', 'Workouts', workouts),
+      row('Withings Scale', 'Weight, BMI, body fat and lean mass', withings),
+      row('iPhone and Oura Ring', 'Steps, walking distance, floors, walking speed and step length', activity),
+      row('Oura Ring: heart', 'Daily lowest, average and highest heart rate; breathing rate', heart),
+      row('Oura Ring: sleep', 'Time in bed, awake and in each sleep stage', sleep),
+      row('Oura Ring and Peloton', 'Workouts', workouts),
       row('Apple Health', 'Home blood pressure readings', home_bp),
       row('NHS App: results', 'Blood, urine and clinic measurements', nhs_results),
       row('NHS App: medicines', 'Repeat medicines and doses', nhs_medicines, (r) => [r.start, r.end]),

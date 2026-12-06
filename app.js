@@ -3,6 +3,27 @@
 // Fixed references, drawn wherever they show in words or charts
 const REFS = { hba1c_normal: 42, hba1c_diabetes: 48, remission_months: 3, steps_goal: 10000, bmi_overweight: 25, bmi_obese: 30, bmi_obese2: 35, bmi_obese3: 40, sleep_goal: 7, bp_high_sys: 140, bp_high_dia: 90, non_hdl_target: 2.5 };
 HD.REFS = REFS; // shared with bloods.js, so the blood tests are judged against the same targets
+// A source name with its device or NHS App part linked to that source's own page (6 Dec 2026), for the tables
+// of sources (status.js, and the About this data table below). The rest of the text stays plain.
+HD.sourceLinks = (text) => {
+  const pages = [['Withings Scale', 'withings-scale'], ['Oura Ring', 'oura-ring'], ['NHS App', 'nhs-app-and-website']];
+  const frag = document.createDocumentFragment();
+  let rest = String(text || '');
+  while (rest) {
+    const hits = pages.map(([name, id]) => ({ name, id, at: rest.indexOf(name) })).filter((h) => h.at >= 0);
+    if (!hits.length) { frag.append(rest); break; }
+    const h = hits.reduce((a, b) => (b.at < a.at ? b : a));
+    if (h.at) frag.append(rest.slice(0, h.at));
+    const a = document.createElement('a');
+    a.className = 'hd-link';
+    a.dataset.pageLink = h.id;
+    a.href = (window.HD_ROUTES && window.HD_ROUTES[h.id] && window.HD_ROUTES[h.id].path) || `#${h.id}`;
+    a.textContent = h.name;
+    frag.append(a);
+    rest = rest.slice(h.at + h.name.length);
+  }
+  return frag;
+};
 
 // ======================= Shared helpers for drawings =======================
 
@@ -132,17 +153,17 @@ dash.draw('spark', (el) => {
 chartDraw('hero-chart', (el, c) => {
   if (!HD.ready(el, c, ready('withings', 'body_kpis', 'period'))) return;
   const p = periodRow(), k = HD.byMetric(rowsOf('body_kpis'));
-  if (!p || !k.height) return HD.message(c, 'No scale readings yet');
+  if (!p || !k.height) return HD.message(c, 'No Withings Scale readings yet');
   const from = storyFrom(p);
   const x = [HD.date(from), d3.utcDay.offset(HD.date(p.asof), 1)];
   const pts = rowsOf('withings').filter((r) => r.date >= from && r.weight_kg !== null && r.weight_kg !== '')
     .map((r) => ({ d: HD.date(r.date), v: +r.weight_kg, bmi: HD.num(r.bmi) }));
-  if (!pts.length) return HD.message(c, 'No scale readings yet');
+  if (!pts.length) return HD.message(c, 'No Withings Scale readings yet');
   const ext = d3.extent(pts, (q) => q.v);
   const peak = pts.reduce((a, b) => (b.v > a.v ? b : a)), last = pts[pts.length - 1];
   const color = 'var(--hd-mast-line)';
   HD.line(c, {
-    label: `Weight from every scale reading since ${HD.fMonthLong(HD.date(from))}, with BMI bands`,
+    label: `Weight from every Withings Scale reading since ${HD.fMonthLong(HD.date(from))}, with BMI bands`,
     animate: true, height: (w) => Math.max(180, Math.min(240, w * 0.44)), x, y: [ext[0] - 6, ext[1] + 6], yNice: false, yAxis: false, left: 0, right: 2,
     bands: bmiBands(k.height.now ** 2), bandLabels: 'left',
     series: [{ id: 'w', label: 'Weight', type: 'line', points: pts, color, width: 2.25, fmt: (v) => `${HD.f1(v)} kg` }],
@@ -156,18 +177,18 @@ chartDraw('hero-chart', (el, c) => {
 chartDraw('weight-chart', (el, c) => {
   if (!HD.ready(el, c, ready('withings', 'body_kpis', 'nhs_medicines', 'period'))) return;
   const p = periodRow(), k = HD.byMetric(rowsOf('body_kpis'));
-  if (!p || !k.height) return HD.message(c, 'No scale readings yet');
+  if (!p || !k.height) return HD.message(c, 'No Withings Scale readings yet');
   const x = HD.domain(p);
   const pts = rowsOf('withings').filter((r) => r.weight_kg !== null && r.weight_kg !== '')
     .map((r) => ({ d: HD.date(r.date), v: +r.weight_kg, bmi: HD.num(r.bmi), bf: HD.num(r.body_fat_pct) })).filter((q) => q.d >= x[0] && q.d <= x[1]);
-  if (!pts.length) return HD.message(c, 'No scale readings in this range');
+  if (!pts.length) return HD.message(c, 'No Withings Scale readings in this range');
   const ext = d3.extent(pts, (q) => q.v);
   const peak = pts.reduce((a, b) => (b.v > a.v ? b : a)), last = pts[pts.length - 1];
   // "Peak" only when the highest point in view is the story's peak, not just the highest of the last three years
   const isPeak = !!k.weight && HD.fDay(peak.d) === k.weight.base_date;
   const color = HD.color(0);
   HD.line(c, {
-    label: 'Weight from every scale reading, with BMI class bands and the dates diabetes medicines stopped',
+    label: 'Weight from every Withings Scale reading, with BMI class bands and the dates diabetes medicines stopped',
     height: (w) => (w < 520 ? 300 : 380), x, y: [ext[0] - 4, ext[1] + 4], yTicks: 6, yFormat: (v) => `${v} kg`,
     bands: bmiBands(k.height.now ** 2), bandLabels: 'outside',
     vlines: diabetesStops(rowsOf('nhs_medicines')),
@@ -200,7 +221,7 @@ chartDraw('comp-chart', (el, c) => {
     tip: (near, best) => ({
       title: HD.fMonthLong(best.p.r ? HD.date(best.p.r.month) : best.p.d),
       rows: near.map((h) => ({ label: h.s.label, value: h.s.fmt(h.p.v), color: h.s.color })).concat(best.p.r ? [{ label: 'Body fat', value: `${HD.f1(best.p.r.body_fat_pct)}%` }] : []),
-      note: best.p.r ? `${best.p.r.readings} scale reading${best.p.r.readings === 1 ? '' : 's'} that month` : null,
+      note: best.p.r ? `${best.p.r.readings} Withings Scale reading${best.p.r.readings === 1 ? '' : 's'} that month` : null,
     }),
   });
 });
@@ -381,11 +402,11 @@ chartDraw('activity-chart', (el, c) => {
     label: `${spec.label}, monthly average`,
     height: (w) => (w < 520 ? 260 : 320), x, data, keys: [{ key: 'v', label: spec.label, color: HD.color(0) }], yFormat: spec.axis,
     refs: key === 'steps' ? [{ y: REFS.steps_goal, label: `${d3.format(',')(REFS.steps_goal)} a day` }] : [],
-    vlines: key === 'steps' && ring ? [{ d: HD.date(ring.month), label: 'Oura ring adds steps' }] : [],
+    vlines: key === 'steps' && ring ? [{ d: HD.date(ring.month), label: 'Oura Ring adds steps' }] : [],
     tip: (d) => ({
       title: HD.fMonthLong(d.d),
       rows: [{ label: spec.label, value: spec.fmt(d.v), color: HD.color(0) }, { label: 'Days with data', value: String(d.r.days) }],
-      note: [d.partial ? 'Month to date' : null, key === 'steps' && d.r.ring_days ? 'Oura ring adding steps' : null].filter(Boolean).join('. ') || null,
+      note: [d.partial ? 'Month to date' : null, key === 'steps' && d.r.ring_days ? 'Oura Ring adding steps' : null].filter(Boolean).join('. ') || null,
     }),
   });
 });
@@ -448,7 +469,7 @@ const dailyAndMonthly = (el, c, field, unit, label, digits) => {
   const x = HD.domain(p, { min: first ? `${first.slice(0, 7)}-01` : null });
   const daily = rowsOf('heart').filter((r) => r[field] !== null && r[field] !== '').map((r) => ({ d: HD.date(r.date), v: +r[field] })).filter((q) => q.d >= x[0] && q.d <= x[1]);
   const monthly = monthPts(rowsOf('heart_monthly'), field, x);
-  if (!daily.length) return HD.message(c, 'No Oura data in this range');
+  if (!daily.length) return HD.message(c, 'No Oura Ring data in this range');
   const ext = d3.extent(daily, (q) => q.v);
   const fmt = (v) => `${digits ? HD.f1(v) : HD.f0(v)} ${unit}`;
   const lo = monthly.length ? monthly.reduce((a, b) => (b.v < a.v ? b : a)) : null;
@@ -589,8 +610,7 @@ dash.draw('coverage-rows', (tbody) => {
     tr.dataset.key = r.source;
     [r.source, r.what, r.first, r.last, d3.format(',')(r.rows)].forEach((v, i) => {
       const td = document.createElement('td');
-      if (i === 0) td.className = 'hd-td-test';
-      td.textContent = v;
+      if (i === 0) { td.className = 'hd-td-test'; td.append(HD.sourceLinks(v)); } else td.textContent = v;
       tr.append(td);
     });
     return tr;

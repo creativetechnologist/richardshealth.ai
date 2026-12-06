@@ -102,7 +102,7 @@
 // The page title's figures: weight lost from the peak, in kg and lb, and the months it took.
 dash.calc('headline', {
   title: 'Title: weight lost and how long it took',
-  description: 'Kilograms lost from the heaviest scale reading since the story starts (1 November 2023) to the latest reading (as in the weight figures), the same in pounds (1 kg = 2.20462 lb), and the whole calendar months between those two readings.',
+  description: 'Kilograms lost from the heaviest Withings Scale reading since the story starts (1 November 2023) to the latest reading (as in the weight figures), the same in pounds (1 kg = 2.20462 lb), and the whole calendar months between those two readings.',
   inputs: ['withings', 'period'],
   fn: (withings, period) => {
     const p = period[0];
