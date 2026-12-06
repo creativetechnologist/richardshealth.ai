@@ -188,7 +188,8 @@ Progress (5 Dec 2026):
 - **Facebook** (6 Dec 2026): Meta asked for a business portfolio before the app can go Live. It is connected and in Meta's review; once approved, finish **Publish → Go live** and test with an account that has no role on the app. Meanwhile the Facebook button says "Coming soon" and the sign-in box doesn't offer it; take `facebook` out of `SOON` in comments.js once it's Live.
 - **Launch checks on live** (6 Dec 2026): Richard signed in with Google, Microsoft, LinkedIn and the email link, posted a test topic on each board, replied, liked, searched, reported, edited, moderated and deleted, then removed the test topics in the admin; afterwards the boards were empty and search found nothing. Microsoft first failed with "That didn't work": Railway and .env.local held the client secret's ID, not its Value (AADSTS7000215). A new secret's Value fixed it; it expires within 24 months (see site-app/README.md).
 - **Online Safety Act assessment signed off** (6 Dec 2026): at Richard's request, Claude made the three open decisions (the comments opened on 5 Dec 2026; fraud stays medium; suicide and serious self-harm stays low) and the 2-day target for reports is confirmed. Next review by 5 Dec 2027, with fraud looked at again in March 2027 ([online-safety.md](online-safety.md)).
-- **Still to do (Richard):** switch the Facebook app to Live and run the same checks with Facebook, and register with the NCA's reporting portal.
+- **NCA reporting portal** (6 Dec 2026): registration applied for, waiting for the NCA's approval. The reference is in the risk assessment.
+- **Still to do (Richard):** switch the Facebook app to Live and run the same checks with Facebook, and note when the NCA approves the portal registration.
 
 ## Later admin sections (after comments launch)
 
