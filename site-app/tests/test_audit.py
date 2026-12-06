@@ -25,10 +25,11 @@ def triggered_tables(conn):
                                  "where t.tgname = 'audit'")).scalars())
 
 
-def test_every_table_is_audited_except_the_log_itself(engine):
+def test_every_table_is_audited_except_the_log_itself_and_visits(engine):
     tables = set(inspect(engine).get_table_names())
     with engine.connect() as conn:
-        assert triggered_tables(conn) == tables - {"audit_log"}
+        assert triggered_tables(conn) == tables - {"audit_log", "visits"}
+        assert conn.execute(text("select audit_attach('visits')")).scalar() is False  # and it stays that way
 
 
 def test_a_table_made_later_is_audited_straight_away(clean):

@@ -6,7 +6,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException
 
-from . import account, admin, alerts, auth, errors, forum, guard, logs, notify, oauth
+from . import account, admin, alerts, auth, errors, forum, guard, logs, notify, oauth, visits
 from .config import settings
 from .db import engine, request_source
 
@@ -41,6 +41,7 @@ app.include_router(forum.router)
 app.include_router(notify.router)
 app.include_router(admin.router)
 app.include_router(errors.router)
+app.include_router(visits.router)
 
 
 # Errors as {"error": "..."} in plain words, for the site's pages to show as they are.

@@ -154,3 +154,16 @@ select.ad-input { appearance: auto; }
   .ad-later { display: none; }
   .ad-main { padding: 20px 16px 48px; }
 }
+
+/* Visitors (6 Dec 2026) */
+.ad-visit-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; max-width: none; }
+.ad-check { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; font-size: 14px; }
+.ad-tile > div { display: grid; gap: 2px; height: 100%; padding: 16px 20px; border-radius: 16px; background: var(--ad-panel); }
+.ad-num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ad-sources tr[aria-current="true"] td { background: var(--ad-blue-soft); }
+.ad-bar { display: block; height: 4px; margin-top: 6px; border-radius: 2px; background: var(--ad-panel); }
+.ad-bar span { display: block; height: 100%; border-radius: 2px; background: var(--ad-blue); }
+.ad-minis { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px 24px; }
+.ad-mini h3 { margin: 0 0 4px; font-size: 15px; }
+.ad-mini td:first-child { white-space: normal; overflow-wrap: anywhere; }
+.ad-visits .ad-more { margin-top: 4px; font-size: 13px; }

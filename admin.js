@@ -1,4 +1,4 @@
-/* The site admin (5 Dec 2026): draws /admin, /admin/comments, /admin/users, /admin/errors, /admin/log and /admin/audit from the site app's
+/* The site admin (5 Dec 2026): draws /admin, /admin/comments, /admin/users, /admin/errors, /admin/visitors, /admin/log and /admin/audit from the site app's
    /api/admin/* answers (site-app/app/admin.py). The site app answers only the admin's own Google sign-in, so this
    page holds nothing until then. Everything people wrote is added as text, never as HTML. */
 (() => {
@@ -78,7 +78,7 @@
     const path = location.pathname.replace(/\/+$/, '') || '/admin';
     const params = Object.fromEntries(new URLSearchParams(location.search));
     const section = { '/admin': 'overview', '/admin/comments': 'comments', '/admin/users': 'users',
-      '/admin/errors': 'errors', '/admin/log': 'log', '/admin/audit': 'audit' }[path] || 'missing';
+      '/admin/errors': 'errors', '/admin/visitors': 'visitors', '/admin/log': 'log', '/admin/audit': 'audit' }[path] || 'missing';
     return { section, params };
   };
 
@@ -259,6 +259,9 @@
         h('ul', { class: 'ad-tiles' },
           tile(c.users, 'Accounts', '/admin/users'),
           tile(c.banned, 'Banned', '/admin/users?show=banned')),
+        h('h2', {}, 'Visitors'),
+        h('ul', { class: 'ad-tiles' },
+          tile(c.visits_today, 'Visits in the last day', '/admin/visitors')),
         h('h2', {}, 'Errors'),
         h('ul', { class: 'ad-tiles' },
           tile(c.errors, 'Open errors', '/admin/errors', true)),
@@ -573,6 +576,104 @@
     };
   };
 
+  // ---- Visitors -----------------------------------------------------------------------------------------------------
+
+  const PERIODS = [[1, 'the last hour'], [24, 'the last 24 hours'], [168, 'the last 7 days'], [720, 'the last 30 days'], [2160, 'the last 90 days']];
+  const TOPS = [5, 10, 20, 50];
+  const MEDIUMS = { organic: 'Search', social: 'Social', ai: 'AI assistant', email: 'Email', referral: 'Link on a site',
+    cpc: 'Paid ad', campaign: 'Campaign', direct: 'Direct', internal: 'Within the site' };
+  const num = (n) => Number(n || 0).toLocaleString('en-GB');
+  const sourceName = (s) => s === '(direct)' ? 'Direct (typed, bookmarked or no referrer)' : s === '(internal)' ? 'Within the site' : s;
+
+  const smallTable = (heading, rows, label) => h('section', { class: 'ad-mini' },
+    h('h3', {}, heading),
+    rows.length ? h('table', { class: 'ad-log' },
+      h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, label), h('th', { scope: 'col', class: 'ad-num' }, 'Page views'))),
+      h('tbody', {}, rows.map((r) => h('tr', {}, h('td', {}, r.name || h('span', { class: 'ad-muted' }, 'Not known')), h('td', { class: 'ad-num' }, num(r.count))))))
+      : h('p', { class: 'ad-muted' }, 'None yet.'));
+
+  const visitDetail = (v) => {
+    const pairs = [
+      ['Address', v.query ? `${v.path}?${v.query}` : v.path], ['Title', v.title], ['Came from', v.referrer],
+      ['Source', `${sourceName(v.source)} (${MEDIUMS[v.medium] || v.medium})`],
+      ...Object.entries(v.utm).map(([k, val]) => [`utm_${k}`, val]),
+      ['Ad click id', v.click_id], ['First page in its tab', v.landing ? 'Yes' : 'No'], ['How it opened', v.navigation],
+      ['IP address', v.ip], ['Country', v.country], ['Browser', v.user_agent], ['Device', v.device],
+      ['Screen', v.screen], ['Window', v.viewport], ['Pixel ratio', v.pixel_ratio], ['Languages', v.language],
+      ['Time zone', v.timezone], ['Connection', v.connection], ['Tab', v.session],
+      ['Signed in as', v.user_id ? link(`/admin/users${query({ user: v.user_id })}`, v.user || `Account ${v.user_id}`) : null],
+    ].filter(([, val]) => val !== null && val !== undefined && val !== '');
+    return h('details', { class: 'ad-more' }, h('summary', {}, 'Everything recorded'), fieldList(pairs));
+  };
+
+  const visitors = async (params) => {
+    const hours = PERIODS.some(([n]) => String(n) === params.hours) ? Number(params.hours) : 24;
+    const top = TOPS.includes(Number(params.top)) ? Number(params.top) : 10;
+    const bots = params.bots === '1';
+    const page = Number(params.page) || 1;
+    const data = await api('GET', `/admin/visits${query({ hours, top, bots: bots ? 'true' : null, source: params.source, page })}`);
+    const here = (changes) => `/admin/visitors${query({ hours: hours === 24 ? null : hours, top: top === 10 ? null : top, bots: bots ? 1 : null, source: params.source, ...changes })}`;
+    const period = PERIODS.find(([n]) => n === hours)[1];
+
+    const field = (id, label, input) => h('div', { class: 'ad-field' }, h('label', { for: id }, label), input);
+    const periodIn = h('select', { id: 'ad-vp', class: 'ad-input' }, PERIODS.map(([n, label]) => h('option', { value: n }, `In ${label}`)));
+    periodIn.value = String(hours);
+    const topIn = h('select', { id: 'ad-vt', class: 'ad-input' }, TOPS.map((n) => h('option', { value: n }, `Top ${n}`)));
+    topIn.value = String(top);
+    const botsIn = h('input', { id: 'ad-vb', type: 'checkbox' });
+    botsIn.checked = bots;
+    const form = h('form', { class: 'ad-search ad-visit-filters', onsubmit: (e) => {
+      e.preventDefault();
+      go(`/admin/visitors${query({ hours: periodIn.value === '24' ? null : periodIn.value, top: topIn.value === '10' ? null : topIn.value, bots: botsIn.checked ? 1 : null, source: params.source })}`);
+    } },
+    field('ad-vt', 'Sources', topIn), field('ad-vp', 'Period', periodIn),
+    h('label', { class: 'ad-check', for: 'ad-vb' }, botsIn, ' Include bots and crawlers'),
+    h('button', { type: 'submit', class: 'ad-btn ad-btn--go' }, 'Show'));
+
+    const t = data.totals;
+    const stat = (n, label) => h('li', { class: 'ad-tile' }, h('div', {}, h('span', { class: 'ad-tile__n' }, num(n)), h('span', { class: 'ad-tile__label' }, label)));
+    const most = Math.max(1, ...data.sources.map((r) => r.visits));
+    const sources = h('table', { class: 'ad-log ad-sources' },
+      h('thead', {}, h('tr', {}, h('th', { scope: 'col', class: 'ad-num' }, '#'), h('th', { scope: 'col' }, 'Source'), h('th', { scope: 'col' }, 'Kind'),
+        h('th', { scope: 'col', class: 'ad-num' }, 'Visits'), h('th', { scope: 'col', class: 'ad-num' }, 'Visitors'),
+        h('th', { scope: 'col', class: 'ad-num' }, 'Page views'), h('th', { scope: 'col' }, 'Latest'))),
+      h('tbody', {}, data.sources.map((r, i) => h('tr', { 'aria-current': params.source === r.source ? 'true' : null },
+        h('td', { class: 'ad-num ad-muted' }, i + 1),
+        h('td', {}, link(here({ source: r.source, page: null }), sourceName(r.source)),
+          h('span', { class: 'ad-bar', 'aria-hidden': 'true' }, h('span', { style: `width:${(100 * r.visits / most).toFixed(1)}%` }))),
+        h('td', {}, MEDIUMS[r.medium] || r.medium),
+        h('td', { class: 'ad-num' }, h('b', {}, num(r.visits))), h('td', { class: 'ad-num' }, num(r.visitors)),
+        h('td', { class: 'ad-num' }, num(r.pages)), h('td', {}, time(r.last))))));
+
+    const views = h('table', { class: 'ad-log ad-visits' },
+      h('thead', {}, h('tr', {}, ['When', 'Page', 'Source', 'Browser', 'Address'].map((x) => h('th', { scope: 'col' }, x)))),
+      h('tbody', {}, data.visits.map((v) => h('tr', {},
+        h('td', {}, time(v.at)),
+        h('td', {}, h('code', {}, v.path), v.landing ? [' ', tag('Arrived')] : null, v.bot ? [' ', tag('Bot', 'hidden')] : null, visitDetail(v)),
+        h('td', {}, sourceName(v.source), h('div', { class: 'ad-muted ad-source' }, MEDIUMS[v.medium] || v.medium)),
+        h('td', {}, [v.browser, v.os].filter(Boolean).join(' on ') || h('span', { class: 'ad-muted' }, 'Not known'), v.device ? h('div', { class: 'ad-muted ad-source' }, v.device) : null),
+        h('td', {}, v.ip ? h('code', {}, v.ip) : h('span', { class: 'ad-muted' }, 'Not known'), v.country ? h('div', { class: 'ad-muted ad-source' }, v.country) : null)))));
+
+    return {
+      title: 'Visitors',
+      body: [
+        h('p', { class: 'ad-muted' }, 'Every page view on the site, sent by visits.js on each page. A visit is someone arriving from somewhere: the first page in a browser tab. Their later pages count as page views from the same source. Visitors are counted by IP address and browser. People who turned analytics off, or whose browser asks not to be tracked, aren’t recorded.'),
+        form,
+        h('ul', { class: 'ad-tiles' }, stat(t.visits, 'Visits'), stat(t.visitors, 'Visitors'), stat(t.pages, 'Page views'),
+          bots ? null : stat(t.bots, 'Bot page views left out')),
+        h('h2', {}, `Top ${top} sources of visits in ${period}`),
+        data.sources.length ? h('div', { class: 'ad-scroll' }, sources) : h('p', { class: 'ad-muted' }, `No visits in ${period}.`),
+        h('div', { class: 'ad-minis' },
+          smallTable('Pages', data.pages, 'Page'), smallTable('Devices', data.devices, 'Device'),
+          smallTable('Browsers', data.browsers, 'Browser'), smallTable('Countries', data.countries, 'Country')),
+        h('h2', { id: 'views' }, params.source ? `Page views from ${sourceName(params.source)}` : 'Page views, newest first'),
+        params.source ? h('p', {}, link(here({ source: null, page: null }), 'Show every source')) : null,
+        data.visits.length ? h('div', { class: 'ad-scroll' }, views) : h('p', { class: 'ad-muted' }, 'None.'),
+        pager(page, data.more, (n) => here({ page: n })),
+      ],
+    };
+  };
+
   // ---- Admin log ----------------------------------------------------------------------------------------------------
 
   const ACTIONS = {
@@ -702,7 +803,7 @@
   };
 
   const VIEWS = {
-    overview, comments, users, errors: siteErrors, log, audit,
+    overview, comments, users, errors: siteErrors, visitors, log, audit,
     missing: async () => ({ title: 'Not here', body: [h('p', {}, 'That admin page isn’t here. ', link('/admin', 'Go to the overview'), '.')] }),
   };
 

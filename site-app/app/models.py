@@ -7,7 +7,7 @@ then read the new file in migrations/versions/ before using it. tests/test_migra
 from datetime import datetime
 
 from sqlalchemy import (
-    BigInteger, Boolean, CheckConstraint, Computed, DateTime, ForeignKey, Identity, Index, Integer, MetaData,
+    BigInteger, Boolean, CheckConstraint, Computed, DateTime, Float, ForeignKey, Identity, Index, Integer, MetaData,
     String, Text, func, text,
 )
 from sqlalchemy.dialects.postgresql import ARRAY, INET, JSONB, TSVECTOR
@@ -257,3 +257,45 @@ class AuditEntry(Base):
         CheckConstraint("action in ('INSERT', 'UPDATE', 'DELETE', 'TRUNCATE')", name="action"),
         Index("ix_audit_log_table_row", "table_name", "row_id"),
     )
+
+
+class Visit(Base):
+    """One page view on the site (6 Dec 2026), sent by visits.js on every page, including pages the site switches to
+    without loading a new one. Where the visitor came from is worked out when it is recorded (app/visits.py). Kept
+    for 14 months, like Google Analytics. Left out of the audit trail (0009), which would otherwise copy every row."""
+    __tablename__ = "visits"
+    id: Mapped[int] = ident()
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), index=True)
+    # one per browser tab, so a visit's later pages keep the source it arrived from (sessionStorage, not a cookie)
+    session_id: Mapped[str | None] = mapped_column(String(36), index=True)
+    landing: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))  # the first page in its tab
+    path: Mapped[str] = mapped_column(String(500))
+    query: Mapped[str | None] = mapped_column(String(1000))
+    title: Mapped[str | None] = mapped_column(String(300))
+    referrer: Mapped[str | None] = mapped_column(String(1000))
+    referrer_host: Mapped[str | None] = mapped_column(String(255))
+    # where the visit came from: "google", "linkedin", "(direct)", a referring site's address, or a utm_source
+    source: Mapped[str] = mapped_column(String(255))
+    medium: Mapped[str] = mapped_column(String(50))  # organic, social, referral, email, ai, cpc, campaign, direct...
+    utm_source: Mapped[str | None] = mapped_column(String(255))
+    utm_medium: Mapped[str | None] = mapped_column(String(255))
+    utm_campaign: Mapped[str | None] = mapped_column(String(255))
+    utm_term: Mapped[str | None] = mapped_column(String(255))
+    utm_content: Mapped[str | None] = mapped_column(String(255))
+    click_id: Mapped[str | None] = mapped_column(String(20))  # which ad click id was on the address: gclid, fbclid...
+    ip: Mapped[str | None] = mapped_column(INET)
+    user_agent: Mapped[str | None] = mapped_column(String(500))
+    browser: Mapped[str | None] = mapped_column(String(40))
+    os: Mapped[str | None] = mapped_column(String(40))
+    device: Mapped[str | None] = mapped_column(String(10))  # desktop, mobile, tablet or bot
+    is_bot: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
+    country: Mapped[str | None] = mapped_column(String(2))  # only if a proxy in front says it (none does yet)
+    language: Mapped[str | None] = mapped_column(String(100))  # the browser's languages, most wanted first
+    timezone: Mapped[str | None] = mapped_column(String(60))
+    screen: Mapped[str | None] = mapped_column(String(20))  # width x height
+    viewport: Mapped[str | None] = mapped_column(String(20))
+    pixel_ratio: Mapped[float | None] = mapped_column(Float)
+    connection: Mapped[str | None] = mapped_column(String(10))  # 4g, 3g... (Chrome only)
+    navigation: Mapped[str | None] = mapped_column(String(20))  # navigate, reload, back_forward or in-page
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True)
+    __table_args__ = (Index("ix_visits_source_at", "source", "at"),)

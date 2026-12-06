@@ -3,7 +3,8 @@
 Only for the admin: the account named in ADMIN_EMAIL, signed in with Google in the last 12 hours (see oauth.py).
 Anyone else gets "Please sign in" and nothing more. Every change is written to the admin log.
 
-Sections so far: Comments (posts and topics, held posts, reports), Users, Errors (errors.py), the Admin log and the
+Sections so far: Comments (posts and topics, held posts, reports), Users, Errors (errors.py), Visitors (visits.py),
+the Admin log and the
 Audit trail (every change to every table, recorded by the database itself: migrations/versions/0008_audit_trail.py). Later sections
 (docs/site-comments-plan.md, "Later admin sections") add their own routes here, behind the same check.
 
@@ -20,11 +21,12 @@ from pydantic import BaseModel
 from sqlalchemy import Text, and_, cast, delete, exists, func, or_, select, text, update
 from sqlalchemy.orm import Session, aliased
 
-from . import errors, guard
+from . import errors, guard, visits
 from .db import get_db
 from .deps import current_session, is_admin_session, now
 from .forum import clean_body, clean_title, iso, must_hold, topic_url
-from .models import AdminLog, AuditEntry, Board, Like, Post, ProviderAccount, Report, SiteError, Topic, User, UserSession
+from .models import (AdminLog, AuditEntry, Board, Like, Post, ProviderAccount, Report, SiteError, Topic, User,
+                     UserSession, Visit)
 from .security import require_site_request
 
 PER_PAGE = 30
@@ -119,7 +121,8 @@ def counts(db: Session) -> dict:
             "posts_today": posts_where(Post.created_at > func.now() - timedelta(days=1)),
             "users": db.scalar(select(func.count()).select_from(User)),
             "banned": db.scalar(select(func.count()).select_from(User).where(User.banned_at.is_not(None))),
-            "errors": errors.open_count(db)}
+            "errors": errors.open_count(db),
+            "visits_today": visits.totals(db, 24)["visits"]}
 
 
 @router.get("/me")
@@ -556,6 +559,48 @@ def delete_error(error_id: int, note: Note | None = None, admin: User = Depends(
     db.delete(e)
     db.commit()
     return {"ok": True, "message": "Deleted. If it happens again, it starts a new entry.", "open": errors.open_count(db)}
+
+
+# ---- Visitors ------------------------------------------------------------------------------------------------------
+
+VISIT_PERIODS = (1, 24, 24 * 7, 24 * 30, 24 * 90)
+VISITS_PER_PAGE = 50
+
+
+def visit_json(v: Visit, name: str | None) -> dict:
+    return {"id": v.id, "at": iso(v.at), "path": v.path, "query": v.query, "title": v.title, "referrer": v.referrer,
+            "source": v.source, "medium": v.medium, "landing": v.landing, "session": v.session_id,
+            "utm": {k: getattr(v, f"utm_{k}") for k in ("source", "medium", "campaign", "term", "content")
+                    if getattr(v, f"utm_{k}")},
+            "click_id": v.click_id, "ip": str(v.ip) if v.ip else None, "user_agent": v.user_agent,
+            "browser": v.browser, "os": v.os, "device": v.device, "bot": v.is_bot, "country": v.country,
+            "language": v.language, "timezone": v.timezone, "screen": v.screen, "viewport": v.viewport,
+            "pixel_ratio": v.pixel_ratio, "connection": v.connection, "navigation": v.navigation,
+            "user_id": v.user_id, "user": name}
+
+
+@router.get("/visits")
+def visitors(hours: int = Query(24), top: int = Query(10, ge=1, le=100), bots: bool = Query(False),
+             source: str = Query("", max_length=255), page: int = Query(1, ge=1, le=1000),
+             admin: User = Depends(require_admin), db: Session = Depends(get_db)):
+    """The top sources of visits in the last so many hours, the most visited pages, devices and browsers, and the
+    page views themselves, newest first (only from one source, if asked)."""
+    if hours not in VISIT_PERIODS:
+        raise HTTPException(422, "Unknown period.")
+    since = now() - timedelta(hours=hours)
+    query = (select(Visit, User.display_name).outerjoin(User, User.id == Visit.user_id).where(Visit.at >= since))
+    if not bots:
+        query = query.where(Visit.is_bot.is_(False))
+    if source:
+        query = query.where(Visit.source == source)
+    rows = db.execute(query.order_by(Visit.id.desc()).offset((page - 1) * VISITS_PER_PAGE)
+                      .limit(VISITS_PER_PAGE + 1)).all()
+    return {"hours": hours, "top": top, "bots": bots, "source": source or None, "page": page,
+            "more": len(rows) > VISITS_PER_PAGE, "totals": visits.totals(db, hours, bots),
+            "sources": visits.top_sources(db, hours, top, bots),
+            "pages": visits.top_of(db, Visit.path, hours), "devices": visits.top_of(db, Visit.device, hours),
+            "browsers": visits.top_of(db, Visit.browser, hours), "countries": visits.top_of(db, Visit.country, hours),
+            "visits": [visit_json(v, name) for v, name in rows[:VISITS_PER_PAGE]]}
 
 
 # ---- Admin log -----------------------------------------------------------------------------------------------------
