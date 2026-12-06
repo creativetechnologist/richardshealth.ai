@@ -14,7 +14,7 @@ from fastapi import APIRouter, Depends, Form, Request
 from sqlalchemy import func, select, text, update
 from sqlalchemy.orm import Session
 
-from . import guard, mail
+from . import alerts, guard, mail
 from .auth import HOME, page
 from .config import settings
 from .db import engine, get_db
@@ -72,6 +72,8 @@ def reply_posted(post_id: int) -> None:
                     "List-Unsubscribe": f"<{off_url}>", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"})
     except Exception:
         log.exception("reply email failed for post %s", post_id)
+        alerts.failure("reply emails didn’t send", f"Something went wrong sending them, for post {post_id}.",
+                       kind="reply-email")
 
 
 def short(words: str, length: int = 600) -> str:
@@ -114,6 +116,8 @@ def post_alert(post_id: int, edited: bool = False) -> None:
             mail.send(s.alert_email, subject, body, tag="alert")
     except Exception:
         log.exception("alert failed for post %s", post_id)
+        alerts.failure("a new-post alert didn’t send", f"Something went wrong sending it, for post {post_id}.",
+                       kind="post-alert")
 
 
 def report_alert(report_id: int) -> None:
@@ -146,6 +150,8 @@ def report_alert(report_id: int) -> None:
             mail.send(s.alert_email, "A post has been reported", body, tag="alert")
     except Exception:
         log.exception("alert failed for report %s", report_id)
+        alerts.failure("a report alert didn’t send", f"Something went wrong sending it, for report {report_id}.",
+                       kind="report-alert")
 
 
 def person_for(db: Session, token: str) -> User | None:

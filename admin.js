@@ -1,4 +1,4 @@
-/* The site admin (5 Dec 2026): draws /admin, /admin/comments, /admin/users and /admin/log from the site app's
+/* The site admin (5 Dec 2026): draws /admin, /admin/comments, /admin/users, /admin/errors and /admin/log from the site app's
    /api/admin/* answers (site-app/app/admin.py). The site app answers only the admin's own Google sign-in, so this
    page holds nothing until then. Everything people wrote is added as text, never as HTML. */
 (() => {
@@ -78,7 +78,7 @@
     const path = location.pathname.replace(/\/+$/, '') || '/admin';
     const params = Object.fromEntries(new URLSearchParams(location.search));
     const section = { '/admin': 'overview', '/admin/comments': 'comments', '/admin/users': 'users',
-      '/admin/log': 'log' }[path] || 'missing';
+      '/admin/errors': 'errors', '/admin/log': 'log' }[path] || 'missing';
     return { section, params };
   };
 
@@ -115,6 +115,10 @@
 
   const showNav = (section) => {
     nav.hidden = !me;
+    for (const el of nav.querySelectorAll('[data-nav-count]')) {
+      const n = me && me.counts ? me.counts[el.dataset.navCount] : 0;
+      el.textContent = n ? ` (${n})` : '';
+    }
     for (const a of nav.querySelectorAll('[data-section]')) {
       if (a.dataset.section === section) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
@@ -185,8 +189,8 @@
     } catch (err) {
       return;
     }
-    for (const el of main.querySelectorAll('[data-count]')) {
-      const n = me.counts[el.dataset.count];
+    for (const el of document.querySelectorAll('[data-count], [data-nav-count]')) {
+      const n = me.counts[el.dataset.count || el.dataset.navCount];
       el.textContent = n ? ` (${n})` : '';
     }
   };
@@ -255,6 +259,9 @@
         h('ul', { class: 'ad-tiles' },
           tile(c.users, 'Accounts', '/admin/users'),
           tile(c.banned, 'Banned', '/admin/users?show=banned')),
+        h('h2', {}, 'Errors'),
+        h('ul', { class: 'ad-tiles' },
+          tile(c.errors, 'Open errors', '/admin/errors', true)),
         h('p', { class: 'ad-muted' }, `Your admin session ends at ${when(me.expires_at)}. Then sign in with Google again.`),
       ],
     };
@@ -495,6 +502,76 @@
     };
   };
 
+  // ---- Errors -------------------------------------------------------------------------------------------------------
+
+  const KINDS = { browser: 'In a visitor’s browser', server: 'In the site app' };
+
+  // a short name for a browser from its user agent, for the card (the full one is under More detail)
+  const browserName = (ua) => {
+    if (!ua) return null;
+    const name = /Edg\//.test(ua) ? 'Edge' : /Firefox\//.test(ua) ? 'Firefox' : /Chrome\//.test(ua) ? 'Chrome'
+      : /Safari\//.test(ua) ? 'Safari' : 'another browser';
+    const on = /iPhone|iPad/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : /Mac OS X/.test(ua) ? 'Mac'
+      : /Windows/.test(ua) ? 'Windows' : /Linux/.test(ua) ? 'Linux' : null;
+    return on ? `${name} on ${on}` : name;
+  };
+
+  const fillError = (card, e) => {
+    const action = (label, verb, kind) => btn(label, async () => {
+      try {
+        const r = await api('POST', `/admin/errors/${e.id}/${verb}`, {});
+        fillError(card, r.error);
+        noteIn(card, r.message);
+        recount();
+      } catch (err) { noteIn(card, err.message); }
+    }, kind);
+    const more = [
+      e.stack ? h('pre', { class: 'ad-card__body ad-stack' }, e.stack) : null,
+      e.browser ? h('p', { class: 'ad-muted' }, `Latest browser: ${e.browser}`) : null,
+    ];
+    card.replaceChildren(...nodes(
+      h('div', { class: 'ad-card__head' },
+        h('p', { class: 'ad-tags' }, tag(KINDS[e.kind] || e.kind), e.resolved_at ? tag('Marked fixed') : tag('Open', 'hidden')),
+        h('p', { class: 'ad-card__where' }, h('b', {}, e.message))),
+      h('p', { class: 'ad-muted' }, e.location ? [h('code', {}, e.location), ' · '] : null,
+        e.page ? ['on ', h('code', {}, e.page), ' · '] : null,
+        e.kind === 'browser' && e.browser ? `${browserName(e.browser)} · ` : null,
+        plural(e.count, 'time'), ' · first ', time(e.first_seen), ' · last ', time(e.last_seen),
+        e.resolved_at ? [' · marked fixed ', time(e.resolved_at)] : null),
+      nodes(more).length ? h('details', { class: 'ad-more' }, h('summary', {}, 'More detail'), more) : null,
+      h('div', { class: 'ad-row ad-actions' },
+        e.resolved_at ? action('Reopen', 'reopen') : action('Mark fixed', 'fixed', 'go'),
+        btn('Delete', () => ask(card, {
+          label: 'Delete for good', danger: true, warn: 'Its count and history go. If it happens again, it starts a new entry.',
+          run: async (f) => { gone(card, (await api('DELETE', `/admin/errors/${e.id}`, { reason: f.reason })).message); },
+        }), 'danger')),
+      h('div', { class: 'ad-slot' }),
+      h('p', { class: 'ad-done', role: 'status' })));
+  };
+
+  const siteErrors = async (params) => {
+    const page = Number(params.page) || 1;
+    const show = params.show === 'fixed' ? 'fixed' : 'open';
+    const data = await api('GET', `/admin/errors${query({ show, error: params.error, page })}`);
+    const list = h('ul', { class: 'ad-cards' }, data.errors.map((e) => {
+      const card = h('li', { class: 'ad-card', id: `error-${e.id}` });
+      fillError(card, e);
+      return card;
+    }));
+    return {
+      title: params.error ? 'One error' : 'Errors',
+      body: [
+        params.error ? h('p', {}, link('/admin/errors', 'All errors')) : [
+          h('p', { class: 'ad-muted' }, 'Scripts failing in visitors’ browsers, and the site app failing to answer. The same error again adds to its count. A new one, or one marked fixed that happens again, sends you an email.'),
+          h('nav', { class: 'ad-tabs', 'aria-label': 'Lists' }, h('ul', {},
+            h('li', {}, h('a', { href: '/admin/errors', 'data-admin-link': true, 'aria-current': show === 'open' ? 'page' : null }, 'Open', h('span', { 'data-count': 'errors' }, data.open ? ` (${data.open})` : ''))),
+            h('li', {}, h('a', { href: '/admin/errors?show=fixed', 'data-admin-link': true, 'aria-current': show === 'fixed' ? 'page' : null }, 'Marked fixed'))))],
+        data.errors.length ? list : h('p', { class: 'ad-muted' }, show === 'fixed' ? 'Nothing is marked fixed.' : 'No open errors.'),
+        pager(page, data.more, (n) => `/admin/errors${query({ ...params, page: n })}`),
+      ],
+    };
+  };
+
   // ---- Admin log ----------------------------------------------------------------------------------------------------
 
   const ACTIONS = {
@@ -504,12 +581,13 @@
     'topic.lock': 'Locked a topic', 'topic.unlock': 'Unlocked a topic', 'topic.hide': 'Hid a topic',
     'topic.restore': 'Restored a topic', 'topic.edit': 'Edited a topic’s title', 'topic.delete': 'Deleted a topic',
     'user.ban': 'Banned an account', 'user.unban': 'Unbanned an account',
+    'error.fixed': 'Marked an error fixed', 'error.reopen': 'Reopened an error', 'error.delete': 'Deleted an error',
   };
 
   const target = (e) => {
     if (e.action.endsWith('.delete')) return `${e.target_type} ${e.target_id}`;
     const href = { post: `/admin/comments?post=${e.target_id}`, topic: `/admin/comments?topic=${e.target_id}`,
-      user: `/admin/users?user=${e.target_id}` }[e.target_type];
+      user: `/admin/users?user=${e.target_id}`, error: `/admin/errors?error=${e.target_id}` }[e.target_type];
     return href ? link(href, `${e.target_type} ${e.target_id}`) : e.target_type || '';
   };
 
@@ -517,6 +595,7 @@
     const d = e.details || {};
     const out = [];
     if (d.matched_list) out.push('the words matched the exclusion list');
+    if (d.message) out.push(d.message);
     if (d.posts_hidden) out.push(`${plural(d.posts_hidden, 'post')} hidden`);
     if (e.action === 'topic.delete' && d.posts !== undefined) out.push(plural(d.posts, 'post'));
     if (d.status && !e.action.endsWith('.delete')) out.push(`now ${d.status === 'live' ? 'up' : d.status === 'held' ? 'waiting for approval' : 'hidden'}`);
@@ -542,7 +621,7 @@
   };
 
   const VIEWS = {
-    overview, comments, users, log,
+    overview, comments, users, errors: siteErrors, log,
     missing: async () => ({ title: 'Not here', body: [h('p', {}, 'That admin page isn’t here. ', link('/admin', 'Go to the overview'), '.')] }),
   };
 

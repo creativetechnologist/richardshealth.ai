@@ -37,13 +37,14 @@ import urllib.request
 from dataclasses import dataclass
 from datetime import timedelta
 
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, Request
 from fastapi.responses import RedirectResponse
 from sqlalchemy import delete, func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from . import alerts
 from .auth import (DEFAULT_NEXT, LINK_COOKIE, LINK_MINUTES, TOKEN, LinkRefused, issue_link, normalise_email, page,
                    safe_next, valid_ip)
 from .config import settings
@@ -58,6 +59,8 @@ router = APIRouter(prefix="/api/auth")
 BROWSER_COOKIE = "hd_oauth"
 START_MINUTES = 10
 START_LIMIT = (timedelta(minutes=10), 20)  # sign-ins one connection can start in that time
+# what providers send back when the person pressed Cancel or No: their choice, not a failure
+CHOSE_NOT_TO = {"access_denied", "user_cancelled_login", "user_cancelled_authorize", "consent_required"}
 CLOCK_SKEW = 120  # seconds of difference allowed between the provider's clock and this one
 GRAPH = "https://graph.facebook.com/v27.0"  # Facebook's API version: each lasts about two years
 GUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
@@ -305,13 +308,14 @@ def joined_user(db: Session, provider: Provider, subject: str, email: str | None
     return db.get(User, account.user_id)
 
 
-def join_by_email(db: Session, provider: Provider, subject: str, email: str) -> User:
-    """Joins the provider account to the user with its (verified) email address, or a new one."""
-    db.execute(insert(User).values(email=email).on_conflict_do_nothing(index_elements=["email"]))
+def join_by_email(db: Session, provider: Provider, subject: str, email: str) -> tuple[User, bool]:
+    """Joins the provider account to the user with its (verified) email address, or a new one (then True)."""
+    new = db.execute(insert(User).values(email=email).on_conflict_do_nothing(index_elements=["email"])
+                     .returning(User.id)).first()
     user = db.scalars(select(User).where(User.email == email)).one()
     db.add(ProviderAccount(user_id=user.id, provider=provider.id, subject=subject, email=email))
     db.flush()
-    return user
+    return user, bool(new)
 
 
 def no_email_page(provider: Provider, next_path: str | None):
@@ -347,8 +351,8 @@ def confirm_by_email(request: Request, db: Session, provider: Provider, subject:
 
 
 @router.get("/{provider_id}/callback")
-def callback(provider_id: str, request: Request, code: str = "", state: str = "", error: str = "",
-             old: UserSession | None = Depends(current_session), db: Session = Depends(get_db)):
+def callback(provider_id: str, request: Request, background: BackgroundTasks, code: str = "", state: str = "",
+             error: str = "", old: UserSession | None = Depends(current_session), db: Session = Depends(get_db)):
     provider = find_provider(provider_id)
     if not provider:
         return page("That page isn’t here", "<p>Please go back and try again.</p>" + back_link(None), status=404)
@@ -370,15 +374,23 @@ def callback(provider_id: str, request: Request, code: str = "", state: str = ""
         return finished(page("Please try again", "<p>Signing in has to finish in the same browser it started in."
                                                  "</p>" + back_link(next_path), status=403))
     if error or not code or len(code) > 2000:
+        if error not in CHOSE_NOT_TO:
+            alerts.failure(f"{provider.name} sign-in failed", f"{provider.name} sent someone back without signing "
+                           f"them in: {error[:100] or 'no code'}. This usually means its settings need a look.",
+                           kind=f"{provider.id}-refused")
         return finished(page("You’re not signed in", f"<p>Signing in with {provider.name} didn’t finish, so "
                                                      "nothing has changed.</p>" + back_link(next_path), status=400))
     if not provider.switched_on():
+        alerts.failure(f"{provider.name} sign-in isn’t switched on", f"Someone came back from {provider.name}, but "
+                       f"its client ID or secret isn’t set on the site-app service.", kind=f"{provider.id}-off")
         return finished(page(f"{provider.name} sign-in isn’t switched on yet", "<p>Please sign in with your "
                              "email address instead.</p>" + back_link(next_path), status=503))
     try:
         subject, email, verified = who_signed_in(provider, swap_code(provider, code, verifier), nonce)
     except SignInFailed as err:
         log.warning("%s sign-in failed: %s", provider.id, err)
+        alerts.failure(f"{provider.name} sign-in failed", f"Signing in with {provider.name} didn’t work: {err}. "
+                       "The person was asked to try again.", kind=f"{provider.id}-failed")
         return finished(page("That didn’t work", f"<p>Signing in with {provider.name} didn’t work just now. "
                                                  "Please try again.</p>" + back_link(next_path), status=502))
     try:
@@ -389,14 +401,18 @@ def callback(provider_id: str, request: Request, code: str = "", state: str = ""
         if not user and not verified:
             db.rollback()
             return finished(confirm_by_email(request, db, provider, subject, email, next_path))
+        new = False
         if not user:
-            user = join_by_email(db, provider, subject, email)
+            user, new = join_by_email(db, provider, subject, email)
     except IntegrityError:  # the same account finished signing in twice at once
         db.rollback()
+        alerts.failure("a sign-in clashed", f"Someone’s {provider.name} sign-in finished twice at once, so they "
+                       "were asked to try again.", kind="clash")
         return finished(page("Please try again", "<p>Something got in the way. Please try again.</p>"
                              + back_link(next_path), status=409))
     if user.banned_at:
         db.commit()
+        background.add_task(alerts.suspended_tried, user.id, user.email)
         return finished(page("You can’t sign in", "<p>This account has been suspended.</p>"
                              + back_link(None), status=403))
     admin_email = settings().admin_email
@@ -409,4 +425,6 @@ def callback(provider_id: str, request: Request, code: str = "", state: str = ""
     response = RedirectResponse(safe_next(next_path) or DEFAULT_NEXT, status_code=303)
     start_session(db, user, response, admin=admin)
     db.commit()
+    if new:
+        background.add_task(alerts.signed_up, user.id, user.email, f"with {provider.name}")
     return finished(response)

@@ -214,3 +214,23 @@ class AdminLog(Base):
     reason: Mapped[str | None] = mapped_column(Text)
     details: Mapped[dict | None] = mapped_column(JSONB)
     created_at: Mapped[datetime] = created()
+
+
+class SiteError(Base):
+    """An error on the site (6 Dec 2026): a script failing in someone's browser, or the site app failing to answer.
+    The same error happening again adds to its count instead of making a new row. Nothing here says who it happened
+    to: no address, account or query string is kept (see app/errors.py)."""
+    __tablename__ = "site_errors"
+    id: Mapped[int] = ident()
+    fingerprint: Mapped[str] = mapped_column(String(64), unique=True)  # a hash of where and what, for grouping
+    kind: Mapped[str] = mapped_column(String(10))
+    message: Mapped[str] = mapped_column(Text)
+    location: Mapped[str | None] = mapped_column(String(300))  # file and line, or the site app's address
+    stack: Mapped[str | None] = mapped_column(Text)  # the latest one
+    page: Mapped[str | None] = mapped_column(String(300))  # the page it last happened on, without its query
+    browser: Mapped[str | None] = mapped_column(String(300))  # the latest browser's user agent
+    count: Mapped[int] = mapped_column(Integer, server_default=text("1"))
+    first_seen: Mapped[datetime] = created()
+    last_seen: Mapped[datetime] = created()
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    __table_args__ = (CheckConstraint("kind in ('browser', 'server')", name="kind"),)

@@ -7,6 +7,8 @@ Python (FastAPI), with PostgreSQL. Caddy passes `/api/*` on the site to this app
 - `app/main.py`: starts the app and answers `/api/health`.
 - `app/auth.py`: signing in with an email link. `app/oauth.py`: signing in with Google, Microsoft, LinkedIn or Facebook. `app/account.py`: your own account at `/api/me`.
 - `app/forum.py`: boards, topics, posts, likes, reports and search. `app/notify.py`: reply emails (and turning them off), and alerts to Richard.
+- `app/alerts.py`: more emails to Richard: each sign-up, display name, like, edit, deletion and account change, and anything that stops someone signing in or posting (at most one email per kind of failure every 10 minutes).
+- `app/errors.py`: error watching. Script errors from `errors.js` on every page, and unexpected errors in this app, grouped for the admin's Errors section at `/admin/errors`, with an email for each new one.
 - `app/admin.py`: the site admin's data at `/api/admin/*`. The page itself is `admin.html`, `admin.js` and `admin.css` in the repo's root.
 - `app/guard.py`: the exclusion-list check. `app/mail.py`: sending email through Postmark.
 - `app/models.py`: the database tables. `migrations/versions/`: the changes that create them.

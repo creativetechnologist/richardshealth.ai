@@ -16,14 +16,14 @@ import logging
 import re
 from datetime import timedelta
 
-from fastapi import APIRouter, Depends, Form, HTTPException, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel
 from sqlalchemy import delete, func, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
-from . import mail
+from . import alerts, mail
 from .config import SIGN_IN_PROVIDERS, settings
 from .db import get_db
 from .deps import current_session, end_session, now, start_session
@@ -118,6 +118,9 @@ def issue_link(db: Session, email: str, ip: str | None, next_path: str | None, p
                           .where(column == value, LoginLink.created_at > func.now() - window))
         if count >= most:
             db.commit()
+            alerts.failure("too many sign-in links", f"{email if what == 'email' else 'One connection'} asked for "
+                           f"more sign-in links than the limit allows, so they were refused for a while. If this "
+                           f"keeps happening, someone may be trying to flood an inbox.", kind=f"limit-{what}")
             raise LinkRefused(429, "You’ve asked for a lot of sign-in links. Please wait a while and try again.",
                               int(window.total_seconds()))
     token = new_token()
@@ -133,8 +136,13 @@ def issue_link(db: Session, email: str, ip: str | None, next_path: str | None, p
         db.delete(link)
         db.commit()
         if isinstance(err, mail.MailNotConfigured):
+            alerts.failure("sign-in emails aren’t switched on", f"{email} tried to sign in, but sign-in emails "
+                           "can’t be sent because POSTMARK_SERVER_TOKEN isn’t set on the site-app service.",
+                           kind="mail-not-configured")
             raise LinkRefused(503, "Signing in isn’t switched on yet. Please try again later.")
         log.exception("sign-in email failed")
+        alerts.failure("a sign-in email didn’t send", f"Postmark didn’t send the sign-in email to {email} "
+                       f"({type(err).__name__}). They were asked to try again in a minute.", kind="mail-failed")
         raise LinkRefused(502, "We couldn’t send the email just now. Please try again in a minute.")
 
 
@@ -221,7 +229,7 @@ def sign_in_page(request: Request, token: str = "", db: Session = Depends(get_db
 
 
 @router.post("/sign-in")
-def sign_in(request: Request, token: str = Form(""), db: Session = Depends(get_db)):
+def sign_in(request: Request, background: BackgroundTasks, token: str = Form(""), db: Session = Depends(get_db)):
     if not same_origin(request):
         return page("Please try again", "<p>Please open the link from your email again.</p>" + HOME, status=403)
     if not TOKEN.match(token or ""):
@@ -237,10 +245,12 @@ def sign_in(request: Request, token: str = Form(""), db: Session = Depends(get_d
         db.commit()
         return expired_page()
     email, next_path, provider, subject, browser_hash = used
-    db.execute(insert(User).values(email=email).on_conflict_do_nothing(index_elements=["email"]))
+    new = db.execute(insert(User).values(email=email).on_conflict_do_nothing(index_elements=["email"])
+                     .returning(User.id)).first()
     user = db.scalars(select(User).where(User.email == email)).one()
     if user.banned_at:
         db.commit()
+        background.add_task(alerts.suspended_tried, user.id, email)
         return page("You can’t sign in", "<p>This account has been suspended.</p>" + HOME, status=403)
     if provider and subject and same_browser(request, browser_hash):
         # the address is confirmed, in the browser that signed in with the provider: join that account to this user
@@ -249,6 +259,10 @@ def sign_in(request: Request, token: str = Form(""), db: Session = Depends(get_d
     response = RedirectResponse(safe_next(next_path) or DEFAULT_NEXT, status_code=303)
     start_session(db, user, response)
     db.commit()
+    if new:
+        name = SIGN_IN_PROVIDERS.get(provider or "")
+        background.add_task(alerts.signed_up, user.id, email,
+                            f"with {name}, confirming the address by email link" if name else "by email link")
     if provider:
         response.delete_cookie(LINK_COOKIE, path="/api/auth", httponly=True, secure=settings().cookie_secure,
                                samesite="lax")

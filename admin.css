@@ -127,6 +127,9 @@ textarea.ad-input { resize: vertical; min-height: 8em; }
 
 /* the log */
 .ad-scroll { overflow-x: auto; }
+.ad-more summary { cursor: pointer; font-weight: 500; }
+.ad-more[open] summary { margin-bottom: 8px; }
+.ad-stack { margin: 0 0 8px; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; overflow-x: auto; overflow-wrap: normal; }
 .ad-log { width: 100%; border-collapse: collapse; font-size: 14px; }
 .ad-log th, .ad-log td { padding: 8px 10px; border-bottom: 1px solid var(--ad-line); text-align: left; vertical-align: top; }
 .ad-log th { font-weight: 700; }

@@ -2,14 +2,14 @@
 import re
 import unicodedata
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy import delete, exists, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from . import guard
+from . import alerts, guard
 from .db import get_db
 from .deps import current_session, current_user, end_session, is_admin_session, require_user
 from .models import LoginLink, Post, Topic, User, UserSession
@@ -40,6 +40,8 @@ def clean_display_name(value: str, user: User) -> str:
     try:
         blocked = guard.matches(name)
     except guard.GuardNotConfigured:
+        alerts.failure("display names aren’t switched on", f"{user.email} tried to choose a display name, but "
+                       "PUBLISH_EXCLUSIONS isn’t set on the site-app service, so nobody can.", kind="no-exclusions")
         raise HTTPException(503, "This isn’t switched on yet. Please try again later.")
     if blocked:
         # display names are refused rather than held: a name can't sensibly wait for approval
@@ -58,8 +60,9 @@ class Changes(BaseModel):
 
 
 @router.patch("", dependencies=[Depends(require_site_request)])
-def change(body: Changes, s: UserSession | None = Depends(current_session), user: User = Depends(require_user),
-           db: Session = Depends(get_db)):
+def change(body: Changes, background: BackgroundTasks, s: UserSession | None = Depends(current_session),
+           user: User = Depends(require_user), db: Session = Depends(get_db)):
+    old_name, old_emails = user.display_name, user.reply_emails
     if body.display_name is not None:
         name = clean_display_name(body.display_name, user)
         taken = db.scalar(select(func.count()).select_from(User)
@@ -74,6 +77,10 @@ def change(body: Changes, s: UserSession | None = Depends(current_session), user
     except IntegrityError:  # someone took the name a moment ago
         db.rollback()
         raise HTTPException(409, "That name is taken. Please choose another.")
+    if user.display_name != old_name:
+        background.add_task(alerts.named, user.id, user.email, old_name, user.display_name)
+    if user.reply_emails != old_emails:
+        background.add_task(alerts.reply_emails_set, user.id, user.display_name, user.email, user.reply_emails)
     return account(user, s)
 
 
@@ -82,16 +89,21 @@ class Deletion(BaseModel):
 
 
 @router.delete("", dependencies=[Depends(require_site_request)])
-def delete_account(body: Deletion, user: User = Depends(require_user), db: Session = Depends(get_db)):
+def delete_account(body: Deletion, background: BackgroundTasks, user: User = Depends(require_user),
+                   db: Session = Depends(get_db)):
     """Deletes the account, its comments, likes and sign-ins, and the sign-in links sent to its address."""
     if not body.confirm:
         raise HTTPException(422, "Please confirm that you want to delete your account.")
+    name, email = user.display_name, user.email
+    posts = db.scalar(select(func.count()).select_from(Post).where(Post.user_id == user.id, Post.deleted_at.is_(None)))
     db.execute(delete(LoginLink).where(LoginLink.email == user.email))
     db.delete(user)
     db.flush()
     # topics left with no posts at all (everyone in them has gone) go too
     db.execute(delete(Topic).where(~exists().where(Post.topic_id == Topic.id)))
     db.commit()
-    response = JSONResponse({"ok": True, "message": "Your account and your forum posts have been deleted."})
+    background.add_task(alerts.account_deleted, name, email, posts)
+    response = JSONResponse({"ok": True, "message": "Your account and your forum posts have been deleted."},
+                            background=background)
     end_session(response)
     return response

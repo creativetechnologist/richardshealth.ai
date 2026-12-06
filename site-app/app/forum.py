@@ -21,7 +21,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, aliased
 
-from . import guard, notify
+from . import alerts, guard, notify
 from .auth import tidy_up, valid_ip
 from .db import get_db
 from .deps import current_user, require_user
@@ -62,6 +62,8 @@ def must_hold(words: str) -> bool:
     try:
         return guard.matches(words)
     except guard.GuardNotConfigured:
+        alerts.failure("posting isn’t switched on", "Someone tried to post, but PUBLISH_EXCLUSIONS isn’t set on the "
+                       "site-app service, so nobody can.", kind="no-exclusions")
         raise HTTPException(503, "Posting isn’t switched on yet. Please try again later.")
 
 
@@ -361,6 +363,10 @@ def edit_post(post_id: int, data: EditPost, background: BackgroundTasks, user: U
     db.refresh(p)
     if held and not was_held:
         background.add_task(notify.post_alert, p.id, True)
+    elif not held and t.status == "live":
+        board_slug = db.get(Board, t.board_id).slug
+        what = "edited their opening post" if p.id == first_post_id(db, t.id) else "edited a reply"
+        background.add_task(alerts.edited, user.display_name, user.email, what, t.title, body, board_slug, t.slug, p.id)
     return {"post": one_post_json(db, p, user), "held": held,
             "message": HELD_MESSAGE if held else "Your post has been updated."}
 
@@ -381,28 +387,37 @@ def edit_topic(topic_id: int, data: EditTopic, background: BackgroundTasks, user
     first = db.get(Post, first_post_id(db, t.id))
     held = must_hold(title) or bool(first and not first.deleted_at and first.status == "held")
     was_held = t.status == "held"
+    old_title = t.title
     t.title, t.status = title, "held" if held else "live"  # the address (slug) stays the same
     db.commit()
+    board_slug = db.get(Board, t.board_id).slug
     if held and not was_held and first:
         background.add_task(notify.post_alert, first.id, True)
-    board_slug = db.get(Board, t.board_id).slug
+    elif not held and first and title != old_title:
+        background.add_task(alerts.renamed, user.display_name, user.email, old_title, title, board_slug, t.slug,
+                            first.id)
     return {"topic": topic_json(t, board_slug, user.display_name, user), "held": held,
             "message": HELD_MESSAGE if held else "Your title has been updated."}
 
 
 @router.delete("/posts/{post_id}", dependencies=[Depends(require_site_request)])
-def delete_post(post_id: int, user: User = Depends(require_user), db: Session = Depends(get_db)):
+def delete_post(post_id: int, background: BackgroundTasks, user: User = Depends(require_user),
+                db: Session = Depends(get_db)):
     p, t = own_post_or_404(db, post_id, user)
+    # a held topic's title may match the exclusion list, so it stays out of the email
+    title, board_name = (t.title if t.status == "live" else "a topic waiting for approval"), db.get(Board, t.board_id).name
     others = db.scalar(select(func.count()).select_from(Post)
                        .where(Post.topic_id == t.id, Post.id != p.id, Post.deleted_at.is_(None)))
     if p.id == first_post_id(db, t.id) and not others:
         db.delete(t)  # an opening post nobody replied to: the whole topic goes
         db.commit()
+        background.add_task(alerts.deleted, user.display_name or "Someone", user.email, title, board_name, True)
         return {"ok": True, "topic_deleted": True}
     # otherwise a placeholder stays, so replies still make sense; the words are gone for good
     p.deleted_at, p.body = func.now(), DELETED_BODY
     db.execute(delete(Like).where(Like.post_id == p.id))
     db.commit()
+    background.add_task(alerts.deleted, user.display_name or "Someone", user.email, title, board_name, False)
     return {"ok": True, "topic_deleted": False}
 
 
@@ -413,21 +428,38 @@ def like_count(db: Session, post_id: int) -> int:
 
 
 @router.put("/posts/{post_id}/like", dependencies=[Depends(require_site_request)])
-def like(post_id: int, user: User = Depends(require_active), db: Session = Depends(get_db)):
-    p, _ = live_post_or_404(db, post_id)
+def like(post_id: int, background: BackgroundTasks, user: User = Depends(require_active),
+         db: Session = Depends(get_db)):
+    p, t = live_post_or_404(db, post_id)
     if p.user_id == user.id:
         raise HTTPException(422, "You can’t like your own post.")
-    db.execute(insert(Like).values(user_id=user.id, post_id=p.id).on_conflict_do_nothing())
+    changed = db.execute(insert(Like).values(user_id=user.id, post_id=p.id).on_conflict_do_nothing()
+                         .returning(Like.post_id)).first()
     db.commit()
-    return {"likes": like_count(db, p.id), "liked": True}
+    likes = like_count(db, p.id)
+    if changed:
+        like_alert(background, db, user, p, t, likes, True)
+    return {"likes": likes, "liked": True}
+
+
+def like_alert(background: BackgroundTasks, db: Session, user: User, p: Post, t: Topic, likes: int, on: bool):
+    author = db.get(User, p.user_id)
+    board_slug = db.get(Board, t.board_id).slug
+    background.add_task(alerts.liked, user.display_name or "Someone", user.email, author.display_name or "someone",
+                        t.title, p.body, board_slug, t.slug, p.id, likes, on)
 
 
 @router.delete("/posts/{post_id}/like", dependencies=[Depends(require_site_request)])
-def unlike(post_id: int, user: User = Depends(require_active), db: Session = Depends(get_db)):
-    p, _ = live_post_or_404(db, post_id)
-    db.execute(delete(Like).where(Like.user_id == user.id, Like.post_id == p.id))
+def unlike(post_id: int, background: BackgroundTasks, user: User = Depends(require_active),
+           db: Session = Depends(get_db)):
+    p, t = live_post_or_404(db, post_id)
+    changed = db.execute(delete(Like).where(Like.user_id == user.id, Like.post_id == p.id)
+                         .returning(Like.post_id)).first()
     db.commit()
-    return {"likes": like_count(db, p.id), "liked": False}
+    likes = like_count(db, p.id)
+    if changed:
+        like_alert(background, db, user, p, t, likes, False)
+    return {"likes": likes, "liked": False}
 
 
 class NewReport(BaseModel):

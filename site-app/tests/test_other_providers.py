@@ -290,7 +290,8 @@ def test_confirmation_emails_count_towards_the_limits(person, providers, sent, m
     c = person()
     sign_in_with(c, providers, "facebook")
     r = sign_in_with(c, providers, "facebook")
-    assert r.status_code == 429 and "a lot of sign-in links" in r.text and len(sent) == 1
+    assert r.status_code == 429 and "a lot of sign-in links" in r.text
+    assert [e["tag"] for e in sent] == ["sign-in", "failure"]  # the second: the limit, to Richard
     assert cookie(r, "hd_link") is None
 
 

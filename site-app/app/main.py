@@ -6,7 +6,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException
 
-from . import account, admin, auth, forum, guard, logs, notify, oauth
+from . import account, admin, alerts, auth, errors, forum, guard, logs, notify, oauth
 from .config import settings
 from .db import engine
 
@@ -20,6 +20,7 @@ app.include_router(account.router)
 app.include_router(forum.router)
 app.include_router(notify.router)
 app.include_router(admin.router)
+app.include_router(errors.router)
 
 
 # Errors as {"error": "..."} in plain words, for the site's pages to show as they are.
@@ -31,6 +32,19 @@ def http_error(request: Request, exc: HTTPException):
 @app.exception_handler(RequestValidationError)
 def validation_error(request: Request, exc: RequestValidationError):
     return JSONResponse({"error": "Something in that request wasn’t right. Please try again."}, status_code=422)
+
+
+# Anything unexpected: recorded for the admin's Errors section (errors.py), an email to Richard (alerts.py, at most
+# one per kind every 10 minutes, with the path but not its query, which can hold tokens), and a plain answer.
+@app.exception_handler(Exception)
+def unexpected_error(request: Request, exc: Exception):
+    errors.server_error(request, exc)
+    route = getattr(request.scope.get("route"), "path", None) or logs.tidy(request.url.path)
+    alerts.failure("an unexpected error", f"{request.method} {logs.tidy(request.url.path)} failed with "
+                   f"{type(exc).__name__}. The person saw “Something went wrong”.\n\n"
+                   f"In the admin: {settings().site_origin}/admin/errors",
+                   kind=f"error-{request.method}-{route}-{type(exc).__name__}")
+    return JSONResponse({"error": "Something went wrong on our side. Please try again."}, status_code=500)
 
 
 @app.get("/api/health")

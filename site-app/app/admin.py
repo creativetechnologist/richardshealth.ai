@@ -3,7 +3,7 @@
 Only for the admin: the account named in ADMIN_EMAIL, signed in with Google in the last 12 hours (see oauth.py).
 Anyone else gets "Please sign in" and nothing more. Every change is written to the admin log.
 
-Sections so far: Comments (posts and topics, held posts, reports), Users, and the Admin log. Later sections
+Sections so far: Comments (posts and topics, held posts, reports), Users, Errors (errors.py) and the Admin log. Later sections
 (docs/site-comments-plan.md, "Later admin sections") add their own routes here, behind the same check.
 
 Held posts: they matched the publishing exclusion list. Approving one that still matches needs "confirm", because
@@ -19,11 +19,11 @@ from pydantic import BaseModel
 from sqlalchemy import and_, delete, exists, func, or_, select, update
 from sqlalchemy.orm import Session, aliased
 
-from . import guard
+from . import errors, guard
 from .db import get_db
 from .deps import current_session, is_admin_session, now
 from .forum import clean_body, clean_title, iso, must_hold, topic_url
-from .models import AdminLog, Board, Like, Post, ProviderAccount, Report, Topic, User, UserSession
+from .models import AdminLog, Board, Like, Post, ProviderAccount, Report, SiteError, Topic, User, UserSession
 from .security import require_site_request
 
 PER_PAGE = 30
@@ -117,7 +117,8 @@ def counts(db: Session) -> dict:
             "hidden": posts_where(hidden_condition()),
             "posts_today": posts_where(Post.created_at > func.now() - timedelta(days=1)),
             "users": db.scalar(select(func.count()).select_from(User)),
-            "banned": db.scalar(select(func.count()).select_from(User).where(User.banned_at.is_not(None)))}
+            "banned": db.scalar(select(func.count()).select_from(User).where(User.banned_at.is_not(None))),
+            "errors": errors.open_count(db)}
 
 
 @router.get("/me")
@@ -485,6 +486,75 @@ def unban(user_id: int, note: Note | None = None, admin: User = Depends(require_
     db.commit()
     return {"ok": True, "message": "Unbanned. Posts hidden when they were banned stay hidden; restore them one by "
                                    "one if you want them back.", "user": users_json(db, [u])[0]}
+
+
+# ---- Errors --------------------------------------------------------------------------------------------------------
+
+def error_json(e: SiteError) -> dict:
+    return {"id": e.id, "kind": e.kind, "message": e.message, "location": e.location, "stack": e.stack,
+            "page": e.page, "browser": e.browser, "count": e.count, "first_seen": iso(e.first_seen),
+            "last_seen": iso(e.last_seen), "resolved_at": iso(e.resolved_at)}
+
+
+@router.get("/errors")
+def site_errors(show: str = Query("open"), error: int | None = Query(None, ge=1), page: int = Query(1, ge=1, le=1000),
+                admin: User = Depends(require_admin), db: Session = Depends(get_db)):
+    """Open errors (newest last seen first), or those marked fixed, or one error."""
+    if show not in ("open", "fixed"):
+        raise HTTPException(422, "Unknown list.")
+    query = select(SiteError)
+    if error:
+        query = query.where(SiteError.id == error)
+    elif show == "open":
+        query = query.where(SiteError.resolved_at.is_(None))
+    else:
+        query = query.where(SiteError.resolved_at.is_not(None))
+    rows = db.scalars(query.order_by(SiteError.last_seen.desc(), SiteError.id.desc())
+                      .offset((page - 1) * PER_PAGE).limit(PER_PAGE + 1)).all()
+    if error and not rows:
+        raise HTTPException(404, "That error isn’t here. It may have been deleted.")
+    return {"show": show, "page": page, "more": len(rows) > PER_PAGE, "open": errors.open_count(db),
+            "errors": [error_json(e) for e in rows[:PER_PAGE]]}
+
+
+def error_or_404(db: Session, error_id: int) -> SiteError:
+    e = db.get(SiteError, error_id)
+    if not e:
+        raise HTTPException(404, "That error isn’t here. It may have been deleted.")
+    return e
+
+
+@router.post("/errors/{error_id}/{action}")
+def error_action(error_id: int, action: str, note: Note | None = None, admin: User = Depends(require_admin_change),
+                 db: Session = Depends(get_db)):
+    """fixed: off the open list until it happens again (then it comes back, with an email). reopen: back on it."""
+    if action not in ("fixed", "reopen"):
+        raise HTTPException(404, "Unknown action.")
+    e = error_or_404(db, error_id)
+    if action == "fixed":
+        if e.resolved_at:
+            raise HTTPException(409, "That error is already marked fixed.")
+        e.resolved_at = now()
+        message = "Marked fixed. If it happens again, it comes back to the open list and you’ll get an email."
+    else:
+        if not e.resolved_at:
+            raise HTTPException(409, "That error is already open.")
+        e.resolved_at = None
+        message = "Back on the open list."
+    logged(db, admin, f"error.{action}", "error", e.id, reason_of(note), message=errors.scrub(e.message, 120))
+    db.commit()
+    return {"ok": True, "message": message, "error": error_json(e), "open": errors.open_count(db)}
+
+
+@router.delete("/errors/{error_id}")
+def delete_error(error_id: int, note: Note | None = None, admin: User = Depends(require_admin_change),
+                 db: Session = Depends(get_db)):
+    e = error_or_404(db, error_id)
+    logged(db, admin, "error.delete", "error", e.id, reason_of(note), message=errors.scrub(e.message, 120),
+           count=e.count)
+    db.delete(e)
+    db.commit()
+    return {"ok": True, "message": "Deleted. If it happens again, it starts a new entry.", "open": errors.open_count(db)}
 
 
 # ---- Admin log -----------------------------------------------------------------------------------------------------

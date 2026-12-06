@@ -12,7 +12,8 @@ Optional, each pair switches on one more way to sign in (site-app/README.md says
   MICROSOFT_CLIENT_ID, MICROSOFT_CLIENT_SECRET
   LINKEDIN_CLIENT_ID, LINKEDIN_CLIENT_SECRET
   FACEBOOK_CLIENT_ID, FACEBOOK_CLIENT_SECRET   (Facebook calls them the App ID and App secret)
-  ALERT_EMAIL             where alerts about new comments, reports and held posts go; default ADMIN_EMAIL
+  ALERT_EMAIL             where alerts go (new comments, reports, held posts, sign-ups, likes, edits, account
+                          changes and failures: app/notify.py, app/alerts.py); default ADMIN_EMAIL
   SITE_ORIGIN             default https://richardshealth.ai
   MAIL_FROM               default Richard's Health <hello@richardshealth.ai>
 """

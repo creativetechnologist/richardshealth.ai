@@ -66,7 +66,7 @@ ORIGIN = "https://richardshealth.ai"
 TEST_TERMS = "# test terms\nforbiddenword\nbanned phrase\n"
 FROM_SITE = {"Origin": ORIGIN, "X-Requested-With": "richardshealth"}
 PEOPLE_TABLES = ("users, login_links, sessions, identities, topics, posts, likes, reports, reply_email_log, admin_log, "
-                 "sign_in_starts")
+                 "sign_in_starts, site_errors")
 # settings a test turns on itself when it needs them (dev.sh may have set them in the shell)
 PROVIDER_SETTINGS = tuple(f"{p.upper()}_CLIENT_{part}" for p in SIGN_IN_PROVIDERS for part in ("ID", "SECRET"))
 SETTINGS_OFF = ("SITE_APP_DEV", "POSTMARK_SERVER_TOKEN", "PUBLISH_EXCLUSIONS_FILE", "MAIL_FROM", "ADMIN_EMAIL",
@@ -80,7 +80,10 @@ def sent(app_on_test_db, engine, monkeypatch):
         monkeypatch.delenv(name, raising=False)
     monkeypatch.setenv("SITE_ORIGIN", ORIGIN)
     monkeypatch.setenv("PUBLISH_EXCLUSIONS", TEST_TERMS)
-    from app import mail
+    from app import alerts, errors, mail
+    monkeypatch.setattr(alerts, "_last_failure", {})  # each test starts with no failure emails held back
+    monkeypatch.setattr(errors, "_last_email", 0.0)  # nor error emails
+    monkeypatch.setattr(errors, "_reports", {})
     emails = []
     monkeypatch.setattr(mail, "send", lambda to, subject, text, html=None, tag=None, headers=None: emails.append(
         {"to": to, "subject": subject, "text": text, "html": html, "tag": tag, "headers": headers}))
