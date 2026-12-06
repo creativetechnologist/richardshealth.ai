@@ -66,7 +66,7 @@ ORIGIN = "https://richardshealth.ai"
 TEST_TERMS = "# test terms\nforbiddenword\nbanned phrase\n"
 FROM_SITE = {"Origin": ORIGIN, "X-Requested-With": "richardshealth"}
 PEOPLE_TABLES = ("users, login_links, sessions, identities, topics, posts, likes, reports, reply_email_log, admin_log, "
-                 "sign_in_starts, site_errors, visits")
+                 "sign_in_starts, site_errors, visits, newsletter_subscribers")
 # settings a test turns on itself when it needs them (dev.sh may have set them in the shell)
 PROVIDER_SETTINGS = tuple(f"{p.upper()}_CLIENT_{part}" for p in SIGN_IN_PROVIDERS for part in ("ID", "SECRET"))
 SETTINGS_OFF = ("SITE_APP_DEV", "POSTMARK_SERVER_TOKEN", "PUBLISH_EXCLUSIONS_FILE", "MAIL_FROM", "ADMIN_EMAIL",

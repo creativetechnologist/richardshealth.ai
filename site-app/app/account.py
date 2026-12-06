@@ -9,10 +9,10 @@ from sqlalchemy import delete, exists, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from . import alerts, guard
+from . import alerts, guard, newsletter
 from .db import get_db
 from .deps import current_session, current_user, end_session, is_admin_session, require_user
-from .models import LoginLink, Post, Topic, User, UserSession
+from .models import LoginLink, Post, Subscriber, Topic, User, UserSession
 from .security import require_site_request
 
 router = APIRouter(prefix="/api/me")
@@ -23,9 +23,12 @@ RESERVED = {"richard", "richardsmith", "richardshealth", "admin", "administrator
             "support", "system", "official"}
 
 
-def account(user: User, s: UserSession | None) -> dict:
+def account(user: User, s: UserSession | None, db: Session) -> dict:
+    sub = newsletter.for_user(db, user)
+    on = bool(sub and not sub.unsubscribed_at)
     return {"signed_in": True, "email": user.email, "display_name": user.display_name,
             "needs_display_name": user.display_name is None, "reply_emails": user.reply_emails,
+            "newsletter": on, "newsletter_frequency": sub.frequency if sub else None,
             "admin": is_admin_session(s, user)}  # signed in to the site admin as well
 
 
@@ -50,13 +53,17 @@ def clean_display_name(value: str, user: User) -> str:
 
 
 @router.get("")
-def me(s: UserSession | None = Depends(current_session), user: User | None = Depends(current_user)):
-    return account(user, s) if user else {"signed_in": False}
+def me(s: UserSession | None = Depends(current_session), user: User | None = Depends(current_user),
+       db: Session = Depends(get_db)):
+    return account(user, s, db) if user else {"signed_in": False}
 
 
 class Changes(BaseModel):
     display_name: str | None = None
     reply_emails: bool | None = None
+    newsletter: bool | None = None            # join or leave the newsletter (app/newsletter.py)
+    newsletter_frequency: str | None = None   # weekly, monthly or occasional
+    newsletter_source: str = "account"        # "sign-up" from the Choose a display name step
 
 
 @router.patch("", dependencies=[Depends(require_site_request)])
@@ -81,7 +88,22 @@ def change(body: Changes, background: BackgroundTasks, s: UserSession | None = D
         background.add_task(alerts.named, user.id, user.email, old_name, user.display_name)
     if user.reply_emails != old_emails:
         background.add_task(alerts.reply_emails_set, user.id, user.display_name, user.email, user.reply_emails)
-    return account(user, s)
+    change_newsletter(db, background, user, body)
+    return account(user, s, db)
+
+
+def change_newsletter(db: Session, background: BackgroundTasks, user: User, body: Changes) -> None:
+    sub = newsletter.for_user(db, user)
+    on = bool(sub and not sub.unsubscribed_at)
+    if body.newsletter is False:
+        if on and newsletter.unsubscribe(db, sub):
+            newsletter.after_change(background, sub, "gone")
+        return
+    if body.newsletter or (on and body.newsletter_frequency):
+        frequency = body.newsletter_frequency or (sub.frequency if sub else "monthly")
+        source = body.newsletter_source if body.newsletter_source in ("sign-up", "account") else "account"
+        sub, what = newsletter.subscribe(db, user.email, frequency, source, user_id=user.id)
+        newsletter.after_change(background, sub, what)
 
 
 class Deletion(BaseModel):
@@ -91,12 +113,14 @@ class Deletion(BaseModel):
 @router.delete("", dependencies=[Depends(require_site_request)])
 def delete_account(body: Deletion, background: BackgroundTasks, user: User = Depends(require_user),
                    db: Session = Depends(get_db)):
-    """Deletes the account, its comments, likes and sign-ins, and the sign-in links sent to its address."""
+    """Deletes the account, its comments, likes and sign-ins, the sign-in links sent to its address, and its address
+    on the newsletter list."""
     if not body.confirm:
         raise HTTPException(422, "Please confirm that you want to delete your account.")
     name, email = user.display_name, user.email
     posts = db.scalar(select(func.count()).select_from(Post).where(Post.user_id == user.id, Post.deleted_at.is_(None)))
     db.execute(delete(LoginLink).where(LoginLink.email == user.email))
+    db.execute(delete(Subscriber).where(Subscriber.email == user.email))
     db.delete(user)
     db.flush()
     # topics left with no posts at all (everyone in them has gone) go too

@@ -4,7 +4,7 @@ Only for the admin: the account named in ADMIN_EMAIL, signed in with Google in t
 Anyone else gets "Please sign in" and nothing more. Every change is written to the admin log.
 
 Sections so far: Comments (posts and topics, held posts, reports), Users, Errors (errors.py), Visitors (visits.py),
-the Admin log and the
+Newsletter (newsletter.py), the Admin log and the
 Audit trail (every change to every table, recorded by the database itself: migrations/versions/0008_audit_trail.py). Later sections
 (docs/site-comments-plan.md, "Later admin sections") add their own routes here, behind the same check.
 
@@ -14,19 +14,22 @@ the rule is that nothing about the medicines on that list is published: approve 
 checks the words again, so neither ever publishes a match on its own. Editing a held post leaves it held: only
 "approve" makes it live.
 """
+import csv
+import io
 from datetime import date, timedelta
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Response
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Response
 from pydantic import BaseModel
 from sqlalchemy import Text, and_, cast, delete, exists, func, or_, select, text, update
 from sqlalchemy.orm import Session, aliased
 
-from . import errors, guard, visits
+from . import errors, guard, newsletter, visits
+from .auth import normalise_email
 from .db import get_db
 from .deps import current_session, is_admin_session, now
 from .forum import clean_body, clean_title, iso, must_hold, topic_url
-from .models import (AdminLog, AuditEntry, Board, Like, Post, ProviderAccount, Report, SiteError, Topic, User,
-                     UserSession, Visit)
+from .models import (FREQUENCIES, AdminLog, AuditEntry, Board, Like, Post, ProviderAccount, Report, SiteError,
+                     Subscriber, Topic, User, UserSession, Visit)
 from .security import require_site_request
 
 PER_PAGE = 30
@@ -122,7 +125,10 @@ def counts(db: Session) -> dict:
             "users": db.scalar(select(func.count()).select_from(User)),
             "banned": db.scalar(select(func.count()).select_from(User).where(User.banned_at.is_not(None))),
             "errors": errors.open_count(db),
-            "visits_today": visits.totals(db, 24)["visits"]}
+            "visits_today": visits.totals(db, 24)["visits"],
+            "subscribers": newsletter.subscribed_count(db),
+            "subscribers_week": db.scalar(select(func.count()).select_from(Subscriber).where(
+                Subscriber.unsubscribed_at.is_(None), Subscriber.subscribed_at > func.now() - timedelta(days=7)))}
 
 
 @router.get("/me")
@@ -601,6 +607,148 @@ def visitors(hours: int = Query(24), top: int = Query(10, ge=1, le=100), bots: b
             "pages": visits.top_of(db, Visit.path, hours), "devices": visits.top_of(db, Visit.device, hours),
             "browsers": visits.top_of(db, Visit.browser, hours), "countries": visits.top_of(db, Visit.country, hours),
             "visits": [visit_json(v, name) for v, name in rows[:VISITS_PER_PAGE]]}
+
+
+# ---- Newsletter ----------------------------------------------------------------------------------------------------
+
+SUBSCRIBERS_PER_PAGE = 50
+SUBSCRIBER_SHOWS = ("subscribed", "unsubscribed", "all")
+
+
+def subscriber_json(sub: Subscriber, name: str | None) -> dict:
+    return {"id": sub.id, "email": sub.email, "frequency": sub.frequency, "source": sub.source, "page": sub.page,
+            "user_id": sub.user_id, "user": name, "created_at": iso(sub.created_at),
+            "subscribed_at": iso(sub.subscribed_at), "unsubscribed_at": iso(sub.unsubscribed_at)}
+
+
+def subscribers_query(show: str, frequency: str, q: str, subscriber: int | None):
+    if show not in SUBSCRIBER_SHOWS:
+        raise HTTPException(422, "Unknown list.")
+    if frequency and frequency not in FREQUENCIES:
+        raise HTTPException(422, "Unknown frequency.")
+    query = select(Subscriber, User.display_name).outerjoin(User, User.id == Subscriber.user_id)
+    if subscriber:
+        return query.where(Subscriber.id == subscriber)
+    if show == "subscribed":
+        query = query.where(Subscriber.unsubscribed_at.is_(None))
+    elif show == "unsubscribed":
+        query = query.where(Subscriber.unsubscribed_at.is_not(None))
+    if frequency:
+        query = query.where(Subscriber.frequency == frequency)
+    if q.strip():
+        query = query.where(Subscriber.email.ilike(like_pattern(q.strip()), escape="\\"))
+    return query
+
+
+def newsletter_stats(db: Session) -> dict:
+    on = Subscriber.unsubscribed_at.is_(None)
+    since = lambda days: func.now() - timedelta(days=days)  # noqa: E731
+    r = db.execute(select(
+        func.count().filter(on), *(func.count().filter(on, Subscriber.frequency == f) for f in FREQUENCIES),
+        func.count().filter(on, Subscriber.subscribed_at > since(7)),
+        func.count().filter(on, Subscriber.subscribed_at > since(30)),
+        func.count().filter(Subscriber.unsubscribed_at.is_not(None)),
+        func.count().filter(Subscriber.unsubscribed_at > since(30)))).one()
+    day = func.date_trunc("day", Subscriber.subscribed_at)
+    days = db.execute(select(day, func.count()).where(Subscriber.subscribed_at > since(30)).group_by(day)
+                      .order_by(day)).all()
+    sources = db.execute(select(Subscriber.source, func.count()).where(on).group_by(Subscriber.source)
+                         .order_by(func.count().desc())).all()
+    pages = db.execute(select(Subscriber.page, func.count()).where(on, Subscriber.source == "popup")
+                       .group_by(Subscriber.page).order_by(func.count().desc()).limit(10)).all()
+    return {"subscribed": r[0], "frequencies": dict(zip(FREQUENCIES, r[1:4])), "week": r[4], "month": r[5],
+            "unsubscribed": r[6], "unsubscribed_month": r[7],
+            "days": [{"day": d.date().isoformat(), "count": n} for d, n in days],
+            "sources": [{"name": k, "count": n} for k, n in sources],
+            "pages": [{"name": k, "count": n} for k, n in pages]}
+
+
+@router.get("/newsletter")
+def subscribers(show: str = Query("subscribed"), frequency: str = Query("", max_length=10),
+                q: str = Query("", max_length=100), subscriber: int | None = Query(None, ge=1),
+                page: int = Query(1, ge=1, le=1000), admin: User = Depends(require_admin),
+                db: Session = Depends(get_db)):
+    """The newsletter list, newest first, with the numbers at the top of the section."""
+    query = subscribers_query(show, frequency, q, subscriber)
+    rows = db.execute(query.order_by(Subscriber.subscribed_at.desc(), Subscriber.id.desc())
+                      .offset((page - 1) * SUBSCRIBERS_PER_PAGE).limit(SUBSCRIBERS_PER_PAGE + 1)).all()
+    if subscriber and not rows:
+        raise HTTPException(404, "That subscriber isn’t here. They may have been deleted.")
+    return {"page": page, "more": len(rows) > SUBSCRIBERS_PER_PAGE, "stats": newsletter_stats(db),
+            "subscribers": [subscriber_json(sub, name) for sub, name in rows[:SUBSCRIBERS_PER_PAGE]]}
+
+
+@router.get("/newsletter.csv")
+def subscribers_csv(show: str = Query("subscribed"), frequency: str = Query("", max_length=10),
+                    q: str = Query("", max_length=100), admin: User = Depends(require_admin),
+                    db: Session = Depends(get_db)):
+    """The list as a spreadsheet, with each person's own unsubscribe link, for sending a newsletter elsewhere."""
+    rows = db.execute(subscribers_query(show, frequency, q, None).order_by(Subscriber.subscribed_at)).all()
+    out = io.StringIO()
+    w = csv.writer(out)
+    w.writerow(["email", "frequency", "subscribed", "unsubscribed", "source", "page", "manage_link"])
+    for sub, _ in rows:
+        # a leading = + - @ would make a spreadsheet run the cell as a formula
+        email = "'" + sub.email if sub.email[:1] in "=+-@" else sub.email
+        w.writerow([email, sub.frequency, iso(sub.subscribed_at), iso(sub.unsubscribed_at) or "", sub.source,
+                    sub.page or "", newsletter.manage_url(sub)])
+    name = f"newsletter-{show}{'-' + frequency if frequency else ''}-{date.today().isoformat()}.csv"
+    return Response(out.getvalue(), media_type="text/csv; charset=utf-8",
+                    headers={"Content-Disposition": f'attachment; filename="{name}"', "Cache-Control": "no-store"})
+
+
+class NewSubscriber(Note):
+    email: str
+    frequency: str = "monthly"
+
+
+@router.post("/newsletter")
+def add_subscriber(data: NewSubscriber, background: BackgroundTasks, admin: User = Depends(require_admin_change),
+                   db: Session = Depends(get_db)):
+    """Someone who asked to join some other way (by email, say). They get the welcome email."""
+    email = normalise_email(data.email)
+    if not email:
+        raise HTTPException(422, "Please enter a valid email address.")
+    reason = reason_of(data)
+    sub, what = newsletter.subscribe(db, email, data.frequency, "admin")
+    if what in ("same", "changed"):
+        message = f"{email} was already on the list" + (", now " + newsletter.NAMES[sub.frequency].lower() if what == "changed" else "") + "."
+    else:
+        message = f"Added {email}. They’ll get the welcome email."
+        background.add_task(newsletter.welcome, sub.id)
+    logged(db, admin, "subscriber.add", "subscriber", sub.id, reason, frequency=sub.frequency)
+    db.commit()
+    return {"ok": True, "message": message}
+
+
+def subscriber_or_404(db: Session, sub_id: int) -> Subscriber:
+    sub = db.get(Subscriber, sub_id)
+    if not sub:
+        raise HTTPException(404, "That subscriber isn’t here. They may have been deleted.")
+    return sub
+
+
+@router.post("/newsletter/{sub_id}/unsubscribe")
+def admin_unsubscribe(sub_id: int, note: Note | None = None, admin: User = Depends(require_admin_change),
+                      db: Session = Depends(get_db)):
+    sub = subscriber_or_404(db, sub_id)
+    if sub.unsubscribed_at:
+        raise HTTPException(409, "They’re already unsubscribed.")
+    logged(db, admin, "subscriber.unsubscribe", "subscriber", sub.id, reason_of(note))
+    newsletter.unsubscribe(db, sub)
+    return {"ok": True, "message": f"Unsubscribed {sub.email}.",
+            "subscriber": subscriber_json(sub, None)}
+
+
+@router.delete("/newsletter/{sub_id}")
+def delete_subscriber(sub_id: int, note: Note | None = None, admin: User = Depends(require_admin_change),
+                      db: Session = Depends(get_db)):
+    """For good: someone who asked to be forgotten. Signing up again starts a new row."""
+    sub = subscriber_or_404(db, sub_id)
+    logged(db, admin, "subscriber.delete", "subscriber", sub.id, reason_of(note))
+    db.delete(sub)
+    db.commit()
+    return {"ok": True, "message": "Deleted for good."}
 
 
 # ---- Admin log -----------------------------------------------------------------------------------------------------

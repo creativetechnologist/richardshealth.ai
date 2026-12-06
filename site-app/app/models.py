@@ -299,3 +299,31 @@ class Visit(Base):
     navigation: Mapped[str | None] = mapped_column(String(20))  # navigate, reload, back_forward or in-page
     user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True)
     __table_args__ = (Index("ix_visits_source_at", "source", "at"),)
+
+
+# how often a newsletter subscriber wants to hear: weekly, monthly, or only now and then
+FREQUENCIES = ("weekly", "monthly", "occasional")
+
+
+class Subscriber(Base):
+    """Someone on the newsletter list (6 Dec 2026), from the pop-up on the site, signing up for an account, or their
+    account page (app/newsletter.py). Unsubscribing keeps the row, marked, so the admin can see who left and the
+    address isn't emailed again by mistake; deleting the account deletes the row."""
+    __tablename__ = "newsletter_subscribers"
+    id: Mapped[int] = ident()
+    email: Mapped[str] = mapped_column(String(254), unique=True)  # in lower case
+    frequency: Mapped[str] = mapped_column(String(10), server_default="monthly")
+    source: Mapped[str] = mapped_column(String(10))  # popup, sign-up, account or admin
+    page: Mapped[str | None] = mapped_column(String(300))  # the page they subscribed on, without its query
+    user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    # in every newsletter's "unsubscribe" and "change how often" links, which work without signing in
+    unsubscribe_token: Mapped[str] = mapped_column(String(64), unique=True, server_default=text(RANDOM_TOKEN_SQL))
+    ip: Mapped[str | None] = mapped_column(INET)  # for a limit on sign-ups from one connection
+    created_at: Mapped[datetime] = created()  # first subscribed
+    subscribed_at: Mapped[datetime] = created()  # latest subscribed (again)
+    unsubscribed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    __table_args__ = (
+        CheckConstraint("email = lower(email)", name="email_lower"),
+        CheckConstraint("frequency in ('weekly', 'monthly', 'occasional')", name="frequency"),
+        CheckConstraint("source in ('popup', 'sign-up', 'account', 'admin')", name="source"),
+    )

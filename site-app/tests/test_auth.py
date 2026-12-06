@@ -78,7 +78,8 @@ def test_signing_in_makes_the_account_and_sets_a_safe_cookie(client, sent, engin
     assert "SameSite=lax" in cookie and "Max-Age=2592000" in cookie and "Path=/" in cookie
     assert rows(engine, "select email from users") == [("anna@example.com",)]
     assert client.get("/api/me").json() == {"signed_in": True, "email": "anna@example.com", "display_name": None,
-                                            "needs_display_name": True, "reply_emails": True, "admin": False}
+                                            "needs_display_name": True, "reply_emails": True,
+                                            "newsletter": False, "newsletter_frequency": None, "admin": False}
 
 
 def test_a_link_works_once(client, sent):
