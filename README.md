@@ -3,13 +3,13 @@
 TODO
 ====
 
-1. Check Google Analytics
 1.5 Instagram
 1.6 Licences open source etc
 1.7 Link to GitHub
 1.8 Show normal blood sugar levels like 5 etc
 1.9 Add audit history
 1.91 Google Search Console
+1.92 imporove email branding
 2. Put in influencers Dr Boodhooa and Jamie
 3. Put in Forum
 4. Put in marketing connections
