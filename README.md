@@ -1,42 +1,152 @@
+<img width="1200" height="630" alt="Richard's Health: three years ago I weighed 143 kg and my diabetes was out of control. I am no longer diabetic, and I've lost 8 stone." src="brand/richards-health-share.jpg" />
+
 # Richard's Health: dashboard code
 
-TODO
-====
+<img width="160" align="right" height="160" alt="Richard Smith" src="https://github.com/user-attachments/assets/f050d69a-3da3-46b1-83f4-b6da46e70fbe" />
 
-1.5 Add a header with Instagram link, github link and sign in and out + anything else which is cool such as some latest stats on my health and update status
-1.6 Licences open source etc
-1.7 Link to GitHub
-1.75 Daily and weekly email updates - perhaps allow the user to type in the sort of info they want to see and let AI gnerate a personalised message
-1.8 Show normal blood sugar levels like 5 etc
-1.85 Before and after pics
-1.9 Add audit history
-1.92 imporove email branding
-2. Put in influencers Dr Boodhooa and Jamie
-3. Improve Forum
-4. Put in marketing connections
-5. Automate Social Media
-6. Click on a health item and comment about that specifically. 
+The code behind [richardshealth.ai](https://richardshealth.ai): a public health dashboard built from three years of Richard Smith's own data. Wearables, NHS test results, medicines and photos, all in one place.
 
-Where the data comes from:
+> Three years ago I weighed 143 kg (22 stone) and my diabetes was out of control. I am no longer diabetic, and I've lost **8 stone**.
 
-- Wearables, data status and medicines: read live from `HealthSync/dashboard_export/`, so the preview shows whatever the daily refresh last made.
-- NHS test results: `NHS record/nhs_results.csv`. Masthead photos: `My Photos/mast_photos.csv`.
-- NHS medicines, conditions and events, and the fonts: copies in `data/` here (taken from the dashboard on 26 Nov 2026).
-- `data/` also holds a copy of every other file (26 Nov 2026), so the folder runs on any computer with Python 3.
-  On another computer those copies are used; on Richard's Mac the live files above take priority.
-- The hosted site serves the copies in `data/`. To bring the wearables, data status and medicines up to date,
-  run this just before committing (6 Dec 2026), then commit `data/` on its own:
-  `python3 ../HealthAutoExport_20261114232644/HealthSync/copy_to_site.py`
-  It copies the latest export from the hourly sync, but only after the publishing guard has checked every file:
-  if any matches, it copies nothing. The NHS results and masthead photos are still copied by hand.
+## What it does
 
-Pages and addresses (4 Dec 2026):
+- **Shows the numbers.** Weight, HbA1c, blood pressure, sleep, heart, activity and workouts, drawn from wearables and the NHS record, refreshed by the hourly sync.
+- **Tells the story.** Pages on why it was built, how it was built with Claude, and how to make your own.
+- **Lets people talk back.** Comments, a forum and sign-in, run by the site app.
+- **Plays nicely with search.** Every page gets its own address, title, social preview, structured data and a plain copy of its words for crawlers that don't run JavaScript.
 
-- Each menu page has its own address: `/` (the health dashboard), `/why-i-built-my-health-dashboard`, `/how-it-was-built-with-claude`, `/about-richard-smith`, `/make-your-own-health-dashboard` and `/contact`. The footer pages are `/privacy-policy`, `/cookie-policy`, `/terms-of-use`, `/medical-disclaimer` and `/accessibility-statement`. Old `/#contact` style links still work and move to the new address.
-- `index.html` still holds every page's markup, and `page-shell.html` is the page template. `build_pages.py` turns them into `preview.html` and one `.html` file per page, each with its own title, description, canonical link, social preview tags, structured data (schema.org) and a copy of the page's words for crawlers that don't run JavaScript. It also writes `sitemap.xml`, `robots.txt` and `llms.txt`.
+## To do
+
+### Site
+
+- [ ] Licences, open source and so on
+- [ ] Link to GitHub
+- [ ] Everywhere an HbA1c is quoted, show the equivalent in mmol/L
+- [ ] Before and after pictures
+- [ ] Add an audit history
+- [ ] Click on a health item and comment on that item specifically
+
+### Email
+
+- [ ] Daily and weekly email updates. Perhaps let the reader type in the sort of thing they want to see, and have AI write them a personalised message
+- [ ] Improve the email branding
+
+### Community and growth
+
+- [ ] Bring in influencers: Dr Boodhooa and Jamie
+- [ ] Improve the forum
+- [ ] Put in marketing connections
+- [ ] Automate social media
+
+### Done
+
+- [x] A slim top bar with Instagram, GitHub, sign in and out, and the latest figures (6 Dec 2026)
+
+## Running it locally
+
+Needs Python 3 and nothing else.
+
+```bash
+python3 serve.py
+```
+
+Then open [http://localhost:8000/](http://localhost:8000/). Only this computer can reach it (it listens on 127.0.0.1).
+
+- `serve.py` rebuilds the pages whenever `index.html`, `page-shell.html` or `build_pages.py` changes. Without it, run `python3 build_pages.py`.
+- `/api/*` is passed to the site app on port 8001. When that isn't running, `/api/*` answers 503 and the rest of the preview works as normal. How to run the site app: [site-app/README.md](site-app/README.md).
+
+## Where the data comes from
+
+| Data | Where the preview reads it |
+|---|---|
+| Wearables, data status and medicines | Live from `HealthSync/dashboard_export/`, so the preview shows whatever the daily refresh last made |
+| NHS test results | `NHS record/nhs_results.csv` |
+| Masthead photos | `My Photos/mast_photos.csv` |
+| NHS medicines, conditions and events, and the fonts | Copies in `data/` here (taken from the dashboard on 26 Nov 2026) |
+
+`data/` also holds a copy of every other file (26 Nov 2026), so the folder runs on any computer with Python 3. On another computer those copies are used; on Richard's Mac the live files above take priority.
+
+## Before you commit
+
+The hosted site serves the copies in `data/`, not the live files. To bring the wearables, data status and medicines up to date:
+
+1. Run the copy script (6 Dec 2026), just before committing:
+
+   ```bash
+   python3 ../HealthAutoExport_20261114232644/HealthSync/copy_to_site.py
+   ```
+
+   It copies the latest export from the hourly sync, but only after the publishing guard has checked every file. If any file matches, it copies nothing.
+2. Copy the NHS results and masthead photos by hand. The script doesn't do those yet.
+3. Commit `data/` on its own.
+4. Open the local preview once, so the figures in `page-figures.json` are current (see below).
+5. Commit the generated page files too. The hosted site serves them as they are.
+
+## Pages and addresses
+
+Updated 4 Dec 2026.
+
+| Menu pages | Footer pages |
+|---|---|
+| `/` (the health dashboard) | `/privacy-policy` |
+| `/why-i-built-my-health-dashboard` | `/cookie-policy` |
+| `/how-it-was-built-with-claude` | `/terms-of-use` |
+| `/about-richard-smith` | `/medical-disclaimer` |
+| `/make-your-own-health-dashboard` | `/accessibility-statement` |
+| `/contact` | |
+
+Old `/#contact` style links still work and move to the new address.
+
+### How the pages are built
+
+- `index.html` holds every page's markup, and `page-shell.html` is the page template.
+- `build_pages.py` turns them into `preview.html` and one `.html` file per page, each with its own title, description, canonical link, social preview tags, structured data (schema.org) and a copy of the page's words for crawlers. It also writes `sitemap.xml`, `robots.txt` and `llms.txt`.
 - Titles, descriptions and addresses are set in `PAGES` at the top of `build_pages.py`.
-- Figures in that crawler copy (weight lost, HbA1c and so on) come from `page-figures.json`. The local preview sends the figures it shows to `serve.py` each time it loads, so opening the preview before a commit keeps them current.
-- The picture shown when the site is shared (`brand/richards-health-share.jpg`, 1200 x 630) is made with `python3 build_pages.py --share-image` (needs Google Chrome). Run it again if the masthead photos or headline change.
-- `serve.py` rebuilds the pages whenever `index.html`, `page-shell.html` or `build_pages.py` changes. Without it, run `python3 build_pages.py`. Commit the generated files: the hosted site serves them as they are.
-- The site app (`site-app/`, 4 Dec 2026) is the server side, for comments, sign-in and the site admin: a Python service with PostgreSQL, run as a second Railway service. Caddy (and `serve.py` locally) passes `/api/*` to it. How to run and deploy it: `site-app/README.md`. The plan: `docs/site-comments-plan.md`. Neither folder is copied into the site's own image (`.dockerignore`).
-- Google Analytics (through Google Tag Manager) loads by default. The footer's "Turn off cookies please" button (and the one on the Cookie policy page) turns it off or back on; the choice is kept in the browser's local storage as `hd-analytics-consent`, and a Global Privacy Control signal counts as off. If the cookies or the Tag Manager setup change, update the Cookie policy page too.
+- Figures in the crawler copy (weight lost, HbA1c and so on) come from `page-figures.json`. The local preview sends the figures it shows to `serve.py` each time it loads, so opening the preview before a commit keeps them current.
+- The picture shown when the site is shared (`brand/richards-health-share.jpg`, 1200 x 630, also the banner at the top of this file) is made with `python3 build_pages.py --share-image` (needs Google Chrome). Run it again if the masthead photos or headline change.
+
+### The site app
+
+`site-app/` (4 Dec 2026) is the server side, for comments, sign-in and the site admin: a Python service with PostgreSQL, run as a second Railway service. Caddy (and `serve.py` locally) passes `/api/*` to it.
+
+- How to run and deploy it: [site-app/README.md](site-app/README.md)
+- The plan: [docs/site-comments-plan.md](docs/site-comments-plan.md)
+- Neither folder is copied into the site's own image (`.dockerignore`).
+
+### Cookies and analytics
+
+Google Analytics (through Google Tag Manager) loads by default. The footer's **Turn off cookies please** button (and the one on the Cookie policy page) turns it off or back on.
+
+- The choice is kept in the browser's local storage as `hd-analytics-consent`.
+- A Global Privacy Control signal counts as off.
+- If the cookies or the Tag Manager setup change, update the Cookie policy page too.
+
+## What's in the repo
+
+| File or folder | What it is |
+|---|---|
+| `index.html`, `page-shell.html` | Every page's markup, and the template they're built into |
+| `build_pages.py` | Builds the page files, sitemap, robots.txt, llms.txt and the share image |
+| `serve.py` | The local preview server |
+| `*.js`, `*.css` | The dashboard's charts, sections and styles (`bloods`, `meds`, `mast`, `top`, `share` and friends) |
+| `admin.html`, `admin.js`, `admin.css` | The site admin page at `/admin` |
+| `data/` | The copies of the data the hosted site serves |
+| `brand/` | Logos and the share image |
+| `site-app/` | The server side: comments, sign-in and admin |
+| `docs/` | Plans and notes, including online safety |
+| `Caddyfile`, `Dockerfile` | How the hosted site is served |
+
+## About Richard
+
+Richard Smith is CEO and Co-Founder of [Formulate](https://formulatedigital.co.uk), an engineering-led consultancy in Guildford, Surrey. He built this dashboard with Claude to keep himself honest, and to show others what's possible with their own data.
+
+> This site shares one person's health data. It isn't medical advice: see the [medical disclaimer](https://richardshealth.ai/medical-disclaimer).
+
+- **Web:** [richardshealth.ai](https://richardshealth.ai)
+- **Instagram:** [@richards_health](https://www.instagram.com/richards_health/)
+- **LinkedIn:** [linkedin.com/in/richardsmithtechnologist](https://www.linkedin.com/in/richardsmithtechnologist/)
+- **Get in touch:** [richardshealth.ai/contact](https://richardshealth.ai/contact)
+
+Thanks
+
+Richard.
