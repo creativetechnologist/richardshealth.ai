@@ -214,7 +214,7 @@
      "@type": "HowToStep",
      "position": 7,
      "name": "Share it, if you want to",
-     "text": "A dashboard starts private to you. You decide if and when anyone else sees it."
+     "text": "A dashboard starts private to you. You decide if and when anyone else sees it. If you want a site of your own like this one, the Technical setup page shows how it’s hosted."
     }
    ]
   }
@@ -346,15 +346,56 @@
       <p class="hd-lede" data-read lang="en-GB">You don’t need to write code. You need your data in one folder, Claude, and the patience to check the numbers before you trust them.</p>
     </div></header>
     <div class="hd-wrap hd-site">
+      <section class="hd-site__block" id="make-glance" aria-labelledby="make-glance-h">
+        <div class="hd-site__head">
+          <h2 id="make-glance-h">At a glance</h2>
+        </div>
+        <div class="hd-stats hd-glance">
+          <div class="hd-stat"><p class="hd-stat__k">Code to write</p><p class="hd-stat__v hd-stat__v--sm">None: Claude writes it</p></div>
+          <div class="hd-stat"><p class="hd-stat__k">First version</p><p class="hd-stat__v hd-stat__v--sm">An evening</p></div>
+          <div class="hd-stat"><p class="hd-stat__k">Starts from</p><p class="hd-stat__v hd-stat__v--sm">A folder on your computer</p></div>
+          <div class="hd-stat"><p class="hd-stat__k">Who sees it</p><p class="hd-stat__v hd-stat__v--sm">Only you, until you choose</p></div>
+        </div>
+      </section>
+
       <section class="hd-site__block" id="make-need" aria-labelledby="make-need-h">
         <div class="hd-site__head">
           <h2 id="make-need-h">What you’ll need</h2>
+          <p class="hd-site__sub">The same tools this site is built with. The <a class="hd-link" href="/technical-setup" data-page-link="technical-setup">Technical setup</a> page has the full list.</p>
         </div>
-        <div class="hd-need">
-          <div><h3>Claude</h3><p>The Claude desktop app with Cowork, so Claude can work with files on your computer and run tasks on a schedule.</p></div>
-          <div><h3>Your data</h3><p>Apple Health on an iPhone is the easiest start, along with anything that feeds it: a smart scale such as the <a class="hd-link" href="/withings-scale" data-page-link="withings-scale">Withings Scale</a>, a ring such as the <a class="hd-link" href="/oura-ring" data-page-link="oura-ring">Oura Ring</a>, or a watch. Most devices can also export their own data.</p></div>
-          <div><h3>Your GP record</h3><p>Optional. In England, the <a class="hd-link" href="/nhs-app-and-website" data-page-link="nhs-app-and-website">NHS App</a> shows your GP record, including test results and medicines.</p></div>
-          <div><h3>Time</h3><p>An evening for a first version. The rest comes from small improvements as you spot things you want to see.</p></div>
+        <div class="hd-tech">
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/claude.svg" width="32" height="32" loading="lazy" alt="Claude logo"></span>
+              <div><h3>Claude</h3><p class="hd-tech__role">Does the building</p></div>
+            </div>
+            <p>The Claude desktop app with Cowork, so Claude can work with files on your computer and run tasks on a schedule. You describe what you want in plain words; Claude writes and checks the code.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://claude.ai/download" target="_blank" rel="noopener noreferrer">Download Claude</a><a class="hd-link hd-tech__fm" href="https://www.formulatedigital.co.uk/services/ai-training/claude?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Claude training at Formulate</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/apple.svg" width="32" height="32" loading="lazy" alt="Apple logo"></span>
+              <div><h3>Apple Health</h3><p class="hd-tech__role">Your readings in one place</p></div>
+            </div>
+            <p>Apple Health on an iPhone is the easiest start, along with anything that feeds it: a smart scale such as the <a class="hd-link" href="/withings-scale" data-page-link="withings-scale">Withings Scale</a>, a ring such as the <a class="hd-link" href="/oura-ring" data-page-link="oura-ring">Oura Ring</a>, or a watch. Most devices can also export their own data.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://www.apple.com/uk/health/" target="_blank" rel="noopener noreferrer">Apple Health</a><a class="hd-link hd-tech__fm" href="https://www.formulatedigital.co.uk/services/data-migration-modernisation?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Bringing data together at Formulate</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><img src="/brand/tech/health-auto-export.svg" width="32" height="32" loading="lazy" alt="A phone with a heart on its screen, standing in for Health Auto Export"></span>
+              <div><h3>Health Auto Export</h3><p class="hd-tech__role">Optional: keeps it current</p></div>
+            </div>
+            <p>An iPhone app that copies new Health data to a folder in iCloud Drive every hour, so you never have to export by hand again. It’s how this site stays up to date.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://www.healthyapps.dev/" target="_blank" rel="noopener noreferrer">Health Auto Export</a><a class="hd-link" href="https://www.apple.com/uk/icloud/" target="_blank" rel="noopener noreferrer">iCloud</a></p>
+          </article>
+          <article class="hd-tech__card">
+            <div class="hd-tech__head">
+              <span class="hd-tech__logo"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M9 2.8h6c1.3 0 2.4 1.1 2.4 2.4v13.6c0 1.3-1.1 2.4-2.4 2.4H9c-1.3 0-2.4-1.1-2.4-2.4V5.2c0-1.3 1.1-2.4 2.4-2.4zM10.6 18.4h2.8M9.6 13.4h4.8M9.6 15.6h3.2"/><path class="hd-ico__dot" d="M11.3 6.4h1.4v1.5h1.5v1.4h-1.5v1.5h-1.4V9.3H9.8V7.9h1.5z"/></svg></span>
+              <div><h3>Your GP record</h3><p class="hd-tech__role">Optional, in England</p></div>
+            </div>
+            <p>The <a class="hd-link" href="/nhs-app-and-website" data-page-link="nhs-app-and-website">NHS App</a> shows your GP record, including test results and medicines. Copy the parts you want into a file in the same folder, and Claude can chart them alongside everything else.</p>
+            <p class="hd-tech__links"><a class="hd-link" href="https://www.nhs.uk/nhs-app/" target="_blank" rel="noopener noreferrer">The NHS App</a></p>
+          </article>
         </div>
       </section>
 
@@ -363,42 +404,73 @@
           <h2 id="make-steps-h">Step by step</h2>
           <p class="hd-site__sub">Copy the starter prompts and change the details to suit you.</p>
         </div>
-        <ol class="hd-steps">
-          <li class="hd-step">
-            <span class="hd-step__n" aria-hidden="true">1</span>
-            <div><h3>Put your data in one folder</h3><p>On iPhone, open the Health app, tap your profile picture and choose Export All Health Data, then save the file to a folder on your computer. To keep it current without doing that again, an app such as Health Auto Export can copy new data to an iCloud Drive folder every hour.</p></div>
-          </li>
-          <li class="hd-step">
-            <span class="hd-step__n" aria-hidden="true">2</span>
-            <div><h3>Give Claude the folder</h3><p>In the Claude desktop app, start a task in Cowork and add the folder, so Claude can read the files on your computer. Nothing is shared with anyone at this point.</p></div>
-          </li>
-          <li class="hd-step">
-            <span class="hd-step__n" aria-hidden="true">3</span>
-            <div><h3>Ask for a dashboard</h3><p>Describe what you want to see, in your own words.</p>
-              <div class="hd-prompt"><div class="hd-prompt__head"><span>Starter prompt</span><button type="button" class="hd-prompt__copy" data-prompt-copy>Copy<span data-prompt-ok hidden> ✓</span></button></div><p class="hd-prompt__text">I’ve added a folder with my Apple Health export. Build me a dashboard of my weight, steps, sleep and resting heart rate over the last three years. Show where every number comes from, and tell me about any gaps or problems in the data.</p></div>
+        <ol class="hd-pipe">
+          <li class="hd-pipe__step">
+            <span class="hd-pipe__mark"><img src="/brand/tech/apple.svg" width="28" height="28" alt="Apple logo"></span>
+            <div class="hd-pipe__body">
+              <p class="hd-pipe__n">Step 01</p>
+              <h3>Put your data in one folder</h3>
+              <p>On iPhone, open the Health app, tap your profile picture and choose Export All Health Data, then save the file to a folder on your computer. To keep it current without doing that again, an app such as Health Auto Export can copy new data to an iCloud Drive folder every hour.</p>
+              <p class="hd-pipe__tools"><a class="hd-pipe__tool" href="https://www.apple.com/uk/health/" target="_blank" rel="noopener noreferrer"><span class="hd-pipe__chip"><img src="/brand/tech/apple.svg" width="18" height="18" alt=""></span>Apple Health</a><a class="hd-pipe__tool" href="https://www.healthyapps.dev/" target="_blank" rel="noopener noreferrer"><span class="hd-pipe__chip"><img src="/brand/tech/health-auto-export.svg" width="18" height="18" alt=""></span>Health Auto Export</a><a class="hd-pipe__tool" href="https://www.apple.com/uk/icloud/" target="_blank" rel="noopener noreferrer"><span class="hd-pipe__chip"><img src="/brand/tech/icloud.svg" width="18" height="18" alt=""></span>iCloud Drive</a></p>
             </div>
           </li>
-          <li class="hd-step">
-            <span class="hd-step__n" aria-hidden="true">4</span>
-            <div><h3>Check the numbers</h3><p>Compare a few figures with your apps before you trust the rest. Double-counted steps and duplicate records are common, and Claude can find and fix them once it knows to look.</p>
+          <li class="hd-pipe__step">
+            <span class="hd-pipe__mark"><img src="/brand/tech/claude.svg" width="28" height="28" alt="Claude logo"></span>
+            <div class="hd-pipe__body">
+              <p class="hd-pipe__n">Step 02</p>
+              <h3>Give Claude the folder</h3>
+              <p>In the Claude desktop app, start a task in Cowork and add the folder, so Claude can read the files on your computer. Nothing is shared with anyone at this point.</p>
+              <p class="hd-pipe__tools"><a class="hd-pipe__tool" href="https://claude.ai/download" target="_blank" rel="noopener noreferrer"><span class="hd-pipe__chip"><img src="/brand/tech/claude.svg" width="18" height="18" alt=""></span>The Claude desktop app</a></p>
+            </div>
+          </li>
+          <li class="hd-pipe__step">
+            <span class="hd-pipe__mark"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M3.5 20h17M3.5 4v16M6.5 16l4-5 3.5 3 4.5-6.2"/><circle class="hd-ico__dot" cx="18.5" cy="7.8" r="1.5"/></svg></span>
+            <div class="hd-pipe__body">
+              <p class="hd-pipe__n">Step 03</p>
+              <h3>Ask for a dashboard</h3>
+              <p>Describe what you want to see, in your own words.</p>
+              <div class="hd-prompt"><div class="hd-prompt__head"><span>Starter prompt</span><button type="button" class="hd-prompt__copy" data-prompt-copy>Copy<span data-prompt-ok hidden> ✓</span></button></div><p class="hd-prompt__text">I’ve added a folder with my Apple Health export. Build me a dashboard of my weight, steps, sleep and resting heart rate over the last three years. Show where every number comes from, and tell me about any gaps or problems in the data.</p></div>
+              <p class="hd-tech__links"><a class="hd-link hd-tech__fm" href="https://www.formulatedigital.co.uk/technology/power-bi?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Business dashboards at Formulate</a></p>
+            </div>
+          </li>
+          <li class="hd-pipe__step">
+            <span class="hd-pipe__mark"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="hd-ico__line" cx="10.5" cy="10.5" r="6.7"/><path class="hd-ico__line" d="M15.3 15.3l5.2 5.2M7.7 10.7l1.9 1.9 3.6-3.9"/></svg></span>
+            <div class="hd-pipe__body">
+              <p class="hd-pipe__n">Step 04</p>
+              <h3>Check the numbers</h3>
+              <p>Compare a few figures with your apps before you trust the rest. Double-counted steps and duplicate records are common, and Claude can find and fix them once it knows to look.</p>
               <div class="hd-prompt"><div class="hd-prompt__head"><span>Starter prompt</span><button type="button" class="hd-prompt__copy" data-prompt-copy>Copy<span data-prompt-ok hidden> ✓</span></button></div><p class="hd-prompt__text">Check the dashboard against the source files. Pick five days at random and compare every figure on them. List anything that doesn’t match, and why.</p></div>
             </div>
           </li>
-          <li class="hd-step">
-            <span class="hd-step__n" aria-hidden="true">5</span>
-            <div><h3>Decide what stays private</h3><p>Read through everything on the page before anyone else sees it. Health records hold things you may not want to share. Tell Claude what to leave out, and ask for it to be a rule so it never comes back on a refresh.</p>
+          <li class="hd-pipe__step">
+            <span class="hd-pipe__mark"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5M5.8 10.5h12.4c.7 0 1.3.6 1.3 1.3v7.4c0 .7-.6 1.3-1.3 1.3H5.8c-.7 0-1.3-.6-1.3-1.3v-7.4c0-.7.6-1.3 1.3-1.3z"/><circle class="hd-ico__dot" cx="12" cy="15.4" r="1.5"/></svg></span>
+            <div class="hd-pipe__body">
+              <p class="hd-pipe__n">Step 05</p>
+              <h3>Decide what stays private</h3>
+              <p>Read through everything on the page before anyone else sees it. Health records hold things you may not want to share. Tell Claude what to leave out, and ask for it to be a rule so it never comes back on a refresh.</p>
               <div class="hd-prompt"><div class="hd-prompt__head"><span>Starter prompt</span><button type="button" class="hd-prompt__copy" data-prompt-copy>Copy<span data-prompt-ok hidden> ✓</span></button></div><p class="hd-prompt__text">Leave anything about [topic] out of the dashboard, and make that a rule so it stays out every time the data is refreshed.</p></div>
+              <p class="hd-tech__links"><a class="hd-link hd-tech__fm" href="https://www.formulatedigital.co.uk/security?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">How Formulate handles security</a></p>
             </div>
           </li>
-          <li class="hd-step">
-            <span class="hd-step__n" aria-hidden="true">6</span>
-            <div><h3>Keep it current</h3><p>Ask Claude to set up a scheduled task. It runs while your computer is awake and the Claude app is open.</p>
+          <li class="hd-pipe__step">
+            <span class="hd-pipe__mark"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="hd-ico__line" cx="12" cy="12" r="8.5"/><path class="hd-ico__line" d="M12 7.2V12l3.2 2.1"/><circle class="hd-ico__dot" cx="12" cy="12" r="1.3"/></svg></span>
+            <div class="hd-pipe__body">
+              <p class="hd-pipe__n">Step 06</p>
+              <h3>Keep it current</h3>
+              <p>Ask Claude to set up a scheduled task. It runs while your computer is awake and the Claude app is open.</p>
               <div class="hd-prompt"><div class="hd-prompt__head"><span>Starter prompt</span><button type="button" class="hd-prompt__copy" data-prompt-copy>Copy<span data-prompt-ok hidden> ✓</span></button></div><p class="hd-prompt__text">Set up a scheduled task that refreshes the dashboard from this folder every morning and updates only what has changed.</p></div>
+              <p class="hd-tech__links"><a class="hd-link hd-tech__fm" href="https://www.formulatedigital.co.uk/services/ai-implementation?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">AI implementation at Formulate</a></p>
             </div>
           </li>
-          <li class="hd-step">
-            <span class="hd-step__n" aria-hidden="true">7</span>
-            <div><h3>Share it, if you want to</h3><p>A dashboard starts private to you. You decide if and when anyone else sees it.</p></div>
+          <li class="hd-pipe__step">
+            <span class="hd-pipe__mark"><svg class="hd-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M12 14.5V3.5M8.2 7.3 12 3.5l3.8 3.8M7 10.5H5.8c-.7 0-1.3.6-1.3 1.3v7.4c0 .7.6 1.3 1.3 1.3h12.4c.7 0 1.3-.6 1.3-1.3v-7.4c0-.7-.6-1.3-1.3-1.3H17"/><circle class="hd-ico__dot" cx="12" cy="16.6" r="1.4"/></svg></span>
+            <div class="hd-pipe__body">
+              <p class="hd-pipe__n">Step 07</p>
+              <h3>Share it, if you want to</h3>
+              <p>A dashboard starts private to you. You decide if and when anyone else sees it. If you want a site of your own like this one, the <a class="hd-link" href="/technical-setup" data-page-link="technical-setup">Technical setup</a> page shows how it’s hosted.</p>
+              <p class="hd-pipe__tools"><a class="hd-pipe__tool" href="https://github.com/" target="_blank" rel="noopener noreferrer"><span class="hd-pipe__chip"><img src="/brand/tech/github.svg" width="18" height="18" alt=""></span>GitHub</a><a class="hd-pipe__tool" href="https://railway.com/" target="_blank" rel="noopener noreferrer"><span class="hd-pipe__chip"><img src="/brand/tech/railway.svg" width="18" height="18" alt=""></span>Railway</a></p>
+              <p class="hd-tech__links"><a class="hd-link hd-tech__fm" href="https://www.formulatedigital.co.uk/services/web-platform-development?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">Web platforms at Formulate</a></p>
+            </div>
           </li>
         </ol>
       </section>

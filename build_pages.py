@@ -287,7 +287,7 @@ def structured_data(page, markup, today):
     if page["type"] == "HowTo":
         s, e = page_block(markup, page["id"])
         steps = []
-        for li in re.findall(r'<li class="hd-step">(.*?)</li>', markup[s:e], re.S):
+        for li in re.findall(r'<li class="hd-(?:step|pipe__step)">(.*?)</li>', markup[s:e], re.S):
             name = plain(re.search(r"<h3>(.*?)</h3>", li, re.S).group(1))
             text = " ".join(plain(t) for t in re.findall(r"<p>(.*?)</p>", li, re.S))
             prompt = re.search(r'<p class="hd-prompt__text">(.*?)</p>', li, re.S)
