@@ -1,4 +1,4 @@
-<img width="1200" height="630" alt="Richard's Health: three years ago I weighed 143 kg and my diabetes was out of control. I am no longer diabetic, and I've lost 54 kg (8 stone)." src="brand/richards-health-share.jpg" />
+<img width="1200" height="630" alt="Richard's Health: three years ago I weighed 143 kg and my diabetes was out of control. I am no longer diabetic, and I've lost 8 stone." src="brand/richards-health-share.jpg" />
 
 # Richard's Health: dashboard code
 
@@ -6,7 +6,7 @@
 
 The code behind [richardshealth.ai](https://richardshealth.ai): a public health dashboard built from three years of Richard Smith's own data. Wearables, NHS test results, medicines and photos, all in one place.
 
-> Three years ago I weighed 143 kg (22 stone) and my diabetes was out of control. I am no longer diabetic, and I've lost **54 kg** (8 stone).
+> Three years ago I weighed 143 kg (22 stone) and my diabetes was out of control. I am no longer diabetic, and I've lost **8 stone**.
 
 ## What it does
 
@@ -19,11 +19,9 @@ The code behind [richardshealth.ai](https://richardshealth.ai): a public health 
 
 ### Site
 
-- [ ] Link to GitHub
 - [ ] Before and after pictures
 - [ ] Add an audit history
 - [ ] Click on a health item and comment on that item specifically
-- [ ] Page about RailWay
 - [ ] New feature request which can be made but does require the user to be logged in
 - [ ] Increase GEO and SEO optimisation and get stats about this in the dashboard
 - [ ] Make a store! 
@@ -39,11 +37,10 @@ The code behind [richardshealth.ai](https://richardshealth.ai): a public health 
 - [ ] Improve the forum
 - [ ] Put in marketing connections
 - [ ] Automate social media
+- [ ] Setup X
 
 ### Done
 
-- [x] Open source licences: MIT for the code, CC BY-NC 4.0 for the writing and charts, CC BY 4.0 for the health data, on a new `/licences` page linked from the footer (6 Dec 2026)
-- [x] Everywhere an HbA1c is quoted, the average blood sugar it works out to in mmol/L beside it (6 Dec 2026)
 - [x] A slim top bar with Instagram, GitHub, sign in and out, and the latest figures (6 Dec 2026)
 
 ## Running it locally
@@ -95,10 +92,9 @@ Updated 4 Dec 2026.
 | `/` (the health dashboard) | `/privacy-policy` |
 | `/why-i-built-my-health-dashboard` | `/cookie-policy` |
 | `/how-it-was-built-with-claude` | `/terms-of-use` |
-| `/technical-setup` (6 Dec 2026) | |
 | `/about-richard-smith` | `/medical-disclaimer` |
 | `/make-your-own-health-dashboard` | `/accessibility-statement` |
-| `/contact` | `/licences` (6 Dec 2026) |
+| `/contact` | |
 
 Old `/#contact` style links still work and move to the new address.
 
@@ -140,34 +136,6 @@ Google Analytics (through Google Tag Manager) loads by default. The footer's **T
 | `site-app/` | The server side: comments, sign-in and admin |
 | `docs/` | Plans and notes, including online safety |
 | `Caddyfile`, `Dockerfile` | How the hosted site is served |
-
-## Licences
-
-Updated 6 Dec 2026. The [Licences page](https://richardshealth.ai/licences) on the site has the same details in full.
-
-| What | Licence | What you can do |
-|---|---|---|
-| The code: HTML, CSS, JavaScript, the forum app (`site-app/`) and the build scripts | [MIT](LICENSE) | Use, change and share it for anything, including commercial work. Keep the copyright notice. |
-| My writing, and the charts of my data | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) | Share and adapt them with credit, but not commercially. |
-| My health data (`data/`) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([details](data/LICENSE.md)) | Use it for anything, including research and commercial work, with credit. |
-| Photos of me, and the Richard's Health name and logo | All rights reserved | Please ask first. |
-| Forum posts | Their writers' own | See the [terms of use](https://richardshealth.ai/terms-of-use). |
-
-The code that draws the charts is MIT, so you can use it to chart your own data; a chart showing my data, such as a screenshot, is CC BY-NC. If you build your own site from this code, please give it your own name, logo and photos.
-
-How to credit:
-
-- Writing and charts: "From Richard's Health by Richard Smith, richardshealth.ai, CC BY-NC 4.0"
-- Health data: "Health data from Richard's Health by Richard Smith (richardshealth.ai), CC BY 4.0"
-
-Made by others, under their own licences:
-
-- **Fonts:** DM Sans, Fraunces and Poppins (embedded in `data/brand_fonts.json`), by their project authors, under the [SIL Open Font License 1.1](https://openfontlicense.org).
-- **Product photos:** the Withings Body Smart (`brand/withings-body-smart.jpg`) and Oura Ring 4 (`brand/oura-ring-4.png`) photos are © Withings and © Oura. They, and the medicine pack photos (`data/med_photos.csv`), aren't covered by the licences above.
-- **Social logos:** from [Simple Icons](https://simpleicons.org) (CC0). The logos are trademarks of their owners.
-- **Software:** FastAPI, SQLAlchemy, Alembic and pytest (MIT), Uvicorn and httpx2 (BSD-3-Clause), python-multipart, OpenTelemetry and Caddy (Apache 2.0), Psycopg (LGPL-3.0) and d3 (ISC, licence in `local/lib/d3-LICENSE.txt`).
-
-Questions about reuse: [hello@richardshealth.ai](mailto:hello@richardshealth.ai?subject=Licences).
 
 ## About Richard
 
