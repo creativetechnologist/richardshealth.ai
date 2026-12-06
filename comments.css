@@ -77,6 +77,9 @@
 .hd .hd-cm__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 /* the "Continue with ..." buttons: two to a row, one on a narrow screen */
 .hd .hd-cm__providers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 8px 12px; width: 100%; min-width: 0; max-width: 452px; }
+/* "Coming soon" beside a way to sign in that isn't open to everyone yet */
+.hd .hd-cm__providers .hd-cm__btn { flex-wrap: wrap; column-gap: 8px; row-gap: 4px; }
+.hd .hd-cm__tag--soon { margin-right: 0; background: var(--lk-yellow-soft); font-weight: 600; }
 
 /* forms */
 .hd .hd-cm__card { display: grid; gap: 12px; max-width: 46em; padding: 24px; border-radius: 24px; background: var(--lk-surface); }

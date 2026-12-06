@@ -16,6 +16,9 @@
   const SITE = 'Richard’s Health';
   let me = null; // the reader, from /api/me
   let providers = null; // the other ways to sign in that are switched on (Google, Microsoft, LinkedIn, Facebook), from /api/auth/providers
+  // Ways to sign in labelled "Coming soon" and left out of the "continue with ..." sentence. Facebook until Meta
+  // approves the app for Live (6 Dec 2026): take it out of this list then.
+  const SOON = new Set(['facebook']);
   let drawn = 0; // each draw's number, so a late answer for a page the reader has left is ignored
   let flash = ''; // said at the top of the next page drawn (after posting, signing out and so on)
 
@@ -203,10 +206,12 @@
       },
     }, field('Email address', email), where, row(h('button', { type: 'submit', class: 'hd-cm__btn hd-cm__btn--go' }, 'Email me a sign-in link')));
     const back = enc(location.pathname + location.search);
-    const others = (providers || []).map((p) => h('a', { class: 'hd-cm__btn', href: `${p.start}?next=${back}` }, `Continue with ${p.name}`));
+    const others = (providers || []).map((p) => h('a', { class: 'hd-cm__btn', href: `${p.start}?next=${back}` }, `Continue with ${p.name}`,
+      SOON.has(p.id) ? [' ', h('span', { class: 'hd-cm__tag hd-cm__tag--soon' }, 'Coming soon')] : null));
+    const ready = (providers || []).filter((p) => !SOON.has(p.id)).map((p) => p.name);
     add(box, heading ? h('h3', {}, heading) : null,
       others.length
-        ? [h('p', { class: 'hd-cm__hint' }, `No password needed: continue with ${OR.format(providers.map((p) => p.name))}, or have a sign-in link emailed to you. You stay signed in on this device for 30 days. Your email address is never shown on the site.`),
+        ? [h('p', { class: 'hd-cm__hint' }, `No password needed: ${ready.length ? `continue with ${OR.format(ready)}, or ` : ''}have a sign-in link emailed to you. You stay signed in on this device for 30 days. Your email address is never shown on the site.`),
           h('div', { class: 'hd-cm__providers' }, others), h('p', { class: 'hd-cm__or' }, 'Or use your email address')]
         : h('p', { class: 'hd-cm__hint' }, 'No password needed. You’ll get an email with a link that signs you in on this device for 30 days. Your email address is never shown on the site.'),
       form,

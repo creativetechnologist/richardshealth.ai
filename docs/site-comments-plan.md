@@ -184,7 +184,9 @@ Progress (5 Dec 2026):
 - **To make the policy true:** IP addresses on reports are now cleared after 30 days, and robots.txt keeps crawlers out of /api/.
 - **Already done:** the site's password came off on 5 Dec 2026, and llms.txt and the sitemap list the Comments page.
 - **Online Safety Act.** Claude drafted the illegal content risk assessment and the children's access assessment for Richard to sign off. [online-safety.md](online-safety.md) has the link, the targets, what to do with illegal content and the standard replies. To match it, the Terms of use gained an "Illegal content" section (how terrorist, child abuse and other illegal content is taken down and reported, and accounts run for proscribed organisations removed), and the message after a report now says Richard looks at it within 2 days.
-- **Still to do (Richard):** publish the Google Auth Platform app (it is in Testing), switch the Facebook app to Live, sign off the Online Safety Act assessment, register with the NCA's reporting portal, and the launch checks on live.
+- **Google sign-in is open to everyone** (6 Dec 2026): the Google Auth Platform app is published, and Google sign-in works on the live site.
+- **Facebook** (6 Dec 2026): Meta asked for a business portfolio before the app can go Live. It is connected and in Meta's review; once approved, finish **Publish → Go live** and test with an account that has no role on the app. Meanwhile the Facebook button says "Coming soon" and the sign-in box doesn't offer it; take `facebook` out of `SOON` in comments.js once it's Live.
+- **Still to do (Richard):** switch the Facebook app to Live, sign off the Online Safety Act assessment, register with the NCA's reporting portal, and the launch checks on live.
 
 ## Later admin sections (after comments launch)
 
