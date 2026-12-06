@@ -10,7 +10,7 @@ from sqlalchemy import (
     BigInteger, Boolean, CheckConstraint, Computed, DateTime, ForeignKey, Identity, Index, Integer, MetaData,
     String, Text, func, text,
 )
-from sqlalchemy.dialects.postgresql import INET, JSONB, TSVECTOR
+from sqlalchemy.dialects.postgresql import ARRAY, INET, JSONB, TSVECTOR
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 # Predictable constraint names, so later migrations can find them
@@ -234,3 +234,26 @@ class SiteError(Base):
     last_seen: Mapped[datetime] = created()
     resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     __table_args__ = (CheckConstraint("kind in ('browser', 'server')", name="kind"),)
+
+
+class AuditEntry(Base):
+    """One insert, change or deletion in any table (6 Dec 2026), written by the database itself: a trigger on every
+    table, and on each new table as soon as it is made (migrations/versions/0008_audit_trail.py says how). Only
+    added to, never changed, except that deleting an account wipes old_data and new_data from its rows."""
+    __tablename__ = "audit_log"
+    id: Mapped[int] = ident()
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), index=True)
+    table_name: Mapped[str] = mapped_column(String(63))
+    action: Mapped[str] = mapped_column(String(8))  # INSERT, UPDATE, DELETE or TRUNCATE
+    row_id: Mapped[str | None] = mapped_column(String(300))  # the primary key, as text
+    user_id: Mapped[int | None] = mapped_column(BigInteger, index=True)  # whose row it is (no foreign key: kept after)
+    actor_id: Mapped[int | None] = mapped_column(BigInteger, index=True)  # who was signed in when it was made
+    source: Mapped[str | None] = mapped_column(String(300))  # "PATCH /api/me", "migration", or the database user
+    changed: Mapped[list[str] | None] = mapped_column(ARRAY(Text))  # for a change: the columns that changed
+    old_data: Mapped[dict | None] = mapped_column(JSONB)
+    new_data: Mapped[dict | None] = mapped_column(JSONB)
+    forgotten_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))  # its account was deleted
+    __table_args__ = (
+        CheckConstraint("action in ('INSERT', 'UPDATE', 'DELETE', 'TRUNCATE')", name="action"),
+        Index("ix_audit_log_table_row", "table_name", "row_id"),
+    )

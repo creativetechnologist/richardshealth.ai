@@ -90,6 +90,13 @@ def sent(app_on_test_db, engine, monkeypatch):
     yield emails
     with engine.begin() as conn:
         conn.execute(text(f"truncate {PEOPLE_TABLES} restart identity cascade"))
+        clear_audit_log(conn)
+
+
+def clear_audit_log(conn):
+    """The audit log refuses to be emptied (0008), except like this, between tests."""
+    conn.execute(text("set local audit.forgetting = 'on'"))
+    conn.execute(text("truncate audit_log restart identity"))
 
 
 @pytest.fixture

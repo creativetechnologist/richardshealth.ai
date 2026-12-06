@@ -9,6 +9,7 @@ Python (FastAPI), with PostgreSQL. Caddy passes `/api/*` on the site to this app
 - `app/forum.py`: boards, topics, posts, likes, reports and search. `app/notify.py`: reply emails (and turning them off), and alerts to Richard.
 - `app/alerts.py`: more emails to Richard: each sign-up, display name, like, edit, deletion and account change, and anything that stops someone signing in or posting (at most one email per kind of failure every 10 minutes).
 - `app/errors.py`: error watching. Script errors from `errors.js` on every page, and unexpected errors in this app, grouped for the admin's Errors section at `/admin/errors`, with an email for each new one.
+- The audit trail: the database records every row added, changed or deleted in every table, with who was signed in and which address made it, in `audit_log` (`migrations/versions/0008_audit_trail.py` explains how). The admin's Audit trail section at `/admin/audit` searches it. New tables are covered automatically, so a new migration needs nothing extra. Sign-in tokens and other secrets show as "(hidden)", and deleting an account wipes what the log held from that account's rows.
 - `app/admin.py`: the site admin's data at `/api/admin/*`. The page itself is `admin.html`, `admin.js` and `admin.css` in the repo's root.
 - `app/guard.py`: the exclusion-list check. `app/mail.py`: sending email through Postmark.
 - `app/models.py`: the database tables. `migrations/versions/`: the changes that create them.

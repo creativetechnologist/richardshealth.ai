@@ -3,7 +3,8 @@
 Only for the admin: the account named in ADMIN_EMAIL, signed in with Google in the last 12 hours (see oauth.py).
 Anyone else gets "Please sign in" and nothing more. Every change is written to the admin log.
 
-Sections so far: Comments (posts and topics, held posts, reports), Users, Errors (errors.py) and the Admin log. Later sections
+Sections so far: Comments (posts and topics, held posts, reports), Users, Errors (errors.py), the Admin log and the
+Audit trail (every change to every table, recorded by the database itself: migrations/versions/0008_audit_trail.py). Later sections
 (docs/site-comments-plan.md, "Later admin sections") add their own routes here, behind the same check.
 
 Held posts: they matched the publishing exclusion list. Approving one that still matches needs "confirm", because
@@ -12,18 +13,18 @@ the rule is that nothing about the medicines on that list is published: approve 
 checks the words again, so neither ever publishes a match on its own. Editing a held post leaves it held: only
 "approve" makes it live.
 """
-from datetime import timedelta
+from datetime import date, timedelta
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from pydantic import BaseModel
-from sqlalchemy import and_, delete, exists, func, or_, select, update
+from sqlalchemy import Text, and_, cast, delete, exists, func, or_, select, text, update
 from sqlalchemy.orm import Session, aliased
 
 from . import errors, guard
 from .db import get_db
 from .deps import current_session, is_admin_session, now
 from .forum import clean_body, clean_title, iso, must_hold, topic_url
-from .models import AdminLog, Board, Like, Post, ProviderAccount, Report, SiteError, Topic, User, UserSession
+from .models import AdminLog, AuditEntry, Board, Like, Post, ProviderAccount, Report, SiteError, Topic, User, UserSession
 from .security import require_site_request
 
 PER_PAGE = 30
@@ -570,3 +571,59 @@ def admin_log(page: int = Query(1, ge=1, le=1000), admin: User = Depends(require
         {"id": e.id, "created_at": iso(e.created_at), "admin": name or email, "action": e.action,
          "target_type": e.target_type, "target_id": e.target_id, "reason": e.reason, "details": e.details}
         for e, name, email in rows[:LOG_PER_PAGE]]}
+
+
+# ---- Audit trail ---------------------------------------------------------------------------------------------------
+
+AUDIT_PER_PAGE = 50
+AUDIT_ACTIONS = ("INSERT", "UPDATE", "DELETE", "TRUNCATE")
+
+
+def like_pattern(words: str) -> str:
+    return "%" + words.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+
+
+def audited_tables(db: Session) -> list[str]:
+    """Every table with the audit trigger on it, so the filter lists tables before they've had any changes."""
+    return list(db.scalars(text("select distinct c.relname from pg_trigger t join pg_class c on c.oid = t.tgrelid "
+                                "join pg_namespace s on s.oid = c.relnamespace "
+                                "where t.tgname = 'audit' and s.nspname = current_schema() order by 1")))
+
+
+@router.get("/audit")
+def audit_trail(q: str = Query("", max_length=100), table: str = Query("", max_length=63),
+                action: str = Query("", max_length=8), row: str = Query("", max_length=300),
+                person: int | None = Query(None, ge=1), since: date | None = Query(None),
+                until: date | None = Query(None), page: int = Query(1, ge=1, le=1000),
+                admin: User = Depends(require_admin), db: Session = Depends(get_db)):
+    """Every change to every table, newest first. q searches the table, row, address, values and who made it;
+    person is an account that made the change or whose row it was."""
+    actor = aliased(User)
+    query = select(AuditEntry, actor.display_name, actor.email).outerjoin(actor, actor.id == AuditEntry.actor_id)
+    if table:
+        query = query.where(AuditEntry.table_name == table)
+    if action:
+        if action not in AUDIT_ACTIONS:
+            raise HTTPException(422, "Unknown kind of change.")
+        query = query.where(AuditEntry.action == action)
+    if row:
+        query = query.where(AuditEntry.row_id == row)
+    if person:
+        query = query.where(or_(AuditEntry.actor_id == person, AuditEntry.user_id == person))
+    if since:
+        query = query.where(AuditEntry.at >= since)
+    if until:
+        query = query.where(AuditEntry.at < until + timedelta(days=1))
+    words = q.strip()
+    if words:
+        like = like_pattern(words)
+        query = query.where(or_(*(c.ilike(like, escape="\\") for c in (
+            AuditEntry.table_name, AuditEntry.row_id, AuditEntry.source, cast(AuditEntry.old_data, Text),
+            cast(AuditEntry.new_data, Text), actor.email, actor.display_name))))
+    rows = db.execute(query.order_by(AuditEntry.id.desc())
+                      .offset((page - 1) * AUDIT_PER_PAGE).limit(AUDIT_PER_PAGE + 1)).all()
+    return {"page": page, "more": len(rows) > AUDIT_PER_PAGE, "tables": audited_tables(db), "entries": [
+        {"id": e.id, "at": iso(e.at), "table": e.table_name, "action": e.action, "row_id": e.row_id,
+         "user_id": e.user_id, "actor_id": e.actor_id, "actor": name or email, "source": e.source,
+         "changed": e.changed, "old": e.old_data, "new": e.new_data, "forgotten_at": iso(e.forgotten_at)}
+        for e, name, email in rows[:AUDIT_PER_PAGE]]}

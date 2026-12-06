@@ -8,12 +8,32 @@ from starlette.exceptions import HTTPException
 
 from . import account, admin, alerts, auth, errors, forum, guard, logs, notify, oauth
 from .config import settings
-from .db import engine
+from .db import engine, request_source
 
 logs.install()
 
 # No public API docs: this app only serves the site's own pages.
 app = FastAPI(title="Richard's Health site app", docs_url=None, redoc_url=None, openapi_url=None)
+
+
+class AuditSource:
+    """Tells the audit trail which address made each change ("PATCH /api/me"), without its query, which can hold
+    tokens (logs.tidy keeps only the page number)."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        token = request_source.set(f"{scope['method']} {logs.tidy(scope['path'])}"[:300])
+        try:
+            await self.app(scope, receive, send)
+        finally:
+            request_source.reset(token)
+
+
+app.add_middleware(AuditSource)
 app.include_router(auth.router)
 app.include_router(oauth.router)
 app.include_router(account.router)

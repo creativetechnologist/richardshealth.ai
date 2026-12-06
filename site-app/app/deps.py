@@ -6,7 +6,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from .config import settings
-from .db import get_db
+from .db import get_db, set_actor
 from .models import User, UserSession
 from .security import hash_token, new_token
 
@@ -22,6 +22,7 @@ def now() -> datetime:
 
 def start_session(db: Session, user: User, response: Response, admin: bool = False) -> None:
     token = new_token()
+    set_actor(db, user.id)  # the audit trail: what follows is this person's doing
     length = timedelta(hours=ADMIN_HOURS) if admin else timedelta(days=SESSION_DAYS)
     db.add(UserSession(user_id=user.id, token_hash=hash_token(token), is_admin=admin, expires_at=now() + length))
     user.last_seen_at = now()
@@ -39,6 +40,8 @@ def current_session(request: Request, db: Session = Depends(get_db)) -> UserSess
         return None
     s = db.scalars(select(UserSession).where(UserSession.token_hash == hash_token(token),
                                              UserSession.expires_at > func.now())).first()
+    if s:
+        set_actor(db, s.user_id)  # the audit trail records changes in this request as theirs
     if s and (s.last_used_at is None or now() - s.last_used_at > SEEN_EVERY):
         s.last_used_at = now()
         db.commit()

@@ -1,4 +1,4 @@
-/* The site admin (5 Dec 2026): draws /admin, /admin/comments, /admin/users, /admin/errors and /admin/log from the site app's
+/* The site admin (5 Dec 2026): draws /admin, /admin/comments, /admin/users, /admin/errors, /admin/log and /admin/audit from the site app's
    /api/admin/* answers (site-app/app/admin.py). The site app answers only the admin's own Google sign-in, so this
    page holds nothing until then. Everything people wrote is added as text, never as HTML. */
 (() => {
@@ -78,7 +78,7 @@
     const path = location.pathname.replace(/\/+$/, '') || '/admin';
     const params = Object.fromEntries(new URLSearchParams(location.search));
     const section = { '/admin': 'overview', '/admin/comments': 'comments', '/admin/users': 'users',
-      '/admin/errors': 'errors', '/admin/log': 'log' }[path] || 'missing';
+      '/admin/errors': 'errors', '/admin/log': 'log', '/admin/audit': 'audit' }[path] || 'missing';
     return { section, params };
   };
 
@@ -440,6 +440,7 @@
     const ways = ['Email link', ...u.providers.map((p) => PROVIDER_NAMES[p] || p)];
     const actions = [];
     if (u.posts) actions.push(h('a', { class: 'ad-btn', href: `/admin/comments?author=${u.id}`, 'data-admin-link': true }, 'See their posts'));
+    actions.push(h('a', { class: 'ad-btn', href: `/admin/audit?person=${u.id}`, 'data-admin-link': true }, 'See their changes'));
     if (u.banned_at) {
       actions.push(btn('Unban', async () => {
         try {
@@ -620,8 +621,88 @@
     };
   };
 
+  // ---- Audit trail --------------------------------------------------------------------------------------------------
+
+  const CHANGES = { INSERT: 'Added', UPDATE: 'Changed', DELETE: 'Deleted', TRUNCATE: 'Emptied' };
+
+  // a value as it was stored, short enough for the table (the whole of it is in its title)
+  const shown = (v) => {
+    if (v === null || v === undefined) return h('span', { class: 'ad-muted' }, 'empty');
+    if (typeof v === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(v)) return h('time', { datetime: v, title: v }, when(v));
+    const s = typeof v === 'string' ? v : JSON.stringify(v);
+    return s.length > 160 ? h('span', { title: s }, `${s.slice(0, 160)}…`) : s;
+  };
+
+  const fieldList = (pairs) => h('dl', { class: 'ad-fields' }, pairs.map(([k, v]) => [h('dt', {}, k), h('dd', {}, v)]));
+
+  const changeDetail = (e) => {
+    if (e.forgotten_at) return h('span', { class: 'ad-muted' }, `Wiped ${when(e.forgotten_at)}: the account was deleted.`);
+    if (e.action === 'TRUNCATE') return h('span', { class: 'ad-muted' }, 'Every row removed at once.');
+    if (e.action === 'UPDATE') {
+      return fieldList((e.changed || []).map((k) => [k, h('span', {}, shown((e.old || {})[k]), ' → ', shown((e.new || {})[k]))]));
+    }
+    const data = (e.action === 'INSERT' ? e.new : e.old) || {};
+    const keys = Object.keys(data);
+    return h('details', { class: 'ad-more' }, h('summary', {}, plural(keys.length, 'field')),
+      fieldList(keys.map((k) => [k, shown(data[k])])));
+  };
+
+  const auditWho = (e) => {
+    if (e.actor_id) return link(`/admin/audit${query({ person: e.actor_id })}`, e.actor || `Account ${e.actor_id} (deleted)`);
+    return h('span', { class: 'ad-muted' }, e.source && e.source.startsWith('database') ? 'Directly in the database' : e.source === 'migration' ? 'A migration' : 'Not signed in');
+  };
+
+  const audit = async (params) => {
+    const page = Number(params.page) || 1;
+    const filters = { q: params.q, table: params.table, action: params.action, row: params.row, person: params.person, since: params.since, until: params.until };
+    const data = await api('GET', `/admin/audit${query({ ...filters, page })}`);
+    const field = (id, label, input) => h('div', { class: 'ad-field' }, h('label', { for: id }, label), input);
+    const q = h('input', { id: 'ad-aq', class: 'ad-input', type: 'search', maxlength: 100, autocomplete: 'off', placeholder: 'Any word, value, address or name' });
+    q.value = params.q || '';
+    const table = h('select', { id: 'ad-at', class: 'ad-input' }, h('option', { value: '' }, 'Every table'),
+      data.tables.map((t) => h('option', { value: t }, t)));
+    table.value = params.table || '';
+    const action = h('select', { id: 'ad-aa', class: 'ad-input' }, h('option', { value: '' }, 'Any change'),
+      Object.entries(CHANGES).map(([k, label]) => h('option', { value: k }, label)));
+    action.value = params.action || '';
+    const since = h('input', { id: 'ad-as', class: 'ad-input', type: 'date' });
+    since.value = params.since || '';
+    const until = h('input', { id: 'ad-au', class: 'ad-input', type: 'date' });
+    until.value = params.until || '';
+    const form = h('form', { class: 'ad-search ad-filters', role: 'search', onsubmit: (e) => {
+      e.preventDefault();
+      go(`/admin/audit${query({ q: q.value.trim(), table: table.value, action: action.value, row: params.row, person: params.person, since: since.value, until: until.value })}`);
+    } },
+    field('ad-aq', 'Search', q), field('ad-at', 'Table', table), field('ad-aa', 'Change', action),
+    field('ad-as', 'From', since), field('ad-au', 'To', until),
+    h('div', { class: 'ad-row ad-filters__go' }, h('button', { type: 'submit', class: 'ad-btn ad-btn--go' }, 'Search'),
+      Object.values(filters).some(Boolean) ? link('/admin/audit', 'Clear') : null));
+    const narrowed = [
+      params.person ? `changes by or to account ${params.person}` : null,
+      params.row ? `${params.table || 'row'} ${params.row}` : null,
+    ].filter(Boolean);
+    const tableEl = h('table', { class: 'ad-log ad-audit' },
+      h('thead', {}, h('tr', {}, ['When', 'Change', 'Row', 'Who', 'What changed'].map((t) => h('th', { scope: 'col' }, t)))),
+      h('tbody', {}, data.entries.map((e) => h('tr', {},
+        h('td', {}, time(e.at)),
+        h('td', {}, CHANGES[e.action] || e.action),
+        h('td', {}, link(`/admin/audit${query({ table: e.table })}`, e.table), e.row_id ? [' ', link(`/admin/audit${query({ table: e.table, row: e.row_id })}`, e.row_id)] : null),
+        h('td', {}, auditWho(e), e.source && !e.source.startsWith('database') && e.source !== 'migration' ? h('div', { class: 'ad-muted ad-source' }, e.source) : null),
+        h('td', {}, changeDetail(e))))));
+    return {
+      title: 'Audit trail',
+      body: [
+        h('p', { class: 'ad-muted' }, 'Every row added, changed or deleted in every table, newest first, recorded by the database itself. Secrets such as sign-in tokens show as “(hidden)”. When someone deletes their account, what their rows held is wiped here too.'),
+        form,
+        narrowed.length ? h('p', {}, `Showing ${narrowed.join(', ')}. `, link('/admin/audit', 'Show everything')) : null,
+        data.entries.length ? h('div', { class: 'ad-scroll' }, tableEl) : h('p', { class: 'ad-muted' }, Object.values(filters).some(Boolean) ? 'Nothing matches that.' : 'Nothing yet.'),
+        pager(page, data.more, (n) => `/admin/audit${query({ ...filters, page: n })}`),
+      ],
+    };
+  };
+
   const VIEWS = {
-    overview, comments, users, errors: siteErrors, log,
+    overview, comments, users, errors: siteErrors, log, audit,
     missing: async () => ({ title: 'Not here', body: [h('p', {}, 'That admin page isn’t here. ', link('/admin', 'Go to the overview'), '.')] }),
   };
 

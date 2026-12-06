@@ -29,7 +29,7 @@ h1, h2, h3, p, ul { margin: 0; }
 ul { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
-:is(a, button, input, textarea):focus-visible { outline: 2px solid var(--ad-fg); outline-offset: 2px; }
+:is(a, button, input, select, textarea):focus-visible { outline: 2px solid var(--ad-fg); outline-offset: 2px; }
 h1:focus { outline: none; }
 
 .ad-skip { position: absolute; left: 12px; top: -100px; padding: 8px 14px; border-radius: 8px; background: var(--ad-blue); color: var(--ad-on-blue); z-index: 10; }
@@ -135,6 +135,17 @@ textarea.ad-input { resize: vertical; min-height: 8em; }
 .ad-log th { font-weight: 700; }
 .ad-log td:first-child { white-space: nowrap; }
 .ad-pager { justify-content: space-between; }
+
+/* the audit trail */
+.ad-filters { display: grid; grid-template-columns: minmax(200px, 2fr) repeat(4, minmax(130px, 1fr)); gap: 12px; max-width: none; align-items: end; margin-bottom: 20px; }
+.ad-filters__go { grid-column: 1 / -1; align-items: center; }
+select.ad-input { appearance: auto; }
+.ad-audit td:nth-child(2), .ad-audit td:nth-child(3) { white-space: nowrap; }
+.ad-source { font-size: 12px; overflow-wrap: anywhere; }
+.ad-fields { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 12px; margin: 0; }
+.ad-fields dt { font-weight: 600; }
+.ad-fields dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 900px) { .ad-filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .ad-filters .ad-field:first-child { grid-column: 1 / -1; } }
 
 @media (max-width: 760px) {
   .ad-frame { grid-template-columns: minmax(0, 1fr); }
