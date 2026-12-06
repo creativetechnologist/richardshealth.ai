@@ -16,7 +16,7 @@ def test_migrations_match_the_table_definitions(engine):
 
 def test_four_boards_in_order(conn):
     rows = conn.execute(text("select slug, name from boards order by position")).all()
-    assert rows == [("site", "Site comments"), ("technical", "Technical"), ("my-health", "My health"),
+    assert rows == [("site", "Site feedback"), ("technical", "Technical"), ("my-health", "My health"),
                     ("health-advice", "Health advice")]
 
 

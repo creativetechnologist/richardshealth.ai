@@ -79,7 +79,7 @@ def test_search_finds_words_in_posts(person):
     reply(ben, t["id"], "The sleep charts are clear.")
     r = search(person(), "walk")
     [hit] = r.json()["results"]
-    assert hit["topic"] == "My daily routine" and hit["board"] == "Site comments" and hit["author"] == "Anna"
+    assert hit["topic"] == "My daily routine" and hit["board"] == "Site feedback" and hit["author"] == "Anna"
     assert hit["url"] == f"{t['url']}#post-{t['first_post_id']}"
     assert {"text": "walking", "match": True} in hit["excerpt"]
     # a snippet of the post (search trims short words and punctuation at its edges)

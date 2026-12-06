@@ -1,4 +1,4 @@
-/* Comments (plan phase 4, 4 Dec 2026): the forum, drawn into the Comments page from the site app (/api/...).
+/* Forum (plan phase 4, 4 Dec 2026): drawn into the forum page from the site app (/api/...).
    These addresses all load the same page (Caddyfile, serve.py), and this script shows the right part:
      /comments                    the boards, and search
      /comments/<board>            a board's topics, and starting a topic
@@ -77,7 +77,7 @@
   class Problem extends Error {
     constructor(status, message) { super(message); this.status = status; }
   }
-  const DOWN = 'Comments aren’t available just now. Please try again in a few minutes.';
+  const DOWN = 'The forum isn’t available just now. Please try again in a few minutes.';
   const api = async (method, path, body) => {
     // the header tells the site app the request comes from the site's own pages
     const headers = { Accept: 'application/json', 'X-Requested-With': 'richardshealth' };
@@ -156,7 +156,7 @@
   const slot = () => h('div', { class: 'hd-cm__slot' });
   // under the box for a new topic or reply: posts are public, and the rules are in the terms of use
   const postHint = () => ['Plain text. Web addresses become links. Posts are public, so please keep to the ',
-    h('a', { href: '/terms-of-use' }, 'rules for comments'), '.'];
+    h('a', { href: '/terms-of-use' }, 'rules for the forum'), '.'];
   const fail = (where, message) => where.replaceChildren(h('p', { class: 'hd-cm__error', role: 'alert' }, message));
   // sends a form once, whatever happens to the buttons; a problem is shown in the form's slot
   const send = async (form, where, work) => {
@@ -217,7 +217,7 @@
         : h('p', { class: 'hd-cm__hint' }, 'No password needed. You’ll get an email with a link that signs you in on this device for 30 days. Your email address is never shown on the site.'),
       form,
       h('p', { class: 'hd-cm__hint' }, 'By signing in, you agree to the ', h('a', { href: '/terms-of-use' }, 'terms of use'),
-        ', which include the rules for comments. The ', h('a', { href: '/privacy-policy' }, 'privacy policy'), ' says what the site keeps about you.'));
+        ', which include the rules for the forum. The ', h('a', { href: '/privacy-policy' }, 'privacy policy'), ' says what the site keeps about you.'));
     return box;
   };
   const nameForm = (label, submitText, done) => {
@@ -248,12 +248,12 @@
 
   // ---- the boards -------------------------------------------------------------------------------------------------
   const searchForm = (q) => {
-    const input = h('input', { type: 'search', id: 'cm-q', name: 'q', required: true, minlength: 2, maxlength: 200, placeholder: 'Search the comments' });
+    const input = h('input', { type: 'search', id: 'cm-q', name: 'q', required: true, minlength: 2, maxlength: 200, placeholder: 'Search the forum' });
     input.value = q || '';
     return h('form', {
       class: 'hd-cm__search', role: 'search',
       onsubmit: (e) => { e.preventDefault(); go(`${HOME}/search?q=${enc(input.value.trim())}`); },
-    }, h('label', { for: 'cm-q', class: 'hd-cm__sr' }, 'Search the comments'), input,
+    }, h('label', { for: 'cm-q', class: 'hd-cm__sr' }, 'Search the forum'), input,
     h('button', { type: 'submit', class: 'hd-cm__btn' }, 'Search'));
   };
 
@@ -631,8 +631,8 @@
       };
     }
     return {
-      title: ['Comments'], crumbs: [],
-      body: [h('h2', {}, 'Comments aren’t available just now'),
+      title: ['Forum'], crumbs: [],
+      body: [h('h2', {}, 'The forum isn’t available just now'),
         h('p', { class: 'hd-cm__note' }, err instanceof Problem ? err.message : 'Something went wrong. Please try again.'),
         row(btn('Try again', () => draw({ moved: true })))],
     };
@@ -643,7 +643,7 @@
   let lastCrumbs = [];
   const barParts = (crumbs) => {
     const trail = crumbs.length ? h('nav', { class: 'hd-cm__crumbs', 'aria-label': 'Breadcrumb' }, h('ol', {},
-      h('li', {}, h('a', { href: HOME }, 'Comments')),
+      h('li', {}, h('a', { href: HOME }, 'Forum')),
       crumbs.map((c) => h('li', {}, c.url ? h('a', { href: c.url }, c.name) : h('span', { 'aria-current': 'page' }, c.name))))) : null;
     const here = location.pathname === `${HOME}/account`;
     const who = !me ? null : me.signed_in
@@ -655,7 +655,7 @@
   const setTitle = (parts) => {
     const routes = window.HD_ROUTES || {};
     const own = routes.comments || {};
-    document.title = parts && parts.length ? `${parts.join(' | ')} | ${SITE}` : (own.title || `Comments | ${SITE}`);
+    document.title = parts && parts.length ? `${parts.join(' | ')} | ${SITE}` : (own.title || `Forum | ${SITE}`);
     const canonical = document.head.querySelector('link[rel="canonical"]');
     if (canonical) canonical.href = `${own.origin || location.origin}${location.pathname.replace(/\/+$/, '') || HOME}`;
   };
@@ -707,7 +707,7 @@
     e.preventDefault();
     go(url.pathname + url.search + url.hash);
   });
-  // the menu, the "Comment on the site" buttons, and Back and Forward (pages.js)
+  // the menu, the "Go to the forum" buttons, and Back and Forward (pages.js)
   document.addEventListener('hd:page', (e) => { if (e.detail && e.detail.id === 'comments') draw(); });
   if (!page.hidden && parse()) draw();
 })();

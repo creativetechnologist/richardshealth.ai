@@ -72,7 +72,7 @@
       <div class="hd-top__links">
         <a class="hd-top__social hd-top__social--ig" href="https://www.instagram.com/richards_health/" target="_blank" rel="noopener me" aria-label="Richard’s Health on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="hd-ig-grad" cx="0.3" cy="1.07" r="1.3"><stop offset="0" stop-color="#fdf497"/><stop offset=".08" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285aeb"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#hd-ig-grad)"/><rect x="5" y="5" width="14" height="14" rx="4.2" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="16.3" cy="7.7" r="1.05" fill="#fff"/></svg></a>
         <a class="hd-top__social hd-top__social--gh" href="https://github.com/creativetechnologist/richardshealth.ai" target="_blank" rel="noopener" aria-label="This site’s code on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-        <a class="hd-top__social hd-top__social--chat" href="#comments" data-page-link="comments" aria-label="Comments" title="Comments"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M8 10h8M8 13h5"/></svg></a>
+        <a class="hd-top__social hd-top__social--chat" href="#comments" data-page-link="comments" aria-label="Forum" title="Forum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M8 10h8M8 13h5"/></svg></a>
         <span class="hd-top__me" data-top-me hidden></span>
       </div>
     </div>
@@ -193,7 +193,7 @@
     <!-- ============ Body ============ -->
     <section class="hd-section" id="body" aria-labelledby="body-h">
       <div class="hd-section__head">
-        <p class="hd-kicker">Body</p>
+        <p class="hd-kicker hd-kicker--ico"><svg class="hd-ico hd-kicker__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M7 3.5h10c1.9 0 3.5 1.6 3.5 3.5v10c0 1.9-1.6 3.5-3.5 3.5H7c-1.9 0-3.5-1.6-3.5-3.5V7c0-1.9 1.6-3.5 3.5-3.5zM10.4 17.2h3.2"/><path class="hd-ico__dot" d="M10.4 6.4h3.2c.5 0 .8.4.8.8s-.3.8-.8.8h-3.2c-.5 0-.8-.4-.8-.8s.3-.8.8-.8z"/></svg>Body</p>
         <h2 id="body-h">Weight and <span class="hd-hl">body composition</span></h2>
         <p class="hd-sub">Down <b data-draw="v" data-source="body_kpis" data-field="delta_abs" data-where="metric=weight" data-fmt="n1">—</b> kg (<b data-draw="v" data-source="body_kpis" data-field="pct" data-where="metric=weight" data-fmt="n0">—</b>%) from the peak on <span data-draw="v" data-source="body_kpis" data-field="base_date" data-where="metric=weight">—</span>. Going by the <a class="hd-link" href="#withings-scale" data-page-link="withings-scale">Withings Scale</a>’s body-fat readings, about <b data-draw="v" data-source="body_kpis" data-field="now" data-where="metric=fat_share" data-fmt="n0">—</b>% of the weight lost was fat.</p>
       </div>
@@ -243,7 +243,7 @@
     <!-- ============ Blood sugar ============ -->
     <section class="hd-section" id="blood-sugar" aria-labelledby="sugar-h">
       <div class="hd-section__head">
-        <p class="hd-kicker">Blood sugar</p>
+        <p class="hd-kicker hd-kicker--ico"><svg class="hd-ico hd-kicker__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M12 3.2c3.3 4 5.6 7.4 5.6 10.6a5.6 5.6 0 1 1-11.2 0C6.4 10.6 8.7 7.2 12 3.2zM8.8 15.2c1.1-.8 2.1-.8 3.2 0s2.1.8 3.2 0"/></svg>Blood sugar</p>
         <h2 id="sugar-h"><span class="hd-hl">HbA1c</span> and diabetes medicines</h2>
         <p class="hd-sub">HbA1c, a measure of average blood sugar over two to three months, has fallen from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hba1c" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=hba1c" data-fmt="n0">—</b> mmol/mol. Diabetes medicines went from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=diabetes_meds" data-fmt="n0">—</b>.</p>
       </div>
@@ -269,7 +269,7 @@
     <!-- ============ Heart and bloods ============ -->
     <section class="hd-section" id="heart-bloods" aria-labelledby="bloods-h">
       <div class="hd-section__head">
-        <p class="hd-kicker">Heart</p>
+        <p class="hd-kicker hd-kicker--ico"><svg class="hd-ico hd-kicker__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M11 6.6C9.8 5 8.4 4.3 6.9 4.3 4.6 4.3 3 6.2 3 8.6c0 4.7 5.6 8.2 9 11.1 3.4-2.9 9-6.4 9-11.1 0-2.4-1.6-4.3-3.9-4.3-1.9 0-3.4 1.1-4.4 2.8"/></svg>Heart</p>
         <h2 id="bloods-h">Blood pressure and <span class="hd-hl">cholesterol</span></h2>
         <p class="hd-sub">Clinic blood pressure is down from <b><span data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=bp" data-fmt="n0">—</span>/<span data-draw="v" data-source="clinical_kpis" data-field="base_2" data-where="metric=bp" data-fmt="n0">—</span></b> to <b><span data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=bp" data-fmt="n0">—</span>/<span data-draw="v" data-source="clinical_kpis" data-field="now_2" data-where="metric=bp" data-fmt="n0">—</span></b>, under the <span data-draw="ref" data-ref="bp_high_sys">—</span>/<span data-draw="ref" data-ref="bp_high_dia">—</span> that counts as high in a clinic. Cholesterol has moved less: non-HDL cholesterol is <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=non_hdl" data-fmt="n1">—</b> mmol/L against a target under <span data-draw="ref" data-ref="non_hdl_target">—</span>, from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=non_hdl" data-fmt="n1">—</b> at the first test, while protective HDL cholesterol is up from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hdl" data-fmt="n2">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=hdl" data-fmt="n2">—</b>.</p>
       </div>
@@ -308,7 +308,7 @@
     <!-- ============ Blood tests ============ -->
     <section class="hd-section" id="blood-tests" aria-labelledby="tests-h">
       <div class="hd-section__head">
-        <p class="hd-kicker">Blood tests</p>
+        <p class="hd-kicker hd-kicker--ico"><svg class="hd-ico hd-kicker__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M9.6 7.2h4.8v10.4a2.4 2.4 0 1 1-4.8 0V7.2zM9.6 13h4.8"/><path class="hd-ico__dot" d="M9.4 3.2h5.2c.5 0 .9.4.9.9v2.2c0 .5-.4.9-.9.9H9.4c-.5 0-.9-.4-.9-.9V4.1c0-.5.4-.9.9-.9z"/></svg>Blood tests</p>
         <h2 id="tests-h">Every blood and urine test</h2>
         <p class="hd-sub">In the latest full set of tests, on <b data-draw="v" data-source="bloods_overview" data-field="panel_long" data-row="0">—</b>, <b data-draw="v" data-source="bloods_overview" data-field="panel_ok" data-row="0" data-fmt="n0">—</b> of <b data-draw="v" data-source="bloods_overview" data-field="panel_total" data-row="0" data-fmt="n0">—</b> results were in range or on target. Exceptions: <span data-draw="v" data-source="bloods_overview" data-field="panel_exceptions" data-row="0">—</span>. Over <b data-draw="v" data-source="bloods_overview" data-field="days" data-row="0" data-fmt="n0">—</b> test days since <span data-draw="v" data-source="bloods_overview" data-field="first_label" data-row="0">—</span>, <b data-draw="v" data-source="bloods_overview" data-field="outside" data-row="0" data-fmt="n0">—</b> results were outside the normal range, the last on <span data-draw="v" data-source="bloods_overview" data-field="last_outside_long" data-row="0">—</span>.</p>
       </div>
@@ -437,7 +437,7 @@
     <!-- ============ Activity ============ -->
     <section class="hd-section" id="activity" aria-labelledby="activity-h">
       <div class="hd-section__head">
-        <p class="hd-kicker">Activity</p>
+        <p class="hd-kicker hd-kicker--ico"><svg class="hd-ico hd-kicker__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M5.2 14.6c-.3-2.6.4-4.6 2.2-4.6 1.6 0 2.4 1.7 2.2 4.4-.1.9-.7 1.4-2.2 1.5-1.4.1-2.1-.4-2.2-1.3zM5.8 17.6c.1-.6.6-.9 1.6-.9s1.5.3 1.6.9c.1 1.2-.6 2.1-1.6 2.1s-1.7-.9-1.6-2.1zM14.6 8.2c-.3-2.6.4-4.6 2.2-4.6 1.6 0 2.4 1.7 2.2 4.4-.1.9-.7 1.4-2.2 1.5-1.4.1-2.1-.4-2.2-1.3zM15.2 11.2c.1-.6.6-.9 1.6-.9s1.5.3 1.6.9c.1 1.2-.6 2.1-1.6 2.1s-1.7-.9-1.6-2.1z"/></svg>Activity</p>
         <h2 id="activity-h">Steps, walking and <span class="hd-hl">workouts</span></h2>
         <p class="hd-sub">Over the last 12 months: <b data-draw="v" data-source="activity_kpis" data-field="now" data-where="metric=steps" data-fmt="n0">—</b> steps and <b data-draw="v" data-source="activity_kpis" data-field="now" data-where="metric=distance" data-fmt="n1">—</b> km of walking a day, against <b data-draw="v" data-source="activity_kpis" data-field="base" data-where="metric=steps" data-fmt="n0">—</b> steps and <b data-draw="v" data-source="activity_kpis" data-field="base" data-where="metric=distance" data-fmt="n1">—</b> km in the first year. <b data-draw="v" data-source="activity_kpis" data-field="now" data-where="metric=days_10k" data-fmt="n0">—</b> days topped <span data-draw="ref" data-ref="steps_goal">—</span> steps, up from <b data-draw="v" data-source="activity_kpis" data-field="base" data-where="metric=days_10k" data-fmt="n0">—</b>.</p>
       </div>
@@ -500,7 +500,7 @@
     <!-- ============ Sleep and recovery ============ -->
     <section class="hd-section" id="recovery" aria-labelledby="recovery-h">
       <div class="hd-section__head">
-        <p class="hd-kicker">Sleep and recovery</p>
+        <p class="hd-kicker hd-kicker--ico"><svg class="hd-ico hd-kicker__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M11.4 3.6A8.4 8.4 0 1 0 20.4 12.6 6.4 6.4 0 0 1 10.9 4.6"/><circle class="hd-ico__dot" cx="18.6" cy="5.8" r="1.3"/></svg>Sleep and recovery</p>
         <h2 id="recovery-h">Resting heart rate, breathing and <span class="hd-hl">sleep</span></h2>
         <p class="hd-sub">From the <a class="hd-link" href="#oura-ring" data-page-link="oura-ring">Oura Ring</a> since <span data-draw="v" data-source="recovery_kpis" data-field="base_label" data-where="metric=hr_low">—</span>. The lowest heart rate of the day averaged <b data-draw="v" data-source="recovery_kpis" data-field="base" data-where="metric=hr_low" data-fmt="n1">—</b> bpm in the first month, reached <b data-draw="v" data-source="recovery_kpis" data-field="extra" data-where="metric=hr_low" data-fmt="n1">—</b> in <span data-draw="v" data-source="recovery_kpis" data-field="extra_label" data-where="metric=hr_low">—</span>, and is <b data-draw="v" data-source="recovery_kpis" data-field="now" data-where="metric=hr_low" data-fmt="n1">—</b> over the last 30 days.</p>
       </div>
@@ -544,7 +544,7 @@
     <!-- ============ Care ============ -->
     <section class="hd-section" id="care" aria-labelledby="care-h">
       <div class="hd-section__head">
-        <p class="hd-kicker">Care</p>
+        <p class="hd-kicker hd-kicker--ico"><svg class="hd-ico hd-kicker__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M6 3.4H5.2v5.2a4 4 0 0 0 8 0V3.4h-.8M9.2 12.6v2.6a4.6 4.6 0 0 0 9.2 0v-1.8"/><circle class="hd-ico__line" cx="18.4" cy="11.2" r="2.2"/></svg>Care</p>
         <h2 id="care-h">Conditions and <span class="hd-hl">medicines</span></h2>
         <p class="hd-sub">From the GP and hospital records in the <a class="hd-link" href="#nhs-app-and-website" data-page-link="nhs-app-and-website">NHS App</a>.</p>
       </div>
@@ -563,7 +563,7 @@
     <!-- ============ Medications ============ -->
     <section class="hd-section" id="medications" aria-labelledby="meds-h">
       <div class="hd-section__head">
-        <p class="hd-kicker">Medications</p>
+        <p class="hd-kicker hd-kicker--ico"><svg class="hd-ico hd-kicker__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M8.4 19.4a3.9 3.9 0 0 1-5.5-5.5L13.9 2.9a3.9 3.9 0 0 1 5.5 5.5zM8.4 8.4l5.5 5.5"/><path class="hd-ico__dot" d="M13.9 2.9a3.9 3.9 0 0 1 5.5 5.5L13.9 13.9 8.4 8.4z"/></svg>Medications</p>
         <h2 id="meds-h">What I take and <span class="hd-hl">where it comes from</span></h2>
       </div>
       <ul class="hd-meds" id="med-cards" data-draw="med-cards" data-source="med_list med_summary med_photos" aria-label="Medicines"></ul>
@@ -605,7 +605,7 @@
     <!-- ============ Milestones ============ -->
     <section class="hd-section" id="milestones" aria-labelledby="milestones-h">
       <div class="hd-section__head">
-        <p class="hd-kicker">Milestones</p>
+        <p class="hd-kicker hd-kicker--ico"><svg class="hd-ico hd-kicker__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M5.6 21V3.4M5.6 4.4c2.4-1.2 4.6 1 7 0s3.9-1 5.4-.2v8.4c-1.5-.8-2.9-.8-5.4.2s-4.6-1.2-7 0"/></svg>Milestones</p>
         <h2 id="milestones-h">Three years, <span class="hd-hl">step by step</span></h2>
         <p class="hd-sub"><a class="hd-link" href="#withings-scale" data-page-link="withings-scale">Withings Scale</a> and activity milestones are worked out from the readings; the rest come from the <a class="hd-link" href="#nhs-app-and-website" data-page-link="nhs-app-and-website">NHS record</a>. Pick a group to see more.</p>
       </div>
@@ -647,7 +647,7 @@
     <!-- ============ Data status ============ -->
     <section class="hd-section" id="data-status" aria-labelledby="status-h">
       <div class="hd-section__head">
-        <p class="hd-kicker">Data status</p>
+        <p class="hd-kicker hd-kicker--ico"><svg class="hd-ico hd-kicker__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M4.2 12a7.8 7.8 0 1 0 2.3-5.5L4.2 8.8M4.2 4.6v4.2h4.2M12 8v4.2l2.8 1.8"/></svg>Data status</p>
         <h2 id="status-h">How current each <span class="hd-hl">source</span> is</h2>
         <p class="hd-sub">Last refreshed <b data-draw="v" data-source="refresh_run" data-field="checked_label" data-row="0">—</b>. The dashboard refreshes once a day, in the morning.</p>
       </div>
@@ -1012,15 +1012,15 @@
     </div>
   </section>
 
-  <!-- ============ Comments (4 Dec 2026): the forum. comments.js draws it from the site app (/api/...) ============ -->
+  <!-- ============ Forum (4 Dec 2026): comments.js draws it from the site app (/api/...) ============ -->
   <section class="hd-page" id="comments" aria-labelledby="comments-h" hidden>
     <header class="hd-mast hd-mast--page"><div class="hd-wrap">
-      <h1 class="hd-title" id="comments-h"><svg class="hd-ico hd-title__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M4.6 13.6A6.2 6.2 0 1 1 6.6 15.7L3.4 17.4zM17.6 11.2A4 4 0 0 1 21.06 17.2L21.8 20 18.97 18.96A4 4 0 0 1 13.84 16.57"/></svg><span class="hd-hl">Comments</span></h1>
+      <h1 class="hd-title" id="comments-h"><svg class="hd-ico hd-title__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M4.6 13.6A6.2 6.2 0 1 1 6.6 15.7L3.4 17.4zM17.6 11.2A4 4 0 0 1 21.06 17.2L21.8 20 18.97 18.96A4 4 0 0 1 13.84 16.57"/></svg><span class="hd-hl">Forum</span></h1>
       <p class="hd-lede" data-read lang="en-GB">Say what you think of the site, ask how it was built, or talk about health with other readers. Anyone can read. To post, sign in: no password needed.</p>
     </div></header>
     <div class="hd-wrap hd-cm" id="cm">
-      <p class="hd-cm__note">Loading the comments…</p>
-      <noscript><p class="hd-callout">The comments need JavaScript, which is turned off in this browser.</p></noscript>
+      <p class="hd-cm__note">Loading the forum…</p>
+      <noscript><p class="hd-callout">The forum needs JavaScript, which is turned off in this browser.</p></noscript>
     </div>
   </section>
 
@@ -1295,7 +1295,7 @@
   <section class="hd-page" id="privacy" aria-labelledby="privacy-h" hidden>
     <header class="hd-mast hd-mast--page"><div class="hd-wrap">
       <h1 class="hd-title" id="privacy-h"><svg class="hd-ico hd-title__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M7 10.6h10c1.1 0 2 .9 2 2v6c0 1.1-.9 2-2 2H7c-1.1 0-2-.9-2-2v-6c0-1.1.9-2 2-2zM8.2 10.6V8a3.8 3.8 0 0 1 7.6 0v2.6"/><path class="hd-ico__dot" d="M12 13.4a1.4 1.4 0 0 1 .7 2.6v1.6h-1.4V16a1.4 1.4 0 0 1 .7-2.6z"/></svg>Privacy <span class="hd-hl">policy</span></h1>
-      <p class="hd-lede" lang="en-GB">What this site collects about you, why, and what you can do about it. Last updated 5 December 2026.</p>
+      <p class="hd-lede" lang="en-GB">What this site collects about you, why, and what you can do about it. Last updated 6 December 2026.</p>
     </div></header>
     <div class="hd-wrap hd-site">
       <div class="hd-essay">
@@ -1309,7 +1309,7 @@
           <h2>The health data on this site</h2>
           <div class="hd-prose">
             <p>The health figures, test results, medicines and photos on this site are my own. I publish them by choice, and I decide what is shown. The site never asks about your health.</p>
-            <p>If you write about your own health in the comments, that post is public, so please think about how much you share. Please don’t post anyone else’s health details.</p>
+            <p>If you write about your own health in the forum, that post is public, so please think about how much you share. Please don’t post anyone else’s health details.</p>
           </div>
         </div>
         <div class="hd-essay__row" id="privacy-collect">
@@ -1318,9 +1318,9 @@
             <ul>
               <li><b>Visitor statistics, unless you turn them off.</b> Google Analytics records the pages you visit, how you arrived, how far you scroll, links you follow to other sites, your device and browser type, and your approximate location (country and city, worked out from your IP address). I use this only to count visits and see which pages are useful. The legal basis is my legitimate interest in understanding how the site is used. You can object at any time with the <b>Turn off cookies please</b> button at the bottom of every page: Google Analytics then stops and its cookies are deleted. If your browser sends a Global Privacy Control signal, analytics is off from the start. See the <a class="hd-link" href="#cookies" data-page-link="cookies">cookie policy</a>.</li>
               <li><b>Technical records kept by the host.</b> The company that hosts the site, Railway, may record technical details of each request, such as your IP address, the page asked for and the time, to run the service and keep it secure. The legal basis is my legitimate interest in keeping the site working and safe.</li>
-              <li><b>Your account, if you sign in to comment.</b> Your email address, which signs you in and is never shown on the site; the display name you choose, which is shown beside your posts; when you joined and last signed in; and whether you want reply emails. If you sign in with Google, Microsoft, LinkedIn or Facebook, I also keep that account’s ID and the email address it gave the site. The site asks them only for your email address, not your name, photo, contacts or posts. The legal basis is that you asked for an account, and I need these to provide it.</li>
-              <li><b>What you post.</b> Your topics and posts, any changes you make to them, and which posts you like. Posts and display names are public: anyone can read and search them, and search engines may show them. Likes are shown as a number, not by name. The legal basis is providing the comments you chose to take part in.</li>
-              <li><b>Keeping the comments safe.</b> When you ask for a sign-in link, start signing in with another account, or report a post without signing in, the site keeps your IP address with it, to stop those forms being misused. Posts are checked automatically against a short list of subjects I don’t publish anything about, and a post that mentions one waits until I’ve read it. Reports, and what I do as moderator (such as hiding a post or suspending an account), are recorded. The legal basis is my legitimate interest in keeping the comments safe and within the law.</li>
+              <li><b>Your account, if you sign in to the forum.</b> Your email address, which signs you in and is never shown on the site; the display name you choose, which is shown beside your posts; when you joined and last signed in; and whether you want reply emails. If you sign in with Google, Microsoft, LinkedIn or Facebook, I also keep that account’s ID and the email address it gave the site. The site asks them only for your email address, not your name, photo, contacts or posts. The legal basis is that you asked for an account, and I need these to provide it.</li>
+              <li><b>What you post.</b> Your topics and posts, any changes you make to them, and which posts you like. Posts and display names are public: anyone can read and search them, and search engines may show them. Likes are shown as a number, not by name. The legal basis is providing the forum you chose to take part in.</li>
+              <li><b>Keeping the forum safe.</b> When you ask for a sign-in link, start signing in with another account, or report a post without signing in, the site keeps your IP address with it, to stop those forms being misused. Posts are checked automatically against a short list of subjects I don’t publish anything about, and a post that mentions one waits until I’ve read it. Reports, and what I do as moderator (such as hiding a post or suspending an account), are recorded. The legal basis is my legitimate interest in keeping the forum safe and within the law.</li>
               <li><b>Emails from the site.</b> Sign-in links when you ask for them and, unless you turn them off, an email when someone replies in a topic you’ve posted in (at most one per topic every half hour). Every reply email has a link that stops them, and so does <a class="hd-link" href="/comments/account">your account page</a>. The legal basis for sign-in links is providing your account; for reply emails it is my legitimate interest in telling you about replies, which you can stop at any time.</li>
               <li><b>Emails you send me.</b> If you email me, I will have your email address and whatever you write, and I use them only to reply. The legal basis is my legitimate interest in answering you. I delete messages when they are no longer needed.</li>
             </ul>
@@ -1336,7 +1336,7 @@
               <li><b>Staying signed in:</b> 30 days on each device, or until you sign out.</li>
               <li><b>IP addresses on reports:</b> 30 days. The report itself is kept as long as the post.</li>
               <li><b>Suspended accounts</b> are kept, with their email address, so the same address can’t simply sign up again.</li>
-              <li><b>My records of moderating:</b> as long as the comments run.</li>
+              <li><b>My records of moderating:</b> as long as the forum runs.</li>
               <li><b>Emails the site sends:</b> Postmark, which sends them, keeps a copy for 45 days.</li>
             </ul>
           </div>
@@ -1353,7 +1353,7 @@
           <div class="hd-prose">
             <ul>
               <li><b>Google</b> (Google Analytics and Google Tag Manager), unless you turn analytics off. Google processes the data for me and may handle it in the United States, under the UK Extension to the EU–US Data Privacy Framework. Google Analytics keeps this data for no more than 14 months.</li>
-              <li><b>Railway</b>, which hosts the site and the comments’ database, for the technical records above and for your account and posts.</li>
+              <li><b>Railway</b>, which hosts the site and the forum’s database, for the technical records above and for your account and posts.</li>
               <li><b>Postmark</b>, which sends the site’s emails, for your email address and what each email says.</li>
               <li><b>Google, Microsoft, LinkedIn or Facebook</b>, only if you sign in with one of them. They will know you used your account with them to sign in here, under their own privacy policies.</li>
               <li><b>My email provider</b>, for emails you send me.</li>
@@ -1383,7 +1383,7 @@
   <section class="hd-page" id="cookies" aria-labelledby="cookies-h" hidden>
     <header class="hd-mast hd-mast--page"><div class="hd-wrap">
       <h1 class="hd-title" id="cookies-h"><svg class="hd-ico hd-title__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M12 3.6a8.4 8.4 0 1 0 8.4 8.4 3.2 3.2 0 0 1-4-4 3.2 3.2 0 0 1-4.4-4.4z"/><circle class="hd-ico__dot" cx="8.8" cy="10.2" r="1.2"/><circle class="hd-ico__pip" cx="11.6" cy="15.6" r=".9"/><circle class="hd-ico__pip" cx="15.6" cy="13.8" r=".9"/></svg>Cookie <span class="hd-hl">policy</span></h1>
-      <p class="hd-lede" lang="en-GB">If you sign in to comment, a cookie keeps you signed in. Google Analytics cookies count visits: you can turn those off at any time, and everything still works. Last updated 5 December 2026.</p>
+      <p class="hd-lede" lang="en-GB">If you sign in to the forum, a cookie keeps you signed in. Google Analytics cookies count visits: you can turn those off at any time, and everything still works. Last updated 6 December 2026.</p>
     </div></header>
     <div class="hd-wrap hd-site">
       <div class="hd-essay">
@@ -1397,7 +1397,7 @@
         <div class="hd-essay__row" id="cookies-needed">
           <h2>Needed to sign in</h2>
           <div class="hd-prose">
-            <p>Only if you sign in to comment. Signing in can’t work without these, so they don’t need your consent. They are used only by this site, never shared, and never used to track you.</p>
+            <p>Only if you sign in to the forum. Signing in can’t work without these, so they don’t need your consent. They are used only by this site, never shared, and never used to track you.</p>
             <div class="hd-table-wrap">
               <table class="hd-table hd-table--plain">
                 <thead><tr><th>Cookie</th><th>What it does</th><th>Kept for</th></tr></thead>
@@ -1430,7 +1430,7 @@
         <div class="hd-essay__row" id="cookies-browser">
           <h2>Your browser</h2>
           <div class="hd-prose">
-            <p>You can also block or delete cookies in your browser’s settings. Blocking analytics cookies doesn’t stop anything working; blocking this site’s own cookies means you can’t sign in to comment.</p>
+            <p>You can also block or delete cookies in your browser’s settings. Blocking analytics cookies doesn’t stop anything working; blocking this site’s own cookies means you can’t sign in to the forum.</p>
           </div>
         </div>
       </div>
@@ -1440,20 +1440,20 @@
   <section class="hd-page" id="terms" aria-labelledby="terms-h" hidden>
     <header class="hd-mast hd-mast--page"><div class="hd-wrap">
       <h1 class="hd-title" id="terms-h"><svg class="hd-ico hd-title__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="hd-ico__line" d="M6.5 3.5h7.5l4.5 4.5v12.5h-12zM14 3.5V8h4.5M9 11.5h6M9 14.5h4M8.8 18c.8-1.2 1.4-1.2 1.8 0s1 .9 1.6-.4"/></svg>Terms of <span class="hd-hl">use</span></h1>
-      <p class="hd-lede" lang="en-GB">The terms for using richardshealth.ai, including the rules for the comments. By using the site you accept them. Last updated 5 December 2026.</p>
+      <p class="hd-lede" lang="en-GB">The terms for using richardshealth.ai, including the rules for the forum. By using the site you accept them. Last updated 6 December 2026.</p>
     </div></header>
     <div class="hd-wrap hd-site">
       <div class="hd-essay">
         <div class="hd-essay__row" id="terms-about">
           <h2>About this site</h2>
           <div class="hd-prose">
-            <p>richardshealth.ai is a personal website run by Richard Smith. It shows my own health record and how the site was built, with a place for readers to comment. You can contact me at <a class="hd-link" href="mailto:hello@richardshealth.ai">hello@richardshealth.ai</a>.</p>
+            <p>richardshealth.ai is a personal website run by Richard Smith. It shows my own health record and how the site was built, with a forum for readers. You can contact me at <a class="hd-link" href="mailto:hello@richardshealth.ai">hello@richardshealth.ai</a>.</p>
           </div>
         </div>
         <div class="hd-essay__row" id="terms-advice">
           <h2>Not medical advice</h2>
           <div class="hd-prose">
-            <p>Nothing on this site is medical advice, and that includes what other readers post in the comments. Please read the <a class="hd-link" href="#medical-disclaimer" data-page-link="medical-disclaimer">medical disclaimer</a> before acting on anything you see here.</p>
+            <p>Nothing on this site is medical advice, and that includes what other readers post in the forum. Please read the <a class="hd-link" href="#medical-disclaimer" data-page-link="medical-disclaimer">medical disclaimer</a> before acting on anything you see here.</p>
           </div>
         </div>
         <div class="hd-essay__row" id="terms-use">
@@ -1464,9 +1464,9 @@
           </div>
         </div>
         <div class="hd-essay__row" id="terms-comments">
-          <h2>The comments</h2>
+          <h2>The forum</h2>
           <div class="hd-prose">
-            <p>Anyone can read the comments. To post, you need an account, and you must be 18 or over. Please use one account, with a display name that isn’t offensive and doesn’t pretend to be someone else.</p>
+            <p>Anyone can read the forum. To post, you need an account, and you must be 18 or over. Please use one account, with a display name that isn’t offensive and doesn’t pretend to be someone else.</p>
             <p>You’re responsible for what you post. Please:</p>
             <ul>
               <li>be kind, and keep to the subject of the board you’re in;</li>
@@ -1484,7 +1484,7 @@
         <div class="hd-essay__row" id="terms-illegal">
           <h2>Illegal content</h2>
           <div class="hd-prose">
-            <p>I take illegal posts down as soon as I see them. I get an email the moment anything is posted or reported, and the comments are text only, with no images, video or private messages, which keeps the chance of illegal content low.</p>
+            <p>I take illegal posts down as soon as I see them. I get an email the moment anything is posted or reported, and the forum is text only, with no images, video or private messages, which keeps the chance of illegal content low.</p>
             <ul>
               <li><b>Terrorist content:</b> I take it down, ban the account and report it to Counter Terrorism Policing. I also remove any account that appears to be run by or for a proscribed (banned) organisation, even if its posts look harmless.</li>
               <li><b>Child sexual abuse content</b>, or anything that sexually exploits children, including links to it: I take it down, ban the account and report it to the National Crime Agency, as the law requires.</li>
@@ -1614,15 +1614,15 @@
     </div>
   </section>
 
-  <!-- Comment on the site (4 Dec 2026): on every page except Comments itself -->
+  <!-- Forum band (4 Dec 2026): on every page except the forum itself -->
   <aside class="hd-wrap hd-say" data-not-page="comments" aria-labelledby="say-h">
     <div class="hd-say__in">
       <div class="hd-say__text">
-        <p class="hd-kicker">Comments</p>
+        <p class="hd-kicker">Forum</p>
         <h2 id="say-h">What do you think?</h2>
-        <p>Comment on the site, ask questions about how it was built or talk about health. Anyone can read the posts.</p>
+        <p>Use the forum to say what you think of the site, ask questions about how it was built or talk about health. Anyone can read the posts.</p>
       </div>
-      <a class="hd-btn hd-btn--primary" href="#comments" data-page-link="comments">Comment on the site</a>
+      <a class="hd-btn hd-btn--primary" href="#comments" data-page-link="comments">Go to the forum</a>
     </div>
   </aside>
 

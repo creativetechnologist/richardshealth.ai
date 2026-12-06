@@ -10,7 +10,7 @@ from tests.forum_helpers import (REAL_POST_LIMITS, REAL_TOPIC_LIMITS, quick_post
 def test_the_four_boards(person):
     r = person().get("/api/boards")
     assert [b["slug"] for b in r.json()["boards"]] == ["site", "technical", "my-health", "health-advice"]
-    assert r.json()["boards"][0] == {"slug": "site", "name": "Site comments", "url": "/comments/site", "topics": 0,
+    assert r.json()["boards"][0] == {"slug": "site", "name": "Site feedback", "url": "/comments/site", "topics": 0,
                                      "last_post_at": None, "description": r.json()["boards"][0]["description"]}
 
 

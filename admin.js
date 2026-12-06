@@ -245,7 +245,7 @@
     return {
       title: 'Overview',
       body: [
-        h('h2', {}, 'Comments'),
+        h('h2', {}, 'Forum'),
         h('ul', { class: 'ad-tiles' },
           tile(c.held, 'Waiting for approval', '/admin/comments?show=held', true),
           tile(c.reported, 'Reported', '/admin/comments?show=reported', true),
@@ -410,14 +410,14 @@
       return card;
     }));
     const tabs = focused
-      ? h('p', {}, link('/admin/comments', 'All comments'))
+      ? h('p', {}, link('/admin/comments', 'All forum posts'))
       : h('nav', { class: 'ad-tabs', 'aria-label': 'Lists' }, h('ul', {}, TABS.map(([k, label]) => {
         const n = data.counts[k];
         return h('li', {}, h('a', { href: `/admin/comments${query({ show: k })}`, 'data-admin-link': true, 'aria-current': k === show ? 'page' : null },
           label, k === 'recent' ? null : h('span', { 'data-count': k }, n ? ` (${n})` : '')));
       })));
     const title = params.post ? 'One post' : params.author ? 'One person’s posts'
-      : params.topic ? (data.posts[0] ? data.posts[0].topic.title : 'One topic') : 'Comments';
+      : params.topic ? (data.posts[0] ? data.posts[0].topic.title : 'One topic') : 'Forum';
     return {
       title,
       body: [tabs,

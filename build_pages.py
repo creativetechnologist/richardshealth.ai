@@ -62,12 +62,12 @@ PAGES = [
         "description": "A step-by-step guide to building your own health dashboard from Apple Health and NHS App data with Claude, with starter prompts. No coding needed.",
     },
     {
-        # Comments (4 Dec 2026): the forum. /comments/<board>, /comments/<board>/<topic>, /comments/search and
+        # Forum (4 Dec 2026): /comments/<board>, /comments/<board>/<topic>, /comments/search and
         # /comments/account load this same page (Caddyfile, serve.py), and comments.js shows the right part of it.
         "id": "comments", "path": "/comments", "type": "WebPage", "subpaths": True,
-        "name": "Comments",
-        "title": "Comments: have your say | Richard’s Health",
-        "description": "Comment on Richard’s Health: say what you think of the site, ask how it was built, or talk about health with other readers. Anyone can read; sign in to post.",
+        "name": "Forum",
+        "title": "Forum: have your say | Richard’s Health",
+        "description": "The forum on Richard’s Health: say what you think of the site, ask how it was built, or talk about health with other readers. Anyone can read; sign in to post.",
     },
     {
         "id": "contact", "path": "/contact", "type": "ContactPage",
@@ -99,19 +99,19 @@ PAGES = [
         "id": "privacy", "path": "/privacy-policy", "type": "WebPage", "footer": True,
         "name": "Privacy policy",
         "title": "Privacy policy | Richard’s Health",
-        "description": "What richardshealth.ai collects about visitors and people who comment, why, who it is shared with, and your rights under UK data protection law.",
+        "description": "What richardshealth.ai collects about visitors and people who use the forum, why, who it is shared with, and your rights under UK data protection law.",
     },
     {
         "id": "cookies", "path": "/cookie-policy", "type": "WebPage", "footer": True,
         "name": "Cookie policy",
         "title": "Cookie policy | Richard’s Health",
-        "description": "The cookies richardshealth.ai uses: one to keep you signed in to comment, and Google Analytics to count visits. What each does and how long it lasts.",
+        "description": "The cookies richardshealth.ai uses: one to keep you signed in to the forum, and Google Analytics to count visits. What each does and how long it lasts.",
     },
     {
         "id": "terms", "path": "/terms-of-use", "type": "WebPage", "footer": True,
         "name": "Terms of use",
         "title": "Terms of use | Richard’s Health",
-        "description": "The terms for using richardshealth.ai: the rules for comments, reporting and complaints, sharing the content, accuracy, liability and governing law.",
+        "description": "The terms for using richardshealth.ai: the rules for the forum, reporting and complaints, sharing the content, accuracy, liability and governing law.",
     },
     {
         "id": "medical-disclaimer", "path": "/medical-disclaimer", "type": "WebPage", "footer": True,

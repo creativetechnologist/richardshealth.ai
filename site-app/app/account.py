@@ -92,6 +92,6 @@ def delete_account(body: Deletion, user: User = Depends(require_user), db: Sessi
     # topics left with no posts at all (everyone in them has gone) go too
     db.execute(delete(Topic).where(~exists().where(Post.topic_id == Topic.id)))
     db.commit()
-    response = JSONResponse({"ok": True, "message": "Your account and your comments have been deleted."})
+    response = JSONResponse({"ok": True, "message": "Your account and your forum posts have been deleted."})
     end_session(response)
     return response

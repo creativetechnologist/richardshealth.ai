@@ -41,7 +41,7 @@ def test_a_new_topic_and_a_reply(alerts_on, sent, anna, ben):
     p = reply(ben, t["id"], "Me too").json()["post"]
     new_topic, new_reply = alerts(sent)
     assert new_topic["to"] == ADMIN_EMAIL and new_topic["subject"] == "New topic: Love the charts"
-    assert "Anna started a topic in Site comments" in new_topic["text"]
+    assert "Anna started a topic in Site feedback" in new_topic["text"]
     assert "The weight chart is brilliant." in new_topic["text"]
     assert ADMIN_LINK + str(t["first_post_id"]) in new_topic["text"]
     assert new_reply["subject"] == "New reply: Love the charts" and "Ben replied" in new_reply["text"]
@@ -63,7 +63,7 @@ def test_a_held_post_never_has_its_words_in_the_email(alerts_on, sent, anna, ben
         everything = email["subject"] + email["text"] + (email["html"] or "")
         assert "forbiddenword" not in everything and "banned phrase" not in everything
         assert "Fine title" not in everything  # nor its topic's title
-    assert "Anna started a topic in Site comments" in a["text"] and ADMIN_LINK + str(t["first_post_id"]) in a["text"]
+    assert "Anna started a topic in Site feedback" in a["text"] and ADMIN_LINK + str(t["first_post_id"]) in a["text"]
 
 
 def test_an_edit_that_holds_a_post(alerts_on, sent, anna, ben):
@@ -88,7 +88,7 @@ def test_a_report(alerts_on, sent, anna, ben, person):
                   headers=FROM_SITE)
     by_ben, by_someone = alerts(sent)
     assert by_ben["subject"] == "A post has been reported"
-    assert "Ben reported a post by Anna in “Love the charts” (Site comments)" in by_ben["text"]
+    assert "Ben reported a post by Anna in “Love the charts” (Site feedback)" in by_ben["text"]
     assert "Their reason: Looks like spam" in by_ben["text"]
     assert ADMIN_LINK + str(t["first_post_id"]) in by_ben["text"]
     assert "Someone who isn’t signed in reported" in by_someone["text"]
