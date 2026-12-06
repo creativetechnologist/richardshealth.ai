@@ -23,6 +23,11 @@ Where the data comes from:
 - NHS medicines, conditions and events, and the fonts: copies in `data/` here (taken from the dashboard on 26 Nov 2026).
 - `data/` also holds a copy of every other file (26 Nov 2026), so the folder runs on any computer with Python 3.
   On another computer those copies are used; on Richard's Mac the live files above take priority.
+- The hosted site serves the copies in `data/`. To bring the wearables, data status and medicines up to date,
+  run this just before committing (6 Dec 2026), then commit `data/` on its own:
+  `python3 ../HealthAutoExport_20261114232644/HealthSync/copy_to_site.py`
+  It copies the latest export from the hourly sync, but only after the publishing guard has checked every file:
+  if any matches, it copies nothing. The NHS results and masthead photos are still copied by hand.
 
 Pages and addresses (4 Dec 2026):
 
