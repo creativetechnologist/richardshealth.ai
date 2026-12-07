@@ -30,6 +30,7 @@ The code behind [richardshealth.ai](https://richardshealth.ai): a public health 
 
 - [ ] Daily and weekly email updates. Perhaps let the reader type in the sort of thing they want to see, and have AI write them a personalised message
 - [ ] Improve the email branding
+- [ ] Warm up email
 
 ### Community and growth
 

@@ -122,3 +122,49 @@
   .hd .hd-top__me a { padding-right: 2px; }
   .hd .hd-top__me a.hd-top__signin { padding: 6px 12px; }
 }
+
+/* ---------- The navy cap (6 Dec 2026): the top bar carries on across the menu ----------
+   Beside the menu, the logo sits in a navy block the same height as the top bar, with the same blue line along its
+   foot, so the two read as one band across the top of the page. The glow that used to start at the bar's left edge
+   now starts at the menu's, and runs on into the bar without a seam. The block stays put when the menu scrolls.
+   Where the menu becomes a bar across the top (narrow screens), the logo goes back to navy on white. */
+.hd { --hd-cap: 56px; --hd-cap-glow: 720px 140px at 0 0; }
+.hd-shell { --hd-top-glow: 720px 140px at -264px 0; } /* the menu is 264px wide (side.css) */
+.hd .hd-top {
+  background:
+    radial-gradient(var(--hd-top-glow, 60% 260% at 0% 0%), rgba(92, 157, 224, .2), transparent 60%),
+    radial-gradient(50% 240% at 100% 100%, rgba(53, 119, 184, .3), transparent 65%),
+    var(--lk-navy);
+}
+.hd .hd-top__in { min-height: calc(var(--hd-cap) - 1px); } /* less the bar's bottom border */
+
+/* the menu's right-hand rule is drawn below the cap, so no pale line splits the band */
+.hd .hd-side {
+  border-right: 0;
+  background: linear-gradient(var(--hd-line), var(--hd-line)) right var(--hd-cap) / 1px 100% no-repeat, var(--lk-bg);
+}
+.hd .hd-side__brand {
+  --color-fg: #ffffff;
+  position: sticky; top: -24px; z-index: 2; flex: none; /* sticky counts from inside the menu's 24px padding */
+  height: var(--hd-cap); margin: -24px -16px 0; padding: 0 26px;
+  background: radial-gradient(var(--hd-cap-glow), rgba(92, 157, 224, .2), transparent 60%), var(--lk-navy);
+  color: #ffffff;
+}
+.hd .hd-side__brand::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--lk-blue-bright); }
+.hd .hd-side__brand .hd-mark { height: 22px; }
+.hd .hd-side__brand .hd-mark__px--hi { fill: var(--lk-blue-bright); }
+.hd .hd-side__name { font-size: 16px; font-weight: 600; letter-spacing: -.005em; white-space: nowrap; }
+.hd .hd-side__name small { display: none; }
+.hd .hd-side__brand:focus-visible { outline: 2px solid var(--lk-blue-bright); outline-offset: -4px; border-radius: 0; }
+
+@container hd (max-width: 900px) {
+  .hd-shell { --hd-top-glow: 60% 260% at 0% 0%; }
+  .hd .hd-side { background: var(--lk-bg); border-bottom: 1px solid var(--hd-line); }
+  .hd .hd-side__brand {
+    --color-fg: var(--lk-ink);
+    position: static; height: auto; margin: 0; padding: 0; background: none; color: var(--lk-ink);
+  }
+  .hd .hd-side__brand::after { content: none; }
+  .hd .hd-side__brand .hd-mark__px--hi { fill: var(--lk-blue); }
+  .hd .hd-side__brand:focus-visible { outline-color: var(--lk-ink); outline-offset: 2px; }
+}
