@@ -1,4 +1,4 @@
-/* The site admin (5 Dec 2026): draws /admin, /admin/comments, /admin/users, /admin/errors, /admin/visitors, /admin/log and /admin/audit from the site app's
+/* The site admin (5 Dec 2026): draws /admin, /admin/comments, /admin/users, /admin/errors, /admin/visitors, /admin/newsletter, /admin/log and /admin/audit from the site app's
    /api/admin/* answers (site-app/app/admin.py). The site app answers only the admin's own Google sign-in, so this
    page holds nothing until then. Everything people wrote is added as text, never as HTML. */
 (() => {
@@ -78,7 +78,7 @@
     const path = location.pathname.replace(/\/+$/, '') || '/admin';
     const params = Object.fromEntries(new URLSearchParams(location.search));
     const section = { '/admin': 'overview', '/admin/comments': 'comments', '/admin/users': 'users',
-      '/admin/errors': 'errors', '/admin/visitors': 'visitors', '/admin/log': 'log', '/admin/audit': 'audit' }[path] || 'missing';
+      '/admin/errors': 'errors', '/admin/visitors': 'visitors', '/admin/newsletter': 'newsletter', '/admin/log': 'log', '/admin/audit': 'audit' }[path] || 'missing';
     return { section, params };
   };
 
@@ -262,6 +262,10 @@
         h('h2', {}, 'Visitors'),
         h('ul', { class: 'ad-tiles' },
           tile(c.visits_today, 'Visits in the last day', '/admin/visitors')),
+        h('h2', {}, 'Newsletter'),
+        h('ul', { class: 'ad-tiles' },
+          tile(c.subscribers, 'On the list', '/admin/newsletter'),
+          tile(c.subscribers_week, 'Joined in the last week', '/admin/newsletter')),
         h('h2', {}, 'Errors'),
         h('ul', { class: 'ad-tiles' },
           tile(c.errors, 'Open errors', '/admin/errors', true)),
@@ -592,6 +596,12 @@
       h('tbody', {}, rows.map((r) => h('tr', {}, h('td', {}, r.name || h('span', { class: 'ad-muted' }, 'Not known')), h('td', { class: 'ad-num' }, num(r.count))))))
       : h('p', { class: 'ad-muted' }, 'None yet.'));
 
+  const smallTableOf = (heading, rows, label, counted) => h('section', { class: 'ad-mini' },
+    h('h3', {}, heading),
+    h('table', { class: 'ad-log' },
+      h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, label), h('th', { scope: 'col', class: 'ad-num' }, counted))),
+      h('tbody', {}, rows.map((r) => h('tr', {}, h('td', {}, r.name || h('span', { class: 'ad-muted' }, 'Not known')), h('td', { class: 'ad-num' }, num(r.count)))))));
+
   const visitDetail = (v) => {
     const pairs = [
       ['Address', v.query ? `${v.path}?${v.query}` : v.path], ['Title', v.title], ['Came from', v.referrer],
@@ -674,6 +684,125 @@
     };
   };
 
+  // ---- Newsletter ---------------------------------------------------------------------------------------------------
+
+  const FREQ_NAMES = { weekly: 'Weekly', monthly: 'Monthly', occasional: 'Occasionally' };
+  const FROM = { popup: 'Pop-up', 'sign-up': 'Account sign-up', account: 'Account page', admin: 'Added in the admin' };
+  const LISTS = [['subscribed', 'On the list'], ['unsubscribed', 'Unsubscribed'], ['all', 'Everyone']];
+
+  const newsletter = async (params) => {
+    const page = Number(params.page) || 1;
+    const show = LISTS.some(([k]) => k === params.show) ? params.show : 'subscribed';
+    const frequency = FREQ_NAMES[params.frequency] ? params.frequency : '';
+    const q = (params.q || '').slice(0, 100);
+    const filters = { show: show === 'subscribed' ? null : show, frequency: frequency || null, q: q || null };
+    const data = await api('GET', `/admin/newsletter${query({ show, frequency, q, subscriber: params.subscriber, page })}`);
+    const st = data.stats;
+    const here = (changes) => `/admin/newsletter${query({ ...filters, ...changes })}`;
+
+    const stat = (n, label, href) => h('li', { class: 'ad-tile' }, href
+      ? link(href, h('span', { class: 'ad-tile__n' }, num(n)), h('span', { class: 'ad-tile__label' }, label))
+      : h('div', {}, h('span', { class: 'ad-tile__n' }, num(n)), h('span', { class: 'ad-tile__label' }, label)));
+
+    // how the list splits by how often people want to hear
+    const total = Math.max(1, st.subscribed);
+    const split = h('div', { class: 'ad-split' },
+      h('div', { class: 'ad-split__bar', 'aria-hidden': 'true' }, Object.keys(FREQ_NAMES).map((f) => st.frequencies[f]
+        ? h('span', { class: `ad-split__${f}`, style: `width:${(100 * st.frequencies[f] / total).toFixed(1)}%` }) : null)),
+      h('ul', { class: 'ad-split__key' }, Object.entries(FREQ_NAMES).map(([f, name]) => h('li', {},
+        h('i', { class: `ad-split__${f}`, 'aria-hidden': 'true' }),
+        link(`/admin/newsletter${query({ frequency: f })}`, name), ' ', h('b', {}, num(st.frequencies[f])),
+        st.subscribed ? h('span', { class: 'ad-muted' }, ` (${Math.round(100 * st.frequencies[f] / st.subscribed)}%)`) : null))));
+
+    const field = (id, label, input) => h('div', { class: 'ad-field' }, h('label', { for: id }, label), input);
+    const showIn = h('select', { id: 'ad-ns', class: 'ad-input' }, LISTS.map(([k, label]) => h('option', { value: k }, label)));
+    showIn.value = show;
+    const freqIn = h('select', { id: 'ad-nf', class: 'ad-input' }, h('option', { value: '' }, 'Any'),
+      Object.entries(FREQ_NAMES).map(([k, label]) => h('option', { value: k }, label)));
+    freqIn.value = frequency;
+    const qIn = h('input', { id: 'ad-nq', class: 'ad-input', type: 'search', maxlength: 100, autocomplete: 'off', placeholder: 'Part of an address' });
+    qIn.value = q;
+    const form = h('form', { class: 'ad-search ad-visit-filters', onsubmit: (e) => {
+      e.preventDefault();
+      go(`/admin/newsletter${query({ show: showIn.value === 'subscribed' ? null : showIn.value, frequency: freqIn.value || null, q: qIn.value.trim() || null })}`);
+    } },
+    field('ad-nq', 'Search', qIn), field('ad-ns', 'Show', showIn), field('ad-nf', 'How often', freqIn),
+    h('button', { type: 'submit', class: 'ad-btn ad-btn--go' }, 'Show'),
+    h('a', { class: 'ad-btn', href: `/api/admin/newsletter.csv${query({ show, frequency: frequency || null, q: q || null })}`, download: true }, 'Download as CSV'));
+
+    // adding someone who asked another way
+    const addEmail = h('input', { id: 'ad-na', class: 'ad-input', type: 'email', required: true, maxlength: 254, autocomplete: 'off' });
+    const addFreq = h('select', { id: 'ad-naf', class: 'ad-input' }, Object.entries(FREQ_NAMES).map(([k, label]) => h('option', { value: k }, label)));
+    addFreq.value = 'monthly';
+    const addWhy = h('input', { id: 'ad-nar', class: 'ad-input', maxlength: 500, autocomplete: 'off', placeholder: 'For example: asked by email' });
+    const addError = h('p', { class: 'ad-error', role: 'alert', hidden: true });
+    const add = h('details', { class: 'ad-more ad-add' }, h('summary', {}, 'Add someone who asked to join'),
+      h('form', { class: 'ad-ask', onsubmit: async (e) => {
+        e.preventDefault();
+        addError.hidden = true;
+        try {
+          const r = await api('POST', '/admin/newsletter', { email: addEmail.value.trim(), frequency: addFreq.value, reason: addWhy.value.trim() || null });
+          notice = r.message;
+          draw();
+        } catch (err) { addError.textContent = err.message; addError.hidden = false; }
+      } },
+      h('p', { class: 'ad-muted' }, 'Only add people who asked you to. They get the welcome email, with the link to change how often or unsubscribe.'),
+      h('div', { class: 'ad-visit-filters' }, field('ad-na', 'Email address', addEmail), field('ad-naf', 'How often', addFreq), field('ad-nar', 'Reason, for the admin log (optional)', addWhy)),
+      addError, h('div', { class: 'ad-row' }, h('button', { type: 'submit', class: 'ad-btn ad-btn--go' }, 'Add to the list'))));
+
+    const actions = (s) => {
+      const cell = h('td', { class: 'ad-sub-actions' });
+      const buttons = h('div', { class: 'ad-row' },
+        s.unsubscribed_at ? null : btn('Unsubscribe', () => ask(cell, {
+          label: 'Unsubscribe them', warn: `${s.email} stops getting the newsletter. They can sign up again themselves.`,
+          run: async ({ reason }) => { const r = await api('POST', `/admin/newsletter/${s.id}/unsubscribe`, { reason }); notice = r.message; draw(); },
+        })),
+        btn('Delete', () => ask(cell, {
+          label: 'Delete for good', danger: true,
+          warn: `Removes ${s.email} from the list entirely, as if they had never signed up. Use this when someone asks to be forgotten; otherwise Unsubscribe keeps a record that they left.`,
+          run: async ({ reason }) => { const r = await api('DELETE', `/admin/newsletter/${s.id}`, { reason }); notice = r.message; draw(); },
+        }), 'danger'));
+      cell.append(buttons, h('div', { class: 'ad-slot' }));
+      return cell;
+    };
+
+    const table = h('table', { class: 'ad-log ad-subs' },
+      h('thead', {}, h('tr', {}, ['Email', 'How often', 'Joined', 'From', ''].map((t) => h('th', { scope: 'col' }, t)))),
+      h('tbody', {}, data.subscribers.map((s) => h('tr', { class: s.unsubscribed_at ? 'is-gone' : null, 'aria-current': params.subscriber === String(s.id) ? 'true' : null },
+        h('td', {}, h('b', {}, s.email),
+          s.unsubscribed_at ? h('div', { class: 'ad-muted ad-source' }, 'Unsubscribed ', time(s.unsubscribed_at)) : null,
+          s.user_id ? h('div', { class: 'ad-source' }, link(`/admin/users${query({ user: s.user_id })}`, s.user ? `Account: ${s.user}` : 'Has an account')) : null),
+        h('td', {}, tag(FREQ_NAMES[s.frequency] || s.frequency)),
+        h('td', {}, time(s.subscribed_at), s.created_at !== s.subscribed_at ? h('div', { class: 'ad-muted ad-source' }, 'First joined ', time(s.created_at)) : null),
+        h('td', {}, FROM[s.source] || s.source, s.page ? h('div', { class: 'ad-muted ad-source' }, h('code', {}, s.page)) : null),
+        actions(s)))));
+
+    const listName = LISTS.find(([k]) => k === show)[1];
+    const narrowed = params.subscriber ? 'one subscriber' : [frequency ? FREQ_NAMES[frequency].toLowerCase() : null, q ? `matching “${q}”` : null].filter(Boolean).join(', ');
+    return {
+      title: 'Newsletter',
+      body: [
+        h('p', { class: 'ad-muted' }, 'Everyone who signed up for the newsletter: from the pop-up on the site, when making an account (the box is ticked to start with), or on their account page. You get an email for every sign-up and every unsubscribe. Every email to a subscriber should use their own link, from the CSV, to change how often or unsubscribe.'),
+        h('ul', { class: 'ad-tiles' },
+          stat(st.subscribed, 'On the list', '/admin/newsletter'),
+          stat(st.week, 'Joined in the last 7 days'),
+          stat(st.month, 'Joined in the last 30 days'),
+          stat(st.unsubscribed_month, 'Unsubscribed in the last 30 days', '/admin/newsletter?show=unsubscribed')),
+        h('h2', {}, 'How often they want to hear'),
+        st.subscribed ? split : h('p', { class: 'ad-muted' }, 'Nobody is on the list yet.'),
+        st.sources.length ? h('div', { class: 'ad-minis' },
+          smallTableOf('Where they signed up', st.sources.map((r) => ({ name: FROM[r.name] || r.name, count: r.count })), 'From', 'People'),
+          st.pages.length ? smallTableOf('Pages the pop-up won them on', st.pages, 'Page', 'People') : null) : null,
+        h('h2', {}, `${listName}${narrowed ? `: ${narrowed}` : ''}`),
+        form,
+        add,
+        (params.subscriber || narrowed) ? h('p', {}, link('/admin/newsletter', 'Show everyone on the list')) : null,
+        data.subscribers.length ? h('div', { class: 'ad-scroll' }, table) : h('p', { class: 'ad-muted' }, q || frequency ? 'Nobody matches that.' : 'Nobody yet.'),
+        pager(page, data.more, (n) => here({ page: n })),
+      ],
+    };
+  };
+
   // ---- Admin log ----------------------------------------------------------------------------------------------------
 
   const ACTIONS = {
@@ -684,12 +813,15 @@
     'topic.restore': 'Restored a topic', 'topic.edit': 'Edited a topic’s title', 'topic.delete': 'Deleted a topic',
     'user.ban': 'Banned an account', 'user.unban': 'Unbanned an account',
     'error.fixed': 'Marked an error fixed', 'error.reopen': 'Reopened an error', 'error.delete': 'Deleted an error',
+    'subscriber.add': 'Added someone to the newsletter', 'subscriber.unsubscribe': 'Unsubscribed someone from the newsletter',
+    'subscriber.delete': 'Deleted a newsletter subscriber',
   };
 
   const target = (e) => {
     if (e.action.endsWith('.delete')) return `${e.target_type} ${e.target_id}`;
     const href = { post: `/admin/comments?post=${e.target_id}`, topic: `/admin/comments?topic=${e.target_id}`,
-      user: `/admin/users?user=${e.target_id}`, error: `/admin/errors?error=${e.target_id}` }[e.target_type];
+      user: `/admin/users?user=${e.target_id}`, error: `/admin/errors?error=${e.target_id}`,
+      subscriber: `/admin/newsletter?subscriber=${e.target_id}` }[e.target_type];
     return href ? link(href, `${e.target_type} ${e.target_id}`) : e.target_type || '';
   };
 
@@ -803,7 +935,7 @@
   };
 
   const VIEWS = {
-    overview, comments, users, errors: siteErrors, visitors, log, audit,
+    overview, comments, users, errors: siteErrors, visitors, newsletter, log, audit,
     missing: async () => ({ title: 'Not here', body: [h('p', {}, 'That admin page isn’t here. ', link('/admin', 'Go to the overview'), '.')] }),
   };
 

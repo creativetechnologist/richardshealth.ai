@@ -220,7 +220,31 @@
         ', which include the rules for the forum. The ', h('a', { href: '/privacy-policy' }, 'privacy policy'), ' says what the site keeps about you.'));
     return box;
   };
-  const nameForm = (label, submitText, done) => {
+  // the newsletter (site-app/app/newsletter.py): asked when signing up, ticked to start with, and on the account page
+  const FREQS = [['weekly', 'Weekly'], ['monthly', 'Monthly'], ['occasional', 'Occasionally']];
+  const SAYS = { weekly: 'about once a week', monthly: 'about once a month', occasional: 'only when there’s big news' };
+  const newsletterBits = (id, on, freq) => {
+    const box = h('input', { type: 'checkbox', id: `${id}-on` });
+    box.checked = on;
+    const radios = FREQS.map(([value, name]) => {
+      const r = h('input', { type: 'radio', name: `${id}-freq`, value });
+      r.checked = value === (freq || 'monthly');
+      return h('label', { class: 'hd-cm__chip' }, r, h('span', {}, name));
+    });
+    const group = h('fieldset', { class: 'hd-cm__freq' }, h('legend', {}, 'How often?'), radios);
+    const sync = () => { group.disabled = !box.checked; };
+    box.addEventListener('change', sync);
+    sync();
+    return {
+      box, group,
+      value: () => (group.querySelector('input:checked') || {}).value || 'monthly',
+      el: h('div', { class: 'hd-cm__news' },
+        h('div', { class: 'hd-cm__check' }, box, h('label', { for: box.id },
+          'Send me the Richard’s Health newsletter: new readings, and what’s working and what isn’t. Every email has a one-click unsubscribe.')),
+        group),
+    };
+  };
+  const nameForm = (label, submitText, done, news) => {
     const name = h('input', { id: 'cm-name', name: 'display_name', required: true, minlength: 2, maxlength: 40, autocomplete: 'nickname' });
     name.value = (me && me.display_name) || '';
     const where = slot();
@@ -229,16 +253,22 @@
       onsubmit: (e) => {
         e.preventDefault();
         send(form, where, async () => {
-          me = told(await api('PATCH', '/me', { display_name: name.value }));
+          const changes = { display_name: name.value };
+          if (news) Object.assign(changes, { newsletter: news.box.checked, newsletter_frequency: news.value(), newsletter_source: 'sign-up' });
+          me = told(await api('PATCH', '/me', changes));
           done();
         });
       },
     }, field(label, name, '2 to 40 letters, numbers, spaces and . ’ - _. This is the name people see on your posts.'),
+    news ? news.el : null,
     where, row(h('button', { type: 'submit', class: 'hd-cm__btn hd-cm__btn--go' }, submitText)));
     return form;
   };
   const nameBox = () => h('div', { class: 'hd-cm__card' }, h('h3', {}, 'Choose a display name'),
-    nameForm('Display name', 'Save my name', () => { flash = `Thanks, ${me.display_name}. You can post now.`; draw(); }));
+    nameForm('Display name', 'Save my name', () => {
+      flash = `Thanks, ${me.display_name}. You can post now.${me.newsletter ? ` You’re on the newsletter too, and will hear from Richard ${SAYS[me.newsletter_frequency]}.` : ''}`;
+      draw();
+    }, newsletterBits('cm-signup-nl', me.newsletter !== false || !me.newsletter_frequency, me.newsletter_frequency)));
   // what someone needs before they can post: signed in, then a name
   const notReady = (heading) => {
     if (!me || !me.signed_in) return signInBox(heading);
@@ -561,6 +591,19 @@
     emails.checked = Boolean(me.reply_emails);
     const nameCard = h('section', { class: 'hd-cm__card', 'aria-labelledby': 'cm-name-h' });
     const emailsCard = h('section', { class: 'hd-cm__card', 'aria-labelledby': 'cm-emails-h' });
+    const newsCard = h('section', { class: 'hd-cm__card', 'aria-labelledby': 'cm-news-h' });
+    const news = newsletterBits('cm-nl', Boolean(me.newsletter), me.newsletter_frequency);
+    const saveNews = async (e) => {
+      try {
+        me = told(await api('PATCH', '/me', { newsletter: news.box.checked, newsletter_frequency: news.value() }));
+        noteIn(newsCard, me.newsletter ? `You’re on the newsletter, and will hear from Richard ${SAYS[me.newsletter_frequency]}.` : 'You’re off the newsletter.');
+      } catch (err) {
+        if (e.target === news.box) { news.box.checked = !news.box.checked; news.group.disabled = !news.box.checked; }
+        noteIn(newsCard, err.message);
+      }
+    };
+    news.box.addEventListener('change', saveNews);
+    news.group.addEventListener('change', saveNews);
     const outCard = h('section', { class: 'hd-cm__card', 'aria-labelledby': 'cm-out-h' });
     emails.addEventListener('change', async () => {
       try {
@@ -601,6 +644,7 @@
         add(emailsCard, h('h3', { id: 'cm-emails-h' }, 'Reply emails'),
           h('div', { class: 'hd-cm__check' }, emails,
             h('label', { for: 'cm-emails' }, 'Email me when someone replies to a topic I started, or quotes me. At most one email per topic every half an hour.'))),
+        add(newsCard, h('h3', { id: 'cm-news-h' }, 'Newsletter'), news.el),
         add(outCard, h('h3', { id: 'cm-out-h' }, 'Sign out'),
           h('p', { class: 'hd-cm__hint' }, 'Signs you out on this device.'),
           row(btn('Sign out', async () => {
