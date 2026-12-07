@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-06T17:11:40+00:00",
+  "exported_at": "2026-12-07T04:12:00+00:00",
   "full_export_ends": "2026-11-14",
   "today_excluded_from": [
     "activity",
@@ -12,19 +12,19 @@
       "last": "2026-12-06"
     },
     "activity": {
-      "rows": 2153,
+      "rows": 2154,
       "first": "2021-01-01",
-      "last": "2026-12-05"
+      "last": "2026-12-06"
     },
     "heart": {
-      "rows": 590,
+      "rows": 591,
       "first": "2025-04-16",
-      "last": "2026-12-05"
+      "last": "2026-12-06"
     },
     "sleep": {
-      "rows": 569,
+      "rows": 570,
       "first": "2025-04-17",
-      "last": "2026-12-06"
+      "last": "2026-12-07"
     },
     "workouts": {
       "rows": 1104,
