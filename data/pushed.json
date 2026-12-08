@@ -1,5 +1,5 @@
 {
-  "pushed_on": "2026-12-07",
+  "pushed_on": "2026-12-08",
   "files": {
     "withings": {
       "sha256": "8174b941445ec49211654a50d72542eac205e6837618758917c74591ae9b8166",
@@ -8,16 +8,16 @@
       "updated_at": "2026-12-07T04:07:50+00:00"
     },
     "activity": {
-      "sha256": "a964d688d72a4f66c2c7b968cd179e6d921fa40c24fbabe3f80aaa00f6f9ca9e",
-      "url": "/_blob/c5776d9836ae65051b5a8c9d48c15d35",
-      "opaque_id": "c5776d9836ae65051b5a8c9d48c15d35",
-      "updated_at": "2026-12-07T03:12:12+00:00"
+      "sha256": "adfd2ac36e88d0519ed1c755ab03901a3d9f692a37e77800f129d0cce176ca2c",
+      "url": "/_blob/b34fc79ed256fe7b68203cea33b0d381",
+      "opaque_id": "b34fc79ed256fe7b68203cea33b0d381",
+      "updated_at": "2026-12-08T09:50:23+00:00"
     },
     "heart": {
-      "sha256": "efc5f6c4be1e2b98ae1eb6ae7111cd4e4d2aded7c3ef6f830e38a4c3fedb4344",
-      "url": "/_blob/36485063cfd919d83562fe540d520426",
-      "opaque_id": "36485063cfd919d83562fe540d520426",
-      "updated_at": "2026-12-07T03:12:12+00:00"
+      "sha256": "a2b8b496f861c2e97ac5a5f8248f48fbbb0b01d45a9ae64d02e43089e7b0ad1d",
+      "url": "/_blob/009512e25a98cd77b76e88cf436308c9",
+      "opaque_id": "009512e25a98cd77b76e88cf436308c9",
+      "updated_at": "2026-12-08T09:50:23+00:00"
     },
     "sleep": {
       "sha256": "5c7c84c5a612aa7281d0e0808461ed4f6c0427955124cf803188232507f4e28e",
@@ -56,13 +56,13 @@
       "updated_at": "2026-11-17T20:12:01+00:00"
     },
     "freshness": {
-      "sha256": "1c8c6baefd1d30baca543df67ab77d2d431a1a6ecdb73c8d6b3e06edae761805",
-      "url": "/_blob/16573e6eec49c9cf6237c9353e719afa",
-      "opaque_id": "16573e6eec49c9cf6237c9353e719afa",
-      "updated_at": "2026-12-07T04:12:00+00:00"
+      "sha256": "38c1fa89af4655f0ff93f8f0fdd7793cb367a3074a5c12ecb1a1c8e680bb72df",
+      "url": "/_blob/e4cc65b0234b7006dbbf0c730fc37743",
+      "opaque_id": "e4cc65b0234b7006dbbf0c730fc37743",
+      "updated_at": "2026-12-08T09:50:23+00:00"
     }
   },
-  "pushed_at": "2026-12-07T04:12:25+00:00",
+  "pushed_at": "2026-12-08T09:51:04+00:00",
   "today": {
     "sha256": "7a7efce703b65b00b8a5016f740e26378c408feea2ffda95bdc579b4b3278f2e",
     "url": "/_blob/23f47463aec028c6edbf56bb80824094",
