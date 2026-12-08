@@ -14,7 +14,7 @@ The code behind [richardshealth.ai](https://richardshealth.ai): a public health 
 - **Tells the story.** Pages on why it was built, how it was built with Claude, and how to make your own.
 - **Lets people talk back.** Comments, a forum and sign-in, run by the site app.
 - **Arrives whole.** Every page is baked with its figures, tables and charts already drawn, so it shows at once, and link previews, AI crawlers and plain-text readers see every table (8 Dec 2026).
-- **Plays nicely with search.** Every page gets its own address, title, social preview and structured data.
+- **Plays nicely with search and AI assistants.** Every page gets its own address, title, social preview and structured data, with true publish and change dates. The dashboard's data is described as a Dataset for Google Dataset Search, and `llms.txt` and `llms-full.txt` give AI assistants the key figures and every page's words.
 
 ## To do
 
@@ -24,7 +24,11 @@ The code behind [richardshealth.ai](https://richardshealth.ai): a public health 
 - [ ] Add an audit history
 - [ ] Click on a health item and comment on that item specifically
 - [ ] New feature request which can be made but does require the user to be logged in
-- [ ] Increase GEO and SEO optimisation and get stats about this in the dashboard
+- [ ] Increase GEO and SEO optimisation and get stats about this in the dashboard (the on-site work was done on 8 Dec 2026; still to do:)
+  - [ ] Verify the site in Google Search Console and Bing Webmaster Tools, and submit `sitemap.xml` to both (Bing also feeds ChatGPT search, Copilot and DuckDuckGo)
+  - [ ] Point `www.richardshealth.ai` at the site (it doesn't resolve yet), so it moves to `richardshealth.ai`
+  - [ ] Write a page on how I lost the weight: food, exercise and routine, in my own words. It's what most people search for, and the site doesn't say it yet
+  - [ ] Get links from elsewhere: Formulate's site, LinkedIn, the GitHub README, interviews and forums
 - [ ] Make a store! 
 - [ ] Put GA code in Railway variable
 
@@ -43,6 +47,7 @@ The code behind [richardshealth.ai](https://richardshealth.ai): a public health 
 
 ### Done
 
+- [x] On-site SEO and GEO (8 Dec 2026): a real favicon, a 404 page, redirects for duplicate addresses, titles under 60 characters, true publish and change dates in the sitemap and structured data, Article, Dataset and topic markup, a photo and profiles for Richard in the structured data, key figures in `llms.txt`, and every page's words in `llms-full.txt`
 - [x] Set up X as [@richardshealth](https://x.com/richardshealth), linked from the top bar, About, Contact and footer, credited on Share on X, and in each page's social tags and structured data (8 Dec 2026)
 - [x] A slim top bar with Instagram, GitHub, sign in and out, and the latest figures (6 Dec 2026)
 
@@ -108,8 +113,9 @@ Old `/#contact` style links still work and move to the new address.
 ### How the pages are built
 
 - `index.html` holds every page's markup, and `page-shell.html` is the page template.
-- `build_pages.py` turns them into `preview.html` and one `.html` file per page, each with its own title, description, canonical link, social preview tags and structured data (schema.org). It also writes `sitemap.xml`, `robots.txt` and `llms.txt`.
-- Titles, descriptions and addresses are set in `PAGES` at the top of `build_pages.py`.
+- `build_pages.py` turns them into `preview.html` and one `.html` file per page, each with its own title, description, canonical link, social preview tags and structured data (schema.org). It also writes `sitemap.xml`, `robots.txt`, `llms.txt` (the site in brief for AI assistants, with key figures worked out from `data/`), `llms-full.txt` (every page's words as plain text), `404.html` (the page Caddy shows for a missing address) and `brand/richard-smith.jpg` (the 2026 masthead photo at an address that stays put, for the structured data).
+- Titles, descriptions and addresses are set in `PAGES` at the top of `build_pages.py`. Keep titles under about 60 characters and descriptions under about 160.
+- **Dates (8 Dec 2026).** `page-dates.json` keeps when each page was first published and a fingerprint of its markup, title and description. A page's last-changed date (in the sitemap, the structured data and `llms-full.txt`) moves only when that fingerprint does, so search engines can trust it; the dashboard's also moves with its data. Commit it with the pages.
 - **Baking (8 Dec 2026).** `python3 build_pages.py` loads every page in headless Google Chrome, from this folder with the data in `data/` (never the live files), and writes the page as drawn into its file: figures, tables, lists and charts. Pages with charts are drawn twice, at a desktop's size and a phone's, and CSS shows the drawing that fits. The photos become files in `baked/`. Each page is checked with the publishing guard before it's written. `python3 build_pages.py --quick` skips the baking and keeps each page's last baked copy. The forum isn't baked, as it's drawn from the site app.
 - **Loading.** The baked page shows at once. Meanwhile `page-shell.html` loads the live page (`index.html`, every script and every data file, all at the same time), and only when all of it is in does it swap the live page in, drawn in one go before the browser next paints. Charts don't animate in on a baked page, so nothing visibly changes.
 - **Typefaces.** `fonts.css` and `fonts/` are made from `data/brand_fonts.json`, so the fonts load with the page.
@@ -138,7 +144,8 @@ Google Analytics (through Google Tag Manager) loads by default. The footer's **T
 | File or folder | What it is |
 |---|---|
 | `index.html`, `page-shell.html` | Every page's markup, and the template they're built into |
-| `build_pages.py` | Builds the page files, sitemap, robots.txt, llms.txt and the share image |
+| `build_pages.py` | Builds the page files, sitemap, robots.txt, llms.txt, llms-full.txt, 404.html and the share image |
+| `favicon.ico`, `favicon.svg`, `apple-touch-icon.png` | The favicon, a bolder cut of the logo (29 Nov 2026) |
 | `serve.py` | The local preview server |
 | `*.js`, `*.css` | The dashboard's charts, sections and styles (`bloods`, `meds`, `mast`, `top`, `share` and friends) |
 | `admin.html`, `admin.js`, `admin.css` | The site admin page at `/admin` |

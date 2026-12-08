@@ -1,10 +1,18 @@
 # Richard’s Health
 
-> How Richard Smith lost 54 kg (8 stone) and came off his diabetes medicines, told with three years of his own data: Withings Scale, Oura Ring, iPhone and NHS record. Built by Richard Smith with Claude. A personal record, not medical advice.
+> How Richard Smith lost 54 kg (8 stone) and came off his diabetes medicines, told with three years of his own data from Withings, Oura, iPhone and the NHS. Built by Richard Smith with Claude. A personal record, not medical advice.
+
+## Key facts
+
+- Weight: 143.8 kg at its peak on 31 May 2024, 89.8 kg on 6 December 2026 (Withings Scale): 54.0 kg (8 st 7 lb) lost.
+- BMI: 38.6 at the peak, 24.1 now.
+- HbA1c (long-term blood sugar, from the NHS GP record): 61 mmol/mol on 23 April 2024, 31 mmol/mol on 13 October 2026. Under 42 mmol/mol is the non-diabetic range; 48 or more is the diabetes range.
+- Remission of type 2 diabetes is usually confirmed by an HbA1c under 48 mmol/mol at least 3 months after the last diabetes medicine stops: the dashboard says when that test is due.
+- The data was last updated on 8 December 2026. It is refreshed every day.
 
 ## Pages
 
-- [Health dashboard](https://richardshealth.ai/): How Richard Smith lost 54 kg (8 stone) and came off his diabetes medicines, told with three years of his own data: Withings Scale, Oura Ring, iPhone and NHS record.
+- [Health dashboard](https://richardshealth.ai/): How Richard Smith lost 54 kg (8 stone) and came off his diabetes medicines, told with three years of his own data from Withings, Oura, iPhone and the NHS.
 - [Why did I build this site?](https://richardshealth.ai/why-i-built-my-health-dashboard): My weight, sleep, blood tests and medicines were spread across four apps. Why I put three years of my health data in one place, for anyone to see.
 - [How this was built](https://richardshealth.ai/how-it-was-built-with-claude): Built with Claude in about a week: Apple Health, a Withings Scale, an Oura Ring and the NHS App feed one dashboard that refreshes itself every day.
 - [Technical setup](https://richardshealth.ai/technical-setup): Everything this health site runs on: Claude, VS Code, Git and GitHub, Railway, Docker, Caddy, Python, FastAPI, PostgreSQL and SQLite, and what each does.
@@ -15,6 +23,19 @@
 - [Withings Scale](https://richardshealth.ai/withings-scale): How the Withings Scale at home measures my weight and body fat, how each reading reaches this dashboard, and what to bear in mind when reading the figures.
 - [Oura Ring](https://richardshealth.ai/oura-ring): How the Oura Ring I wear day and night tracks my heart rate, breathing, sleep and steps, how its data reaches this dashboard, and its limits.
 - [NHS App and website](https://richardshealth.ai/nhs-app-and-website): How my blood tests, blood pressure, medicines and conditions come from my GP record in the NHS App and on nhs.uk, what is left out, and how to see your own.
+
+## Data
+
+The data behind the dashboard, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit it as: “Health data from Richard’s Health by Richard Smith (richardshealth.ai), CC BY 4.0”.
+
+- [withings.csv](https://richardshealth.ai/data/withings.csv): Weight, BMI, body fat and lean mass from the Withings Scale
+- [activity.csv](https://richardshealth.ai/data/activity.csv): Daily steps, walking distance, flights climbed, walking speed and step length
+- [workouts.csv](https://richardshealth.ai/data/workouts.csv): Every workout: type, duration and distance
+- [heart.csv](https://richardshealth.ai/data/heart.csv): Lowest heart rate and breathing rate each day
+- [sleep.csv](https://richardshealth.ai/data/sleep.csv): Sleep each night: time in bed, awake, deep, REM and light sleep
+- [home_bp.csv](https://richardshealth.ai/data/home_bp.csv): Blood pressure measured at home
+- [nhs_results.csv](https://richardshealth.ai/data/nhs_results.csv): Blood and urine test results from the NHS GP record, with their reference ranges
+- [All the data on GitHub](https://github.com/creativetechnologist/richardshealth.ai/tree/main/data)
 
 ## Policies
 
@@ -33,3 +54,8 @@
 
 - X: [@richardshealth](https://x.com/richardshealth)
 - Instagram: [@richards_health](https://www.instagram.com/richards_health/)
+
+## Optional
+
+- [Every page in full, as plain text](https://richardshealth.ai/llms-full.txt)
+- [The code, MIT](https://github.com/creativetechnologist/richardshealth.ai)

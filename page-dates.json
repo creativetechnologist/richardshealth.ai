@@ -1,0 +1,87 @@
+{
+ "dashboard": {
+  "published": "2026-11-29",
+  "fingerprint": "0a5fcec0db01",
+  "modified": "2026-12-08"
+ },
+ "why": {
+  "published": "2026-11-29",
+  "fingerprint": "967d9c1e4172",
+  "modified": "2026-12-06"
+ },
+ "how-it-was-built": {
+  "published": "2026-11-29",
+  "fingerprint": "c28fecf9e833",
+  "modified": "2026-12-06"
+ },
+ "technical-setup": {
+  "published": "2026-12-06",
+  "fingerprint": "267c366bdbb9",
+  "modified": "2026-12-08"
+ },
+ "about-richard": {
+  "published": "2026-11-29",
+  "fingerprint": "a9c8d4fe583b",
+  "modified": "2026-12-08"
+ },
+ "make-your-own": {
+  "published": "2026-11-29",
+  "fingerprint": "ce6fb0b5eec1",
+  "modified": "2026-12-06"
+ },
+ "comments": {
+  "published": "2026-12-04",
+  "fingerprint": "369c560ed029",
+  "modified": "2026-12-06"
+ },
+ "contact": {
+  "published": "2026-11-29",
+  "fingerprint": "ded91b82b347",
+  "modified": "2026-12-08"
+ },
+ "withings-scale": {
+  "published": "2026-12-06",
+  "fingerprint": "8fdb1b2bc30e",
+  "modified": "2026-12-08"
+ },
+ "oura-ring": {
+  "published": "2026-12-06",
+  "fingerprint": "ad8b38213ea8",
+  "modified": "2026-12-08"
+ },
+ "nhs-app-and-website": {
+  "published": "2026-12-06",
+  "fingerprint": "de3272a7ecac",
+  "modified": "2026-12-06"
+ },
+ "privacy": {
+  "published": "2026-12-04",
+  "fingerprint": "2ed8f0cac92c",
+  "modified": "2026-12-07"
+ },
+ "cookies": {
+  "published": "2026-12-04",
+  "fingerprint": "1d289f820d4d",
+  "modified": "2026-12-07"
+ },
+ "terms": {
+  "published": "2026-12-04",
+  "fingerprint": "aff40e676199",
+  "modified": "2026-12-06"
+ },
+ "medical-disclaimer": {
+  "published": "2026-12-04",
+  "fingerprint": "1ec1a0455bfa",
+  "modified": "2026-12-06"
+ },
+ "accessibility": {
+  "published": "2026-12-04",
+  "fingerprint": "7746fb04ec16",
+  "modified": "2026-12-06"
+ },
+ "licences": {
+  "published": "2026-12-06",
+  "fingerprint": "7043a87da3d6",
+  "modified": "2026-12-06"
+ }
+}

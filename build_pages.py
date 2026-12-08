@@ -51,6 +51,53 @@ INSTAGRAM = "https://www.instagram.com/richards_health/"  # the site's own accou
 X_HANDLE = "@richardshealth"  # the site's own account on X (8 Dec 2026)
 X_PROFILE = "https://x.com/richardshealth"
 FORMULATE = "https://www.formulatedigital.co.uk/"
+GITHUB = "https://github.com/creativetechnologist"
+REPO = f"{GITHUB}/richardshealth.ai"
+# A photo of Richard at a fixed address, for search engines and AI assistants to put a face to the name (8 Dec 2026).
+# Made from the 2026 masthead photo in data/mast_photos.csv each time the pages are built.
+PORTRAIT_FILE = "brand/richard-smith.jpg"
+PORTRAIT = f"{SITE}/{PORTRAIT_FILE}"
+
+# What each page is about, as Wikipedia names it, so search engines and AI assistants can tell exactly which
+# condition, device or tool a page means (8 Dec 2026). Used in each page's structured data.
+WIKI = "https://en.wikipedia.org/wiki/"
+TOPICS = {
+    "type-2-diabetes": {"@type": "MedicalCondition", "name": "Type 2 diabetes", "sameAs": WIKI + "Type_2_diabetes"},
+    "weight-loss": {"@type": "Thing", "name": "Weight loss", "sameAs": WIKI + "Weight_loss"},
+    "hba1c": {"@type": "MedicalTest", "name": "HbA1c", "sameAs": WIKI + "Glycated_hemoglobin"},
+    "quantified-self": {"@type": "Thing", "name": "Personal health data", "sameAs": WIKI + "Quantified_self"},
+    "claude": {"@type": "SoftwareApplication", "name": "Claude", "applicationCategory": "AI assistant",
+               "sameAs": WIKI + "Claude_(language_model)"},
+    "apple-health": {"@type": "SoftwareApplication", "name": "Apple Health", "operatingSystem": "iOS",
+                     "sameAs": WIKI + "Health_(Apple)"},
+    "withings": {"@type": "Organization", "name": "Withings", "sameAs": WIKI + "Withings"},
+    "oura": {"@type": "Organization", "name": "Oura", "sameAs": WIKI + "Oura_Health"},
+    "nhs-app": {"@type": "SoftwareApplication", "name": "NHS App", "sameAs": WIKI + "NHS_App"},
+}
+ABOUT = {
+    "dashboard": ["type-2-diabetes", "weight-loss", "hba1c", "quantified-self"],
+    "why": ["quantified-self", "type-2-diabetes", "weight-loss"],
+    "how-it-was-built": ["claude", "apple-health", "quantified-self"],
+    "technical-setup": ["claude"],
+    "make-your-own": ["claude", "apple-health", "nhs-app", "quantified-self"],
+    "withings-scale": ["withings", "weight-loss"],
+    "oura-ring": ["oura"],
+    "nhs-app-and-website": ["nhs-app", "hba1c"],
+}
+
+# The health data files (CC BY 4.0, data/LICENSE.md), described for Google Dataset Search and AI assistants
+# (8 Dec 2026). Only these go in the dashboard's Dataset; the photos and fonts in data/ aren't under that licence.
+DATASET = [
+    ("withings.csv", "Weight, BMI, body fat and lean mass from the Withings Scale"),
+    ("activity.csv", "Daily steps, walking distance, flights climbed, walking speed and step length"),
+    ("workouts.csv", "Every workout: type, duration and distance"),
+    ("heart.csv", "Lowest heart rate and breathing rate each day"),
+    ("sleep.csv", "Sleep each night: time in bed, awake, deep, REM and light sleep"),
+    ("home_bp.csv", "Blood pressure measured at home"),
+    ("nhs_results.csv", "Blood and urine test results from the NHS GP record, with their reference ranges"),
+]
+DATA_CREDIT = "Health data from Richard’s Health by Richard Smith (richardshealth.ai), CC BY 4.0"
+CC_BY = "https://creativecommons.org/licenses/by/4.0/"
 
 # The menu pages. id is the section id in index.html. Titles stay under about 60 characters and descriptions
 # under about 160, so search results show them whole.
@@ -59,10 +106,10 @@ PAGES = [
         "id": "dashboard", "path": "/", "file": "preview.html", "type": "WebPage",
         "name": "Health dashboard",
         "title": "Richard’s Health: weight loss and type 2 diabetes, in data",
-        "description": "How Richard Smith lost 54 kg (8 stone) and came off his diabetes medicines, told with three years of his own data: Withings Scale, Oura Ring, iPhone and NHS record.",
+        "description": "How Richard Smith lost 54 kg (8 stone) and came off his diabetes medicines, told with three years of his own data from Withings, Oura, iPhone and the NHS.",
     },
     {
-        "id": "why", "path": "/why-i-built-my-health-dashboard", "type": "WebPage",
+        "id": "why", "path": "/why-i-built-my-health-dashboard", "type": "Article",
         "name": "Why did I build this site?",
         "title": "Why I built a personal health dashboard | Richard’s Health",
         "description": "My weight, sleep, blood tests and medicines were spread across four apps. Why I put three years of my health data in one place, for anyone to see.",
@@ -77,7 +124,7 @@ PAGES = [
         # 6 Dec 2026: every tool the site is built with and runs on, with links to each and to Formulate
         "id": "technical-setup", "path": "/technical-setup", "type": "TechArticle",
         "name": "Technical setup",
-        "title": "Technical setup: Railway, Claude, Python and more | Richard’s Health",
+        "title": "Technical setup: Claude, Railway, Python | Richard’s Health",
         "description": "Everything this health site runs on: Claude, VS Code, Git and GitHub, Railway, Docker, Caddy, Python, FastAPI, PostgreSQL and SQLite, and what each does.",
     },
     {
@@ -108,19 +155,19 @@ PAGES = [
     },
     # where the data comes from (6 Dec 2026): every mention of these on the site links to its page
     {
-        "id": "withings-scale", "path": "/withings-scale", "type": "WebPage",
+        "id": "withings-scale", "path": "/withings-scale", "type": "Article",
         "name": "Withings Scale",
-        "title": "The Withings Scale: where my weight data comes from | Richard’s Health",
+        "title": "Withings Scale: weight and body fat data | Richard’s Health",
         "description": "How the Withings Scale at home measures my weight and body fat, how each reading reaches this dashboard, and what to bear in mind when reading the figures.",
     },
     {
-        "id": "oura-ring", "path": "/oura-ring", "type": "WebPage",
+        "id": "oura-ring", "path": "/oura-ring", "type": "Article",
         "name": "Oura Ring",
-        "title": "The Oura Ring: my heart rate, breathing and sleep data | Richard’s Health",
+        "title": "Oura Ring: my heart rate and sleep data | Richard’s Health",
         "description": "How the Oura Ring I wear day and night tracks my heart rate, breathing, sleep and steps, how its data reaches this dashboard, and its limits.",
     },
     {
-        "id": "nhs-app-and-website", "path": "/nhs-app-and-website", "type": "WebPage",
+        "id": "nhs-app-and-website", "path": "/nhs-app-and-website", "type": "Article",
         "name": "NHS App and website",
         "title": "The NHS App and website: my GP record | Richard’s Health",
         "description": "How my blood tests, blood pressure, medicines and conditions come from my GP record in the NHS App and on nhs.uk, what is left out, and how to see your own.",
@@ -169,8 +216,11 @@ for p in PAGES:
 FIGURES = "page-figures.json"
 FONTS = "data/brand_fonts.json"
 BAKED = "baked"  # pictures from the baked pages (the masthead and medicine photos), named by their contents
+# when each page was first published and last changed (8 Dec 2026): kept by build(), see page_dates()
+DATES = "page-dates.json"
 SOURCES = ["index.html", "page-shell.html", "build_pages.py", FIGURES, FONTS, "local/dash.js"]
-OUTPUTS = [p["file"] for p in PAGES] + ["sitemap.xml", "robots.txt", "llms.txt"]
+OUTPUTS = [p["file"] for p in PAGES] + ["sitemap.xml", "robots.txt", "llms.txt", "llms-full.txt", "404.html",
+                                        DATES, PORTRAIT_FILE]
 # the forum (4 Dec 2026) draws itself from the site app, which a bake on this Mac can't reach: it keeps the plain copy
 NOT_BAKED = {"comments"}
 
@@ -337,17 +387,109 @@ def static_copy(markup, page, figures):
 def person():
     return {
         "@type": "Person", "@id": f"{SITE}/#richard", "name": "Richard Smith",
-        "url": f"{SITE}/about-richard-smith", "jobTitle": "CEO and co-founder",
-        "worksFor": {"@id": f"{SITE}/#formulate"}, "sameAs": [LINKEDIN],
+        "url": f"{SITE}/about-richard-smith", "image": PORTRAIT, "jobTitle": "CEO and co-founder",
+        "description": "CEO and co-founder of Formulate, a technology consultancy in Guildford, Surrey, who publishes "
+                       "three years of his own health data at richardshealth.ai.",
+        "worksFor": {"@id": f"{SITE}/#formulate"},
+        "knowsAbout": ["Software engineering", "Artificial intelligence", "Claude", "Data dashboards",
+                       "Personal health data"],
+        # the site's own X and Instagram accounts are Richard's (the About page links them with rel="me")
+        "sameAs": [LINKEDIN, X_PROFILE, INSTAGRAM, GITHUB],
     }
 
 
-def structured_data(page, markup, today):
+def data_date():
+    """The day the data in data/ was exported (data/manifest.json), or None."""
+    try:
+        day = json.loads(read("data/manifest.json")).get("exported_at", "")[:10]
+    except (OSError, ValueError, AttributeError):
+        return None
+    return day if re.fullmatch(r"\d{4}-\d\d-\d\d", day) else None
+
+
+def page_dates(markup, today):
+    """When each page was first published and last changed: {page id: (published, modified)}, as ISO dates.
+
+    page-dates.json (8 Dec 2026) keeps a fingerprint of each page's own markup in index.html, with its title and
+    description, and a page's modified date moves only when that fingerprint does. So the dates in the sitemap and
+    the structured data say when a page really changed, not when the pages were last built (hourly), and search
+    engines keep trusting them. The dashboard's date also moves with its data."""
+    try:
+        known = json.loads(read(DATES))
+    except (OSError, ValueError):
+        known = {}
+    kept = {}
+    for p in PAGES:
+        s, e = page_block(markup, p["id"])
+        mark = hashlib.sha1("\n".join([p["title"], p["description"], markup[s:e]]).encode("utf-8")).hexdigest()[:12]
+        k = dict(known.get(p["id"]) or {"published": today})
+        if k.get("fingerprint") != mark:
+            k.update(fingerprint=mark, modified=today)
+        kept[p["id"]] = k
+    if kept != known:
+        write(DATES, json.dumps(kept, indent=1) + "\n")
+    data_day = data_date() or today
+    return {pid: (k["published"], max(k["modified"], data_day) if pid == "dashboard" else k["modified"])
+            for pid, k in kept.items()}
+
+
+def csv_rows(name):
+    """The rows of one of the data files in data/, or [] if it isn't there."""
+    import csv
+    csv.field_size_limit(10 ** 9)
+    try:
+        with open(os.path.join(HERE, "data", name), encoding="utf-8", newline="") as f:
+            return list(csv.DictReader(f))
+    except OSError:
+        return []
+
+
+def dataset(published, modified):
+    """The dashboard's data as a schema.org Dataset (8 Dec 2026), so Google Dataset Search and AI assistants can find
+    it, with each CC BY 4.0 file in data/ as a download and the dates it covers."""
+    files, days = [], []
+    for name, what in DATASET:
+        rows = csv_rows(name)
+        if not rows:
+            continue
+        days += [r["date"][:10] for r in rows if re.fullmatch(r"\d{4}-\d\d-\d\d", (r.get("date") or "")[:10])]
+        files.append({"@type": "DataDownload", "name": name, "description": what,
+                      "encodingFormat": "text/csv", "contentUrl": f"{SITE}/data/{name}"})
+    me = {"@type": "Person", "@id": f"{SITE}/#richard", "name": "Richard Smith", "url": f"{SITE}/about-richard-smith"}
+    out = {
+        "@type": "Dataset", "@id": f"{SITE}/#dataset", "name": "Richard’s Health: personal health data",
+        "description": "The data behind the Richard’s Health dashboard: one person’s weight and body composition "
+                       "from a Withings Scale, steps, workouts, heart rate, breathing and sleep from an iPhone and "
+                       "Oura Ring, home blood pressure, and blood and urine test results, HbA1c and cholesterol "
+                       "among them, from his NHS GP record. Richard Smith publishes it to show how he lost weight and "
+                       "came off his type 2 diabetes medicines. Updated every day. It is one person’s data from consumer "
+                       "devices and the NHS App, not medical advice.",
+        "url": f"{SITE}/", "sameAs": f"{REPO}/tree/main/data",
+        "license": CC_BY, "creditText": DATA_CREDIT, "isAccessibleForFree": True, "inLanguage": "en-GB",
+        "creator": me, "publisher": me, "datePublished": published, "dateModified": modified,
+        "keywords": ["type 2 diabetes", "weight loss", "HbA1c", "blood tests", "Withings", "Oura Ring",
+                     "Apple Health", "NHS App", "personal health data", "quantified self"],
+        "variableMeasured": ["Body weight", "Body mass index", "Body fat percentage", "Lean mass", "Steps",
+                             "Walking distance", "Flights climbed", "Walking speed", "Step length", "Workouts",
+                             "Resting heart rate", "Breathing rate", "Sleep duration", "Sleep stages",
+                             "Blood pressure", "HbA1c", "Cholesterol", "Blood test results"],
+        "spatialCoverage": {"@type": "Place", "name": "United Kingdom"},
+        "distribution": files,
+    }
+    if days:
+        out["temporalCoverage"] = f"{min(days)}/{max(days)}"
+    return out
+
+
+def structured_data(page, markup, dates):
     url = SITE + page["path"]
+    published, modified = dates[page["id"]]
+    me = {"@id": f"{SITE}/#richard"}
+    about = [TOPICS[t] for t in ABOUT.get(page["id"], [])]
     graph = [
         {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": SITE_NAME,
-         "description": PAGES[0]["description"], "inLanguage": "en-GB", "publisher": {"@id": f"{SITE}/#richard"},
-         "sameAs": [INSTAGRAM, X_PROFILE]},
+         "description": PAGES[0]["description"], "inLanguage": "en-GB", "publisher": me,
+         "sameAs": [INSTAGRAM, X_PROFILE, REPO]},
         person(),
         {"@type": "Organization", "@id": f"{SITE}/#formulate", "name": "Formulate", "url": FORMULATE,
          "description": "Engineering-led technology consultancy based in Guildford, Surrey.",
@@ -358,24 +500,29 @@ def structured_data(page, markup, today):
                  "ContactPage" if page["type"] == "ContactPage" else "WebPage",
         "@id": url, "url": url, "name": page["title"], "description": page["description"],
         "inLanguage": "en-GB", "isPartOf": {"@id": f"{SITE}/#website"},
-        "author": {"@id": f"{SITE}/#richard"}, "dateModified": today,
+        "author": me, "datePublished": published, "dateModified": modified,
         "primaryImageOfPage": {"@type": "ImageObject", "url": SHARE_IMAGE, "width": 1200, "height": 630},
     }
+    if about:
+        web_page["about"] = about
     if page["type"] == "ProfilePage":
-        web_page["mainEntity"] = {"@id": f"{SITE}/#richard"}
+        web_page["mainEntity"] = me
+        web_page["dateCreated"] = published
     if page["id"] == "dashboard":
-        web_page["about"] = [{"@type": "MedicalCondition", "name": "Type 2 diabetes"},
-                             {"@type": "Thing", "name": "Weight loss"}]
+        web_page["mainEntity"] = {"@id": f"{SITE}/#dataset"}
     if page["id"] != "dashboard":
         web_page["breadcrumb"] = {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": f"{SITE}/"},
             {"@type": "ListItem", "position": 2, "name": page["name"], "item": url},
         ]}
     graph.append(web_page)
-    if page["type"] == "TechArticle":
-        graph.append({"@type": "TechArticle", "@id": f"{url}#article", "headline": page["name"],
+    if page["id"] == "dashboard":
+        graph.append(dataset(published, modified))
+    if page["type"] in ("Article", "TechArticle"):
+        graph.append({"@type": page["type"], "@id": f"{url}#article", "headline": page["title"].split(" | ")[0],
                       "description": page["description"], "mainEntityOfPage": {"@id": url},
-                      "author": {"@id": f"{SITE}/#richard"}, "dateModified": today, "image": SHARE_IMAGE})
+                      "author": me, "publisher": me, "datePublished": published, "dateModified": modified,
+                      "image": [SHARE_IMAGE], "inLanguage": "en-GB", **({"about": about} if about else {})})
     if page["type"] == "HowTo":
         s, e = page_block(markup, page["id"])
         steps = []
@@ -388,6 +535,8 @@ def structured_data(page, markup, today):
             steps.append({"@type": "HowToStep", "position": len(steps) + 1, "name": name, "text": text})
         graph.append({"@type": "HowTo", "@id": f"{url}#howto", "name": "Make your own health dashboard with Claude",
                       "description": page["description"], "mainEntityOfPage": {"@id": url},
+                      "author": me, "datePublished": published, "dateModified": modified, "image": SHARE_IMAGE,
+                      "inLanguage": "en-GB", **({"about": about} if about else {}),
                       "tool": [{"@type": "HowToTool", "name": "The Claude desktop app with Cowork"},
                                {"@type": "HowToTool", "name": "Apple Health on an iPhone"}],
                       "step": steps})
@@ -395,9 +544,10 @@ def structured_data(page, markup, today):
     return data.replace("</", "<\\/")
 
 
-def head(page, markup, today):
+def head(page, markup, dates):
     e = lambda v: html.escape(v, quote=True)
     url = SITE + page["path"]
+    published, modified = dates[page["id"]]
     fonts = make_fonts()
     css = "\n".join([f'<link rel="preload" href="{u}" as="font" type="font/woff2" crossorigin>' for u in fonts]
                     + [f'<link rel="stylesheet" href="{asset("fonts.css")}">']
@@ -410,12 +560,17 @@ def head(page, markup, today):
               for p in PAGES}
     # a page that also answers at deeper addresses (/comments/site/...) loads its files from the site's root
     base = '<base href="/">\n' if page.get("subpaths") else ""
+    og_type = "profile" if page["type"] == "ProfilePage" else "website" if page["id"] == "dashboard" else "article"
+    # an article's dates and author, for link previews and search engines that read Open Graph (8 Dec 2026)
+    article = (f'\n<meta property="article:published_time" content="{published}">'
+               f'\n<meta property="article:modified_time" content="{modified}">'
+               f'\n<meta property="article:author" content="{SITE}/about-richard-smith">') if og_type == "article" else ""
     return f"""{base}<title>{e(page["title"])}</title>
 <meta name="description" content="{e(page["description"])}">
 <link rel="canonical" href="{url}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="Richard Smith">
-<meta property="og:type" content="{"profile" if page["type"] == "ProfilePage" else "website" if page["id"] == "dashboard" else "article"}">
+<meta property="og:type" content="{og_type}">
 <meta property="og:site_name" content="{e(SITE_NAME)}">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="{url}">
@@ -424,15 +579,16 @@ def head(page, markup, today):
 <meta property="og:image" content="{SHARE_IMAGE}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{e(SHARE_ALT)}">
+<meta property="og:image:alt" content="{e(SHARE_ALT)}">{article}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="{X_HANDLE}">
 <meta name="twitter:title" content="{e(page["title"])}">
 <meta name="twitter:description" content="{e(page["description"])}">
 <meta name="twitter:image" content="{SHARE_IMAGE}">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="alternate" type="text/plain" title="The words of every page, as plain text" href="/llms-full.txt">
 <script type="application/ld+json">
-{structured_data(page, markup, today)}
+{structured_data(page, markup, dates)}
 </script>
 <script type="application/json" id="hd-routes">{json.dumps(routes, ensure_ascii=False)}</script>
 <script type="application/json" id="hd-assets">{json.dumps(assets)}</script>
@@ -449,8 +605,221 @@ def kept_copy(page):
     return m.group(0) if m else None
 
 
+def make_portrait():
+    """brand/richard-smith.jpg, the 2026 masthead photo at an address that stays put (the Person's image in the
+    structured data), from data/mast_photos.csv. Rewritten only when the photo changes."""
+    photo = next((r["jpeg_base64"] for r in csv_rows("mast_photos.csv") if r.get("year") == "2026"), None)
+    if not photo:
+        return
+    raw = base64.b64decode(photo)
+    path = os.path.join(HERE, PORTRAIT_FILE)
+    if not os.path.exists(path) or open(path, "rb").read() != raw:
+        with open(path, "wb") as f:
+            f.write(raw)
+
+
+def long_date(iso):
+    d = datetime.date.fromisoformat(iso[:10])
+    return f"{d.day} {d:%B %Y}"
+
+
+def key_facts():
+    """The headline figures for llms.txt (8 Dec 2026), worked out from the data files themselves, so an AI assistant
+    quoting the site gets the same numbers the dashboard shows. Empty where a file isn't there."""
+    facts = []
+    weights = [(r["date"][:10], float(r["weight_kg"]), r.get("bmi") or "") for r in csv_rows("withings.csv")
+               if (r.get("weight_kg") or "").strip()]
+    if weights:
+        peak, now = max(weights, key=lambda w: w[1]), max(weights)
+        lost = peak[1] - now[1]
+        pounds = round(lost / 0.45359237)
+        facts.append(f"Weight: {peak[1]:.1f} kg at its peak on {long_date(peak[0])}, {now[1]:.1f} kg on "
+                     f"{long_date(now[0])} (Withings Scale): {lost:.1f} kg ({pounds // 14} st {pounds % 14} lb) lost.")
+        if peak[2] and now[2]:
+            facts.append(f"BMI: {float(peak[2]):.1f} at the peak, {float(now[2]):.1f} now.")
+    hba1c = sorted((r["date"][:10], r["value"], r["unit"]) for r in csv_rows("nhs_results.csv")
+                   if r.get("marker") == "HbA1c" and r.get("value"))
+    if hba1c:
+        (d0, v0, u0), (d1, v1, u1) = hba1c[0], hba1c[-1]
+        facts.append(f"HbA1c (long-term blood sugar, from the NHS GP record): {v0} {u0} on {long_date(d0)}, "
+                     f"{v1} {u1} on {long_date(d1)}. Under 42 mmol/mol is the non-diabetic range; 48 or more is "
+                     "the diabetes range.")
+        facts.append("Remission of type 2 diabetes is usually confirmed by an HbA1c under 48 mmol/mol at least "
+                     "3 months after the last diabetes medicine stops: the dashboard says when that test is due.")
+    day = data_date()
+    if day:
+        facts.append(f"The data was last updated on {long_date(day)}. It is refreshed every day.")
+    return facts
+
+
+def page_text(copy, page):
+    """One page's words as plain Markdown, from its baked (or plain) copy: headings, paragraphs, lists and tables,
+    without the menu, footer, charts, buttons or anything hidden. For llms-full.txt."""
+    from html.parser import HTMLParser
+    m = re.search(rf'<(?:section|div) class="hd-page" id="{re.escape(page["id"])}"', copy)
+    if not m:
+        return ""
+    s, e = block(copy, m.start())
+    void = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+    skip = {"script", "style", "svg", "button", "form", "select", "textarea", "noscript", "template", "dialog"}
+    blocks = {"p", "div", "section", "header", "footer", "aside", "article", "figure", "figcaption", "ul", "ol",
+              "dl", "dt", "dd", "blockquote", "details", "summary", "table", "caption", "main", "li",
+              "h1", "h2", "h3", "h4", "h5", "h6"}
+    # the page often sets these side by side with no space between ("2026" and "Now" in a photo's tag, "54.0" and
+    # "kg" in a figure), so each one's edges count as a space; tidy() takes back any left before punctuation
+    inline = {"span", "b", "strong", "small", "em", "i", "a", "abbr", "time", "label", "data", "output", "mark"}
+
+    def tidy(text):
+        text = " ".join(text.split())
+        text = re.sub(r"\s+([,.;:!?)\]%’”])", r"\1", text)
+        return re.sub(r"([(\[“‘])\s+", r"\1", text)
+
+    class Text(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.stack, self.out, self.cur, self.kind = [], [], [], "p"
+            self.row, self.cell, self.head_row = None, None, False
+
+        def hidden(self):
+            return bool(self.stack) and self.stack[-1][1]
+
+        def flush(self):
+            words = tidy("".join(self.cur))
+            if words:
+                self.out.append((self.kind, words))
+            self.cur, self.kind = [], "p"
+
+        def handle_starttag(self, tag, attrs):
+            a = dict(attrs)
+            gone = self.hidden() or tag in skip or "hidden" in a or a.get("aria-hidden") == "true"
+            if tag not in void:
+                self.stack.append((tag, gone))
+            if gone:
+                return
+            if tag == "br" or tag in inline:
+                (self.cell if self.cell is not None else self.cur).append(" ")
+            elif tag == "tr":
+                self.flush()
+                self.row, self.head_row = [], False
+            elif tag in ("td", "th") and self.row is not None:
+                self.cell = []
+                self.head_row = self.head_row or any(t == "thead" for t, _ in self.stack)
+            elif tag in blocks:
+                if self.row is None:
+                    self.flush()
+                if tag[0] == "h" and tag[1:].isdigit():
+                    self.kind = "h" + tag[1]
+                elif tag == "li":
+                    self.kind = "li"
+
+        def handle_startendtag(self, tag, attrs):
+            self.handle_starttag(tag, attrs)
+            if tag not in void:
+                self.handle_endtag(tag)
+
+        def handle_endtag(self, tag):
+            if tag in void:
+                return
+            gone = False
+            while self.stack:
+                t, g = self.stack.pop()
+                if t == tag:
+                    gone = g
+                    break
+            if gone:
+                return
+            if tag in inline:
+                (self.cell if self.cell is not None else self.cur).append(" ")
+            elif tag in ("td", "th") and self.cell is not None and self.row is not None:
+                self.row.append(tidy("".join(self.cell)).replace("|", "/"))
+                self.cell = None
+            elif tag == "tr" and self.row is not None:
+                if any(self.row):
+                    self.out.append(("tr", "| " + " | ".join(self.row) + " |"))
+                    if self.head_row:
+                        self.out.append(("tr", "|" + "---|" * len(self.row)))
+                self.row = None
+            elif tag == "table":
+                self.out.append(("p", ""))
+            elif tag in blocks and self.row is None:
+                self.flush()
+
+        def handle_data(self, data):
+            if self.hidden():
+                return
+            (self.cell if self.cell is not None else self.cur).append(data)
+
+    parser = Text()
+    parser.feed(copy[s:e])
+    parser.close()
+    parser.flush()
+    lines, last = [], None
+    for kind, words in parser.out:
+        if kind == "p" and not words:
+            last = "gap"
+            continue
+        text = ("#" * (int(kind[1]) + 1) + " " + words) if kind.startswith("h") else \
+            ("- " + words) if kind == "li" else words
+        # a blank line between blocks, but list items and table rows stay together
+        if lines and not (kind == last and kind in ("li", "tr")):
+            lines.append("")
+        lines.append(text)
+        last = kind
+    # the same line twice in a row (a figure and its caption drawn twice) only once
+    out = [l for i, l in enumerate(lines) if i == 0 or l != lines[i - 1] or not l]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
+
+
+def not_found_page():
+    """404.html (8 Dec 2026): what Caddy shows, with a 404 status, for an address that isn't on the site, instead of
+    an empty page. It lists the site's pages so the reader can carry on, and is never indexed."""
+    links = "\n".join(f'      <li><a href="{p["path"]}">{html.escape(p["name"])}</a></li>'
+                      for p in PAGES if not p.get("footer"))
+    return f"""<!DOCTYPE html>
+<!-- Made by build_pages.py (not_found_page): edit that, not this file. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | {html.escape(SITE_NAME)}</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="{asset("fonts.css")}">
+<style>
+  html {{ background: #ffffff; color: #1f2e45; font: 18px/1.6 'DM Sans', system-ui, sans-serif; }}
+  body {{ margin: 0; }}
+  main {{ max-width: 34rem; margin: 0 auto; padding: 12vh 24px 64px; }}
+  .brand {{ margin: 0 0 40px; font-weight: 600; }}
+  .brand a {{ color: inherit; text-decoration: none; }}
+  h1 {{ margin: 0 0 12px; font: 300 2.2rem/1.2 'Fraunces', Georgia, serif; }}
+  p {{ margin: 0 0 16px; color: #586980; }}
+  ul {{ margin: 0 0 24px; padding: 0; list-style: none; border-top: 1px solid #dfe6ee; }}
+  li {{ border-bottom: 1px solid #dfe6ee; }}
+  li a {{ display: block; padding: 10px 0; color: #1f2e45; text-decoration: none; }}
+  li a:hover, li a:focus-visible {{ color: #3577b8; }}
+  p a {{ color: #3577b8; }}
+</style>
+</head>
+<body>
+  <main>
+    <p class="brand"><a href="/">{html.escape(SITE_NAME)}</a></p>
+    <h1>That page isn’t here</h1>
+    <p>The address may have changed, or have a typo in it. These are the pages on the site:</p>
+    <ul>
+{links}
+    </ul>
+    <p>If a link on this site brought you here, <a href="/contact">please tell me</a> so I can fix it.</p>
+  </main>
+</body>
+</html>
+"""
+
+
 def build(bake=False):
-    """Write every page file, sitemap.xml, robots.txt and llms.txt. With bake, first draw every page in Chrome."""
+    """Write every page file, sitemap.xml, robots.txt, llms.txt, llms-full.txt and 404.html. With bake, first draw
+    every page in Chrome."""
     baked = {}
     if bake:
         build()  # every page with the current template and scripts, for Chrome to load
@@ -458,17 +827,56 @@ def build(bake=False):
     shell, markup = read("page-shell.html"), read("index.html")
     shell = fingerprint_links(shell)
     today = datetime.date.today().isoformat()
+    dates = page_dates(markup, today)
+    make_portrait()
     figures = load_figures()
-    pages = {}
+    pages, copies = {}, {}
     for page in PAGES:
         copy = baked.get(page["id"]) or (None if page["id"] in NOT_BAKED else kept_copy(page)) \
             or static_copy(markup, page, figures)
-        out = shell.replace("<!--HEAD-->", head(page, markup, today), 1)
+        copies[page["id"]] = copy
+        out = shell.replace("<!--HEAD-->", head(page, markup, dates), 1)
         out = out.replace("<!--STATIC-->", copy, 1)
         out = out.replace('<html lang="en-GB">', f'<html lang="en-GB" data-page="{page["id"]}">', 1)
         out = re.sub(r"<!-- page-shell\.html:.*?-->",
                      "<!-- Made by build_pages.py from page-shell.html and index.html: edit those, not this file. -->", out, count=1)
         pages[page["file"]] = out
+
+    # for AI assistants (llms.txt, 8 Dec 2026): the site in brief, with its key figures, then every page's words
+    lines = [f"# {SITE_NAME}", "",
+             f"> {PAGES[0]['description']} Built by Richard Smith with Claude. A personal record, not medical advice.", ""]
+    facts = key_facts()
+    if facts:
+        lines += ["## Key facts", ""] + [f"- {f}" for f in facts] + [""]
+    lines += ["## Pages", ""]
+    lines += [f"- [{p['name']}]({SITE}{p['path']}): {p['description']}" for p in PAGES if not p.get("footer")]
+    lines += ["", "## Data", "",
+              f"The data behind the dashboard, under [CC BY 4.0]({CC_BY}). Credit it as: “{DATA_CREDIT}”.", ""]
+    lines += [f"- [{name}]({SITE}/data/{name}): {what}" for name, what in DATASET]
+    lines += [f"- [All the data on GitHub]({REPO}/tree/main/data)", ""]
+    lines += ["## Policies", ""]
+    lines += [f"- [{p['name']}]({SITE}{p['path']}): {p['description']}" for p in PAGES if p.get("footer")]
+    lines += ["", "## About the author", "",
+              f"- Richard Smith, CEO and co-founder of [Formulate]({FORMULATE}), Guildford, Surrey. [LinkedIn]({LINKEDIN})", "",
+              "## Follow", "",
+              f"- X: [{X_HANDLE}]({X_PROFILE})", f"- Instagram: [@richards_health]({INSTAGRAM})", "",
+              "## Optional", "",
+              f"- [Every page in full, as plain text]({SITE}/llms-full.txt)",
+              f"- [The code, MIT]({REPO})", ""]
+    pages["llms.txt"] = "\n".join(lines)
+
+    full = [f"# {SITE_NAME}: every page in full", "",
+            f"> The words of every page on {SITE.split('//')[1]}, as plain text, for AI assistants and other readers. "
+            f"Made from the pages as published on {long_date(today)}. Writing © Richard Smith, CC BY-NC 4.0; "
+            f"health data CC BY 4.0 ({SITE}/licences). One person’s record, not medical advice.", ""]
+    for p in PAGES:
+        words = page_text(copies[p["id"]], p)
+        if words:
+            full += ["---", "", f"# {p['name']}", "", f"Address: {SITE}{p['path']}",
+                     f"Last changed: {long_date(dates[p['id']][1])}", "", words, ""]
+    pages["llms-full.txt"] = "\n".join(full)
+    pages["404.html"] = not_found_page()
+
     check_guard(pages)
     for name, out in pages.items():
         write(name, out)
@@ -479,9 +887,10 @@ def build(bake=False):
             if name not in used:
                 os.remove(os.path.join(HERE, BAKED, name))
 
+    # lastmod is the day the page last really changed (page_dates), so search engines keep trusting it
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join(f"  <url><loc>{SITE}{p['path']}</loc><lastmod>{today}</lastmod>"
+          + "".join(f"  <url><loc>{SITE}{p['path']}</loc><lastmod>{dates[p['id']][1]}</lastmod>"
                     f"<changefreq>{'daily' if p['id'] == 'dashboard' else 'monthly'}</changefreq>"
                     f"<priority>{'1.0' if p['id'] == 'dashboard' else '0.3' if p.get('footer') else '0.7'}</priority></url>\n" for p in PAGES)
           + "</urlset>\n")
@@ -494,18 +903,6 @@ def build(bake=False):
                     ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
                      "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot"])
           + f"Sitemap: {SITE}/sitemap.xml\n")
-
-    lines = [f"# {SITE_NAME}", "",
-             f"> {PAGES[0]['description']} Built by Richard Smith with Claude. A personal record, not medical advice.", "",
-             "## Pages", ""]
-    lines += [f"- [{p['name']}]({SITE}{p['path']}): {p['description']}" for p in PAGES if not p.get("footer")]
-    lines += ["", "## Policies", ""]
-    lines += [f"- [{p['name']}]({SITE}{p['path']}): {p['description']}" for p in PAGES if p.get("footer")]
-    lines += ["", "## About the author", "",
-              f"- Richard Smith, CEO and co-founder of [Formulate]({FORMULATE}), Guildford, Surrey. [LinkedIn]({LINKEDIN})", "",
-              "## Follow", "",
-              f"- X: [{X_HANDLE}]({X_PROFILE})", f"- Instagram: [@richards_health]({INSTAGRAM})", ""]
-    write("llms.txt", "\n".join(lines))
 
 
 # ======================= Baking (8 Dec 2026) =======================

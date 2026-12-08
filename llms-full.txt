@@ -1,0 +1,2359 @@
+# Richard’s Health: every page in full
+
+> The words of every page on richardshealth.ai, as plain text, for AI assistants and other readers. Made from the pages as published on 8 December 2026. Writing © Richard Smith, CC BY-NC 4.0; health data CC BY 4.0 (https://richardshealth.ai/licences). One person’s record, not medical advice.
+
+---
+
+# Health dashboard
+
+Address: https://richardshealth.ai/
+Last changed: 8 December 2026
+
+Richard’s Health Personal health record
+
+Richard’s health record, Nov 2023 to Dec 2026
+
+## Three years ago I weighed 143 kg (22 stone), my diabetes was out of control and my long-term health outlook was dire. I am no longer diabetic, I’ve lost 54 kg (8 stone) in 30 months
+
+2026 Now
+
+2025 Midway
+
+2024 Then
+
+Weight lost since the peak
+
+54.0 kg
+
+143.8 kg on 31 May 2024 to 89.8 kg on 6 Dec 2026
+
+Weight is down 54.0 kg from its May 2024 peak, and BMI has moved from Obese (class II) to Healthy weight. HbA1c has fallen from 61 to 31 mmol/mol (≈ 9.7 to 5.3 mmol/L), diabetes medicines have gone from 3 to 0, and daily walking distance is up 3.3 times.
+
+Share my story
+
+LinkedIn X Facebook WhatsApp Bluesky Threads Reddit Email
+
+Data to 7 December 2026, from a Withings Scale, an Oura Ring, an iPhone and the NHS App record. GP test results are from the NHS App, the latest from 24 November 2026, and are added as new ones come in. Point at any chart for detail. Built with Claude: see how.
+
+Refreshed 8 Dec, 20:05. See data status
+
+#### BMI
+
+24.1
+
+Healthy weight
+
+14.5 points
+
+From 38.6 at the May 2024 peak
+
+#### HbA1c (blood sugar)
+
+31 mmol/mol
+
+Non-diabetic range ≈ 5.3 mmol/L average blood sugar
+
+30 lower
+
+From 61 (≈ 9.7 mmol/L) in Apr 2024
+
+#### Blood tests in range
+
+33 of 34
+
+Latest full test, 24 Nov 2026
+
+2 fewer outside
+
+From 29 of 32 in Apr 2024
+
+#### Blood pressure (clinic)
+
+124 / 78 mmHg
+
+Latest clinic reading, Apr 2026
+
+11 / 17 lower
+
+From 135 / 95 in Apr 2024
+
+#### Diabetes medicines
+
+0 taken now
+
+Last stopped 21 Oct 2026
+
+3 fewer
+
+From 3 in Nov 2023
+
+#### Walking a day
+
+4.3 km
+
+average, last 12 months (iPhone)
+
+3.3 times
+
+From 1.3 km in the first year
+
+Body
+
+### Weight and body composition
+
+Down 54.0 kg (38%) from the peak on 31 May 2024. Going by the Withings Scale’s body-fat readings, about 84% of the weight lost was fat.
+
+#### Weight, every Withings Scale reading
+
+Shaded bands are BMI classes for a height of 1.93 m. Dashed lines mark when diabetes medicines stopped.
+
+#### Fat mass and lean mass
+
+Monthly averages of the Withings Scale’s estimates, in kg
+
+- Fat mass
+- Lean mass
+
+#### Where the weight went
+
+Fat mass
+
+17.8 kg
+
+from 55.2 kg
+
+Lean mass
+
+73.7 kg
+
+from 80.9 kg
+
+Jun to Aug 2024 136.1 kg
+
+Fat 55.2
+
+Lean 80.9
+
+Oct to Dec 2026 91.5 kg
+
+17.8
+
+Lean 73.7
+
+Averages of the first 60 days of body-fat readings (Jun to Aug 2024) against the last 60 days. Lean mass includes muscle, bone and water. Withings Scale estimates are best read as trends.
+
+Blood sugar
+
+### HbA1c and diabetes medicines
+
+HbA1c, a measure of average blood sugar over two to three months, has fallen from 61 to 31 mmol/mol (≈ 9.7 to 5.3 mmol/L). Diabetes medicines went from 3 to 0.
+
+#### Every HbA1c test, with the medicines taken at the time
+
+- Diabetes range, 48 and over (≈ 7.8 mmol/L)
+- Raised
+- Non-diabetic, under 42 (≈ 6.9 mmol/L)
+- Diabetes medicine
+- Cholesterol
+- Nerve pain
+
+Remission of type 2 diabetes is usually confirmed by an HbA1c under 48 mmol/mol (≈ 7.8 mmol/L average blood sugar) at least 3 months after the last diabetes medicine stops. The last one stopped on 21 Oct 2026, so that test is due from 21 Jan 2027.
+
+Heart
+
+### Blood pressure and cholesterol
+
+Clinic blood pressure is down from 135 / 95 to 124 / 78, under the 140 / 90 that counts as high in a clinic. Cholesterol has moved less: non-HDL cholesterol is 3.5 mmol/L against a target under 2.5, from 4.2 at the first test, while protective HDL cholesterol is up from 1.13 to 1.44.
+
+#### Blood pressure
+
+mmHg. Home readings usually run lower than clinic ones.
+
+- Systolic
+- Diastolic
+- Filled: clinic. Ring: home average. Small dot: home reading.
+
+#### Cholesterol
+
+mmol/L. Lower total and non-HDL, higher HDL, is better.
+
+- Non-HDL, the one with a target
+- Total
+- HDL
+
+Blood tests
+
+### Every blood and urine test
+
+In the latest full set of tests, on 24 November 2026, 33 of 34 results were in range or on target. Exceptions: Non-HDL cholesterol (above target). Over 14 test days since April 2024, 7 results were outside the normal range, the last on 7 April 2026.
+
+#### Every result, by test day
+
+One mark for each result. Point at a mark to see the test and to light it up on every other day; click it to jump to that test below.
+
+- In range or on target
+- Raised or above target
+- Outside the normal range
+- No range given
+
+#### Test by test
+
+The latest result for each test and every one before it. The green band is the lab’s normal range at the time, and the square is the latest result.
+
+Diabetes 1 test · normal
+
+| Test | Latest | Status | Every result since the first test |
+|---|---|---|---|
+| HbA1c Average blood sugar over the last two to three months | 31 mmol/mol ≈ 5.3 mmol/L 13 Oct 2026 | Normal First 61 (≈ 9.7 mmol/L) in Apr 2024 |  |
+
+Cholesterol 6 tests · 1 above target
+
+| Test | Latest | Status | Every result since the first test |
+|---|---|---|---|
+| Non-HDL cholesterol All the cholesterol that can clog arteries | 3.5 mmol/L 24 Nov 2026 | Above target First 4.2 in Apr 2024 |  |
+| HDL cholesterol The protective kind, cleared away from the arteries | 1.44 mmol/L 24 Nov 2026 | In range First 1.13 in Apr 2024 |  |
+| Total cholesterol All the cholesterol in the blood | 4.9 mmol/L 24 Nov 2026 | No range given First 5.3 in Apr 2024 |  |
+| Cholesterol ratio Total cholesterol divided by HDL. Lower is better | 3.4 total/HDL 24 Nov 2026 | No range given First 4.7 in Apr 2024 |  |
+| LDL cholesterol The main harmful kind | 3.1 mmol/L 24 Nov 2026 | No range given Tested once |  |
+| Triglycerides Fats from food, carried in the blood | 0.8 mmol/L 24 Nov 2026 | In range Tested once |  |
+
+Thyroid 4 tests · nothing out of range
+
+| Test | Latest | Status | Every result since the first test |
+|---|---|---|---|
+| TSH The signal that drives the thyroid. Low can mean it is overactive | 0.38 mIU/L 24 Nov 2026 | In range First 0.37 in Apr 2024 |  |
+| Free T4 The main hormone the thyroid makes | 12.3 pmol/L 7 Apr 2026 | In range First 14.0 in Apr 2025 |  |
+| Free T3 The active form of thyroid hormone | 3.9 pmol/L 11 Jun 2025 | In range Tested once |  |
+| TSH receptor antibody Antibodies that can make the thyroid overactive | 2.5 IU/L 3 Jul 2025 | In range Tested once |  |
+
+Iron, vitamins and inflammation 5 tests · nothing out of range
+
+| Test | Latest | Status | Every result since the first test |
+|---|---|---|---|
+| Ferritin Iron stores. Can run high with inflammation or a fatty liver | 273 µg/L 24 Nov 2026 | In range First 419 in Apr 2024 |  |
+| Vitamin B12 Needed for nerves and red blood cells | 630 ng/L 24 Nov 2026 | In range First 310 in Apr 2024 |  |
+| Folate A B vitamin needed to make red blood cells | 14.6 µg/L 24 Nov 2026 | In range First 3.3 in Apr 2024 |  |
+| Vitamin D For bones and muscles | 69 nmol/L 24 Nov 2026 | In range First 72 in Jun 2026 |  |
+| CRP A general sign of inflammation or infection | < 1.0 mg/L 24 Nov 2026 | In range First < 1.0 in Jun 2026 |  |
+
+Liver 4 tests · nothing out of range
+
+| Test | Latest | Status | Every result since the first test |
+|---|---|---|---|
+| ALT A liver enzyme that rises when the liver is under strain | 35 U/L 24 Nov 2026 | In range First 37 in Apr 2024 |  |
+| Alkaline phosphatase An enzyme from the liver and bones | 66 U/L 24 Nov 2026 | In range First 110 in Apr 2024 |  |
+| Bilirubin A pigment the liver clears from old red cells | 12 µmol/L 24 Nov 2026 | In range First 10 in Apr 2024 |  |
+| Albumin The main protein the liver makes | 44 g/L 24 Nov 2026 | In range First 45 in Apr 2024 |  |
+
+Kidneys 7 tests · nothing out of range
+
+| Test | Latest | Status | Every result since the first test |
+|---|---|---|---|
+| eGFR How well the kidneys filter, worked out from creatinine | > 90 mL/min/1.73m² 24 Nov 2026 | In range First > 90 in Apr 2024 |  |
+| Creatinine A waste product from muscle that the kidneys clear | 72 µmol/L 24 Nov 2026 | In range First 65 in Apr 2024 |  |
+| Sodium The body’s salt balance | 141 mmol/L 24 Nov 2026 | In range First 142 in Apr 2024 |  |
+| Potassium A salt that keeps nerves and the heart working | 4.9 mmol/L 24 Nov 2026 | In range First 4.5 in Apr 2024 |  |
+| Urine albumin to creatinine ratio Protein leaking into urine, an early sign of kidney strain | Not calculated 7 Apr 2026 | In range First 0.9 in Apr 2024 |  |
+| Urine albumin Protein in the urine sample | < 5.0 mg/L 7 Apr 2026 | No range given First 7.0 in Apr 2024 |  |
+| Urine creatinine How concentrated the urine sample was | 3.2 mmol/L 7 Apr 2026 | No range given First 7.6 in Apr 2024 |  |
+
+Blood count 16 tests · nothing out of range
+
+| Test | Latest | Status | Every result since the first test |
+|---|---|---|---|
+| Haemoglobin The protein in red cells that carries oxygen | 147 g/L 24 Nov 2026 | In range First 161 in Apr 2024 |  |
+| Red blood cells How many red cells there are | 4.92 ×10¹²/L 24 Nov 2026 | In range First 5.47 in Apr 2024 |  |
+| Haematocrit The share of the blood made up of red cells | 0.450 L/L 24 Nov 2026 | In range First 0.499 in Apr 2024 |  |
+| MCV The average size of a red cell | 91.6 fL 24 Nov 2026 | In range First 91.4 in Apr 2024 |  |
+| MCH The average haemoglobin in a red cell | 29.9 pg 24 Nov 2026 | In range First 29.5 in Apr 2024 |  |
+| MCHC How concentrated the haemoglobin in red cells is | 326 g/L 24 Nov 2026 | In range First 323 in Apr 2024 |  |
+| RDW How much red cells vary in size | 13.3% 24 Nov 2026 | In range First 13.5 in Apr 2024 |  |
+| Hypochromic cells The share of pale red cells, a sign of low iron | 0.2% 24 Nov 2026 | No range given First 0.3 in Apr 2024 |  |
+| White blood cells The cells that fight infection | 5.2 ×10⁹/L 24 Nov 2026 | In range First 6.9 in Apr 2024 |  |
+| Neutrophils White cells that fight bacteria | 2.7 ×10⁹/L 24 Nov 2026 | In range First 4.0 in Apr 2024 |  |
+| Lymphocytes White cells that fight viruses | 1.9 ×10⁹/L 24 Nov 2026 | In range First 2.2 in Apr 2024 |  |
+| Monocytes White cells that clear up debris | 0.4 ×10⁹/L 24 Nov 2026 | In range First 0.6 in Apr 2024 |  |
+| Eosinophils White cells involved in allergies | 0.2 ×10⁹/L 24 Nov 2026 | In range First 0.1 in Apr 2024 |  |
+| Basophils White cells involved in allergies and inflammation | 0.1 ×10⁹/L 24 Nov 2026 | In range First 0.0 in Apr 2024 |  |
+| Platelets Cell fragments that help blood clot | 286 ×10⁹/L 24 Nov 2026 | In range First 276 in Apr 2024 |  |
+| Mean platelet volume The average size of a platelet | 10.3 fL 24 Nov 2026 | In range First 9.8 in Apr 2024 |  |
+
+Bone and muscle 4 tests · nothing out of range
+
+| Test | Latest | Status | Every result since the first test |
+|---|---|---|---|
+| Calcium (adjusted) Calcium, corrected for the albumin that carries it | 2.35 mmol/L 24 Nov 2026 | In range First 2.42 in Jun 2026 |  |
+| Calcium All the calcium in the blood | 2.29 mmol/L 24 Nov 2026 | No range given First 2.34 in Jun 2026 |  |
+| Phosphate A mineral that works with calcium in the bones | 1.15 mmol/L 24 Nov 2026 | In range First 1.22 in Jun 2026 |  |
+| Creatine kinase An enzyme released by working or damaged muscle | 104 U/L 7 Apr 2026 | In range First 44 in Apr 2024 |  |
+
+Hormones and prostate 8 tests · nothing out of range
+
+| Test | Latest | Status | Every result since the first test |
+|---|---|---|---|
+| Testosterone The main male sex hormone | 15.5 nmol/L 3 Jul 2025 | In range Tested once |  |
+| Free testosterone Testosterone not bound to proteins, worked out by the lab | 0.259 nmol/L 3 Jul 2025 | In range Tested once |  |
+| SHBG The protein that carries sex hormones in the blood | 45.8 nmol/L 3 Jul 2025 | In range Tested once |  |
+| FSH A pituitary hormone that regulates the testes | 6.6 IU/L 3 Jul 2025 | In range Tested once |  |
+| LH A pituitary hormone that tells the testes to make testosterone | 3.1 IU/L 3 Jul 2025 | In range Tested once |  |
+| Oestradiol The main oestrogen, made in small amounts in men | 106 pmol/L 3 Jul 2025 | In range Tested once |  |
+| Prolactin A hormone from the pituitary gland | 329 mIU/L 3 Jul 2025 | In range Tested once |  |
+| PSA A protein made by the prostate | 0.523 µg/L 3 Jul 2025 | In range First 0.616 in Jun 2025 |  |
+
+Allergy and other tests 1 test · in range
+
+| Test | Latest | Status | Every result since the first test |
+|---|---|---|---|
+| Inhaled allergens Allergy antibodies to dust mites, pets, moulds and pollens | 0.04 kUA/L 10 Jun 2026 | In range Tested once |  |
+
+All 236 results in one table
+
+| Date | Test | Result | Unit | Normal range | Status |
+|---|---|---|---|---|---|
+| 24 Nov 2026 | Non-HDL cholesterol | 3.5 | mmol/L | target under 2.5 | Above target |
+| 24 Nov 2026 | HDL cholesterol | 1.44 | mmol/L | 1 to 5 | In range |
+| 24 Nov 2026 | Total cholesterol | 4.9 | mmol/L | — | No range given |
+| 24 Nov 2026 | Cholesterol ratio | 3.4 | total/HDL | — | No range given |
+| 24 Nov 2026 | LDL cholesterol | 3.1 | mmol/L | — | No range given |
+| 24 Nov 2026 | Triglycerides | 0.8 | mmol/L | up to 1.7 | In range |
+| 24 Nov 2026 | TSH | 0.38 | mIU/L | 0.35 to 4.94 | In range |
+| 24 Nov 2026 | Ferritin | 273 | µg/L | 30 to 300 | In range |
+| 24 Nov 2026 | Vitamin B12 | 630 | ng/L | 200 to 900 | In range |
+| 24 Nov 2026 | Folate | 14.6 | µg/L | 3 to 20.5 | In range |
+| 24 Nov 2026 | Vitamin D | 69 | nmol/L | 50 to 200 | In range |
+| 24 Nov 2026 | CRP | < 1.0 | mg/L | up to 5 | In range |
+| 24 Nov 2026 | ALT | 35 | U/L | up to 55 | In range |
+| 24 Nov 2026 | Alkaline phosphatase | 66 | U/L | 48 to 132 | In range |
+| 24 Nov 2026 | Bilirubin | 12 | µmol/L | up to 20 | In range |
+| 24 Nov 2026 | Albumin | 44 | g/L | 35 to 50 | In range |
+| 24 Nov 2026 | eGFR | > 90 | mL/min/1.73m² | 90 to 120 | In range |
+| 24 Nov 2026 | Creatinine | 72 | µmol/L | 64 to 104 | In range |
+| 24 Nov 2026 | Sodium | 141 | mmol/L | 133 to 146 | In range |
+| 24 Nov 2026 | Potassium | 4.9 | mmol/L | 3.5 to 5.3 | In range |
+| 24 Nov 2026 | Haemoglobin | 147 | g/L | 130 to 180 | In range |
+| 24 Nov 2026 | Red blood cells | 4.92 | ×10¹²/L | 4.5 to 5.6 | In range |
+| 24 Nov 2026 | Haematocrit | 0.450 | L/L | 0.4 to 0.54 | In range |
+| 24 Nov 2026 | MCV | 91.6 | fL | 75 to 105 | In range |
+| 24 Nov 2026 | MCH | 29.9 | pg | 26 to 35 | In range |
+| 24 Nov 2026 | MCHC | 326 | g/L | 290 to 350 | In range |
+| 24 Nov 2026 | RDW | 13.3 | % | 11 to 15 | In range |
+| 24 Nov 2026 | Hypochromic cells | 0.2 | % | — | No range given |
+| 24 Nov 2026 | White blood cells | 5.2 | ×10⁹/L | 4 to 11 | In range |
+| 24 Nov 2026 | Neutrophils | 2.7 | ×10⁹/L | 2 to 7.5 | In range |
+| 24 Nov 2026 | Lymphocytes | 1.9 | ×10⁹/L | 1 to 4 | In range |
+| 24 Nov 2026 | Monocytes | 0.4 | ×10⁹/L | 0.2 to 0.8 | In range |
+| 24 Nov 2026 | Eosinophils | 0.2 | ×10⁹/L | up to 0.8 | In range |
+| 24 Nov 2026 | Basophils | 0.1 | ×10⁹/L | up to 0.1 | In range |
+| 24 Nov 2026 | Platelets | 286 | ×10⁹/L | 150 to 450 | In range |
+| 24 Nov 2026 | Mean platelet volume | 10.3 | fL | 8.2 to 11.9 | In range |
+| 24 Nov 2026 | Calcium (adjusted) | 2.35 | mmol/L | 2.2 to 2.6 | In range |
+| 24 Nov 2026 | Calcium | 2.29 | mmol/L | — | No range given |
+| 24 Nov 2026 | Phosphate | 1.15 | mmol/L | 0.8 to 1.5 | In range |
+| 13 Oct 2026 | HbA1c | 31 | mmol/mol (≈ 5.3 mmol/L) | under 42 (≈ 6.9 mmol/L) | Normal |
+| 8 Jul 2026 | Non-HDL cholesterol | 3.0 | mmol/L | target under 2.5 | Above target |
+| 8 Jul 2026 | HDL cholesterol | 1.37 | mmol/L | 1 to 5 | In range |
+| 8 Jul 2026 | Total cholesterol | 4.4 | mmol/L | — | No range given |
+| 8 Jul 2026 | Cholesterol ratio | 3.2 | total/HDL | — | No range given |
+| 8 Jul 2026 | ALT | 23 | U/L | up to 55 | In range |
+| 8 Jul 2026 | Alkaline phosphatase | 55 | U/L | 48 to 132 | In range |
+| 8 Jul 2026 | Bilirubin | 14 | µmol/L | up to 20 | In range |
+| 8 Jul 2026 | Albumin | 44 | g/L | 35 to 50 | In range |
+| 10 Jun 2026 | Non-HDL cholesterol | 3.3 | mmol/L | target under 2.5 | Above target |
+| 10 Jun 2026 | HDL cholesterol | 1.38 | mmol/L | 1 to 5 | In range |
+| 10 Jun 2026 | Total cholesterol | 4.7 | mmol/L | — | No range given |
+| 10 Jun 2026 | Cholesterol ratio | 3.4 | total/HDL | — | No range given |
+| 10 Jun 2026 | Vitamin D | 72 | nmol/L | 50 to 200 | In range |
+| 10 Jun 2026 | CRP | < 1.0 | mg/L | up to 5 | In range |
+| 10 Jun 2026 | ALT | 33 | U/L | up to 55 | In range |
+| 10 Jun 2026 | Alkaline phosphatase | 69 | U/L | 48 to 132 | In range |
+| 10 Jun 2026 | Bilirubin | 10 | µmol/L | up to 20 | In range |
+| 10 Jun 2026 | Albumin | 44 | g/L | 35 to 50 | In range |
+| 10 Jun 2026 | eGFR | > 90 | mL/min/1.73m² | 90 to 120 | In range |
+| 10 Jun 2026 | Creatinine | 74 | µmol/L | 64 to 104 | In range |
+| 10 Jun 2026 | Sodium | 142 | mmol/L | 133 to 146 | In range |
+| 10 Jun 2026 | Potassium | 4.6 | mmol/L | 3.5 to 5.3 | In range |
+| 10 Jun 2026 | Haemoglobin | 154 | g/L | 130 to 180 | In range |
+| 10 Jun 2026 | Red blood cells | 5.21 | ×10¹²/L | 4.5 to 5.6 | In range |
+| 10 Jun 2026 | Haematocrit | 0.470 | L/L | 0.4 to 0.54 | In range |
+| 10 Jun 2026 | MCV | 90.2 | fL | 75 to 105 | In range |
+| 10 Jun 2026 | MCH | 29.6 | pg | 26 to 35 | In range |
+| 10 Jun 2026 | MCHC | 328 | g/L | 290 to 350 | In range |
+| 10 Jun 2026 | RDW | 13.5 | % | 11 to 15 | In range |
+| 10 Jun 2026 | Hypochromic cells | 0.2 | % | — | No range given |
+| 10 Jun 2026 | White blood cells | 5.3 | ×10⁹/L | 4 to 11 | In range |
+| 10 Jun 2026 | Neutrophils | 2.6 | ×10⁹/L | 2 to 7.5 | In range |
+| 10 Jun 2026 | Lymphocytes | 2.0 | ×10⁹/L | 1 to 4 | In range |
+| 10 Jun 2026 | Monocytes | 0.5 | ×10⁹/L | 0.2 to 0.8 | In range |
+| 10 Jun 2026 | Eosinophils | 0.2 | ×10⁹/L | up to 0.4 | In range |
+| 10 Jun 2026 | Basophils | 0.1 | ×10⁹/L | up to 0.1 | In range |
+| 10 Jun 2026 | Platelets | 240 | ×10⁹/L | 150 to 450 | In range |
+| 10 Jun 2026 | Mean platelet volume | 10.2 | fL | 8.2 to 11.9 | In range |
+| 10 Jun 2026 | Calcium (adjusted) | 2.42 | mmol/L | 2.2 to 2.6 | In range |
+| 10 Jun 2026 | Calcium | 2.34 | mmol/L | — | No range given |
+| 10 Jun 2026 | Phosphate | 1.22 | mmol/L | 0.8 to 1.5 | In range |
+| 10 Jun 2026 | Inhaled allergens | 0.04 | kUA/L | up to 0.34 | In range |
+| 7 Apr 2026 | HbA1c | 37 | mmol/mol (≈ 6.2 mmol/L) | under 42 (≈ 6.9 mmol/L) | Normal |
+| 7 Apr 2026 | Non-HDL cholesterol | 3.4 | mmol/L | target under 2.5 | Above target |
+| 7 Apr 2026 | HDL cholesterol | 1.60 | mmol/L | 1 to 5 | In range |
+| 7 Apr 2026 | Total cholesterol | 5.0 | mmol/L | — | No range given |
+| 7 Apr 2026 | Cholesterol ratio | 3.1 | total/HDL | — | No range given |
+| 7 Apr 2026 | TSH | 0.33 | mIU/L | 0.35 to 4.94 | Below range |
+| 7 Apr 2026 | Free T4 | 12.3 | pmol/L | 9 to 19.1 | In range |
+| 7 Apr 2026 | Ferritin | 200 | µg/L | 30 to 300 | In range |
+| 7 Apr 2026 | Vitamin B12 | 467 | ng/L | 200 to 900 | In range |
+| 7 Apr 2026 | Folate | 12.5 | µg/L | 3 to 20.5 | In range |
+| 7 Apr 2026 | ALT | 29 | U/L | up to 55 | In range |
+| 7 Apr 2026 | Alkaline phosphatase | 77 | U/L | 30 to 130 | In range |
+| 7 Apr 2026 | Bilirubin | 10 | µmol/L | up to 20 | In range |
+| 7 Apr 2026 | Albumin | 44 | g/L | 35 to 50 | In range |
+| 7 Apr 2026 | eGFR | > 90 | mL/min/1.73m² | 90 to 120 | In range |
+| 7 Apr 2026 | Creatinine | 68 | µmol/L | 64 to 104 | In range |
+| 7 Apr 2026 | Sodium | 140 | mmol/L | 133 to 146 | In range |
+| 7 Apr 2026 | Potassium | 4.4 | mmol/L | 3.5 to 5.3 | In range |
+| 7 Apr 2026 | Urine albumin to creatinine ratio | Not calculated | mg/mmol | up to 3 | In range |
+| 7 Apr 2026 | Urine albumin | < 5.0 | mg/L | — | No range given |
+| 7 Apr 2026 | Urine creatinine | 3.2 | mmol/L | — | No range given |
+| 7 Apr 2026 | Haemoglobin | 144 | g/L | 130 to 180 | In range |
+| 7 Apr 2026 | Red blood cells | 4.75 | ×10¹²/L | 4.5 to 5.6 | In range |
+| 7 Apr 2026 | Haematocrit | 0.438 | L/L | 0.4 to 0.54 | In range |
+| 7 Apr 2026 | MCV | 92.2 | fL | 75 to 105 | In range |
+| 7 Apr 2026 | MCH | 30.3 | pg | 26 to 35 | In range |
+| 7 Apr 2026 | MCHC | 329 | g/L | 290 to 350 | In range |
+| 7 Apr 2026 | RDW | 13.6 | % | 11 to 15 | In range |
+| 7 Apr 2026 | Hypochromic cells | 0.3 | % | — | No range given |
+| 7 Apr 2026 | White blood cells | 5.7 | ×10⁹/L | 4 to 11 | In range |
+| 7 Apr 2026 | Neutrophils | 2.8 | ×10⁹/L | 2 to 7.5 | In range |
+| 7 Apr 2026 | Lymphocytes | 2.2 | ×10⁹/L | 1 to 4 | In range |
+| 7 Apr 2026 | Monocytes | 0.5 | ×10⁹/L | 0.2 to 0.8 | In range |
+| 7 Apr 2026 | Eosinophils | 0.1 | ×10⁹/L | up to 0.4 | In range |
+| 7 Apr 2026 | Basophils | 0.1 | ×10⁹/L | up to 0.1 | In range |
+| 7 Apr 2026 | Platelets | 250 | ×10⁹/L | 150 to 450 | In range |
+| 7 Apr 2026 | Mean platelet volume | 9.9 | fL | 8.2 to 11.9 | In range |
+| 7 Apr 2026 | Creatine kinase | 104 | U/L | 40 to 320 | In range |
+| 10 Oct 2025 | HbA1c | 33 | mmol/mol (≈ 5.6 mmol/L) | under 42 (≈ 6.9 mmol/L) | Normal |
+| 10 Oct 2025 | Non-HDL cholesterol | 3.1 | mmol/L | target under 2.5 | Above target |
+| 10 Oct 2025 | HDL cholesterol | 1.22 | mmol/L | 1 to 5 | In range |
+| 10 Oct 2025 | Total cholesterol | 4.3 | mmol/L | — | No range given |
+| 10 Oct 2025 | Cholesterol ratio | 3.5 | total/HDL | — | No range given |
+| 10 Oct 2025 | eGFR | > 90 | mL/min/1.73m² | 90 to 120 | In range |
+| 10 Oct 2025 | Creatinine | 64 | µmol/L | 64 to 104 | In range |
+| 10 Oct 2025 | Sodium | 140 | mmol/L | 133 to 146 | In range |
+| 10 Oct 2025 | Potassium | 4.4 | mmol/L | 3.5 to 5.3 | In range |
+| 14 Aug 2025 | HbA1c | 33 | mmol/mol (≈ 5.6 mmol/L) | under 42 (≈ 6.9 mmol/L) | Normal |
+| 3 Jul 2025 | TSH | 0.25 | mIU/L | 0.35 to 4.94 | Below range |
+| 3 Jul 2025 | Free T4 | 11.8 | pmol/L | 9 to 19.1 | In range |
+| 3 Jul 2025 | TSH receptor antibody | 2.5 | IU/L | up to 2.9 | In range |
+| 3 Jul 2025 | Albumin | 43 | g/L | 35 to 50 | In range |
+| 3 Jul 2025 | Testosterone | 15.5 | nmol/L | 8.3 to 30.2 | In range |
+| 3 Jul 2025 | Free testosterone | 0.259 | nmol/L | 0.174 to 0.729 | In range |
+| 3 Jul 2025 | SHBG | 45.8 | nmol/L | 11.2 to 78.1 | In range |
+| 3 Jul 2025 | FSH | 6.6 | IU/L | 1 to 12 | In range |
+| 3 Jul 2025 | LH | 3.1 | IU/L | 0.6 to 12.1 | In range |
+| 3 Jul 2025 | Oestradiol | 106 | pmol/L | up to 162 | In range |
+| 3 Jul 2025 | Prolactin | 329 | mIU/L | 73 to 407 | In range |
+| 3 Jul 2025 | PSA | 0.523 | µg/L | up to 2.5 | In range |
+| 11 Jun 2025 | TSH | 0.19 | mIU/L | 0.35 to 4.94 | Below range |
+| 11 Jun 2025 | Free T4 | 12.0 | pmol/L | 9 to 19.1 | In range |
+| 11 Jun 2025 | Free T3 | 3.9 | pmol/L | 2.4 to 6 | In range |
+| 11 Jun 2025 | PSA | 0.616 | µg/L | up to 2.5 | In range |
+| 15 Apr 2025 | HbA1c | 33 | mmol/mol (≈ 5.6 mmol/L) | under 42 (≈ 6.9 mmol/L) | Normal |
+| 15 Apr 2025 | Non-HDL cholesterol | 2.9 | mmol/L | target under 2.5 | Above target |
+| 15 Apr 2025 | HDL cholesterol | 1.16 | mmol/L | 1 to 5 | In range |
+| 15 Apr 2025 | Total cholesterol | 4.1 | mmol/L | — | No range given |
+| 15 Apr 2025 | Cholesterol ratio | 3.5 | total/HDL | — | No range given |
+| 15 Apr 2025 | TSH | 0.15 | mIU/L | 0.35 to 4.94 | Below range |
+| 15 Apr 2025 | Free T4 | 14.0 | pmol/L | 9 to 19.1 | In range |
+| 15 Apr 2025 | Ferritin | 283 | µg/L | 30 to 300 | In range |
+| 15 Apr 2025 | Vitamin B12 | 881 | ng/L | 200 to 900 | In range |
+| 15 Apr 2025 | Folate | 13.1 | µg/L | 3 to 20.5 | In range |
+| 15 Apr 2025 | ALT | 26 | U/L | up to 55 | In range |
+| 15 Apr 2025 | Alkaline phosphatase | 73 | U/L | 30 to 130 | In range |
+| 15 Apr 2025 | Bilirubin | 12 | µmol/L | up to 20 | In range |
+| 15 Apr 2025 | Albumin | 45 | g/L | 35 to 50 | In range |
+| 15 Apr 2025 | eGFR | > 90 | mL/min/1.73m² | 90 to 120 | In range |
+| 15 Apr 2025 | Creatinine | 69 | µmol/L | 64 to 104 | In range |
+| 15 Apr 2025 | Sodium | 141 | mmol/L | 133 to 146 | In range |
+| 15 Apr 2025 | Potassium | 4.1 | mmol/L | 3.5 to 5.3 | In range |
+| 15 Apr 2025 | Urine albumin to creatinine ratio | Not calculated | mg/mmol | up to 3 | In range |
+| 15 Apr 2025 | Urine albumin | < 5.0 | mg/L | — | No range given |
+| 15 Apr 2025 | Urine creatinine | 7.5 | mmol/L | — | No range given |
+| 15 Apr 2025 | Haemoglobin | 156 | g/L | 130 to 180 | In range |
+| 15 Apr 2025 | Red blood cells | 5.17 | ×10¹²/L | 4.5 to 5.6 | In range |
+| 15 Apr 2025 | Haematocrit | 0.485 | L/L | 0.4 to 0.54 | In range |
+| 15 Apr 2025 | MCV | 93.7 | fL | 75 to 105 | In range |
+| 15 Apr 2025 | MCH | 30.2 | pg | 26 to 35 | In range |
+| 15 Apr 2025 | MCHC | 322 | g/L | 290 to 350 | In range |
+| 15 Apr 2025 | RDW | 14.0 | % | 11 to 15 | In range |
+| 15 Apr 2025 | Hypochromic cells | 0.3 | % | — | No range given |
+| 15 Apr 2025 | White blood cells | 7.9 | ×10⁹/L | 4 to 11 | In range |
+| 15 Apr 2025 | Neutrophils | 4.8 | ×10⁹/L | 2 to 7.5 | In range |
+| 15 Apr 2025 | Lymphocytes | 2.5 | ×10⁹/L | 1 to 4 | In range |
+| 15 Apr 2025 | Monocytes | 0.5 | ×10⁹/L | 0.2 to 0.8 | In range |
+| 15 Apr 2025 | Eosinophils | 0.1 | ×10⁹/L | up to 0.4 | In range |
+| 15 Apr 2025 | Basophils | 0.0 | ×10⁹/L | up to 0.1 | In range |
+| 15 Apr 2025 | Platelets | 274 | ×10⁹/L | 150 to 450 | In range |
+| 15 Apr 2025 | Mean platelet volume | 9.8 | fL | 8.2 to 11.9 | In range |
+| 15 Apr 2025 | Creatine kinase | 112 | U/L | 40 to 320 | In range |
+| 6 Dec 2024 | HbA1c | 38 | mmol/mol (≈ 6.4 mmol/L) | under 42 (≈ 6.9 mmol/L) | Normal |
+| 6 Dec 2024 | Non-HDL cholesterol | 3.2 | mmol/L | target under 2.5 | Above target |
+| 6 Dec 2024 | HDL cholesterol | 0.98 | mmol/L | 1 to 5 | Below range |
+| 6 Dec 2024 | Total cholesterol | 4.2 | mmol/L | — | No range given |
+| 6 Dec 2024 | Cholesterol ratio | 4.3 | total/HDL | — | No range given |
+| 18 Sep 2024 | HbA1c | 40 | mmol/mol (≈ 6.6 mmol/L) | under 42 (≈ 6.9 mmol/L) | Normal |
+| 18 Sep 2024 | Non-HDL cholesterol | 3.3 | mmol/L | target under 2.5 | Above target |
+| 18 Sep 2024 | HDL cholesterol | 1.07 | mmol/L | 1 to 5 | In range |
+| 18 Sep 2024 | Total cholesterol | 4.4 | mmol/L | — | No range given |
+| 18 Sep 2024 | Cholesterol ratio | 4.1 | total/HDL | — | No range given |
+| 18 Sep 2024 | eGFR | > 90 | mL/min/1.73m² | 90 to 120 | In range |
+| 18 Sep 2024 | Creatinine | 69 | µmol/L | 64 to 104 | In range |
+| 18 Sep 2024 | Sodium | 144 | mmol/L | 133 to 146 | In range |
+| 18 Sep 2024 | Potassium | 4.2 | mmol/L | 3.5 to 5.3 | In range |
+| 14 Aug 2024 | HbA1c | 43 | mmol/mol (≈ 7.1 mmol/L) | under 42 (≈ 6.9 mmol/L) | Raised |
+| 23 Apr 2024 | HbA1c | 61 | mmol/mol (≈ 9.7 mmol/L) | under 42 (≈ 6.9 mmol/L) | Diabetes range |
+| 23 Apr 2024 | Non-HDL cholesterol | 4.2 | mmol/L | target under 2.5 | Above target |
+| 23 Apr 2024 | HDL cholesterol | 1.13 | mmol/L | 1 to 5 | In range |
+| 23 Apr 2024 | Total cholesterol | 5.3 | mmol/L | — | No range given |
+| 23 Apr 2024 | Cholesterol ratio | 4.7 | total/HDL | — | No range given |
+| 23 Apr 2024 | TSH | 0.37 | mIU/L | 0.35 to 4.94 | In range |
+| 23 Apr 2024 | Ferritin | 419 | µg/L | 30 to 300 | Above range |
+| 23 Apr 2024 | Vitamin B12 | 310 | ng/L | 200 to 900 | In range |
+| 23 Apr 2024 | Folate | 3.3 | µg/L | 3 to 20.5 | In range |
+| 23 Apr 2024 | ALT | 37 | U/L | up to 55 | In range |
+| 23 Apr 2024 | Alkaline phosphatase | 110 | U/L | 30 to 130 | In range |
+| 23 Apr 2024 | Bilirubin | 10 | µmol/L | up to 20 | In range |
+| 23 Apr 2024 | Albumin | 45 | g/L | 35 to 50 | In range |
+| 23 Apr 2024 | eGFR | > 90 | mL/min/1.73m² | 90 to 120 | In range |
+| 23 Apr 2024 | Creatinine | 65 | µmol/L | 64 to 104 | In range |
+| 23 Apr 2024 | Sodium | 142 | mmol/L | 133 to 146 | In range |
+| 23 Apr 2024 | Potassium | 4.5 | mmol/L | 3.5 to 5.3 | In range |
+| 23 Apr 2024 | Urine albumin to creatinine ratio | 0.9 | mg/mmol | up to 3 | In range |
+| 23 Apr 2024 | Urine albumin | 7.0 | mg/L | — | No range given |
+| 23 Apr 2024 | Urine creatinine | 7.6 | mmol/L | — | No range given |
+| 23 Apr 2024 | Haemoglobin | 161 | g/L | 130 to 180 | In range |
+| 23 Apr 2024 | Red blood cells | 5.47 | ×10¹²/L | 4.5 to 5.6 | In range |
+| 23 Apr 2024 | Haematocrit | 0.499 | L/L | 0.4 to 0.54 | In range |
+| 23 Apr 2024 | MCV | 91.4 | fL | 75 to 105 | In range |
+| 23 Apr 2024 | MCH | 29.5 | pg | 26 to 35 | In range |
+| 23 Apr 2024 | MCHC | 323 | g/L | 290 to 350 | In range |
+| 23 Apr 2024 | RDW | 13.5 | % | 11 to 15 | In range |
+| 23 Apr 2024 | Hypochromic cells | 0.3 | % | — | No range given |
+| 23 Apr 2024 | White blood cells | 6.9 | ×10⁹/L | 4 to 11 | In range |
+| 23 Apr 2024 | Neutrophils | 4.0 | ×10⁹/L | 2 to 7.5 | In range |
+| 23 Apr 2024 | Lymphocytes | 2.2 | ×10⁹/L | 1 to 4 | In range |
+| 23 Apr 2024 | Monocytes | 0.6 | ×10⁹/L | 0.2 to 0.8 | In range |
+| 23 Apr 2024 | Eosinophils | 0.1 | ×10⁹/L | up to 0.4 | In range |
+| 23 Apr 2024 | Basophils | 0.0 | ×10⁹/L | up to 0.1 | In range |
+| 23 Apr 2024 | Platelets | 276 | ×10⁹/L | 150 to 450 | In range |
+| 23 Apr 2024 | Mean platelet volume | 9.8 | fL | 8.2 to 11.9 | In range |
+| 23 Apr 2024 | Creatine kinase | 44 | U/L | 40 to 320 | In range |
+
+Activity
+
+### Steps, walking and workouts
+
+Over the last 12 months: 7,850 steps and 4.3 km of walking a day, against 1,629 steps and 1.3 km in the first year. 80 days topped 10,000 steps, up from 2.
+
+#### Daily average by month
+
+The current month is shown lighter until it is complete.
+
+From April 2025 the Oura Ring also counts steps, including when the phone isn’t carried, so part of the rise in steps is better measurement. From 15 November 2026 the daily figures come from the hourly sync, which counts steps roughly 10 to 30% higher than Apple Health’s own totals. Walking distance and floors come from the iPhone alone throughout, so they compare like with like.
+
+#### Workouts, hours per month
+
+Sessions logged or auto-detected by the Oura Ring, and Peloton rides
+
+- Walks and hikes
+- Other activity
+- Cycling and swimming
+- Gym and cardio
+
+Sessions
+
+1,106
+
+Hours
+
+478
+
+Kilometres
+
+1,027
+
+Since Apr 2025. “Other activity” is movement the Oura Ring detected but couldn’t classify.
+
+#### How I walk
+
+Walking speed
+
+4.84 km/h
+
+from 4.60 km/h in the first year
+
+Step length
+
+86.1 cm
+
+from 80.6 cm in the first year
+
+Best day: 34,479 steps and 28.9 km on 12 Sep 2026.
+
+Sleep and recovery
+
+### Resting heart rate, breathing and sleep
+
+From the Oura Ring since 16 Apr 2025. The lowest heart rate of the day averaged 72.1 bpm in the first month, reached 60.8 in Feb 2026, and is 69.1 over the last 30 days.
+
+#### Lowest heart rate of the day
+
+bpm, a close stand-in for resting heart rate. Line: monthly average.
+
+#### Breathing rate during sleep
+
+Breaths per minute. Line: monthly average.
+
+#### Time asleep by sleep stage
+
+Hours a night, monthly average. Last 90 nights: 6.1 h median, against 5.4 h in the first 90.
+
+- Deep
+- REM
+- Light
+
+Some nights were exported from the Oura Ring with duplicated stage records; on those nights the stages are scaled back to fit the time in bed.
+
+Care
+
+### Conditions and medicines
+
+From the GP and hospital records in the NHS App.
+
+#### Conditions
+
+- Type 2 diabetes No diabetes medication since Oct 2026 Since 2010. HbA1c in the non-diabetic range since April 2025; latest 31 (≈ 5.3 mmol/L, October 2026)
+- Diabetic eye disease (macular oedema in the left eye) Laser treated; hospital eye clinic reviews Since 2024. Found by an optician in July 2024; laser in September 2024 and July 2025
+- Diabetic nerve damage in the feet Managed Amitriptyline; annual diabetic foot checks
+- Raised cholesterol On a statin Atorvastatin; dose raised to 40 mg in April 2026
+- Low TSH (subclinical hyperthyroidism) Monitored Since 2025. Free T4 normal; no treatment needed
+- Difficulty sleeping Active Since 2026. Tiredness and poor sleep in hay fever season (June 2026)
+
+#### Medicines taken now
+
+- Atorvastatin 40 mg nightly Cholesterol, since Apr 2026
+- Amitriptyline 25 mg (1 to 2 a day) Nerve pain in feet, since Oct 2024
+
+Medications
+
+### What I take and where it comes from
+
+#### Prescription
+
+##### Atorvastatin 40 mg
+
+40 mg, tablets
+
+Taken for high cholesterol which I’m trying to bring down naturally without success. See nhs.uk/medicines/atorvastatin
+
+##### Mounjaro 15 mg
+
+Mounjaro, 15 mg, injection
+
+Taken since May 2026 to speed up the last bit of weight loss, now beginning to reduce my dose each month to eventually stop completely. This may be HARD as being diabetic makes me somewhat of a sugar addict and without this I tend to crave food more. See onlinedoctor.superdrug.com/mounjaro.html
+
+##### Amitriptyline 25 mg
+
+25 mg, tablets
+
+Stopped
+
+Taken for diabetic peripheral neuropathy (foot pain) up until mid November 2026 to help me sleep. Stopped taking this mid November 2026 (gradually) as an experiment to see if I can do without it. See nhs.uk/medicines/amitriptyline-for-pain
+
+#### Sleep
+
+##### Melatonin 10 mg
+
+NOW, 10 mg, vegetarian capsules, 100 a pack
+
+Last ordered
+
+10 Nov 2026 from Biovea
+
+Last paid
+
+£ 24.05 £ 0.24 each
+
+Orders
+
+2 £ 59.64 in all
+
+Price now
+
+£ 24.40 on Biovea, 16 Nov 2026
+
+Buy again from Biovea
+
+Also bought as Biovea melatonin gummies (10 mg, 90) in Oct 2026
+
+#### Vitamins and minerals
+
+##### Vitamin D3 and K2
+
+4000 IU D3, 200 µg K2, capsules, 120 a pack
+
+Last ordered
+
+1 Aug 2026 from Amazon
+
+Last paid
+
+— part of a £ 46.88 order of 4 items
+
+Orders
+
+4 bought with other things
+
+Price now
+
+£ 15.92 on Amazon, 16 Nov 2026
+
+Buy again from Amazon
+
+Earlier: Vitamin D3 4000 IU tablets (400)
+
+##### Magnesium citrate
+
+500 mg elemental, capsules
+
+Last ordered
+
+1 Aug 2026 from Amazon
+
+Last paid
+
+— part of a £ 46.88 order of 4 items
+
+Orders
+
+3 bought with other things
+
+Price now
+
+£ 12.95 on Amazon, 16 Nov 2026
+
+Buy again from Amazon
+
+Earlier: Vitabiotics Ultra magnesium tablets
+
+##### Zinc bisglycinate
+
+25 mg, tablets, 400 a pack
+
+Last ordered
+
+1 Aug 2026 from Amazon
+
+Last paid
+
+— part of a £ 46.88 order of 4 items
+
+Orders
+
+3 bought with other things
+
+Price now
+
+£ 9.99 on Amazon, 16 Nov 2026
+
+Buy again from Amazon
+
+Earlier: zinc 50 mg tablets (with and without copper)
+
+##### Iron with vitamin C, B12 and folic acid
+
+14 mg, tablets, 120 a pack
+
+Last ordered
+
+17 Oct 2025 from Amazon
+
+Last paid
+
+£ 20.97 £ 0.06 each
+
+Orders
+
+2 £ 20.97 plus 1 shared
+
+Price now
+
+£ 6.99 on Amazon, 16 Nov 2026
+
+Buy again from Amazon
+
+Also bought: Blueiron liquid iron (250 ml)
+
+##### Vitamin C and zinc
+
+1000 mg C, 10 mg zinc, tablets, 180 a pack
+
+Last ordered
+
+21 Sep 2025 from Amazon
+
+Last paid
+
+£ 25.98 £ 0.07 each
+
+Orders
+
+2 £ 52.88 in all
+
+Price now
+
+£ 13.48 on Amazon, 16 Nov 2026
+
+Buy again from Amazon
+
+Earlier: Vitabiotics Ultra vitamin C with bioflavonoids
+
+#### Other supplements
+
+##### Turmeric with black pepper and ginger
+
+1380 mg (2 capsules), capsules, 120 a pack
+
+Last ordered
+
+1 Aug 2026 from Amazon
+
+Last paid
+
+— part of a £ 46.88 order of 4 items
+
+Orders
+
+4 bought with other things
+
+Price now
+
+£ 9.99 on Amazon, 16 Nov 2026
+
+Buy again from Amazon
+
+##### Collagen peptides
+
+Ancient + Brave, powder
+
+Last ordered
+
+20 Nov 2025 from Amazon
+
+Last paid
+
+£ 54.23
+
+Orders
+
+2 £ 86.23 in all
+
+Buy again from Amazon
+
+#### Orders and prices
+
+Newest first. Biovea orders from the order emails, Amazon orders from the Amazon order history export. Prices in pounds. Amazon gives only the order total, so an item bought with other things has no price of its own (—).
+
+| Ordered | Product | From | Qty | Price (£) | Order total (£) | Delivered |
+|---|---|---|---|---|---|---|
+| 10 Nov 2026 | MELATONIN 10mg (Extra Strength) 100 Vegetarian Capsules Melatonin 10 mg | Biovea | 1 | 24.05 | 29.95 | 12 Nov 2026 |
+| 21 Oct 2026 | MELATONIN GUMMIES 10mg 90 Gummies Melatonin 10 mg | Biovea | 1 | 27.05 | 29.69 | 23 Oct 2026 |
+| 1 Aug 2026 | Zinc Supplements Zinc bisglycinate, 4 items in the order | Amazon | 1 | — | 46.88 | 5 Aug 2026 |
+| 1 Aug 2026 | Magnesium Citrate Capsules 1620mg Magnesium citrate, 4 items in the order | Amazon | 1 | — | 46.88 | 5 Aug 2026 |
+| 1 Aug 2026 | Clean Vitamin D3 K2 4000IU 200mcg, 120 Small Capsules, High Strength Vitamin D3 and K2, 4 items in the order | Amazon | 1 | — | 46.88 | 5 Aug 2026 |
+| 1 Aug 2026 | Organic Turmeric Capsules High Strength and Black Pepper with Active Curcumin with Ginger Turmeric with black pepper and ginger, 4 items in the order | Amazon | 1 | — | 46.88 | 5 Aug 2026 |
+| 3 Apr 2026 | Clean Vitamin D3 K2 4000IU 200mcg Vitamin D3 and K2, 2 items in the order | Amazon | 1 | — | 31.42 | — |
+| 28 Feb 2026 | Organic Turmeric Capsules High Strength and Black Pepper with Active Curcumin with Ginger Turmeric with black pepper and ginger, 3 items in the order | Amazon | 1 | — | 41.01 | — |
+| 28 Feb 2026 | Magnesium Citrate Capsules 1620mg Magnesium citrate, 3 items in the order | Amazon | 1 | — | 41.01 | — |
+| 20 Nov 2025 | Ancient + Brave True Collagen Bundle Collagen peptides | Amazon | 1 | 54.23 | 54.23 | — |
+| 17 Oct 2025 | Iron Tablets High Strength Iron with vitamin C, B12 and folic acid | Amazon | 3 | 20.97 | 20.97 | — |
+| 21 Sep 2025 | Ancient + Brave True Collagen 200g Collagen peptides | Amazon | 1 | 32.00 | 32.00 | — |
+| 21 Sep 2025 | Vitamin C and Zinc Supplements Vitamin C and zinc | Amazon | 2 | 25.98 | 25.98 | — |
+| 23 Aug 2025 | Organic Turmeric Capsules High Strength and Black Pepper with Active Curcumin with Ginger Turmeric with black pepper and ginger, 2 items in the order | Amazon | 2 | — | 32.24 | — |
+| 23 Aug 2025 | Zinc 50mg High Strength Zinc bisglycinate, 2 items in the order | Amazon | 1 | — | 32.24 | — |
+| 24 Jul 2025 | Zinc 50mg High Strength Tablets with Copper Zinc bisglycinate, 6 items in the order | Amazon | 1 | — | 82.80 | — |
+| 24 Jul 2025 | Blueiron Liquid Iron Supplement with Nordic Blueberries + Vitamin C, Vitamin B12 Iron with vitamin C, B12 and folic acid, 6 items in the order | Amazon | 1 | — | 82.80 | — |
+| 24 Jul 2025 | Iron Tablets High Strength Iron with vitamin C, B12 and folic acid, 6 items in the order | Amazon | 1 | — | 82.80 | — |
+| 24 Jul 2025 | Organic Turmeric Capsules High Strength and Black Pepper with Active Curcumin with Ginger Turmeric with black pepper and ginger, 2 items in the order | Amazon | 1 | — | 23.16 | — |
+| 24 Jul 2025 | Clean Vitamin D3 K2 -No Binders Vitamin D3 and K2, 2 items in the order | Amazon | 1 | — | 23.16 | — |
+| 9 Jul 2025 | Magnesium Supplement Tablets, By Vitabiotics Ultra Magnesium citrate, 2 items in the order | Amazon | 3 | — | 22.41 | — |
+| 3 Mar 2025 | Vitamin C Tablets with Bioflavonoids Vitamin C and zinc | Amazon | 6 | 26.90 | 26.90 | — |
+| 5 Feb 2025 | Vitamin D3 4000 IU Vitamin D3 and K2, 5 items in the order | Amazon | 1 | — | 45.70 | — |
+
+#### Also bought, not on my Apple Health list
+
+For reference only. Each name links to the product on Amazon.
+
+- Vitamin B complex Vitamins and minerals, on Amazon
+- Bromelain Other supplements, on Amazon
+- Nattokinase Other supplements, on Amazon
+- Omega 3 fish oil Other supplements, on Amazon
+- Quercetin Other supplements, on Amazon
+- Allevia (fexofenadine) Hayfever and allergy, on Amazon
+- Beconase hayfever nasal spray Hayfever and allergy, on Amazon
+- Clarityn (loratadine) Hayfever and allergy, on Amazon
+- Piriteze (cetirizine) Hayfever and allergy, on Amazon
+- Sudafed blocked nose spray Hayfever and allergy, on Amazon
+- Lemsip Max cold and flu Pain, colds and flu, on Amazon
+- Nurofen (ibuprofen) Pain, colds and flu, on Amazon
+
+Milestones
+
+### Three years, step by step
+
+Withings Scale and activity milestones are worked out from the readings; the rest come from the NHS record. Pick a group to see more.
+
+- 2024
+- 23 Apr
+
+Baseline blood tests Clinical
+
+HbA1c 61 (≈ 9.7 mmol/L), cholesterol 5.3, ferritin high at 419; clinic blood pressure 152/100, repeat 135/95
+
+NHS App record
+
+- 31 May
+
+Peak weight: 143.8 kg Body
+
+BMI 38.6
+
+Withings Scale
+
+- 1 Jun
+
+Empagliflozin stopped Medicines
+
+NHS App record
+
+- 18 Jun
+
+Goal set: off all diabetes medication within 2 to 3 years Clinical
+
+Diabetes review: carb-free diet, alcohol cut out, plan to get more active
+
+NHS App record
+
+- 14 Aug
+
+HbA1c 43 (≈ 7.1 mmol/L): back under the 48 (≈ 7.8 mmol/L) target Clinical
+
+NHS App record
+
+- 2025
+- 11 Jan
+
+First reading under 120 kg Body
+
+119.50 kg
+
+Withings Scale
+
+- 4 Feb
+
+25 kg lost in 9 months Clinical
+
+Annual diabetes review: zero alcohol, no-carb diet, exercising a lot; metformin halved
+
+NHS App record
+
+- 26 Mar
+
+BMI out of the obese range Body
+
+BMI 29.9 at 111.5 kg
+
+Withings Scale
+
+- 15 Apr
+
+HbA1c 33 (≈ 5.6 mmol/L): in the normal range Clinical
+
+Alcohol recorded as 0 units a week
+
+NHS App record
+
+- 15 Apr
+
+Ferritin back in the normal range Clinical
+
+283 µg/L, normal range 30 to 300, after 1 result outside it
+
+NHS App test results
+
+- 15 Apr
+
+HDL cholesterol back in the normal range Clinical
+
+1.16 mmol/L, normal range 1 to 5, after 1 result outside it
+
+NHS App test results
+
+- 25 Nov
+
+Nurse review: HbA1c "more in line with diabetes in remission" Clinical
+
+Medication review started
+
+NHS App record
+
+- 11 Dec
+
+Trulicity stopped Medicines
+
+Stopped because BMI was much lower; 95 kg at home (20 December)
+
+NHS App record
+
+- 11 Dec
+
+First reading under 100 kg Body
+
+99.95 kg
+
+Withings Scale
+
+- 2026
+- 7 Apr
+
+HbA1c 37 (≈ 6.2 mmol/L) off Trulicity Clinical
+
+Annual review: weight back up to 108 kg after stopping
+
+NHS App record
+
+- 12 Sep
+
+Most steps in a day: 34,479 Activity
+
+28.9 km walked
+
+iPhone and Oura Ring
+
+- 13 Oct
+
+HbA1c 31 (≈ 5.3 mmol/L): lowest on record Clinical
+
+NHS App record
+
+- 14 Oct
+
+BMI into the healthy range Body
+
+BMI 24.5 at 91.4 kg
+
+Withings Scale
+
+- 21 Oct
+
+Metformin stopped: no diabetes medication Medicines
+
+GP: "Weight was >140kg now 91kg. Has improved diet, exercise, weight massively." Tiredness to be reviewed
+
+NHS App record
+
+- 24 Nov
+
+TSH (thyroid) back in the normal range Clinical
+
+0.38 mIU/L, normal range 0.35 to 4.94, after 4 results outside it
+
+NHS App test results
+
+Pass it on
+
+### Know someone this could help?
+
+Every chart here comes from my own Withings Scale, Oura Ring, phone and NHS record. If it might spur someone on, please share it.
+
+LinkedIn X Facebook WhatsApp Bluesky Threads Reddit Email
+
+Data status
+
+### How current each source is
+
+Last refreshed 8 Dec, 20:05. The dashboard refreshes once a day, in the morning.
+
+| Data | From | Latest data | Last changed here | Status |
+|---|---|---|---|---|
+| Steps and walking Each day is added the morning after, once complete | iPhone and Oura Ring | 7 Dec 2026 | 8 Dec, 11:11 | Up to date |
+| Heart rate and breathing Each day is added the morning after, once complete | Oura Ring | 7 Dec 2026 | 8 Dec, 11:11 | Up to date |
+| Sleep Each night is dated by the morning you wake | Oura Ring | 8 Dec 2026 | 8 Dec, 11:11 | Up to date |
+| Weight and body composition Only on days you weigh in | Withings Scale | 6 Dec 2026 | 8 Dec, 11:11 | 2 days ago |
+| Workouts Only on days with a workout | Oura Ring and Peloton | 5 Dec 2026 | 8 Dec, 11:11 | 3 days ago |
+| Home blood pressure Only when a reading is logged | Apple Health | 5 Dec 2026 | 6 Dec, 04:51 | 3 days ago |
+| Medicines and orders Latest order date | Medicines folder | 10 Nov 2026 | 29 Nov, 07:12 | 28 days ago |
+| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 8 Dec, 10:00 | 8 Dec, 20:05 | 9 hours behind |
+
+Steps, heart rate, sleep and the phone export follow a daily schedule, so their status says whether they arrived on time. Weight, workouts, blood pressure and medicines change only when there is something new, so their status says how long ago the latest was. Times are UK time. The NHS record isn’t listed, as it is copied by hand: test results up to 24 November 2026, and conditions, medicines and events from the NHS App record of 15 November 2026.
+
+About this data: sources, definitions and caveats
+
+| Source | What it gives | From | To | Rows |
+|---|---|---|---|---|
+| Withings Scale | Weight, BMI, body fat and lean mass | Jul 2021 | Dec 2026 | 230 |
+| iPhone and Oura Ring | Steps, walking distance, floors, walking speed and step length | Jan 2021 | Dec 2026 | 2,155 |
+| Oura Ring: heart | Daily lowest, average and highest heart rate; breathing rate | Apr 2025 | Dec 2026 | 592 |
+| Oura Ring: sleep | Time in bed, awake and in each sleep stage | Apr 2025 | Dec 2026 | 571 |
+| Oura Ring and Peloton | Workouts | Apr 2025 | Dec 2026 | 1,106 |
+| Apple Health | Home blood pressure readings | Jun 2024 | Dec 2026 | 18 |
+| NHS App: results | Blood, urine and clinic measurements | Mar 2024 | Nov 2026 | 270 |
+| NHS App: medicines | Repeat medicines and doses | Oct 2022 | Oct 2026 | 9 |
+| NHS App: conditions | Conditions and how they are managed |  |  | 6 |
+| NHS App: events | Reviews, treatments and vaccines | Mar 2024 | Oct 2026 | 27 |
+
+##### Definitions
+
+- HbA1c is average blood sugar over the previous two to three months. Under 42 mmol/mol (≈ 6.9 mmol/L) is the non-diabetic range; 48 (≈ 7.8 mmol/L) or more is the diabetes range. The mmol/L figures are the average blood sugar each HbA1c works out to (the ADAG study formula), the same units as a finger-prick or sensor reading.
+- BMI is weight divided by height squared: under 25 is a healthy weight and 30 or more is obese.
+- A blood test counts as in range when it sits inside the normal range the lab printed with it, as the NHS App flags it. Labs change their ranges from time to time, so each result is judged against its own. HbA1c has no lab range and uses the bands above; non-HDL cholesterol uses the target of under 2.5 mmol/L for people taking a statin.
+- The cholesterol ratio is total cholesterol divided by HDL (“good”) cholesterol; lower is better.
+- ALT is a liver enzyme; ferritin reflects iron stores and can run high with inflammation or a fatty liver. eGFR measures kidney filtering.
+- The first year means the 12 months from 1 November 2023, when the story starts; the last 12 months end on the latest day of data.
+
+##### Caveats
+
+- Steps: the Oura Ring adds steps from April 2025, including when the phone isn’t carried, so some of the rise is measurement. Walking distance is from the iPhone alone.
+- From 15 November 2026, daily activity, heart rate and sleep come from the hourly sync rather than the full Apple Health export. Sleep, weight, walking distance, floors and lowest heart rate match the export exactly; steps read roughly 10 to 30% higher. The wearable data is refreshed once a day.
+- Body fat and lean mass are the Withings Scale’s bioimpedance estimates: reliable for trends, noisy as single readings.
+- One Withings Scale reading (11 September 2023) was left out because it disagreed with that day’s BMI.
+- Lowest daily heart rate is the lowest Oura Ring reading of the day, a close stand-in for resting heart rate.
+- Clinic and home blood pressure are measured differently; clinic readings usually run higher.
+- GP test results were copied from the NHS App on 26 November 2026, every result from March 2024 on; conditions, medicines and events from the NHS App record of 15 November 2026. Personal identifiers, clinicians’ names and lab comments are left out, and entries the app holds twice are counted once.
+
+---
+
+# Why did I build this site?
+
+Address: https://richardshealth.ai/why-i-built-my-health-dashboard
+Last changed: 6 December 2026
+
+## Why did I build this site?
+
+Three years of my health was spread across my Withings Scale, Oura Ring, iPhone and my GP/NHS record. I wanted to see it in one place, and I want to be able to share it with medical professionals and the world to get further advice and feedback as I continue to improve my health.
+
+### The numbers were everywhere
+
+My weight was in the Withings app. Sleep and resting heart rate were in the Oura app, steps in Apple Health, and my blood tests, blood pressure and medicines in the NHS App, as a long record that’s hard to read as a story.
+
+Each app showed its own slice. None of them showed how it fitted together: whether my blood sugar fell as the weight came off, what happened when a medicine stopped, or whether walking more made any difference.
+
+### I wanted to see what changed
+
+Side by side, the picture is clear. My HbA1c, the blood test used to diagnose diabetes, went from 61 to 31 mmol/mol (≈ 9.7 to 5.3 mmol/L), and my diabetes medicines went from 3 to 0, on the same timeline as the weight.
+
+Seeing it laid out like that has kept me going more than any single number.
+
+### Full transparency
+
+The site updates itself every day from my Withings Scale, Oura Ring and phone. A bad week shows up just as clearly as a good one, and knowing other people can see it makes it harder to drift.
+
+### If it helps someone else
+
+If someone who has just been told they have type 2 diabetes sees this and decides that change is possible, that’s reason enough to share it.
+
+### What this site isn’t
+
+It’s my own record, not medical advice. I had help from my GP and diabetes team along the way, and the diabetes medicines I took, and when each one stopped, are on the dashboard. If you’re thinking about changing your own treatment, talk to your GP first.
+
+### It’s also a demonstration
+
+I run Formulate, an engineering-led technology consultancy. I built this site with Claude, Anthropic’s AI, mostly by describing what I wanted in plain English and checking what came back.
+
+Getting data out of systems that don’t talk to each other, proving it’s right and keeping it current is what my team does for businesses. This is the same work on a smaller, more personal scale.
+
+How this was built formulatedigital.co.uk
+
+---
+
+# How this was built
+
+Address: https://richardshealth.ai/how-it-was-built-with-claude
+Last changed: 6 December 2026
+
+## How this was built
+
+Built with Claude in about a week. A Withings Scale, an Oura Ring, a phone and my NHS record feed one dashboard that refreshes itself every day, and every figure on it can be traced back to where it came from.
+
+### At a glance
+
+Rows of health data
+
+4,984
+
+Sources
+
+10
+
+New data synced
+
+Hourly
+
+Dashboard last refreshed
+
+8 Dec, 20:05
+
+### From device to dashboard
+
+Five steps. Claude wrote every one of them, and runs them on a schedule.
+
+01
+
+#### Collect
+
+Apple Health gathers readings from the Withings Scale, the Oura Ring, the iPhone, Peloton rides and home blood pressure checks. An iPhone app, Health Auto Export, copies them to an iCloud folder every hour. My NHS App record comes in as a downloaded PDF, and medicine orders from order emails.
+
+02
+
+#### Sync
+
+A Claude scheduled task on my Mac runs every hour. It reads any new files into a local database, so three years of history sit in one place.
+
+03
+
+#### Clean and check
+
+Rules fix the known problems: duplicate files from iCloud are dropped, sleep stages the Oura Ring recorded twice are scaled back, and a Withings Scale reading that disagreed with its own BMI is left out. New figures were checked against the full Apple Health export on the days they overlap.
+
+04
+
+#### Publish
+
+Once a day, after 8am, only the files that changed are sent to the dashboard. If anything fails, nothing is recorded and the next hourly run tries again.
+
+05
+
+#### Show
+
+Every chart and figure is worked out on the page from those files, and each one is linked to the file and the calculation behind it.
+
+### What stays private
+
+- The full database stays on my Mac. Only the daily summaries the charts need are sent to the dashboard.
+- Personal identifiers from the NHS record, such as my NHS number and address, are not included.
+- Only the parts of my NHS record that tell this story are shown. I decide what goes on the site, and that choice is kept as a standing rule every time the data is refreshed.
+- Known weaknesses are shown on the page, not hidden. Steps from the hourly sync read higher than Apple Health’s own count, and body fat is an estimate from the Withings Scale.
+
+### Who did what
+
+#### Claude
+
+- Wrote the sync, clean-up and export scripts, and runs them on my Mac
+- Read my NHS record and turned it into tables
+- Designed the pages and charts, and wrote every calculation
+- Set up the hourly sync and the daily refresh
+- Found problems in the data, such as steps counted twice, and proposed fixes
+
+#### Me
+
+- Decided what to track, what to show and what to keep private
+- Checked the figures against my own apps and records
+- Chose the words, the photos and the look
+- Reviewed each step and asked for changes
+
+### What it runs on
+
+| Tool | What it does here |
+|---|---|
+| Claude, with Cowork in the Claude desktop app | Builds and changes everything, working with the files on my Mac |
+| Claude scheduled tasks | Run the hourly sync and the daily refresh |
+| Claude artifact (dashboard) | Hosts this site and shows where every figure comes from |
+| Python and SQLite | The sync and export scripts, and the local database |
+| Health Auto Export | iPhone app that copies Apple Health data to iCloud every hour |
+| NHS App | My GP record: blood tests, blood pressure, medicines and conditions |
+
+The full technical setup
+
+Formulate
+
+### The same job, for your business
+
+Swap the Withings Scale and the Oura Ring for a policy system, a CRM and the spreadsheet someone updates by hand every Monday, and the work is the same: get the data out of systems that don’t talk to each other, and keep it accurate and current without anyone doing it by hand. That’s what my team at Formulate does, with the rigour of our work in Tier One financial services.
+
+Talk to me about it AI implementation at Formulate Power BI and reporting
+
+---
+
+# Technical setup
+
+Address: https://richardshealth.ai/technical-setup
+Last changed: 8 December 2026
+
+## Technical setup
+
+Everything this site runs on, from the Mac on my desk to the servers on Railway, with what each part does and where to find out more. Claude wrote the code; these are the tools it was written with and runs on.
+
+### At a glance
+
+Written by
+
+Claude, with me reviewing
+
+Hosted on
+
+Railway: 3 services
+
+Languages
+
+Python and JavaScript
+
+Databases
+
+PostgreSQL and SQLite
+
+### How the pieces fit
+
+From a change on my Mac to a page in your browser.
+
+Step 01
+
+#### On my Mac
+
+I ask for a change in the Claude desktop app, and Claude Code writes it. I read what it wrote in VS Code, then try it in a local preview, run by a small Python server, before anything goes near the live site.
+
+Claude Code VS Code Python
+
+Step 02
+
+#### Saved with Git, kept on GitHub
+
+Each change is committed with Git, with a note of what changed and why, then pushed to GitHub. The whole history of the site is kept there, so any change can be read back or undone.
+
+Git This site on GitHub
+
+Step 03
+
+#### Built on Railway
+
+Railway spots the new commit on GitHub and rebuilds each service that changed, from its own Dockerfile. A new version of the site app only goes live once it passes its health check.
+
+Railway Docker
+
+Step 04
+
+#### Served by Caddy
+
+Caddy sends the pages to your browser, where the site’s own JavaScript draws every chart. Forum and sign-in requests are passed on to the site app over Railway’s private network.
+
+Caddy HTML and CSS JavaScript
+
+Step 05
+
+#### The site app and its database
+
+The site app, written in Python with FastAPI, keeps the forum’s accounts and posts in PostgreSQL, and sends sign-in and reply emails through Postmark.
+
+FastAPI PostgreSQL Postmark
+
+### Building it
+
+Where the code is written, checked and kept.
+
+#### Claude
+
+Writes and runs everything
+
+I work with Claude Code in the Claude desktop app. It wrote every file in this site, from the charts to the sign-in, and every change it makes is reviewed by me before it goes live. Claude scheduled tasks on my Mac run the hourly sync and the daily refresh, and a Railway connector lets Claude check deploys and logs directly.
+
+Claude Code claude.ai Claude training at Formulate
+
+#### Visual Studio Code
+
+Where I read the code
+
+VS Code is where I open the project to read what Claude has written, look at the changes side by side and make small edits by hand. Its built-in Git view shows exactly what is about to be committed.
+
+code.visualstudio.com Engineering at Formulate
+
+#### Git
+
+Every change, on the record
+
+Every change to the site is a Git commit with a message that says what changed and why, so the whole history of the site can be read back, and any change can be undone.
+
+git-scm.com
+
+#### GitHub
+
+Where the code lives
+
+The code is kept on GitHub. Pushing to the main branch is what puts a change live: Railway sees the new commit and rebuilds the site.
+
+The code on GitHub github.com
+
+### Hosting
+
+Three services in one Railway project, talking over a private network.
+
+#### Railway
+
+Runs the live site
+
+One Railway project holds three services: the site itself, the site app behind the forum and sign-in, and its PostgreSQL database. Each push to GitHub redeploys the site; the site app only redeploys when its own code changes, and only goes live once its health check passes. The site app has no public address at all.
+
+railway.com Railway docs Web platforms at Formulate
+
+#### Docker
+
+How each service is packaged
+
+Both services are built from a short Dockerfile. The site is the official Caddy image with the pages copied in; the site app is a slim Python image that runs as its own unprivileged user.
+
+docker.com
+
+#### Caddy
+
+The web server
+
+Caddy serves the pages, gives each one its own clean address, adds security headers and compression, and passes anything under /api to the site app over Railway’s private network.
+
+caddyserver.com
+
+### The site app
+
+The server side, for the forum, sign-in and the site admin.
+
+#### Python
+
+The language behind the scenes
+
+Python 3.13 runs nearly everything that isn’t in the browser: the scripts on my Mac that sync and clean my health data, the script that builds each page for search engines, the local preview server, and the site app.
+
+python.org Data work at Formulate
+
+#### FastAPI
+
+The site app’s framework
+
+The site app is written with FastAPI and served by Uvicorn. It handles the forum, signing in with an email link or with Google, Microsoft, LinkedIn or Facebook, reply emails, and the admin pages.
+
+fastapi.tiangolo.com uvicorn.org
+
+#### PostgreSQL
+
+The forum’s database
+
+Accounts, forum topics, posts, likes and reports are kept in PostgreSQL. On the live site it’s Railway’s own Postgres service; on my Mac it’s Postgres.app, with a separate database just for the tests.
+
+postgresql.org Postgres.app Postgres on Railway
+
+#### SQLAlchemy and Alembic
+
+Tables and changes to them
+
+The tables are described in Python with SQLAlchemy. Alembic turns each change into a migration that runs every time the site app starts, and the tests fail if the two ever disagree.
+
+sqlalchemy.org Alembic
+
+#### Postmark
+
+Sign-in and reply emails
+
+Sign-in links and forum reply emails go out through Postmark, from hello@richardshealth.ai, with the domain checks that keep them out of spam folders. Every reply email has a one-click way to turn them off.
+
+postmarkapp.com
+
+### On my Mac: the health data
+
+Where the numbers come from before they reach the dashboard.
+
+#### Apple Health and Health Auto Export
+
+Collecting the readings
+
+Apple Health gathers readings from the Withings Scale, the Oura Ring and my iPhone. Health Auto Export, an iPhone app, copies them out every hour.
+
+Apple Health Health Auto Export
+
+#### iCloud Drive
+
+Getting it to the Mac
+
+Health Auto Export saves each hour’s files to a folder in iCloud Drive, which my Mac picks up on its own. Duplicate copies that iCloud sometimes makes are spotted and dropped.
+
+iCloud
+
+#### SQLite
+
+Three years in one file
+
+A Python script reads each new file into a SQLite database on my Mac, so three years of history sit in one place. The full database never leaves the Mac: only the daily summaries the charts need are published, after a check that nothing private slips through. More in How this was built.
+
+sqlite.org
+
+### The pages
+
+What runs in your browser.
+
+#### HTML and CSS
+
+No framework
+
+Every page is plain HTML and CSS, written by hand rather than by a website builder. One file holds the markup for every page, and a short Python script turns it into a separate file per page, each with its own title, description and a plain copy of its words for search engines.
+
+HTML on MDN CSS on MDN
+
+#### JavaScript
+
+Drawing the charts
+
+Every chart on the dashboard is drawn by the site’s own JavaScript, with no charting library. Each figure is worked out in the browser from the published data, so it can be traced back to the file it came from.
+
+JavaScript on MDN
+
+#### Google Tag Manager and Analytics
+
+Counting visits
+
+Google Analytics, loaded through Google Tag Manager, counts how many people visit and which pages they read. The footer’s button turns it off, and a Global Privacy Control signal does the same. See the Cookie policy.
+
+Tag Manager Google Analytics
+
+### Keeping it safe
+
+- Passwords, keys and tokens live in Railway’s settings, never in the code on GitHub.
+- Before any health data is copied to the site, a check runs over every file. If anything matches the list of things I keep private, nothing is copied.
+- The site app can only be reached through the site, never directly, and it runs without administrator rights.
+- Every page sends headers that stop browsers guessing file types and limit what is shared with other sites.
+
+Privacy policy Security at Formulate
+
+Formulate
+
+### A setup like this, for your team
+
+This is a small version of what my team at Formulate builds every day: web platforms and apps that are quick to change, cheap to run and safe with data, and teams that know how to get the most out of Claude.
+
+Talk to me about it Claude training at Formulate Web platform development Technology consultancy
+
+---
+
+# About Richard
+
+Address: https://richardshealth.ai/about-richard-smith
+Last changed: 8 December 2026
+
+## About Richard
+
+I’m Richard Smith, CEO and co-founder of Formulate, an engineering-led technology consultancy based in Guildford, Surrey, and co-founder of Loxa Cover, an insurance broker.
+
+Richard in 2026
+
+### At work
+
+I started Formulate in 2011 and work alongside insurers, technology firms and the public sector.
+
+Our team of around 20 technologists, mathematicians and architects modernises legacy systems and puts AI to work, building secure, robust platforms that organisations fully understand and control. We also run Claude training and take on Power BI and Power Platform work.
+
+### My health
+
+My weight peaked at 143.8 kg in May 2024. In Nov 2023 I was taking 3 medicines for type 2 diabetes.
+
+Since then I’ve lost 54 kg, my HbA1c has come down from 61 to 31 mmol/mol (≈ 9.7 to 5.3 mmol/L), and my diabetes medicines have gone from 3 to 0. The health dashboard tells the whole story, reading by reading.
+
+### Find me
+
+LinkedIn @richardshealth formulatedigital.co.uk Contact
+
+---
+
+# Make your own health site
+
+Address: https://richardshealth.ai/make-your-own-health-dashboard
+Last changed: 6 December 2026
+
+## Make your own health site
+
+You don’t need to write code. You need your data in one folder, Claude, and the patience to check the numbers before you trust them.
+
+### At a glance
+
+Code to write
+
+None: Claude writes it
+
+First version
+
+An evening
+
+Starts from
+
+A folder on your computer
+
+Who sees it
+
+Only you, until you choose
+
+### What you’ll need
+
+The same tools this site is built with. The Technical setup page has the full list.
+
+#### Claude
+
+Does the building
+
+The Claude desktop app with Cowork, so Claude can work with files on your computer and run tasks on a schedule. You describe what you want in plain words; Claude writes and checks the code.
+
+Download Claude Claude training at Formulate
+
+#### Apple Health
+
+Your readings in one place
+
+Apple Health on an iPhone is the easiest start, along with anything that feeds it: a smart scale such as the Withings Scale, a ring such as the Oura Ring, or a watch. Most devices can also export their own data.
+
+Apple Health Bringing data together at Formulate
+
+#### Health Auto Export
+
+Optional: keeps it current
+
+An iPhone app that copies new Health data to a folder in iCloud Drive every hour, so you never have to export by hand again. It’s how this site stays up to date.
+
+Health Auto Export iCloud
+
+#### Your GP record
+
+Optional, in England
+
+The NHS App shows your GP record, including test results and medicines. Copy the parts you want into a file in the same folder, and Claude can chart them alongside everything else.
+
+The NHS App
+
+### Step by step
+
+Copy the starter prompts and change the details to suit you.
+
+Step 01
+
+#### Put your data in one folder
+
+On iPhone, open the Health app, tap your profile picture and choose Export All Health Data, then save the file to a folder on your computer. To keep it current without doing that again, an app such as Health Auto Export can copy new data to an iCloud Drive folder every hour.
+
+Apple Health Health Auto Export iCloud Drive
+
+Step 02
+
+#### Give Claude the folder
+
+In the Claude desktop app, start a task in Cowork and add the folder, so Claude can read the files on your computer. Nothing is shared with anyone at this point.
+
+The Claude desktop app
+
+Step 03
+
+#### Ask for a dashboard
+
+Describe what you want to see, in your own words.
+
+Starter prompt
+
+I’ve added a folder with my Apple Health export. Build me a dashboard of my weight, steps, sleep and resting heart rate over the last three years. Show where every number comes from, and tell me about any gaps or problems in the data.
+
+Business dashboards at Formulate
+
+Step 04
+
+#### Check the numbers
+
+Compare a few figures with your apps before you trust the rest. Double-counted steps and duplicate records are common, and Claude can find and fix them once it knows to look.
+
+Starter prompt
+
+Check the dashboard against the source files. Pick five days at random and compare every figure on them. List anything that doesn’t match, and why.
+
+Step 05
+
+#### Decide what stays private
+
+Read through everything on the page before anyone else sees it. Health records hold things you may not want to share. Tell Claude what to leave out, and ask for it to be a rule so it never comes back on a refresh.
+
+Starter prompt
+
+Leave anything about [topic] out of the dashboard, and make that a rule so it stays out every time the data is refreshed.
+
+How Formulate handles security
+
+Step 06
+
+#### Keep it current
+
+Ask Claude to set up a scheduled task. It runs while your computer is awake and the Claude app is open.
+
+Starter prompt
+
+Set up a scheduled task that refreshes the dashboard from this folder every morning and updates only what has changed.
+
+AI implementation at Formulate
+
+Step 07
+
+#### Share it, if you want to
+
+A dashboard starts private to you. You decide if and when anyone else sees it. If you want a site of your own like this one, the Technical setup page shows how it’s hosted.
+
+GitHub Railway
+
+Web platforms at Formulate
+
+Health data is personal. Keep your dashboard private unless you’re sure, and use it to understand your numbers rather than to change your treatment: that’s a conversation for your GP.
+
+For teams and businesses
+
+### Want this working inside your business?
+
+Formulate runs Claude training courses for teams, and builds reporting that brings your data together from the systems you already have. Whether you want your people doing this kind of work themselves or want it done properly for them, we can help.
+
+Talk to me about it Claude training at Formulate AI implementation at Formulate
+
+---
+
+# Forum
+
+Address: https://richardshealth.ai/comments
+Last changed: 6 December 2026
+
+## Forum
+
+Say what you think of the site, ask how it was built, or talk about health with other readers. Anyone can read. To post, sign in: no password needed.
+
+Loading the forum…
+
+---
+
+# Contact
+
+Address: https://richardshealth.ai/contact
+Last changed: 8 December 2026
+
+## Contact
+
+Questions about the site, how it was built, or doing something similar in your business: I’d like to hear from you.
+
+Email hello@richardshealth.ai Send me an email LinkedIn Richard Smith Connect or send a message X @richardshealth Follow for updates Formulate formulatedigital.co.uk See what we do
+
+### What would you like to talk about?
+
+Pick one and your email will open with the subject filled in.
+
+- Something like this for my business Getting data out of the systems you already have and into reporting you can trust, that keeps itself current.
+- Claude training for my team Courses for teams who want to use Claude well in their everyday work.
+- Your story Press, speaking, or just to say it helped.
+
+I can’t give medical advice. For questions about your own health, your GP or diabetes team is the right place to start.
+
+---
+
+# Withings Scale
+
+Address: https://richardshealth.ai/withings-scale
+Last changed: 8 December 2026
+
+## The Withings Scale
+
+My Withings Scale is a Body Smart. It weighs me at home and estimates how much of my weight is fat and how much is lean. Every weight figure on this site comes from it.
+
+### At a glance
+
+Days with a reading
+
+230
+
+First reading
+
+Jul 2021
+
+Peak weight
+
+143.8 kg
+
+Latest weight
+
+89.8 kg
+
+Withings Body Smart. Picture: Withings
+
+### Which Withings Scale
+
+Mine is a Withings Body Smart. It weighs me, estimates my body composition and shows each reading on its small screen. This site uses its weight and body fat readings.
+
+Withings Body Smart on withings.com withings.com
+
+### From the Withings Scale to this site
+
+Each weigh-in reaches the dashboard by the next morning, without anyone copying anything by hand.
+
+01
+
+#### Weigh in
+
+I step on the Withings Scale at home. It measures my weight, and estimates my body fat by passing a tiny electrical signal through my feet.
+
+02
+
+#### Withings app
+
+The Withings Scale sends each reading to the Withings app on my iPhone.
+
+03
+
+#### Apple Health
+
+The Withings app passes each reading on to Apple Health, where it sits alongside everything my iPhone and Oura Ring record.
+
+04
+
+#### Sync
+
+Health Auto Export copies new readings to iCloud every hour, and a Claude scheduled task on my Mac reads them into a local database.
+
+05
+
+#### Dashboard
+
+Once a day, after 8am, new readings are sent to the dashboard, and every chart and figure is worked out from them.
+
+### What it measures
+
+- Weight, every time I step on it.
+- BMI, my weight divided by my height squared. The dashboard’s BMI bands use a height of 1.93 m.
+- Body fat, and from it fat mass and lean mass (muscle, bone and water). These are bioimpedance estimates: the Withings Scale judges body make-up from how easily that tiny signal passes through the body.
+
+### What to bear in mind
+
+- Weight goes up and down through the day with food and water, so the charts are best read as trends rather than single readings.
+- Body fat and lean mass are estimates: reliable for trends, noisy as single readings, and not the same as a scan in a clinic.
+- One reading (11 September 2023) was left out because it disagreed with that day’s BMI.
+
+### Where it shows on the dashboard
+
+- Overview: the weight lost since the peak, and BMI.
+- Body: every reading, with fat mass and lean mass.
+- Milestones: the peak, each 10 kg mark and each BMI boundary.
+
+Withings Body Smart How this was built
+
+---
+
+# Oura Ring
+
+Address: https://richardshealth.ai/oura-ring
+Last changed: 8 December 2026
+
+## The Oura Ring
+
+An Oura Ring 4 that I wear day and night. Since 16 Apr 2025 it has tracked my heart rate, breathing and sleep, and counted the steps my phone misses.
+
+### At a glance
+
+Nights of sleep recorded
+
+571
+
+Days of heart rate data
+
+592
+
+Lowest heart rate, last 30 days
+
+69.1 bpm
+
+Typical night’s sleep, last 90 nights
+
+6.1 h
+
+Oura Ring 4, silver finish. Picture: Oura
+
+### Which Oura Ring
+
+Mine is an Oura Ring 4. It’s a titanium ring with its sensors on the inside of the band, against my finger, so it keeps measuring while I sleep.
+
+Oura Ring 4 on ouraring.com ouraring.com
+
+### From the Oura Ring to this site
+
+Each night and day reaches the dashboard by the next morning, without anyone copying anything by hand.
+
+01
+
+#### Wear it
+
+The Oura Ring measures my heart rate, temperature and movement from my finger, day and night.
+
+02
+
+#### Oura app
+
+The Oura Ring syncs with the Oura app on my iPhone, which works out my sleep, heart rate and activity.
+
+03
+
+#### Apple Health
+
+The Oura app shares those figures with Apple Health, alongside my iPhone and the Withings Scale.
+
+04
+
+#### Sync
+
+Health Auto Export copies new data to iCloud every hour, and a Claude scheduled task on my Mac reads it into a local database.
+
+05
+
+#### Dashboard
+
+Once a day, after 8am, each completed day and night is sent to the dashboard, and every chart and figure is worked out from them.
+
+### What it measures
+
+- Heart rate through the day and night. The lowest of each day is a close stand-in for resting heart rate.
+- Breathing rate while I sleep.
+- Sleep: time in bed, time awake, and time in deep, REM and light sleep.
+- Steps and movement, including when my phone isn’t in my pocket, and workouts it spots on its own.
+
+### What to bear in mind
+
+- Sleep stages are estimated from the Oura Ring’s readings, not measured as a sleep clinic would.
+- The lowest heart rate of the day is close to, but not the same as, a resting heart rate taken by a nurse or doctor.
+- Some nights came through with sleep stages recorded twice. On those nights the stages are scaled back to fit the time in bed.
+- The Oura Ring started adding steps in April 2025, so part of the rise in steps since then is better measurement rather than more walking.
+
+### Where it shows on the dashboard
+
+- Sleep and recovery: lowest heart rate, breathing rate and sleep stages.
+- Activity: steps and workouts.
+- Data status: when the latest day and night arrived.
+
+Oura Ring 4 How this was built
+
+---
+
+# NHS App and website
+
+Address: https://richardshealth.ai/nhs-app-and-website
+Last changed: 6 December 2026
+
+## The NHS App and website
+
+Every blood test, clinic blood pressure reading, medicine and condition on this site comes from my GP record, which I can see in the NHS App and on the NHS website.
+
+### At a glance
+
+Test results
+
+236
+
+Test days
+
+14
+
+First test
+
+April 2024
+
+Latest results
+
+24 November 2026
+
+### What they are
+
+The NHS App is the NHS’s own app for people registered with a GP practice in England. With an NHS login you can see your GP health record, including test results, medicines and conditions, and order repeat prescriptions and manage appointments.
+
+The same services work in a web browser on the NHS website, nhs.uk, with the same NHS login.
+
+### From my GP record to this site
+
+Unlike the Withings Scale and the Oura Ring, this part is done by hand.
+
+01
+
+#### GP and lab
+
+My GP practice and the lab record each test, reading, medicine and diagnosis in my GP record.
+
+02
+
+#### NHS App
+
+I can see that record in the NHS App on my phone, or on the NHS website.
+
+03
+
+#### Copy
+
+New test results are copied from the app by hand, and the full record is downloaded as a PDF.
+
+04
+
+#### Claude
+
+Claude reads the record and turns it into tables, leaving out personal details and anything I’ve chosen not to share.
+
+05
+
+#### Dashboard
+
+The tables are added to the dashboard, and every chart and figure is worked out from them.
+
+### What comes from it
+
+- Blood and urine test results, each with the normal range the lab printed beside it.
+- Blood pressure readings taken at the surgery.
+- Medicines and their doses, with when each one started and stopped.
+- Conditions, and events such as reviews, treatments and vaccines.
+
+### What stays out
+
+- My NHS number, address and other personal identifiers.
+- Clinicians’ names and lab comments.
+- Anything in the record I choose not to share. That choice is kept as a standing rule, so it stays out every time the data is refreshed.
+
+Entries the app holds twice are counted once. Because results are added by hand, a new one can take a few days to appear here.
+
+### Seeing your own record
+
+If you’re registered with a GP practice in England, download the NHS App or go to nhs.uk, set up an NHS login, and open your GP health record. What you can see depends on your practice: some show everything, others only entries from a certain date. Your practice can tell you more, and can answer questions about anything in your record.
+
+### Where it shows on the dashboard
+
+- Blood sugar: every HbA1c test, with the medicines taken at the time.
+- Heart: clinic blood pressure and cholesterol.
+- Blood tests: every result, test by test.
+- Care: conditions and the medicines taken now.
+- Milestones: events from the record.
+
+nhs.uk/nhs-app Medical disclaimer
+
+---
+
+# Privacy policy
+
+Address: https://richardshealth.ai/privacy-policy
+Last changed: 7 December 2026
+
+## Privacy policy
+
+What this site collects about you, why, and what you can do about it. Last updated 6 December 2026.
+
+### Who runs this site
+
+richardshealth.ai is a personal website run by me, Richard Smith. For anything in this policy, email hello@richardshealth.ai. Under UK data protection law (the UK GDPR and the Data Protection Act 2018), I am the controller of the personal data described here.
+
+### The health data on this site
+
+The health figures, test results, medicines and photos on this site are my own. I publish them by choice, and I decide what is shown. The site never asks about your health.
+
+If you write about your own health in the forum, that post is public, so please think about how much you share. Please don’t post anyone else’s health details.
+
+### What is collected about you
+
+- Visitor statistics, unless you turn them off. Google Analytics records the pages you visit, how you arrived, how far you scroll, links you follow to other sites, your device and browser type, and your approximate location (country and city, worked out from your IP address). I use this only to count visits and see which pages are useful. The legal basis is my legitimate interest in understanding how the site is used. You can object at any time with the Turn off cookies please button at the bottom of every page: Google Analytics then stops and its cookies are deleted. If your browser sends a Global Privacy Control signal, analytics is off from the start. See the cookie policy.
+- This site’s own visit log, unless you turn analytics off. The site also records each page you view in its own database: the page, the address you came from (and any campaign tags on the link), the page’s title, your IP address, your browser’s user agent, languages and time zone, your screen and window size, and, if you are signed in, your account. I use it to see how people find the site and which pages they read. It is kept for 14 months, then deleted. The legal basis is the same legitimate interest, and the same Turn off cookies please button, or a Global Privacy Control signal, stops it.
+- Technical records kept by the host. The company that hosts the site, Railway, may record technical details of each request, such as your IP address, the page asked for and the time, to run the service and keep it secure. The legal basis is my legitimate interest in keeping the site working and safe.
+- Your account, if you sign in to the forum. Your email address, which signs you in and is never shown on the site; the display name you choose, which is shown beside your posts; when you joined and last signed in; and whether you want reply emails. If you sign in with Google, Microsoft, LinkedIn or Facebook, I also keep that account’s ID and the email address it gave the site. The site asks them only for your email address, not your name, photo, contacts or posts. The legal basis is that you asked for an account, and I need these to provide it.
+- What you post. Your topics and posts, any changes you make to them, and which posts you like. Posts and display names are public: anyone can read and search them, and search engines may show them. Likes are shown as a number, not by name. The legal basis is providing the forum you chose to take part in.
+- Keeping the forum safe. When you ask for a sign-in link, start signing in with another account, or report a post without signing in, the site keeps your IP address with it, to stop those forms being misused. Posts are checked automatically against a short list of subjects I don’t publish anything about, and a post that mentions one waits until I’ve read it. Reports, and what I do as moderator (such as hiding a post or suspending an account), are recorded. The legal basis is my legitimate interest in keeping the forum safe and within the law.
+- Emails from the site. Sign-in links when you ask for them and, unless you turn them off, an email when someone replies in a topic you’ve posted in (at most one per topic every half hour). Every reply email has a link that stops them, and so does your account page. The legal basis for sign-in links is providing your account; for reply emails it is my legitimate interest in telling you about replies, which you can stop at any time.
+- The newsletter, if you sign up. Your email address, how often you want to hear (weekly, monthly or occasionally), when you signed up, where on the site you did, and the IP address you signed up from, for a limit on sign-ups from one connection. You can sign up from the box that appears on the site, or when you make an account, where it is ticked to start with. The legal basis is your consent, which you can withdraw at any time: every newsletter has a link to change how often or unsubscribe, and so does your account page.
+- Emails you send me. If you email me, I will have your email address and whatever you write, and I use them only to reply. The legal basis is my legitimate interest in answering you. I delete messages when they are no longer needed.
+
+The share buttons are plain links. Nothing is sent to LinkedIn, X, Facebook or any other network unless you click one, and then only what you choose to share. Fonts and chart code are served from this site, not from third parties. There is no advertising, and I never sell your data.
+
+### How long it is kept
+
+- Your account and posts: until you delete your account.
+- Sign-in links, with the IP address that asked for them: 7 days. An unfinished sign-in with another account: 10 minutes.
+- Staying signed in: 30 days on each device, or until you sign out.
+- IP addresses on reports: 30 days. The report itself is kept as long as the post.
+- The newsletter: your address until you ask me to delete it, or delete your account. If you unsubscribe, I keep a note that you did, so you aren’t emailed again by mistake. The IP address you signed up from: 30 days.
+- Suspended accounts are kept, with their email address, so the same address can’t simply sign up again.
+- My records of moderating: as long as the forum runs.
+- Emails the site sends: Postmark, which sends them, keeps a copy for 45 days.
+
+### Deleting your account
+
+You can delete your account at any time on your account page. That deletes, straight away, your account, every post you’ve written, your likes and your sign-ins. If you started a topic that others have replied to, its title stays so their replies still make sense, but without your name. If you can’t sign in, email hello@richardshealth.ai from the address on your account and I’ll delete it for you.
+
+This is also how to delete what the site holds from your Google, Microsoft, LinkedIn or Facebook account. Removing the site in that account’s settings stops it signing you in here, but doesn’t delete your account on this site.
+
+### Who it is shared with
+
+- Google (Google Analytics and Google Tag Manager), unless you turn analytics off. Google processes the data for me and may handle it in the United States, under the UK Extension to the EU–US Data Privacy Framework. Google Analytics keeps this data for no more than 14 months.
+- Railway, which hosts the site and the forum’s database, for the technical records above and for your account and posts.
+- Postmark, which sends the site’s emails, for your email address and what each email says.
+- Google, Microsoft, LinkedIn or Facebook, only if you sign in with one of them. They will know you used your account with them to sign in here, under their own privacy policies.
+- My email provider, for emails you send me.
+- Other readers see your display name and what you post.
+
+Railway and Postmark may handle data in the United States. They do so under their data processing agreements with me, which include the safeguards UK law requires for sending personal data abroad.
+
+I will only share your data with anyone else if the law requires it.
+
+### Your rights
+
+You can ask me for a copy of the personal data I hold about you, and ask me to correct it, delete it, or stop or limit using it, and you can object to visitor statistics at any time. Email hello@richardshealth.ai and I will reply within one month. You can change your display name and reply emails, or delete your account, yourself on your account page.
+
+If you are unhappy with how I have handled your data, you can complain to the Information Commissioner’s Office at ico.org.uk or on 0303 123 1113. I would be grateful for the chance to put things right first.
+
+### Changes to this policy
+
+If I change how the site uses personal data, I will update this page and the date at the top.
+
+---
+
+# Cookie policy
+
+Address: https://richardshealth.ai/cookie-policy
+Last changed: 7 December 2026
+
+## Cookie policy
+
+If you sign in to the forum, a cookie keeps you signed in. Google Analytics cookies count visits: you can turn those off at any time, and everything still works. Last updated 6 December 2026.
+
+### Your choice
+
+Analytics cookies are on unless you turn them off. Press the button below, or the Turn off cookies please button at the bottom of any page, and Google Analytics stops sending anything and its cookies are deleted. Everything on the site works either way, and you can turn them back on with the same button. If your browser sends a Global Privacy Control signal, they start off. The button doesn’t affect the sign-in cookies below.
+
+### Needed to sign in
+
+Only if you sign in to the forum. Signing in can’t work without these, so they don’t need your consent. They are used only by this site, never shared, and never used to track you.
+
+| Cookie | What it does | Kept for |
+|---|---|---|
+| hd_session | Keeps you signed in | 30 days, or until you sign out |
+| hd_oauth | While you sign in with Google, Microsoft, LinkedIn or Facebook, makes sure the sign-in finishes in the browser that started it | 10 minutes |
+| hd_link | When the site emails you a link to confirm your address after signing in with another account, joins that account only if you open the link in the same browser | 15 minutes |
+
+Your browser also remembers whether you turned analytics off or on (an item called hd-analytics-consent in local storage on this site). It stays until you clear your browser’s data for this site.
+
+It remembers too whether you signed up for the newsletter or said no thanks (hd-newsletter in local storage), so the box doesn’t keep asking, and how long you’ve been on the site in this tab (hd-newsletter-s in session storage, gone when you close the tab), so the box waits a little before it appears. Neither is sent anywhere.
+
+Unless you turn analytics off, each browser tab also keeps a random id (hd-visit-tab, in session storage), so the site’s own visit log can tell one visit’s pages apart from another’s. It goes when you close the tab.
+
+When you sign in with Google, Microsoft, LinkedIn or Facebook, you visit their website for a moment, and they may set their own cookies there, under their own cookie policies.
+
+### Unless you turn them off
+
+| Cookie | Set by | What it does | Kept for |
+|---|---|---|---|
+| _ga | Google Analytics | Tells one visitor apart from another, so visits can be counted | 2 years |
+| _ga_R1RYRQLHB1 | Google Analytics | Keeps track of the current visit | 2 years |
+
+Google explains how it uses this data at policies.google.com. See the privacy policy for more.
+
+### Your browser
+
+You can also block or delete cookies in your browser’s settings. Blocking analytics cookies doesn’t stop anything working; blocking this site’s own cookies means you can’t sign in to the forum.
+
+---
+
+# Terms of use
+
+Address: https://richardshealth.ai/terms-of-use
+Last changed: 6 December 2026
+
+## Terms of use
+
+The terms for using richardshealth.ai, including the rules for the forum. By using the site you accept them. Last updated 6 December 2026.
+
+### About this site
+
+richardshealth.ai is a personal website run by Richard Smith. It shows my own health record and how the site was built, with a forum for readers. You can contact me at hello@richardshealth.ai.
+
+### Not medical advice
+
+Nothing on this site is medical advice, and that includes what other readers post in the forum. Please read the medical disclaimer before acting on anything you see here.
+
+### Using the content
+
+The site’s code is open source under the MIT licence, my writing and the charts of my data are under CC BY-NC 4.0, and my health data is under CC BY 4.0. The licences page says what each lets you do and how to credit me. You are always welcome to link to any page and share it. The starter prompts on Make your own health site are free for you to copy and use.
+
+Photos of me, and the Richard’s Health name and logo, aren’t under any open licence: please don’t reuse them without asking first.
+
+### The forum
+
+Anyone can read the forum. To post, you need an account, and you must be 18 or over. Please use one account, with a display name that isn’t offensive and doesn’t pretend to be someone else.
+
+You’re responsible for what you post. Please:
+
+- be kind, and keep to the subject of the board you’re in;
+- share your own experience, but don’t diagnose other people or tell them to change their medicines or treatment;
+- don’t post anything illegal, hateful, threatening, harassing or sexually explicit;
+- don’t post anyone else’s personal details or health information;
+- don’t advertise, sell things or post spam;
+- only post what you have the right to share.
+
+Your posts are public, and search engines may show them. You keep the rights to what you write, and you allow me to show it on this site, and in the site’s emails about replies, for as long as it’s here. You can change or delete your posts at any time.
+
+Posts appear straight away. There are a few subjects I don’t publish anything about: posts are checked automatically for them, and a post that mentions one waits until I’ve read it.
+
+I may change, hide or remove posts, close or pin topics, and suspend accounts that break these rules or the law. Other readers’ posts are their own views, not mine, and I don’t read them before they appear.
+
+### Illegal content
+
+I take illegal posts down as soon as I see them. I get an email the moment anything is posted or reported, and the forum is text only, with no images, video or private messages, which keeps the chance of illegal content low.
+
+- Terrorist content: I take it down, ban the account and report it to Counter Terrorism Policing. I also remove any account that appears to be run by or for a proscribed (banned) organisation, even if its posts look harmless.
+- Child sexual abuse content, or anything that sexually exploits children, including links to it: I take it down, ban the account and report it to the National Crime Agency, as the law requires.
+- Other illegal content, such as scams, threats, hate, or offers to sell drugs, weapons or medicines: I take it down and may suspend the account. If someone may be in danger, I tell the police.
+
+If you see something illegal, please use the Report link, so I hear about it straight away.
+
+### Reporting and complaints
+
+Every post has a Report link. Use it for anything that breaks these rules or the law; you don’t need to be signed in. I look at every report within 2 days.
+
+To complain about a post, about how I dealt with a report, about a post of yours being held back by the automatic check or removed, or about your account being suspended, email hello@richardshealth.ai. I’ll reply within 14 days, and if I got something wrong, I’ll put it right.
+
+You can delete your account at any time on your account page, which also deletes everything you’ve posted. The privacy policy says what the site keeps about you.
+
+### Accuracy
+
+The figures come from consumer devices and my NHS record, and are refreshed automatically. I check them, and known weaknesses are shown on the page, but they may contain errors or gaps. The site is provided as it is, and may change or be unavailable at times.
+
+### Links to other sites
+
+Links to other websites are for your convenience. I am not responsible for their content or how they use your data.
+
+### Liability
+
+As far as the law allows, I am not liable for any loss or damage arising from using this site, relying on its content, or what other readers post. Nothing in these terms limits liability that cannot be limited by law, such as for death or personal injury caused by negligence.
+
+### Law and changes
+
+These terms are governed by the law of England and Wales, and the courts of England and Wales deal with any dispute. I may update these terms from time to time; the date at the top shows when they last changed.
+
+---
+
+# Medical disclaimer
+
+Address: https://richardshealth.ai/medical-disclaimer
+Last changed: 6 December 2026
+
+## Medical disclaimer
+
+This is one person’s health record, shared to show what changed for me. It is not advice about your health. Last updated 4 December 2026.
+
+### Not medical advice
+
+I am not a doctor or any other kind of health professional. Nothing on this site is medical advice, a diagnosis or a recommended treatment, and it is not a substitute for advice from your GP, diabetes team or another qualified professional who knows your history.
+
+### My results are my own
+
+What happened to my weight, blood sugar and medicines happened with help from my GP and diabetes team, and every person is different. My results do not mean the same would happen for you, or that what I did is safe for you.
+
+### Medicines
+
+Don’t start, stop or change any medicine because of something on this site. Changing diabetes medicines without medical supervision can be dangerous. Talk to your GP or pharmacist first.
+
+### About the figures
+
+Readings from the Withings Scale, the Oura Ring and a phone are estimates, and can differ from clinical measurements. GP test results are copied from the NHS App. All of it may contain errors or gaps.
+
+### If you need help
+
+If you are worried about your health, contact your GP or call NHS 111. In an emergency, call 999.
+
+---
+
+# Accessibility statement
+
+Address: https://richardshealth.ai/accessibility-statement
+Last changed: 6 December 2026
+
+## Accessibility statement
+
+I want everyone to be able to use this site. Last updated 4 December 2026.
+
+### What I aim for
+
+The site aims to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. You should be able to:
+
+- zoom the page to 200% without losing any content
+- move around the site using a keyboard, with headings and landmarks for screen readers
+- read every headline figure as text, not only in a chart
+- turn off animation with your device’s reduce motion setting
+
+### Known limits
+
+- Charts have short text descriptions, but the detail shown when you point at a chart may be hard to reach with a keyboard or screen reader. The main figures are also written in the text around each chart.
+- Some charts rely partly on colour. Labels and legends are there to help, but some may be hard to tell apart.
+
+### How this was checked
+
+This statement is based on my own review of the site in December 2026. The site has not been audited by an outside organisation.
+
+### Tell me about a problem
+
+If something on the site is hard to use, or you need any of it in a different format, email hello@richardshealth.ai. I will reply within 5 working days.
+
+---
+
+# Licences
+
+Address: https://richardshealth.ai/licences
+Last changed: 6 December 2026
+
+## Open source licences
+
+What you can reuse from this site, and how to credit it. Last updated 6 December 2026.
+
+### At a glance
+
+| What | Licence | What you can do |
+|---|---|---|
+| The code: HTML, CSS, JavaScript, the forum app and the build scripts | MIT | Use, change and share it for anything, including commercial work. Keep the copyright notice. |
+| My writing, and the charts of my data | CC BY-NC 4.0 | Share and adapt them with credit, but not commercially. |
+| My health data | CC BY 4.0 | Use it for anything, including research and commercial work, with credit. |
+| Photos of me, and the Richard’s Health name and logo | All rights reserved | Please ask me first. |
+| Forum posts | Their writers’ own | See the terms of use. |
+| Fonts, product photos, logos and software made by others | Their own licences | See Made by others below. |
+
+### The code: MIT
+
+All the code in the GitHub repository is open source under the MIT licence. You can copy it, change it, build your own health site from it and use it commercially, as long as you keep the copyright notice and the licence with it. It comes with no warranty. The full text is in the LICENSE file.
+
+That includes the code that draws the charts, and the line icons, which are drawn in the code. If you build your own site, please give it your own name, logo and photos. Make your own health site shows how to start.
+
+### Writing and charts: CC BY-NC 4.0
+
+My story, the words on every page and the charts of my data are licensed under Creative Commons Attribution-NonCommercial 4.0. You can copy, share, translate and adapt them, as long as you credit me and don’t use them commercially: no adverts, products or paid services. If you’d like to use them commercially, ask me.
+
+Credit them like this: “From Richard’s Health by Richard Smith, richardshealth.ai, CC BY-NC 4.0”, with a link to the page if you can.
+
+Where code and words meet: the code that draws a chart is MIT, so you can use it to chart your own data. A chart showing my data, such as a screenshot, is CC BY-NC.
+
+### Health data: CC BY 4.0
+
+The data behind the dashboard, such as my weight, blood sugar, blood pressure, heart rate, sleep, activity and NHS test results, is licensed under Creative Commons Attribution 4.0. It is in the data folder on GitHub. Clinicians, researchers, students and anyone else can download it, analyse it and publish what they find, commercially or not, as long as they credit me.
+
+Credit it like this: “Health data from Richard’s Health by Richard Smith (richardshealth.ai), CC BY 4.0”.
+
+It is one person’s data from consumer devices and the NHS App, so check Data status for gaps and read the medical disclaimer before relying on it. The licence doesn’t let anyone suggest I endorse what they make with it. The photos and fonts kept in the same folder aren’t covered: the folder’s licence file lists them.
+
+### Photos, name and logo
+
+Photos of me, including my before and after photos, and the Richard’s Health name and logo, are not under any open licence. Please ask before reusing them.
+
+### Forum posts
+
+Posts in the forum belong to the people who wrote them and aren’t covered by these licences. The terms of use say what posting lets me do with them.
+
+### Made by others
+
+- Fonts. DM Sans, Fraunces and Poppins, by their project authors, under the SIL Open Font License 1.1. They are built into the site’s files.
+- Product photos. The photos of the Withings Body Smart and the Oura Ring 4 are the makers’ own, © Withings and © Oura, used to show the devices I use. They, and the photos of medicine packs, aren’t covered by these licences.
+- Social logos. The logos on the share buttons come from Simple Icons, which releases its copies under CC0. The logos themselves are trademarks of their owners.
+- Software. The forum app runs on FastAPI, SQLAlchemy and Alembic (MIT), Uvicorn (BSD-3-Clause), python-multipart and OpenTelemetry (Apache 2.0) and Psycopg (LGPL-3.0), and is tested with pytest (MIT) and httpx2 (BSD-3-Clause). The site is served by Caddy (Apache 2.0), and the local preview tools use d3 (ISC). Each keeps its own licence.
+
+### Questions
+
+If you’re not sure whether you can use something, or you’d like to use my writing or photos in a way these licences don’t cover, email hello@richardshealth.ai.
