@@ -1,0 +1,7 @@
+/* Made by build_pages.py from data/brand_fonts.json: edit that, not this file. */
+@font-face { font-family: 'Poppins'; font-weight: 500; font-style: normal; font-display: swap; src: url(/fonts/poppins-500.woff2?v=0da2d17e73) format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 600; font-style: normal; font-display: swap; src: url(/fonts/poppins-600.woff2?v=179f97ec02) format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-weight: 400; font-style: normal; font-display: swap; src: url(/fonts/dm-sans-400.woff2?v=7cf8a1c146) format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-weight: 500; font-style: normal; font-display: swap; src: url(/fonts/dm-sans-500.woff2?v=4a162522c1) format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-weight: 600; font-style: normal; font-display: swap; src: url(/fonts/dm-sans-600.woff2?v=bcd22c3078) format('woff2'); }
+@font-face { font-family: 'Fraunces'; font-weight: 300; font-style: normal; font-display: swap; src: url(/fonts/fraunces-300.woff2?v=420c6f1a06) format('woff2'); }

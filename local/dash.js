@@ -6,10 +6,11 @@
   'use strict';
 
   // Every dataset the page reads, and its format. serve.py decides which file on disk each one comes from.
+  // (brand_fonts left on 8 Dec 2026: the typefaces now come from fonts.css, which build_pages.py makes from it.)
   const DATASETS = {
     withings: 'csv', activity: 'csv', heart: 'csv', sleep: 'csv', workouts: 'csv', home_bp: 'csv',
     freshness: 'csv', med_list: 'csv', med_orders: 'csv', med_photos: 'csv', mast_photos: 'csv',
-    nhs_results: 'csv', nhs_medicines: 'csv', nhs_conditions: 'csv', nhs_events: 'csv', brand_fonts: 'json',
+    nhs_results: 'csv', nhs_medicines: 'csv', nhs_conditions: 'csv', nhs_events: 'csv',
   };
 
   const sources = {};   // id -> {status, data, message}
@@ -32,7 +33,8 @@
   const load = (id) => {
     const fmt = DATASETS[id];
     sources[id] = { status: 'loading', data: [], message: null };
-    fetch(`data/${id}.${fmt}`, { cache: 'no-store' })
+    // no-cache: the browser keeps a copy but checks it is still current (the data changes every hour)
+    fetch(`/data/${id}.${fmt}`, { cache: 'no-cache' })
       .then((res) => { if (!res.ok) throw new Error(`data/${id}.${fmt}: HTTP ${res.status}`); return res.text(); })
       .then((text) => {
         const data = fmt === 'json' ? JSON.parse(text) : parseCsv(text);
@@ -80,15 +82,20 @@
   const drawName = (name) => document.querySelectorAll(`[data-draw="${name}"]`).forEach((el) => drawOne(name, el));
   const drawAll = () => Object.keys(draws).forEach(drawName);
 
+  const flush = () => {
+    for (const k in calcCache) delete calcCache[k];
+    onDataFns.forEach((fn) => { try { fn(); } catch (err) { console.error('[local dash] onData:', err); } });
+    drawAll();
+  };
   let pending = false;
+  const waiting = []; // resolved once no dataset is still loading
   function changed() {
+    if (waiting.length && !Object.values(sources).some((s) => s.status === 'loading')) waiting.splice(0).forEach((fn) => fn());
     if (!started || pending) return;
     pending = true;
     requestAnimationFrame(() => {
       pending = false;
-      for (const k in calcCache) delete calcCache[k];
-      onDataFns.forEach((fn) => { try { fn(); } catch (err) { console.error('[local dash] onData:', err); } });
-      drawAll();
+      flush();
     });
   }
 
@@ -113,14 +120,24 @@
     setLink(id) { try { history.replaceState(null, '', `#${id}`); } catch (e) { /* ignore */ } },
     refresh(id) { if (id in DATASETS) load(id); },
     colors: ['#7013ba', '#228cdb', '#e05a2b', '#13917a', '#a370e6', '#2f2d2e'],
-    // called by preview.html once the page and every script are in place
+    // resolves once every dataset has loaded (or failed), so the page can be put in place in one go
+    _loaded() {
+      return new Promise((resolve) => {
+        if (!Object.values(sources).some((s) => s.status === 'loading')) resolve();
+        else waiting.push(resolve);
+      });
+    },
+    // called by the page shell once the page and every script are in place. The first drawing happens at once,
+    // before the browser next paints, so the page never shows half drawn (8 Dec 2026).
     _start() {
       started = true;
       Object.keys(DATASETS).forEach((id) => { if (!sources[id]) load(id); });
-      changed();
+      flush();
       let t;
       window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(changed, 150); });
     },
   };
   window.dash = dash;
+  // every dataset starts loading now, while the page's scripts are still arriving (8 Dec 2026)
+  Object.keys(DATASETS).forEach((id) => { if (!sources[id]) load(id); });
 })();

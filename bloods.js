@@ -371,7 +371,7 @@ dash.draw('bt-days', {
       .on('pointerleave', (ev) => { if (ev.pointerType !== 'touch') clear(); })
       .on('click', () => { if (pointer !== 'touch' && current) btJump(current); });
 
-    if (!c.drawn && btMotion()) {
+    if (!c.drawn && btMotion() && !HD.still) {
       gCols.selectAll('.hd-bt-col').each(function (_, i) {
         d3.select(this).selectAll('.hd-bt-sq').style('opacity', 0).transition().delay(120 + i * 40).duration(420).style('opacity', null);
       });

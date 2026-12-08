@@ -13,7 +13,8 @@ The code behind [richardshealth.ai](https://richardshealth.ai): a public health 
 - **Shows the numbers.** Weight, HbA1c, blood pressure, sleep, heart, activity and workouts, drawn from wearables and the NHS record, refreshed by the hourly sync.
 - **Tells the story.** Pages on why it was built, how it was built with Claude, and how to make your own.
 - **Lets people talk back.** Comments, a forum and sign-in, run by the site app.
-- **Plays nicely with search.** Every page gets its own address, title, social preview, structured data and a plain copy of its words for crawlers that don't run JavaScript.
+- **Arrives whole.** Every page is baked with its figures, tables and charts already drawn, so it shows at once, and link previews, AI crawlers and plain-text readers see every table (8 Dec 2026).
+- **Plays nicely with search.** Every page gets its own address, title, social preview and structured data.
 
 ## To do
 
@@ -25,6 +26,7 @@ The code behind [richardshealth.ai](https://richardshealth.ai): a public health 
 - [ ] New feature request which can be made but does require the user to be logged in
 - [ ] Increase GEO and SEO optimisation and get stats about this in the dashboard
 - [ ] Make a store! 
+- [ ] Put GA code in Railway variable
 
 ### Email
 
@@ -54,7 +56,7 @@ python3 serve.py
 
 Then open [http://localhost:8000/](http://localhost:8000/). Only this computer can reach it (it listens on 127.0.0.1).
 
-- `serve.py` rebuilds the pages whenever `index.html`, `page-shell.html` or `build_pages.py` changes. Without it, run `python3 build_pages.py`.
+- `serve.py` rebuilds the pages (without baking) whenever `index.html`, `page-shell.html`, `build_pages.py` or a script or style sheet changes. To bake them, run `python3 build_pages.py` (see below).
 - `/api/*` is passed to the site app on port 8001. When that isn't running, `/api/*` answers 503 and the rest of the preview works as normal. How to run the site app: [site-app/README.md](site-app/README.md).
 
 ## Where the data comes from
@@ -70,7 +72,11 @@ Then open [http://localhost:8000/](http://localhost:8000/). Only this computer c
 
 ## Before you commit
 
-The hosted site serves the copies in `data/`, not the live files. To bring the wearables, data status and medicines up to date:
+The hosted site serves the copies in `data/`, not the live files. Since 8 Dec 2026 the wearables, data status and medicines are kept up to date automatically: every hour at :05 a launchd job on Richard's Mac (`io.richardshealth.push-site-data`, via the small `~/Applications/Health Site Push.app`) runs `HealthSync/push_site_data.sh`, which syncs the iPhone exports, rebuilds the export, copies it into `data/` and commits and pushes `data/` on its own. Its log is `HealthSync/site_push_log.txt`. It only commits when the repo is on `main`.
+
+It also bakes the pages with the new data (`python3 build_pages.py`) and commits them with `data/`, but only when the site's own code (`python3 build_pages.py --sources`) has no uncommitted changes, so half-finished work never goes live. Otherwise it pushes `data/` alone and the log says `pages not baked: uncommitted changes in the site's code`. The pages keep their last baked copy until the next run, and in the browser the live page brings them up to date.
+
+To do the same by hand:
 
 1. Run the copy script (6 Dec 2026), just before committing:
 
@@ -81,8 +87,8 @@ The hosted site serves the copies in `data/`, not the live files. To bring the w
    It copies the latest export from the hourly sync, but only after the publishing guard has checked every file. If any file matches, it copies nothing.
 2. Copy the NHS results and masthead photos by hand. The script doesn't do those yet.
 3. Commit `data/` on its own.
-4. Open the local preview once, so the figures in `page-figures.json` are current (see below).
-5. Commit the generated page files too. The hosted site serves them as they are.
+4. Bake the pages: `python3 build_pages.py` (needs Google Chrome, about 10 seconds).
+5. Commit the generated files too (the page files, `sitemap.xml`, `robots.txt`, `llms.txt`, `fonts.css`, `fonts/` and `baked/`, as `python3 build_pages.py --outputs` lists them). The hosted site serves them as they are.
 
 ## Pages and addresses
 
@@ -102,9 +108,13 @@ Old `/#contact` style links still work and move to the new address.
 ### How the pages are built
 
 - `index.html` holds every page's markup, and `page-shell.html` is the page template.
-- `build_pages.py` turns them into `preview.html` and one `.html` file per page, each with its own title, description, canonical link, social preview tags, structured data (schema.org) and a copy of the page's words for crawlers. It also writes `sitemap.xml`, `robots.txt` and `llms.txt`.
+- `build_pages.py` turns them into `preview.html` and one `.html` file per page, each with its own title, description, canonical link, social preview tags and structured data (schema.org). It also writes `sitemap.xml`, `robots.txt` and `llms.txt`.
 - Titles, descriptions and addresses are set in `PAGES` at the top of `build_pages.py`.
-- Figures in the crawler copy (weight lost, HbA1c and so on) come from `page-figures.json`. The local preview sends the figures it shows to `serve.py` each time it loads, so opening the preview before a commit keeps them current.
+- **Baking (8 Dec 2026).** `python3 build_pages.py` loads every page in headless Google Chrome, from this folder with the data in `data/` (never the live files), and writes the page as drawn into its file: figures, tables, lists and charts. Pages with charts are drawn twice, at a desktop's size and a phone's, and CSS shows the drawing that fits. The photos become files in `baked/`. Each page is checked with the publishing guard before it's written. `python3 build_pages.py --quick` skips the baking and keeps each page's last baked copy. The forum isn't baked, as it's drawn from the site app.
+- **Loading.** The baked page shows at once. Meanwhile `page-shell.html` loads the live page (`index.html`, every script and every data file, all at the same time), and only when all of it is in does it swap the live page in, drawn in one go before the browser next paints. Charts don't animate in on a baked page, so nothing visibly changes.
+- **Typefaces.** `fonts.css` and `fonts/` are made from `data/brand_fonts.json`, so the fonts load with the page.
+- **Caching.** Every script, style sheet, font and `index.html` a page links carries a fingerprint of its contents (`app.js?v=...`), and the `Caddyfile` lets browsers keep those for a year. Pages and data are checked with the site on every visit. So after a change to any script or style sheet, rebuild the pages before committing (`serve.py` does it when you open the preview).
+- A page that has never been baked gets a plain copy of its words, with figures from `page-figures.json`, which the local preview keeps current.
 - The picture shown when the site is shared (`brand/richards-health-share.jpg`, 1200 x 630, also the banner at the top of this file) is made with `python3 build_pages.py --share-image` (needs Google Chrome). Run it again if the masthead photos or headline change.
 
 ### The site app
@@ -133,6 +143,7 @@ Google Analytics (through Google Tag Manager) loads by default. The footer's **T
 | `*.js`, `*.css` | The dashboard's charts, sections and styles (`bloods`, `meds`, `mast`, `top`, `share` and friends) |
 | `admin.html`, `admin.js`, `admin.css` | The site admin page at `/admin` |
 | `data/` | The copies of the data the hosted site serves |
+| `fonts.css`, `fonts/`, `baked/` | Made by `build_pages.py`: the typefaces, and the photos from the baked pages |
 | `brand/` | Logos and the share image |
 | `site-app/` | The server side: comments, sign-in and admin |
 | `docs/` | Plans and notes, including online safety |

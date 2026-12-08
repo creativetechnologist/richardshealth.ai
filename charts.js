@@ -25,6 +25,9 @@
     return (NF[f] || NF.n1)(+v);
   };
   HD.motion = () => !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // Charts draw themselves in the first time, unless the page arrived already drawn (HD.still, set by the page shell
+  // when build_pages.py baked the drawn page into it, 8 Dec 2026): then they stay put, so nothing moves on load.
+  HD.intro = () => HD.motion() && !HD.still;
   HD.color = (i) => {
     const c = typeof dash !== 'undefined' && dash.colors;
     return c && c.length ? c[i % c.length] : ['#1f2e45', '#3577b8', '#e0663d', '#1e9e74', '#8593a6', '#8a6d00'][i % 6];
@@ -433,7 +436,7 @@
       syncL.style('display', null).attr('x1', x(date)).attr('x2', x(date));
     };
 
-    if (!chart.drawn && HD.motion() && cfg.animate) {
+    if (!chart.drawn && HD.intro() && cfg.animate) {
       animatePaths(gs.selectAll('path.hd-anim'));
       gs.selectAll('.hd-dots').each(function () {
         const op = +this.getAttribute('data-op');
@@ -517,7 +520,7 @@
       if (!date || date < cfg.x[0] || date > cfg.x[1]) { syncL.style('display', 'none'); return; }
       syncL.style('display', null).attr('x1', x(date)).attr('x2', x(date));
     };
-    if (!chart.drawn && HD.motion() && cfg.animate) {
+    if (!chart.drawn && HD.intro() && cfg.animate) {
       clip.attr('y', ih).attr('height', 0).transition().duration(900).ease(d3.easeCubicOut).attr('y', -2).attr('height', ih + 2);
     }
     chart.drawn = true;

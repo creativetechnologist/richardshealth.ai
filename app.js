@@ -585,22 +585,11 @@ dash.draw('timeline', (ol) => {
 });
 
 // ======================= Typefaces =======================
-// Poppins and DM Sans come in an attached file (brand_fonts), so every reader sees them without a network call.
-// Charts are drawn again once the faces are in, since their margins are measured from the text.
+// Poppins, DM Sans and Fraunces come from fonts.css (8 Dec 2026: build_pages.py makes it and the font files from the
+// brand_fonts file, so they load with the page instead of after the data). Charts are drawn again if the faces
+// arrive after the first drawing, since their margins are measured from the text.
 const REDRAW = ['hero-chart', 'weight-chart', 'comp-chart', 'sugar-chart', 'bp-chart', 'chol-chart', 'activity-chart', 'workouts-chart', 'mini-chart', 'heart-chart', 'breath-chart', 'sleep-chart', 'spark', 'bt-days', 'bt-rows', 'bt-axis'];
-dash.onData(() => {
-  const f = dash.data('brand_fonts');
-  if (HD.fontsAdded || f.status !== 'ok' || !Array.isArray(f.data) || !f.data.length || typeof FontFace === 'undefined') return;
-  HD.fontsAdded = true;
-  Promise.all(f.data.map((face) => {
-    try {
-      const bin = Uint8Array.from(atob(face.data), (ch) => ch.charCodeAt(0));
-      const ff = new FontFace(face.family, bin.buffer, { weight: String(face.weight), style: face.style || 'normal' });
-      document.fonts.add(ff);
-      return ff.loaded.catch(() => null);
-    } catch (err) { return null; }
-  })).then(() => REDRAW.forEach((n) => dash.draw(n)));
-});
+if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => REDRAW.forEach((n) => dash.draw(n)));
 
 // ======================= About =======================
 

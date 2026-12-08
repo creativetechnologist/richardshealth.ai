@@ -78,8 +78,11 @@
   .local-banner { position: fixed; right: 12px; bottom: 12px; z-index: 50; padding: 6px 10px; background: #111; color: #fff; font: 12px/1.3 system-ui, sans-serif; opacity: .8; }
   .local-error { margin: 24px; padding: 16px; border: 1px solid #d1453b; font: 14px/1.5 system-ui, sans-serif; white-space: pre-wrap; }
 </style>
-<script src="local/lib/d3.min.js"></script>
-<script src="local/dash.js"></script>
+<script>if (location.search.includes('dark')) document.documentElement.classList.add('dark');</script>
+<!-- d3 and the data runtime load alongside the page instead of holding it up (8 Dec 2026); dash.js starts every
+     data file loading as soon as it runs -->
+<script defer src="/local/lib/d3.min.js"></script>
+<script defer src="/local/dash.js"></script>
 </head>
 <body>
 <div id="dash-root"><!--STATIC--></div>
@@ -89,21 +92,37 @@
   if (window.hdConsent.local) document.querySelector('.local-banner').hidden = false;
 </script>
 <script>
+// The page arrives already drawn (8 Dec 2026): build_pages.py bakes each page, with its figures, tables and charts,
+// into its file, so it shows whole at once, and readers that don't run JavaScript (link previews, AI crawlers,
+// plain-text readers) get every table. Meanwhile the live page loads: its markup (index.html) and every script, all
+// at once, and every data file (dash.js). Only when all of it is in is the live page put in place of the copy and
+// drawn, in one go before the browser next paints, so nothing visibly changes.
 (async () => {
-  if (location.search.includes('dark')) document.documentElement.classList.add('dark');
   const root = document.getElementById('dash-root');
+  const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  // build_pages.py loads each page with ?hd-prerender=1 to bake it
+  const baking = /[?&]hd-prerender=1\b/.test(location.search);
+  const assets = JSON.parse(document.getElementById('hd-assets').textContent);
+  const get = (url) => fetch(url).then((res) => { if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`); return res.text(); });
+  const markup = get(assets.markup);
+  const code = Promise.all(assets.scripts.map(get));
+  // charts stay put when the copy was already drawn, instead of drawing themselves in a second time
+  window.HD = window.HD || {};
+  window.HD.still = baking || !!document.querySelector('#hd-static[data-baked]');
   try {
-    const html = await (await fetch('index.html', { cache: 'no-store' })).text();
+    if (document.readyState === 'loading') await new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
+    // d3 and dash.js have run by now (deferred), and every data file is on its way
+    const [html, codes] = await Promise.all([markup, code, dash._loaded()]);
     const doc = new DOMParser().parseFromString(`<body>${html}</body>`, 'text/html');
     // stylesheets go in the head, in the page's order
-    // (each page's head already links them, so the pre-rendered copy is styled; only missing ones are added)
-    const have = new Set([...document.querySelectorAll('link[rel="stylesheet"]')].map((l) => l.getAttribute('href').split('?')[0]));
+    // (each page's head already links them, so the copy is styled; only missing ones are added)
+    const have = new Set([...document.querySelectorAll('link[rel="stylesheet"]')].map((l) => l.getAttribute('href').replace(/^\//, '').split('?')[0]));
     doc.querySelectorAll('link[rel="stylesheet"]').forEach((l) => {
       const href = l.getAttribute('href');
-      if (!have.has(href)) {
+      if (!have.has(href.replace(/^\//, '').split('?')[0])) {
         const link = document.createElement('link');
         link.rel = 'stylesheet';
-        link.href = `${href}?v=${Date.now()}`;
+        link.href = href;
         document.head.append(link);
       }
       l.remove();
@@ -112,14 +131,19 @@
     dash.colors = document.documentElement.classList.contains('dark')
       ? ['#5c9de0', '#e3cfa6', '#ff8a5c', '#3ccf9c', '#a3b1c4', '#d9b84a']
       : ['#1f2e45', '#3577b8', '#e0663d', '#1e9e74', '#8593a6', '#8a6d00'];
-    const scripts = [...doc.querySelectorAll('script[src]')].map((s) => { s.remove(); return s.getAttribute('src'); });
-    doc.querySelectorAll('meta').forEach((m) => m.remove());
+    doc.querySelectorAll('script, meta').forEach((el) => el.remove());
     // Each menu page has its own address (4 Dec 2026). The routes come from build_pages.py.
     const routes = JSON.parse(document.getElementById('hd-routes').textContent);
     window.HD_ROUTES = routes;
     window.HD_PAGE = document.documentElement.dataset.page || 'dashboard';
     doc.querySelectorAll('a[data-page-link]').forEach((a) => { const r = routes[a.dataset.pageLink]; if (r) a.href = r.path; });
-    // the live page replaces the copy pre-rendered for search engines and AI crawlers
+    // a block the reader opened or closed in the copy stays that way
+    const key = (d) => d.id || (d.querySelector('summary') || d).textContent.trim();
+    const opened = new Map([...root.querySelectorAll('details')].map((d) => [key(d), d.open]));
+    doc.querySelectorAll('details').forEach((d) => { if (opened.has(key(d))) d.open = opened.get(key(d)); });
+    // hold the page's height while it is swapped, so the scroll position can't jump
+    const y = window.scrollY;
+    root.style.minHeight = `${root.offsetHeight}px`;
     root.replaceChildren(...doc.body.childNodes);
     window.hdConsent.paint();
     // a dashboard section keeps its #anchor on the page's own address
@@ -131,16 +155,24 @@
       try { history.replaceState(history.state, '', url); } catch (e) { /* ignore */ }
     };
     // each script runs in its own scope, as it does on the live dashboard
-    for (const src of scripts) {
-      const code = await (await fetch(src, { cache: 'no-store' })).text();
-      try { new Function(`${code}\n//# sourceURL=${location.origin}/${src}`)(); }
-      catch (err) { console.error(`[local preview] ${src}:`, err); }
+    assets.scripts.forEach((src, i) => {
+      try { new Function(`${codes[i]}\n//# sourceURL=${location.origin}${src.split('?')[0]}`)(); }
+      catch (err) { console.error(`[page] ${src}:`, err); }
+    });
+    dash._start(); // draws everything now, before the next paint
+    root.style.minHeight = '';
+    if (window.scrollY !== y) window.scrollTo(0, y);
+    if (baking) {
+      // the copy keeps only this page (the others are in index.html, for switching pages without a reload)
+      await document.fonts.ready;
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      root.querySelectorAll('.hd-page[hidden]').forEach((p) => p.remove());
+      document.documentElement.dataset.prerendered = 'ready';
+      return;
     }
-    dash._start();
     // On this Mac only: once every figure has loaded, send their values to serve.py, which keeps them in
-    // page-figures.json. build_pages.py writes them into each page's pre-rendered copy, so readers that
-    // don't run JavaScript (most AI crawlers) see real figures instead of dashes (4 Dec 2026).
-    if (['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+    // page-figures.json. build_pages.py --quick writes them into a page that hasn't been baked yet (4 Dec 2026).
+    if (local) {
       let t;
       const save = () => {
         const els = [...document.querySelectorAll('[data-draw="v"], [data-draw="ref"]')];
@@ -148,18 +180,23 @@
         const figures = {};
         els.forEach((el) => {
           const d = el.dataset, v = el.textContent.trim();
-          const key = d.draw === 'ref' ? `ref|${d.ref}${d.fmt ? `|${d.fmt}` : ''}` : [d.source, d.field, d.where || '', d.row || '', d.fmt || ''].join('|');
-          if (v && v !== '—') figures[key] = v;
+          const k = d.draw === 'ref' ? `ref|${d.ref}${d.fmt ? `|${d.fmt}` : ''}` : [d.source, d.field, d.where || '', d.row || '', d.fmt || ''].join('|');
+          if (v && v !== '—') figures[k] = v;
         });
         fetch('/__figures', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(figures) }).catch(() => {});
       };
       dash.onData(() => { clearTimeout(t); t = setTimeout(save, 1500); });
     }
   } catch (err) {
-    const box = document.createElement('div');
-    box.className = 'local-error';
-    box.textContent = `The preview could not start: ${err.message}\nOpen it through serve.py (http://localhost:8000/), not by double-clicking the file.`;
-    root.append(box);
+    root.style.minHeight = '';
+    console.error('[page] the live page could not start:', err);
+    // the copy stays as it is; on this Mac say why, on the site let errors.js report it
+    if (local) {
+      const box = document.createElement('div');
+      box.className = 'local-error';
+      box.textContent = `The preview could not start: ${err.message}\nOpen it through serve.py (http://localhost:8000/), not by double-clicking the file.`;
+      root.append(box);
+    } else setTimeout(() => { throw err; });
   }
 })();
 </script>
