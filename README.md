@@ -40,10 +40,10 @@ The code behind [richardshealth.ai](https://richardshealth.ai): a public health 
 - [ ] Improve the forum
 - [ ] Put in marketing connections
 - [ ] Automate social media
-- [ ] Setup X
 
 ### Done
 
+- [x] Set up X as [@richardshealth](https://x.com/richardshealth), linked from the top bar, About, Contact and footer, credited on Share on X, and in each page's social tags and structured data (8 Dec 2026)
 - [x] A slim top bar with Instagram, GitHub, sign in and out, and the latest figures (6 Dec 2026)
 
 ## Running it locally
@@ -157,6 +157,7 @@ Richard Smith is CEO and Co-Founder of [Formulate](https://formulatedigital.co.u
 
 - **Web:** [richardshealth.ai](https://richardshealth.ai)
 - **Instagram:** [@richards_health](https://www.instagram.com/richards_health/)
+- **X:** [@richardshealth](https://x.com/richardshealth)
 - **LinkedIn:** [linkedin.com/in/richardsmithtechnologist](https://www.linkedin.com/in/richardsmithtechnologist/)
 - **Get in touch:** [richardshealth.ai/contact](https://richardshealth.ai/contact)
 

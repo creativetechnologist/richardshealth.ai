@@ -48,6 +48,8 @@ SHARE_FILE = "brand/richards-health-share.jpg"  # 1200 x 630, made by: python3 b
 SHARE_IMAGE = f"{SITE}/{SHARE_FILE}"
 LINKEDIN = "https://www.linkedin.com/in/richardsmithtechnologist"
 INSTAGRAM = "https://www.instagram.com/richards_health/"  # the site's own account (6 Dec 2026)
+X_HANDLE = "@richardshealth"  # the site's own account on X (8 Dec 2026)
+X_PROFILE = "https://x.com/richardshealth"
 FORMULATE = "https://www.formulatedigital.co.uk/"
 
 # The menu pages. id is the section id in index.html. Titles stay under about 60 characters and descriptions
@@ -345,7 +347,7 @@ def structured_data(page, markup, today):
     graph = [
         {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": SITE_NAME,
          "description": PAGES[0]["description"], "inLanguage": "en-GB", "publisher": {"@id": f"{SITE}/#richard"},
-         "sameAs": [INSTAGRAM]},
+         "sameAs": [INSTAGRAM, X_PROFILE]},
         person(),
         {"@type": "Organization", "@id": f"{SITE}/#formulate", "name": "Formulate", "url": FORMULATE,
          "description": "Engineering-led technology consultancy based in Guildford, Surrey.",
@@ -424,6 +426,7 @@ def head(page, markup, today):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{e(SHARE_ALT)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="{X_HANDLE}">
 <meta name="twitter:title" content="{e(page["title"])}">
 <meta name="twitter:description" content="{e(page["description"])}">
 <meta name="twitter:image" content="{SHARE_IMAGE}">
@@ -499,7 +502,9 @@ def build(bake=False):
     lines += ["", "## Policies", ""]
     lines += [f"- [{p['name']}]({SITE}{p['path']}): {p['description']}" for p in PAGES if p.get("footer")]
     lines += ["", "## About the author", "",
-              f"- Richard Smith, CEO and co-founder of [Formulate]({FORMULATE}), Guildford, Surrey. [LinkedIn]({LINKEDIN})", ""]
+              f"- Richard Smith, CEO and co-founder of [Formulate]({FORMULATE}), Guildford, Surrey. [LinkedIn]({LINKEDIN})", "",
+              "## Follow", "",
+              f"- X: [{X_HANDLE}]({X_PROFILE})", f"- Instagram: [@richards_health]({INSTAGRAM})", ""]
     write("llms.txt", "\n".join(lines))
 
 

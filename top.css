@@ -1,6 +1,6 @@
 /* Top bar (6 Dec 2026): one slim navy row above every page, the same navy as the masthead. On the left, when the data
-   was updated and the latest figures (each opens its section; hovering says when it is from); on the right, Instagram
-   and GitHub in their own colours, the comments and signing in. Its edges line up with the page's own (.hd-wrap).
+   was updated and the latest figures (each opens its section; hovering says when it is from); on the right, Instagram,
+   X (8 Dec 2026) and GitHub in their own colours, the comments and signing in. Its edges line up with the page's own (.hd-wrap).
    Where the figures don't fit they scroll sideways. Loaded after look.css. Always dark, whatever the page theme. */
 .hd .hd-top {
   --tb-ink: #ffffff; --tb-muted: rgba(255, 255, 255, .62); --tb-line: rgba(255, 255, 255, .14); --tb-good: #5fe0a1;
@@ -85,6 +85,7 @@
 .hd .hd-top__social:hover svg { transform: rotate(-8deg) scale(1.12); }
 .hd .hd-top__social--ig svg { box-shadow: 0 3px 12px rgba(214, 36, 159, .45); }
 .hd .hd-top__social--gh svg { color: #fff; border-radius: 50%; }
+.hd .hd-top__social--x svg { box-shadow: 0 0 0 1px rgba(255, 255, 255, .22), 0 3px 12px rgba(0, 0, 0, .35); }
 .hd .hd-top__social--chat svg { fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; border-radius: 0; }
 
 .hd .hd-top__me { display: inline-flex; align-items: center; gap: 2px; margin-left: 6px; }
