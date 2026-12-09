@@ -8,7 +8,7 @@
 - BMI: 38.6 at the peak, 24.1 now.
 - HbA1c (long-term blood sugar, from the NHS GP record): 61 mmol/mol on 23 April 2024, 31 mmol/mol on 13 October 2026. Under 42 mmol/mol is the non-diabetic range; 48 or more is the diabetes range.
 - Remission of type 2 diabetes is usually confirmed by an HbA1c under 48 mmol/mol at least 3 months after the last diabetes medicine stops: the dashboard says when that test is due.
-- The data was last updated on 8 December 2026. It is refreshed every day.
+- The data was last updated on 9 December 2026. It is refreshed every day.
 
 ## Pages
 
