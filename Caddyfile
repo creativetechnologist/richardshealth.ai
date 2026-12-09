@@ -11,6 +11,11 @@
 :{$PORT:8080} {
 	# The site's password (basic_auth) came off on 5 Dec 2026: the site is public.
 
+	# www.richardshealth.ai (9 Dec 2026) moves to richardshealth.ai for good, keeping the path and query,
+	# so there's one address for search engines. Railway passes the visitor's host through unchanged.
+	@www host www.richardshealth.ai
+	redir @www https://richardshealth.ai{uri} permanent
+
 	header {
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin
