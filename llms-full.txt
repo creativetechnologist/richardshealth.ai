@@ -35,7 +35,7 @@ LinkedIn X Facebook WhatsApp Bluesky Threads Reddit Email
 
 Data to 8 December 2026, from a Withings Scale, an Oura Ring, an iPhone and the NHS App record. GP test results are from the NHS App, the latest from 24 November 2026, and are added as new ones come in. Point at any chart for detail. Built with Claude: see how.
 
-Refreshed 9 Dec, 11:05. See data status
+Refreshed 9 Dec, 12:05. See data status
 
 #### BMI
 
@@ -1080,7 +1080,7 @@ Data status
 
 ### How current each source is
 
-Last refreshed 9 Dec, 11:05. The dashboard refreshes once a day, in the morning.
+Last refreshed 9 Dec, 12:05. The dashboard refreshes once a day, in the morning.
 
 | Data | From | Latest data | Last changed here | Status |
 |---|---|---|---|---|
@@ -1091,7 +1091,7 @@ Last refreshed 9 Dec, 11:05. The dashboard refreshes once a day, in the morning.
 | Workouts Only on days with a workout | Oura Ring and Peloton | 5 Dec 2026 | 8 Dec, 11:11 | 4 days ago |
 | Home blood pressure Only when a reading is logged | Apple Health | 5 Dec 2026 | 6 Dec, 04:51 | 4 days ago |
 | Medicines and orders Latest order date | Medicines folder | 10 Nov 2026 | 29 Nov, 07:12 | 29 days ago |
-| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 8 Dec, 21:00 | 9 Dec, 11:05 | 13 hours behind |
+| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 8 Dec, 21:00 | 9 Dec, 12:05 | 14 hours behind |
 
 Steps, heart rate, sleep and the phone export follow a daily schedule, so their status says whether they arrived on time. Weight, workouts, blood pressure and medicines change only when there is something new, so their status says how long ago the latest was. Times are UK time. The NHS record isn’t listed, as it is copied by hand: test results up to 24 November 2026, and conditions, medicines and events from the NHS App record of 15 November 2026.
 
@@ -1199,7 +1199,7 @@ Hourly
 
 Dashboard last refreshed
 
-9 Dec, 11:05
+9 Dec, 12:05
 
 ### From device to dashboard
 
