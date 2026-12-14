@@ -1199,7 +1199,7 @@ Hourly
 
 Dashboard last refreshed
 
-14 Dec, 02:12
+14 Dec, 07:14
 
 ### From device to dashboard
 
