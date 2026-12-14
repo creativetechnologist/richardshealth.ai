@@ -1,5 +1,5 @@
 {
-  "pushed_on": "2026-12-13",
+  "pushed_on": "2026-12-14",
   "files": {
     "withings": {
       "sha256": "700e1afcbb5af5fa05d8419fb657e903443a527cd0cd053e4b94371a7fabdeaf",
@@ -8,10 +8,10 @@
       "updated_at": "2026-12-08T11:11:42+00:00"
     },
     "activity": {
-      "sha256": "8bc3a7320b1563684d59c1af250437a85667bc950bae35e6ede2549cf0fc6875",
-      "url": "/_blob/3369f41eb1b0e39196315f2dca7f1ab6",
-      "opaque_id": "3369f41eb1b0e39196315f2dca7f1ab6",
-      "updated_at": "2026-12-13T03:27:03+00:00"
+      "sha256": "cca28e4934a40bed9ea8d65002c10dc5feb5be2e876e26626d722a110d07dd76",
+      "url": "/_blob/8bf97a193c205debcf1949b0ec23720f",
+      "opaque_id": "8bf97a193c205debcf1949b0ec23720f",
+      "updated_at": "2026-12-14T08:11:43+00:00"
     },
     "heart": {
       "sha256": "2ae4da01a95f3c78fe1d0b231bf2d21a1259523546fd8bc04b1bafc983aa538c",
@@ -56,13 +56,13 @@
       "updated_at": "2026-11-17T20:12:01+00:00"
     },
     "freshness": {
-      "sha256": "c7f37019d50b91aaf561771914e4fb1a376e391ff0d77313fb4c943120242e8b",
-      "url": "/_blob/e870e2b4456f33c525807d5ba0b2f7f2",
-      "opaque_id": "e870e2b4456f33c525807d5ba0b2f7f2",
-      "updated_at": "2026-12-13T09:12:03+00:00"
+      "sha256": "2c3aba44e559137ca3560f30ac5b26eb01861e7a0ee50e7a6136993cc2bc5321",
+      "url": "/_blob/c3570fa82ef0d585a9f8543fc12383ed",
+      "opaque_id": "c3570fa82ef0d585a9f8543fc12383ed",
+      "updated_at": "2026-12-14T08:11:43+00:00"
     }
   },
-  "pushed_at": "2026-12-13T09:12:15+00:00",
+  "pushed_at": "2026-12-14T08:12:01+00:00",
   "today": {
     "sha256": "7a7efce703b65b00b8a5016f740e26378c408feea2ffda95bdc579b4b3278f2e",
     "url": "/_blob/23f47463aec028c6edbf56bb80824094",
