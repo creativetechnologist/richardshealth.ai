@@ -1187,11 +1187,11 @@ Built with Claude in about a week. A Withings Scale, an Oura Ring, a phone and m
 
 Rows of health data
 
-—
+5,004
 
 Sources
 
-—
+10
 
 New data synced
 
@@ -1199,7 +1199,7 @@ Hourly
 
 Dashboard last refreshed
 
-14 Dec, 14:05
+14 Dec, 15:20
 
 ### From device to dashboard
 
