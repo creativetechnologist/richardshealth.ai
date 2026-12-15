@@ -53,6 +53,7 @@ The data behind the dashboard, under [CC BY 4.0](https://creativecommons.org/lic
 ## Follow
 
 - X: [@richardshealth](https://x.com/richardshealth)
+- Bluesky: [@richardshealth.ai](https://bsky.app/profile/richardshealth.ai)
 - Instagram: [@richards_health](https://www.instagram.com/richards_health/)
 
 ## Optional
