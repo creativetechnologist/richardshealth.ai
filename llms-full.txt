@@ -35,7 +35,7 @@ LinkedIn X Facebook WhatsApp Bluesky Threads Reddit Email
 
 Data to 14 December 2026, from a Withings Scale, an Oura Ring, an iPhone and the NHS App record. GP test results are from the NHS App, the latest from 24 November 2026, and are added as new ones come in. Point at any chart for detail. Built with Claude: see how.
 
-Refreshed 15 Dec, 08:08. See data status
+Refreshed 15 Dec, 09:05. See data status
 
 #### BMI
 
@@ -630,6 +630,13 @@ From the GP and hospital records in the NHS App.
 
 #### Conditions
 
+- Type 2 diabetes No diabetes medication since Oct 2026 Since 2010. HbA1c in the non-diabetic range since April 2025; latest 31 (≈ 5.3 mmol/L, October 2026)
+- Diabetic eye disease (macular oedema in the left eye) Laser treated; hospital eye clinic reviews Since 2024. Found by an optician in July 2024; laser in September 2024 and July 2025
+- Diabetic nerve damage in the feet Managed Amitriptyline; annual diabetic foot checks
+- Raised cholesterol On a statin Atorvastatin; dose raised to 40 mg in April 2026
+- Low TSH (subclinical hyperthyroidism) Monitored Since 2025. Free T4 normal; no treatment needed
+- Difficulty sleeping Active Since 2026. Tiredness and poor sleep in hay fever season (June 2026)
+
 #### Medicines taken now
 
 - Atorvastatin 40 mg nightly Cholesterol, since Apr 2026
@@ -904,6 +911,163 @@ Milestones
 
 Withings Scale and activity milestones are worked out from the readings; the rest come from the NHS record. Pick a group to see more.
 
+- 2024
+- 23 Apr
+
+Baseline blood tests Clinical
+
+HbA1c 61 (≈ 9.7 mmol/L), cholesterol 5.3, ferritin high at 419; clinic blood pressure 152/100, repeat 135/95
+
+NHS App record
+
+- 31 May
+
+Peak weight: 143.8 kg Body
+
+BMI 38.6
+
+Withings Scale
+
+- 1 Jun
+
+Empagliflozin stopped Medicines
+
+NHS App record
+
+- 18 Jun
+
+Goal set: off all diabetes medication within 2 to 3 years Clinical
+
+Diabetes review: carb-free diet, alcohol cut out, plan to get more active
+
+NHS App record
+
+- 14 Aug
+
+HbA1c 43 (≈ 7.1 mmol/L): back under the 48 (≈ 7.8 mmol/L) target Clinical
+
+NHS App record
+
+- 2025
+- 11 Jan
+
+First reading under 120 kg Body
+
+119.50 kg
+
+Withings Scale
+
+- 4 Feb
+
+25 kg lost in 9 months Clinical
+
+Annual diabetes review: zero alcohol, no-carb diet, exercising a lot; metformin halved
+
+NHS App record
+
+- 26 Mar
+
+BMI out of the obese range Body
+
+BMI 29.9 at 111.5 kg
+
+Withings Scale
+
+- 15 Apr
+
+HbA1c 33 (≈ 5.6 mmol/L): in the normal range Clinical
+
+Alcohol recorded as 0 units a week
+
+NHS App record
+
+- 15 Apr
+
+Ferritin back in the normal range Clinical
+
+283 µg/L, normal range 30 to 300, after 1 result outside it
+
+NHS App test results
+
+- 15 Apr
+
+HDL cholesterol back in the normal range Clinical
+
+1.16 mmol/L, normal range 1 to 5, after 1 result outside it
+
+NHS App test results
+
+- 25 Nov
+
+Nurse review: HbA1c "more in line with diabetes in remission" Clinical
+
+Medication review started
+
+NHS App record
+
+- 11 Dec
+
+Trulicity stopped Medicines
+
+Stopped because BMI was much lower; 95 kg at home (20 December)
+
+NHS App record
+
+- 11 Dec
+
+First reading under 100 kg Body
+
+99.95 kg
+
+Withings Scale
+
+- 2026
+- 7 Apr
+
+HbA1c 37 (≈ 6.2 mmol/L) off Trulicity Clinical
+
+Annual review: weight back up to 108 kg after stopping
+
+NHS App record
+
+- 12 Sep
+
+Most steps in a day: 34,479 Activity
+
+28.9 km walked
+
+iPhone and Oura Ring
+
+- 13 Oct
+
+HbA1c 31 (≈ 5.3 mmol/L): lowest on record Clinical
+
+NHS App record
+
+- 14 Oct
+
+BMI into the healthy range Body
+
+BMI 24.5 at 91.4 kg
+
+Withings Scale
+
+- 21 Oct
+
+Metformin stopped: no diabetes medication Medicines
+
+GP: "Weight was >140kg now 91kg. Has improved diet, exercise, weight massively." Tiredness to be reviewed
+
+NHS App record
+
+- 24 Nov
+
+TSH (thyroid) back in the normal range Clinical
+
+0.38 mIU/L, normal range 0.35 to 4.94, after 4 results outside it
+
+NHS App test results
+
 Pass it on
 
 ### Know someone this could help?
@@ -916,7 +1080,7 @@ Data status
 
 ### How current each source is
 
-Last refreshed 15 Dec, 08:08. The dashboard refreshes once a day, in the morning.
+Last refreshed 15 Dec, 09:05. The dashboard refreshes once a day, in the morning.
 
 | Data | From | Latest data | Last changed here | Status |
 |---|---|---|---|---|
@@ -927,7 +1091,7 @@ Last refreshed 15 Dec, 08:08. The dashboard refreshes once a day, in the morning
 | Workouts Only on days with a workout | Oura Ring and Peloton | 14 Dec 2026 | 15 Dec, 07:47 | Yesterday |
 | Home blood pressure Only when a reading is logged | Apple Health | 5 Dec 2026 | 6 Dec, 04:51 | 10 days ago |
 | Medicines and orders Latest order date | Medicines folder | 10 Nov 2026 | 29 Nov, 07:12 | 35 days ago |
-| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 15 Dec, 07:00 | 15 Dec, 08:08 | Up to date |
+| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 15 Dec, 07:00 | 15 Dec, 09:05 | Up to date |
 
 Steps, heart rate, sleep and the phone export follow a daily schedule, so their status says whether they arrived on time. Weight, workouts, blood pressure and medicines change only when there is something new, so their status says how long ago the latest was. Times are UK time. The NHS record isn’t listed, as it is copied by hand: test results up to 24 November 2026, and conditions, medicines and events from the NHS App record of 15 November 2026.
 
@@ -935,6 +1099,16 @@ About this data: sources, definitions and caveats
 
 | Source | What it gives | From | To | Rows |
 |---|---|---|---|---|
+| Withings Scale | Weight, BMI, body fat and lean mass | Jul 2021 | Dec 2026 | 230 |
+| iPhone and Oura Ring | Steps, walking distance, floors, walking speed and step length | Jan 2021 | Dec 2026 | 2,162 |
+| Oura Ring: heart | Daily lowest, average and highest heart rate; breathing rate | Apr 2025 | Dec 2026 | 599 |
+| Oura Ring: sleep | Time in bed, awake and in each sleep stage | Apr 2025 | Dec 2026 | 578 |
+| Oura Ring and Peloton | Workouts | Apr 2025 | Dec 2026 | 1,117 |
+| Apple Health | Home blood pressure readings | Jun 2024 | Dec 2026 | 18 |
+| NHS App: results | Blood, urine and clinic measurements | Mar 2024 | Nov 2026 | 270 |
+| NHS App: medicines | Repeat medicines and doses | Oct 2022 | Oct 2026 | 9 |
+| NHS App: conditions | Conditions and how they are managed |  |  | 6 |
+| NHS App: events | Reviews, treatments and vaccines | Mar 2024 | Oct 2026 | 27 |
 
 ##### Definitions
 
