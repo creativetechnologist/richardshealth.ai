@@ -50,6 +50,8 @@ LINKEDIN = "https://www.linkedin.com/in/richardsmithtechnologist"
 INSTAGRAM = "https://www.instagram.com/richards_health/"  # the site's own account (6 Dec 2026)
 X_HANDLE = "@richardshealth"  # the site's own account on X (8 Dec 2026)
 X_PROFILE = "https://x.com/richardshealth"
+BLUESKY_HANDLE = "@richardshealth.ai"  # the site's own account on Bluesky, verified by the domain (15 Dec 2026)
+BLUESKY = "https://bsky.app/profile/richardshealth.ai"
 FORMULATE = "https://www.formulatedigital.co.uk/"
 GITHUB = "https://github.com/creativetechnologist"
 REPO = f"{GITHUB}/richardshealth.ai"
@@ -393,8 +395,8 @@ def person():
         "worksFor": {"@id": f"{SITE}/#formulate"},
         "knowsAbout": ["Software engineering", "Artificial intelligence", "Claude", "Data dashboards",
                        "Personal health data"],
-        # the site's own X and Instagram accounts are Richard's (the About page links them with rel="me")
-        "sameAs": [LINKEDIN, X_PROFILE, INSTAGRAM, GITHUB],
+        # the site's own X, Bluesky and Instagram accounts are Richard's (the About page links them with rel="me")
+        "sameAs": [LINKEDIN, X_PROFILE, BLUESKY, INSTAGRAM, GITHUB],
     }
 
 
@@ -489,7 +491,7 @@ def structured_data(page, markup, dates):
     graph = [
         {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": SITE_NAME,
          "description": PAGES[0]["description"], "inLanguage": "en-GB", "publisher": me,
-         "sameAs": [INSTAGRAM, X_PROFILE, REPO]},
+         "sameAs": [INSTAGRAM, X_PROFILE, BLUESKY, REPO]},
         person(),
         {"@type": "Organization", "@id": f"{SITE}/#formulate", "name": "Formulate", "url": FORMULATE,
          "description": "Engineering-led technology consultancy based in Guildford, Surrey.",
@@ -859,7 +861,7 @@ def build(bake=False):
     lines += ["", "## About the author", "",
               f"- Richard Smith, CEO and co-founder of [Formulate]({FORMULATE}), Guildford, Surrey. [LinkedIn]({LINKEDIN})", "",
               "## Follow", "",
-              f"- X: [{X_HANDLE}]({X_PROFILE})", f"- Instagram: [@richards_health]({INSTAGRAM})", "",
+              f"- X: [{X_HANDLE}]({X_PROFILE})", f"- Bluesky: [{BLUESKY_HANDLE}]({BLUESKY})", f"- Instagram: [@richards_health]({INSTAGRAM})", "",
               "## Optional", "",
               f"- [Every page in full, as plain text]({SITE}/llms-full.txt)",
               f"- [The code, MIT]({REPO})", ""]
