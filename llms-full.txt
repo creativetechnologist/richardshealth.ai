@@ -7,7 +7,7 @@
 # Health dashboard
 
 Address: https://richardshealth.ai/
-Last changed: 14 December 2026
+Last changed: 15 December 2026
 
 Richard’s Health Personal health record
 
@@ -1199,7 +1199,7 @@ Hourly
 
 Dashboard last refreshed
 
-14 Dec, 23:12
+15 Dec, 07:05
 
 ### From device to dashboard
 
