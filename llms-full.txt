@@ -1199,7 +1199,7 @@ Hourly
 
 Dashboard last refreshed
 
-16 Dec, 09:05
+16 Dec, 10:06
 
 ### From device to dashboard
 
@@ -1765,11 +1765,11 @@ My Withings Scale is a Body Smart. It weighs me at home and estimates how much o
 
 Days with a reading
 
-—
+230
 
 First reading
 
-—
+Jul 2021
 
 Peak weight
 
