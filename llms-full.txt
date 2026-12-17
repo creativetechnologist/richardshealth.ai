@@ -1148,7 +1148,7 @@ Each app showed its own slice. None of them showed how it fitted together: wheth
 
 ### I wanted to see what changed
 
-Side by side, the picture is clear. My HbA1c, the blood test used to diagnose diabetes, went from 61 to 31 mmol/mol (≈ 9.7 to 5.3 mmol/L), and my diabetes medicines went from 3 to 0, on the same timeline as the weight.
+Side by side, the picture is clear. My HbA1c, the blood test used to diagnose diabetes, went from — to — mmol/mol (≈ — to — mmol/L), and my diabetes medicines went from — to —, on the same timeline as the weight.
 
 Seeing it laid out like that has kept me going more than any single number.
 
@@ -1555,9 +1555,9 @@ Our team of around 20 technologists, mathematicians and architects modernises le
 
 ### My health
 
-My weight peaked at 143.8 kg in May 2024. In Nov 2023 I was taking 3 medicines for type 2 diabetes.
+My weight peaked at 143.8 kg in May 2024. In — I was taking — medicines for type 2 diabetes.
 
-Since then I’ve lost 54 kg, my HbA1c has come down from 61 to 31 mmol/mol (≈ 9.7 to 5.3 mmol/L), and my diabetes medicines have gone from 3 to 0. The health dashboard tells the whole story, reading by reading.
+Since then I’ve lost 54 kg, my HbA1c has come down from — to — mmol/mol (≈ — to — mmol/L), and my diabetes medicines have gone from — to —. The health dashboard tells the whole story, reading by reading.
 
 ### Find me
 
