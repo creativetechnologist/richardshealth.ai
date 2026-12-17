@@ -1,5 +1,5 @@
 {
-  "pushed_on": "2026-12-16",
+  "pushed_on": "2026-12-17",
   "files": {
     "withings": {
       "sha256": "700e1afcbb5af5fa05d8419fb657e903443a527cd0cd053e4b94371a7fabdeaf",
@@ -56,13 +56,13 @@
       "updated_at": "2026-11-17T20:12:01+00:00"
     },
     "freshness": {
-      "sha256": "675f45c09f5a31f915e8e5b710d17a66936396a91e0485d716b826e8ec9f89fd",
-      "url": "/_blob/5ef7e78252f0194a38d5fd6b09d1e277",
-      "opaque_id": "5ef7e78252f0194a38d5fd6b09d1e277",
-      "updated_at": "2026-12-16T23:11:45+00:00"
+      "sha256": "a89cc41d53b4ab1126be9c715ee4fc3d6114c294b85a65cd40408e67215efa89",
+      "url": "/_blob/23ba6dd7de008b58f89493ebd708ca49",
+      "opaque_id": "23ba6dd7de008b58f89493ebd708ca49",
+      "updated_at": "2026-12-17T00:11:45+00:00"
     }
   },
-  "pushed_at": "2026-12-16T23:12:04+00:00",
+  "pushed_at": "2026-12-17T00:12:08+00:00",
   "today": {
     "sha256": "7a7efce703b65b00b8a5016f740e26378c408feea2ffda95bdc579b4b3278f2e",
     "url": "/_blob/23f47463aec028c6edbf56bb80824094",
