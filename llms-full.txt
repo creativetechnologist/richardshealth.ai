@@ -1148,7 +1148,7 @@ Each app showed its own slice. None of them showed how it fitted together: wheth
 
 ### I wanted to see what changed
 
-Side by side, the picture is clear. My HbA1c, the blood test used to diagnose diabetes, went from — to — mmol/mol (≈ — to — mmol/L), and my diabetes medicines went from — to —, on the same timeline as the weight.
+Side by side, the picture is clear. My HbA1c, the blood test used to diagnose diabetes, went from 61 to 31 mmol/mol (≈ 9.7 to 5.3 mmol/L), and my diabetes medicines went from 3 to 0, on the same timeline as the weight.
 
 Seeing it laid out like that has kept me going more than any single number.
 
