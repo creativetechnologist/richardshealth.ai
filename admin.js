@@ -655,6 +655,20 @@
         h('td', { class: 'ad-num' }, h('b', {}, num(r.visits))), h('td', { class: 'ad-num' }, num(r.visitors)),
         h('td', { class: 'ad-num' }, num(r.pages)), h('td', {}, time(r.last))))));
 
+    // one line per campaign and post (18 Dec 2026), for the Monday report
+    const camps = data.campaigns || [];
+    const campaigns = camps.length ? h('div', { class: 'ad-scroll' }, h('table', { class: 'ad-log ad-campaigns' },
+      h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Campaign'), h('th', { scope: 'col' }, 'Post'),
+        h('th', { scope: 'col' }, 'Came through'), h('th', { scope: 'col', class: 'ad-num' }, 'Visits'),
+        h('th', { scope: 'col', class: 'ad-num' }, 'Visitors'), h('th', { scope: 'col', class: 'ad-num' }, 'Page views'),
+        h('th', { scope: 'col' }, 'Latest'))),
+      h('tbody', {}, camps.map((c) => h('tr', {},
+        h('td', {}, h('code', {}, c.campaign)), h('td', {}, c.content ? h('code', {}, c.content) : h('span', { class: 'ad-muted' }, 'Not tagged')),
+        h('td', {}, c.sources || '', c.mediums ? h('div', { class: 'ad-muted ad-source' }, c.mediums) : null),
+        h('td', { class: 'ad-num' }, h('b', {}, num(c.visits))), h('td', { class: 'ad-num' }, num(c.visitors)),
+        h('td', { class: 'ad-num' }, num(c.pages)), h('td', {}, time(c.last)))))))
+      : h('p', { class: 'ad-muted' }, `No visits from tagged links in ${period}.`);
+
     const views = h('table', { class: 'ad-log ad-visits' },
       h('thead', {}, h('tr', {}, ['When', 'Page', 'Source', 'Browser', 'Address'].map((x) => h('th', { scope: 'col' }, x)))),
       h('tbody', {}, data.visits.map((v) => h('tr', {},
@@ -673,6 +687,9 @@
           bots ? null : stat(t.bots, 'Bot page views left out')),
         h('h2', {}, `Top ${top} sources of visits in ${period}`),
         data.sources.length ? h('div', { class: 'ad-scroll' }, sources) : h('p', { class: 'ad-muted' }, `No visits in ${period}.`),
+        h('h2', { id: 'campaigns' }, `Campaigns and posts in ${period}`),
+        h('p', { class: 'ad-muted' }, 'Visits that arrived on a tagged link (utm_campaign), one line per post (utm_content). Page views count the tagged page and the pages after it in the same tab. Make the links with tools/utm.py.'),
+        campaigns,
         h('div', { class: 'ad-minis' },
           smallTable('Pages', data.pages, 'Page'), smallTable('Devices', data.devices, 'Device'),
           smallTable('Browsers', data.browsers, 'Browser'), smallTable('Countries', data.countries, 'Country')),

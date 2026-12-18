@@ -113,5 +113,21 @@ def test_the_admin_sees_the_top_sources(admin, client, engine):
     assert admin.get("/api/admin/visits?hours=5").status_code == 422
 
 
+def test_the_admin_sees_each_campaign_and_post(admin, client):
+    tagged = "/?utm_source=x&utm_medium=social&utm_campaign=story-so-far&utm_content=2026-12-18-54kg"
+    view(client, tagged, session="x-1", ip="203.0.113.1")
+    view(client, "/blood-test-results", referrer=f"{ORIGIN}/", session="x-1", landing=False, ip="203.0.113.1")
+    view(client, tagged.replace("utm_source=x", "utm_source=bluesky"), session="b-1", ip="203.0.113.2")
+    view(client, "/press?utm_source=outreach&utm_medium=email&utm_campaign=press-2026-12&utm_content=bbc-news",
+         session="p-1", ip="203.0.113.3")
+    view(client, tagged, session="bot", ua="curl/8.0")
+    view(client, "/", session="d-1", ip="203.0.113.4")
+    data = admin.get("/api/admin/visits").json()
+    got = {(c["campaign"], c["content"]): (c["visits"], c["visitors"], c["pages"], c["sources"], c["mediums"])
+           for c in data["campaigns"]}
+    assert got == {("story-so-far", "2026-12-18-54kg"): (2, 2, 3, "bluesky, x", "social"),
+                   ("press-2026-12", "bbc-news"): (1, 1, 1, "outreach", "email")}
+
+
 def test_only_the_admin_sees_visits(client):
     assert client.get("/api/admin/visits").status_code == 401

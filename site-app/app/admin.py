@@ -603,7 +603,7 @@ def visitors(hours: int = Query(24), top: int = Query(10, ge=1, le=100), bots: b
                       .limit(VISITS_PER_PAGE + 1)).all()
     return {"hours": hours, "top": top, "bots": bots, "source": source or None, "page": page,
             "more": len(rows) > VISITS_PER_PAGE, "totals": visits.totals(db, hours, bots),
-            "sources": visits.top_sources(db, hours, top, bots),
+            "sources": visits.top_sources(db, hours, top, bots), "campaigns": visits.top_campaigns(db, hours),
             "pages": visits.top_of(db, Visit.path, hours), "devices": visits.top_of(db, Visit.device, hours),
             "browsers": visits.top_of(db, Visit.browser, hours), "countries": visits.top_of(db, Visit.country, hours),
             "visits": [visit_json(v, name) for v, name in rows[:VISITS_PER_PAGE]]}

@@ -289,6 +289,34 @@ def top_sources(db: Session, hours: int, limit: int, bots: bool = False) -> list
              "last": r.last.isoformat() if r.last else None} for r in rows]
 
 
+def top_campaigns(db: Session, hours: int, limit: int = 100) -> list[dict]:
+    """Visits that arrived on a tagged link (18 Dec 2026), one line per campaign and post (utm_campaign and
+    utm_content), for the Monday report: visits, visitors, the page views in those tabs afterwards, and which
+    sources and mediums the post's links came through. Bots are left out. tools/utm.py makes the links."""
+    since = datetime.now(timezone.utc) - timedelta(hours=hours)
+    where = [Visit.at >= since, Visit.is_bot.is_(False), Visit.utm_campaign.is_not(None), arrivals()]
+    people = func.count(func.distinct(func.concat(cast(Visit.ip, Text), "|", Visit.user_agent)))
+    rows = db.execute(
+        select(Visit.utm_campaign, Visit.utm_content, func.count().label("visits"), people.label("visitors"),
+               func.string_agg(func.distinct(Visit.utm_source), ", ").label("sources"),
+               func.string_agg(func.distinct(Visit.utm_medium), ", ").label("mediums"),
+               func.min(Visit.at).label("first"), func.max(Visit.at).label("last"))
+        .where(*where).group_by(Visit.utm_campaign, Visit.utm_content)
+        .order_by(func.max(Visit.at).desc()).limit(limit)).all()
+    # page views in the tabs those visits opened (the tagged page and everything after it in the same tab)
+    tabs = (select(Visit.session_id.label("tab"), Visit.utm_campaign.label("campaign"),
+                   Visit.utm_content.label("content"))
+            .where(*where, Visit.session_id.is_not(None)).distinct().subquery())
+    pages = {(c, k): n for c, k, n in db.execute(
+        select(tabs.c.campaign, tabs.c.content, func.count(Visit.id))
+        .join(Visit, Visit.session_id == tabs.c.tab).where(Visit.at >= since)
+        .group_by(tabs.c.campaign, tabs.c.content)).all()}
+    return [{"campaign": r.utm_campaign, "content": r.utm_content, "visits": r.visits, "visitors": r.visitors,
+             "pages": pages.get((r.utm_campaign, r.utm_content), r.visits), "sources": r.sources,
+             "mediums": r.mediums, "first": r.first.isoformat() if r.first else None,
+             "last": r.last.isoformat() if r.last else None} for r in rows]
+
+
 def totals(db: Session, hours: int, bots: bool = False) -> dict:
     since = datetime.now(timezone.utc) - timedelta(hours=hours)
     where = [Visit.at >= since] + ([] if bots else [Visit.is_bot.is_(False)])
