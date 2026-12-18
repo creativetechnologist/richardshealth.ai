@@ -1,0 +1,73 @@
+# Site expansion: launch fixes, follow strip, press page and the dashboard's own pages
+
+Agreed with Richard on 15 December 2026 (the questions and his answers are in the Google Doc "Richard's Health site
+plan and questions, December 2026"). Built on 18 December 2026. This file says what was built and what's left, for
+whoever works on the site next.
+
+## Rules that apply to every change
+
+- **Publishing guard.** Every new piece of copy, caption, file name and post goes through
+  `HealthSync/publish_guard.py` before it goes anywhere. `build_pages.py` runs it on every page it writes.
+- **Medicines stay plain fact.** No link from a prescription medicine to anywhere but nhs.uk, and no price or order
+  button on one. `export_medicines.py` enforces it and logs a `LINK` line when it drops something. Posts never name
+  Mounjaro.
+- **No remission claim.** Remission of type 2 diabetes needs an HbA1c under 48 mmol/mol at least 3 months after the
+  last glucose-lowering medicine, Mounjaro included (2021 international consensus; Diabetes UK). Until then the site
+  never says "no longer diabetic", "in remission", "reversed" or "off diabetes medicines".
+- **Commit each change when it's done.** The hourly push (`HealthSync/push_site_data.sh`, :05 past each hour) only
+  bakes the pages when the site's code has no uncommitted changes.
+
+## Done (18 December 2026)
+
+1. **Superdrug link removed** from the Mounjaro note in `Medicines/medicines.csv`.
+2. **Remission wording.** Headline (Option C, figures live): "At my heaviest, in May 2024, I weighed 143.8 kg and had
+   type 2 diabetes. Now I'm 89.8 kg, off the diabetes tablets, and every number is public." The headline figure is
+   "Glucose-lowering medicines" and counts Mounjaro; Mounjaro is on the HbA1c chart's medicine timeline from May 2026
+   and in "Medicines taken now". The remission note gives no date while a glucose-lowering medicine is still taken.
+   Share text, share buttons, share image, search descriptions, the newsletter pop-up, llms.txt and the README match.
+   - `medicines.csv` has four new columns: `lowers_glucose` (yes for a glucose-lowering medicine that isn't in the
+     NHS record), `started` and `stopped` (2026-05 or 2026-05-14), and `status_note` (a few words, e.g. "dose being
+     reduced"). `photo = none` shows no photo. When Richard puts the month of his last Mounjaro dose in `stopped`,
+     the remission test date appears by itself (`HD.glucoseMeds` in calcs.js, metric `diabetes_meds`).
+3. **Follow strip** under the headline figures and under the previous and next buttons on every dashboard page:
+   Instagram and X large; TikTok, YouTube, Threads and Bluesky small (all @richards_health except X @richardshealth
+   and Bluesky @richardshealth.ai). Each click pushes a `follow_click` event to Tag Manager.
+4. **UTM tags.** `tools/utm.py` builds every tagged link and refuses unknown sources or mediums. Readers' share
+   buttons use `utm_medium=share`. The admin's Visitors section has a Campaigns table (one line per
+   `utm_campaign` and `utm_content`).
+5. **Search Console and Bing** were verified by Richard under richard@richardshealth.ai. Sitemap resubmitted after the
+   split.
+6. **/press**: story in 150 words, live key figures, "getting it right" box, six photos plus logo and share image
+   (EXIF stripped, credited to Richard Smith, in the structured data), a zip of them all, four quotes, fast facts,
+   contact. The mobile number shows as text on that page only: never in the structured data or llms files
+   (`data-llms-skip`). Linked from the footer and Contact, not the menu.
+7. **Bluesky** @richardshealth.ai is on the site (top bar, About, Contact, follow strip, structured data).
+8. **The dashboard on its own pages.** Overview at `/`, then `/weight-and-body-composition`,
+   `/hba1c-blood-sugar-diabetes-medicines`, `/blood-pressure-and-cholesterol`, `/blood-test-results`,
+   `/steps-walking-and-workouts`, `/sleep-and-resting-heart-rate`, `/conditions-and-care`,
+   `/medicines-and-supplements`, `/weight-loss-timeline`, and `/data-sources` outside the order. Each page is a
+   `div.hd-page[data-dash-page]` in index.html with a breadcrumb, an h1 and a plain-words introduction, previous and
+   next buttons (top and foot, "n of 10", the arrow keys follow them), and its own title, description, breadcrumb
+   and Dataset in `PAGES`. Old `/#section` links open the right page (pages.js); a link to something within a page
+   keeps its anchor. Charts redraw at their real width when a page shows.
+
+## Still to do
+
+- **Redirects admin** (week of 21 December): send an old address to any page or another site, permanent by default,
+  temporary as an option, count each use, admin only with every change in the audit trail, refuse /api, /admin and
+  loops. Plus short links for posts (`/go/hba1c`) that land with the post's tags added.
+- **Google Analytics**: switch on "page changes based on browser history events" so each dashboard page counts. Add a
+  GA4 event tag in Tag Manager for `follow_click`.
+- **Search Console**: request indexing for the home page, /why-i-built-my-health-dashboard,
+  /how-it-was-built-with-claude and /press. Optional: IndexNow for Bing.
+- **Link previews**: refresh LinkedIn's Post Inspector and post a test on X so old cards with the old headline go.
+- **Bios** on Instagram, X, TikTok, YouTube, Threads and Bluesky: check none says "no longer diabetic"; profile links
+  use `utm_medium=bio`.
+- **Buffer**: turn off its link tracking and shortening.
+- Later: a share image for each dashboard page; cornerstone pages ("HbA1c from 61 to 31", "Sleep and weight loss")
+  linked both ways with their dashboard pages; weekly /updates pages with their own menu item.
+
+## On hold
+
+The newsletter: the Sunday email (site app `digest.py`, a Postmark broadcast stream) and the pop-up change to "the
+week's numbers every Sunday". Until the email exists, the pop-up only promises "every week".

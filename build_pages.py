@@ -52,6 +52,10 @@ X_HANDLE = "@richardshealth"  # the site's own account on X (8 Dec 2026)
 X_PROFILE = "https://x.com/richardshealth"
 BLUESKY_HANDLE = "@richardshealth.ai"  # the site's own account on Bluesky, verified by the domain (15 Dec 2026)
 BLUESKY = "https://bsky.app/profile/richardshealth.ai"
+# TikTok, YouTube and Threads (18 Dec 2026, handles from Richard): in the follow strip and the structured data
+TIKTOK = "https://www.tiktok.com/@richards_health"
+YOUTUBE = "https://www.youtube.com/@richards_health"
+THREADS = "https://www.threads.com/@richards_health"
 FORMULATE = "https://www.formulatedigital.co.uk/"
 GITHUB = "https://github.com/creativetechnologist"
 REPO = f"{GITHUB}/richardshealth.ai"
@@ -234,6 +238,14 @@ PAGES = [
         "name": "Contact",
         "title": "Contact Richard Smith | Richard’s Health",
         "description": "Get in touch about the Richard’s Health site, how it was built with Claude, Claude training for your team, or a data project for your business.",
+    },
+    {
+        # 18 Dec 2026: linked from the footer and Contact, not the menu. Its photos go in the structured data with
+        # their credit; the mobile number on it never does (and stays out of llms-full.txt: data-llms-skip).
+        "id": "press", "path": "/press", "type": "WebPage",
+        "name": "Press kit",
+        "title": "Press kit: story, figures and photos | Richard’s Health",
+        "description": "Richard Smith’s story in 150 words, the key figures as they stand today, photos to download with credits, quotes, and how to reach him.",
     },
     # where the data comes from (6 Dec 2026): every mention of these on the site links to its page
     {
@@ -511,7 +523,7 @@ def person():
         "knowsAbout": ["Software engineering", "Artificial intelligence", "Claude", "Data dashboards",
                        "Personal health data"],
         # the site's own X, Bluesky and Instagram accounts are Richard's (the About page links them with rel="me")
-        "sameAs": [LINKEDIN, X_PROFILE, BLUESKY, INSTAGRAM, GITHUB],
+        "sameAs": [LINKEDIN, X_PROFILE, BLUESKY, INSTAGRAM, TIKTOK, YOUTUBE, THREADS, GITHUB],
     }
 
 
@@ -615,7 +627,7 @@ def structured_data(page, markup, dates):
     graph = [
         {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": SITE_NAME,
          "description": PAGES[0]["description"], "inLanguage": "en-GB", "publisher": me,
-         "sameAs": [INSTAGRAM, X_PROFILE, BLUESKY, REPO]},
+         "sameAs": [INSTAGRAM, X_PROFILE, BLUESKY, TIKTOK, YOUTUBE, THREADS, REPO]},
         person(),
         {"@type": "Organization", "@id": f"{SITE}/#formulate", "name": "Formulate", "url": FORMULATE,
          "description": "Engineering-led technology consultancy based in Guildford, Surrey.",
@@ -653,6 +665,15 @@ def structured_data(page, markup, dates):
                       "description": page["description"], "mainEntityOfPage": {"@id": url},
                       "author": me, "publisher": me, "datePublished": published, "dateModified": modified,
                       "image": [SHARE_IMAGE], "inLanguage": "en-GB", **({"about": about} if about else {})})
+    if page["id"] == "press":  # each press photo, with its credit and how to use it (18 Dec 2026)
+        s, e = page_block(markup, "press")
+        for src, cap, credit in re.findall(r'data-press-photo="([^"]+)" data-press-caption="([^"]+)"( data-press-credit)?', markup[s:e]):
+            img = {"@type": "ImageObject", "contentUrl": SITE + src, "url": SITE + src, "caption": html.unescape(cap),
+                   "acquireLicensePage": url, "license": url}
+            if credit:
+                img.update({"creditText": "Richard Smith", "creator": {"@id": f"{SITE}/#richard"},
+                            "copyrightNotice": "© Richard Smith"})
+            graph.append(img)
     if page["type"] == "HowTo":
         s, e = page_block(markup, page["id"])
         steps = []
@@ -828,7 +849,7 @@ def page_text(copy, page):
 
         def handle_starttag(self, tag, attrs):
             a = dict(attrs)
-            gone = self.hidden() or tag in skip or "hidden" in a or a.get("aria-hidden") == "true"
+            gone = self.hidden() or tag in skip or "hidden" in a or a.get("aria-hidden") == "true" or "data-llms-skip" in a
             if tag not in void:
                 self.stack.append((tag, gone))
             if gone:
@@ -997,7 +1018,9 @@ def build(bake=False):
     lines += ["", "## About the author", "",
               f"- Richard Smith, CEO and co-founder of [Formulate]({FORMULATE}), Guildford, Surrey. [LinkedIn]({LINKEDIN})", "",
               "## Follow", "",
-              f"- X: [{X_HANDLE}]({X_PROFILE})", f"- Bluesky: [{BLUESKY_HANDLE}]({BLUESKY})", f"- Instagram: [@richards_health]({INSTAGRAM})", "",
+              f"- X: [{X_HANDLE}]({X_PROFILE})", f"- Bluesky: [{BLUESKY_HANDLE}]({BLUESKY})", f"- Instagram: [@richards_health]({INSTAGRAM})",
+              f"- TikTok: [@richards_health]({TIKTOK})", f"- YouTube: [@richards_health]({YOUTUBE})",
+              f"- Threads: [@richards_health]({THREADS})", "",
               "## Optional", "",
               f"- [Every page in full, as plain text]({SITE}/llms-full.txt)",
               f"- [The code, MIT]({REPO})", ""]

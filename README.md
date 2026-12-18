@@ -18,6 +18,8 @@ The code behind [richardshealth.ai](https://richardshealth.ai): a public health 
 
 ## To do
 
+The launch-week work and the dashboard's own pages (built 18 Dec 2026, with what's left): [docs/site-expansion-plan.md](docs/site-expansion-plan.md).
+
 ### Site
 
 - [ ] Before and after pictures
@@ -25,7 +27,7 @@ The code behind [richardshealth.ai](https://richardshealth.ai): a public health 
 - [ ] Click on a health item and comment on that item specifically
 - [ ] New feature request which can be made but does require the user to be logged in
 - [ ] Increase GEO and SEO optimisation and get stats about this in the dashboard (the on-site work was done on 8 Dec 2026; still to do:)
-  - [ ] Verify the site in Google Search Console and Bing Webmaster Tools, and submit `sitemap.xml` to both (Bing also feeds ChatGPT search, Copilot and DuckDuckGo)
+  - [x] Verify the site in Google Search Console and Bing Webmaster Tools, and submit `sitemap.xml` to both (Bing also feeds ChatGPT search, Copilot and DuckDuckGo)
   - [ ] Point `www.richardshealth.ai` at the site (it doesn't resolve yet), so it moves to `richardshealth.ai`
   - [ ] Write a page on how I lost the weight: food, exercise and routine, in my own words. It's what most people search for, and the site doesn't say it yet
   - [ ] Get links from elsewhere: Formulate's site, LinkedIn, the GitHub README, interviews and forums
@@ -47,6 +49,7 @@ The code behind [richardshealth.ai](https://richardshealth.ai): a public health 
 
 ### Done
 
+- [x] The dashboard on its own pages, the remission wording, a follow strip, UTM tags with a Campaigns table in the admin, and a press kit at /press (18 Dec 2026): see [docs/site-expansion-plan.md](docs/site-expansion-plan.md)
 - [x] On-site SEO and GEO (8 Dec 2026): a real favicon, a 404 page, redirects for duplicate addresses, titles under 60 characters, true publish and change dates in the sitemap and structured data, Article, Dataset and topic markup, a photo and profiles for Richard in the structured data, key figures in `llms.txt`, and every page's words in `llms-full.txt`
 - [x] Set up X as [@richardshealth](https://x.com/richardshealth), linked from the top bar, About, Contact and footer, credited on Share on X, and in each page's social tags and structured data (8 Dec 2026)
 - [x] A slim top bar with Instagram, GitHub, sign in and out, and the latest figures (6 Dec 2026)
@@ -97,18 +100,18 @@ To do the same by hand:
 
 ## Pages and addresses
 
-Updated 4 Dec 2026.
+Updated 18 Dec 2026. The dashboard's own pages, in reading order: `/weight-and-body-composition`, `/hba1c-blood-sugar-diabetes-medicines`, `/blood-pressure-and-cholesterol`, `/blood-test-results`, `/steps-walking-and-workouts`, `/sleep-and-resting-heart-rate`, `/conditions-and-care`, `/medicines-and-supplements`, `/weight-loss-timeline`, and `/data-sources`. The press kit is at `/press`, linked from the footer and Contact.
 
 | Menu pages | Footer pages |
 |---|---|
-| `/` (the health dashboard) | `/privacy-policy` |
+| `/` (the dashboard's Overview) | `/privacy-policy` |
 | `/why-i-built-my-health-dashboard` | `/cookie-policy` |
 | `/how-it-was-built-with-claude` | `/terms-of-use` |
 | `/about-richard-smith` | `/medical-disclaimer` |
 | `/make-your-own-health-dashboard` | `/accessibility-statement` |
 | `/contact` | |
 
-Old `/#contact` style links still work and move to the new address.
+Old `/#contact` and `/#blood-sugar` style links still work and move to the new address.
 
 ### How the pages are built
 
@@ -153,7 +156,9 @@ Google Analytics (through Google Tag Manager) loads by default. The footer's **T
 | `fonts.css`, `fonts/`, `baked/` | Made by `build_pages.py`: the typefaces, and the photos from the baked pages |
 | `brand/` | Logos and the share image |
 | `site-app/` | The server side: comments, sign-in and admin |
-| `docs/` | Plans and notes, including online safety |
+| `docs/` | Plans and notes, including online safety and the site expansion |
+| `tools/utm.py` | Builds the tagged links for posts, bios, DMs and pitches |
+| `press-kit/` | The press photos and their zip, for `/press` |
 | `Caddyfile`, `Dockerfile` | How the hosted site is served |
 
 ## About Richard
@@ -164,6 +169,10 @@ Richard Smith is CEO and Co-Founder of [Formulate](https://formulatedigital.co.u
 
 - **Web:** [richardshealth.ai](https://richardshealth.ai)
 - **Instagram:** [@richards_health](https://www.instagram.com/richards_health/)
+- **TikTok:** [@richards_health](https://www.tiktok.com/@richards_health)
+- **YouTube:** [@richards_health](https://www.youtube.com/@richards_health)
+- **Threads:** [@richards_health](https://www.threads.com/@richards_health)
+- **Bluesky:** [@richardshealth.ai](https://bsky.app/profile/richardshealth.ai)
 - **X:** [@richardshealth](https://x.com/richardshealth)
 - **LinkedIn:** [linkedin.com/in/richardsmithtechnologist](https://www.linkedin.com/in/richardsmithtechnologist/)
 - **Get in touch:** [richardshealth.ai/contact](https://richardshealth.ai/contact)
