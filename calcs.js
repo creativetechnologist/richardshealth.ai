@@ -1,5 +1,25 @@
 /* Richard's health dashboard: calculations. Each one shows its formula in Sources. */
 
+// ======================= Glucose-lowering medicines =======================
+// 18 Dec 2026. Remission of type 2 diabetes is judged against every glucose-lowering medicine (2021 international
+// consensus, and Diabetes UK), including ones taken for weight. So this list is the NHS record's diabetes medicines
+// plus any medicine in medicines.csv marked lowers_glucose = yes: Mounjaro, which is prescribed outside the NHS and
+// so isn't in the record. A start or stop given as a month (2026-05) counts from the 1st and is shown as a month.
+HD.glucoseMeds = (nhs, list) => {
+  const isMonth = (v) => /^\d{4}-\d{2}$/.test(v || '');
+  const day = (v) => (isMonth(v) ? `${v}-01` : v || '');
+  const record = (nhs || []).filter((m) => m.purpose === 'Type 2 diabetes').map((m) => ({ ...m, own: false }));
+  const own = (list || []).filter((m) => m.lowers_glucose === 'yes').map((m) => ({
+    medicine: m.health_name || m.name,
+    purpose: 'Weight loss (it also lowers blood sugar)',
+    dose: [m.strength, (m.form || '').toLowerCase()].filter(Boolean).join(' '),
+    start: day(m.started), end: day(m.stopped), start_month: isMonth(m.started), end_month: isMonth(m.stopped),
+    start_note: 'Not in the NHS record', end_note: !m.stopped && m.status_note ? `Now: ${m.status_note}` : '',
+    status_note: m.status_note || '', own: true,
+  }));
+  return [...record, ...own];
+};
+
 // ======================= Calculations =======================
 
 dash.calc('period', {
@@ -61,7 +81,7 @@ dash.calc('body_kpis', {
     const weightLost = d3.mean(first, (r) => r.w) - d3.mean(recent, (r) => r.w);
     const fatLost = d3.mean(first, fat) - d3.mean(recent, fat);
     return [
-      row('weight', r1(last.w), r1(peak.w), { pct: Math.round(((peak.w - last.w) / peak.w) * 100), now_date: day(parse(last.date)), base_date: day(parse(peak.date)), now_label: mon(parse(last.date)), base_label: mon(parse(peak.date)) }),
+      row('weight', r1(last.w), r1(peak.w), { pct: Math.round(((peak.w - last.w) / peak.w) * 100), now_date: day(parse(last.date)), base_date: day(parse(peak.date)), now_label: mon(parse(last.date)), base_label: mon(parse(peak.date)), base_month: d3.utcFormat('%B %Y')(parse(peak.date)) }),
       row('bmi', r1(lastB.bmi), r1(peak.bmi), { now_class: cls(lastB.bmi), base_class: cls(peak.bmi), now_date: day(parse(lastB.date)), base_label: mon(parse(peak.date)) }),
       row('body_fat', r1(d3.mean(recent, (r) => r.bf)), r1(d3.mean(first, (r) => r.bf)), { now_label: span(recent), base_label: span(first) }),
       row('fat_mass', r1(d3.mean(recent, fat)), r1(d3.mean(first, fat)), { now_label: span(recent), base_label: span(first) }),
@@ -74,9 +94,9 @@ dash.calc('body_kpis', {
 
 dash.calc('clinical_kpis', {
   title: 'Clinical headline figures',
-  description: 'First and latest NHS results for HbA1c (with the average blood sugar each works out to, in mmol/L), clinic blood pressure (the lower of the first visit’s two readings), cholesterol, liver and alcohol, and how many diabetes medicines were taken when the story starts (1 November 2023) and now.',
-  inputs: ['nhs_results', 'nhs_medicines', 'period'],
-  fn: (results, medicines, period) => {
+  description: 'First and latest NHS results for HbA1c (with the average blood sugar each works out to, in mmol/L), clinic blood pressure (the lower of the first visit’s two readings), cholesterol, liver and alcohol, and how many glucose-lowering medicines were taken when the story starts (1 November 2023) and now: the NHS record’s diabetes medicines plus Mounjaro, which is prescribed outside the NHS. The remission test is due 3 months after the last of them stops, so there is no date while one is still taken.',
+  inputs: ['nhs_results', 'nhs_medicines', 'period', 'med_list'],
+  fn: (results, medicines, period, medList) => {
     const p = period[0];
     if (!p) return [];
     const parse = d3.utcParse('%Y-%m-%d'), mon = d3.utcFormat('%b %Y'), day = d3.utcFormat('%-d %b %Y');
@@ -113,12 +133,23 @@ dash.calc('clinical_kpis', {
     out.push(firstLast('Alcohol', 'alcohol'));
     const smoking = results.find((r) => r.marker === 'Smoking');
     out.push(row('smoking', null, null, { now_class: smoking ? smoking.note : null }));
-    const diab = medicines.filter((m) => m.purpose === 'Type 2 diabetes');
-    const takenOn = (d) => new Set(diab.filter((m) => (!m.start || m.start <= d) && (!m.end || m.end > d)).map((m) => m.medicine)).size;
-    const lastStop = diab.reduce((m, r) => (r.end && r.end > m ? r.end : m), '');
-    out.push(row('diabetes_meds', takenOn(p.asof), takenOn(p.story_start), {
-      base_label: mon(parse(p.story_start)), now_label: lastStop ? day(parse(lastStop)) : null,
-      extra: lastStop ? day(d3.utcMonth.offset(parse(lastStop), 3)) : null,
+    // Glucose-lowering medicines (metric id kept as diabetes_meds so older links and pages still find it)
+    const glu = HD.glucoseMeds(medicines, medList);
+    const on = (d) => glu.filter((m) => (!m.start || m.start <= d) && (!m.end || m.end > d));
+    const names = (rows) => [...new Set(rows.map((m) => m.medicine))];
+    const now = on(p.asof);
+    const latest = (rows) => rows.reduce((m, r) => (r.end && r.end > (m ? m.end : '') ? r : m), null);
+    const lastStop = latest(glu), recordStop = latest(glu.filter((m) => !m.own));
+    const fEnd = (m) => (m.end_month ? mon : day)(parse(m.end));
+    out.push(row('diabetes_meds', names(now).length, names(on(p.story_start)).length, {
+      base_label: mon(parse(p.story_start)),
+      now_label: lastStop ? fEnd(lastStop) : null,
+      now_class: now.length ? names(now).map((n) => { const m = now.find((x) => x.medicine === n); return m.status_note ? `${n}, ${m.status_note}` : n; }).join('; ')
+        : lastStop ? `Last stopped ${fEnd(lastStop)}` : null,
+      taking: now.length ? names(now).join(' and ') : null,
+      record_stop: recordStop ? recordStop.end : null, record_stop_label: recordStop ? fEnd(recordStop) : null,
+      record_stop_name: recordStop ? recordStop.medicine : null,
+      extra: now.length || !lastStop ? null : (lastStop.end_month ? mon : day)(d3.utcMonth.offset(parse(lastStop.end), 3)),
     }));
     return out.filter(Boolean);
   },
@@ -287,7 +318,7 @@ dash.calc('milestones', {
     const p = period[0];
     if (!p) return [];
     const f1 = d3.format('.1f'), f2 = d3.format('.2f'), f0 = d3.format(',');
-    const key = /lowest on record|no diabetes medication|Goal set/;
+    const key = /lowest on record|no diabetes medication|last NHS diabetes medicine|Goal set/;
     const highlight = /HbA1c|stopped|Goal set|lost in|Baseline/;
     const out = events.map((e) => ({ date: e.date, category: e.category, title: HD.eagWords(e.title), detail: HD.eagWords(e.detail || ''), source: 'NHS App record', key: key.test(e.title), highlight: highlight.test(e.title) && e.category !== 'Prevention' }));
     const w = withings.filter((r) => r.weight_kg !== null && r.weight_kg !== '' && r.date >= p.story_start)

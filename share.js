@@ -3,7 +3,7 @@
 (() => {
   const SHARE_URL = 'https://richardshealth.ai';
   const SHARE_TITLE = "Richard's Health: weight loss and type 2 diabetes, in data";
-  const SHARE_TEXT = 'How I came off diabetes medicines and lost the weight, told with three years of my own data: Withings Scale, Oura Ring, iPhone and NHS record.';
+  const SHARE_TEXT = 'At my heaviest I weighed 143.8 kg and had type 2 diabetes. Now I’m off the diabetes tablets, and every number is public: three years of my own data from Withings Scale, Oura Ring, iPhone and NHS record.';
 
   const flash = (bar, sel, ms) => {
     bar.querySelectorAll(sel).forEach((el) => {

@@ -91,8 +91,8 @@
       <div class="hd-mast__grid">
         <div class="hd-mast__text">
           <p class="hd-mast__period">Richard’s health record, <span data-draw="v" data-source="period" data-field="label" data-row="0" class="dash-skeleton">—</span></p>
-          <h1 class="hd-title"><span class="hd-title__line hd-title__setup">Three years ago I weighed 143 kg (22 stone), my diabetes was out of control and my long-term health outlook was dire.</span>
-          <span class="hd-title__line hd-title__main">I am no longer diabetic, I’ve lost <span class="hd-hl"><span data-draw="v" data-source="headline" data-field="kg" data-row="0" data-fmt="n0" class="dash-skeleton">—</span>&nbsp;kg</span> <span class="hd-nowrap">(8 stone)</span> in <span data-draw="v" data-source="headline" data-field="months" data-row="0" data-fmt="n0" class="dash-skeleton">—</span>&nbsp;months</span></h1>
+          <h1 class="hd-title"><span class="hd-title__line hd-title__setup">At my heaviest, in <span data-draw="v" data-source="body_kpis" data-field="base_month" data-where="metric=weight" class="dash-skeleton">—</span>, I weighed <span data-draw="v" data-source="body_kpis" data-field="base" data-where="metric=weight" data-fmt="n1" class="dash-skeleton">—</span>&nbsp;kg and had type 2 diabetes.</span>
+          <span class="hd-title__line hd-title__main">Now I’m <span class="hd-hl"><span data-draw="v" data-source="body_kpis" data-field="now" data-where="metric=weight" data-fmt="n1" class="dash-skeleton">—</span>&nbsp;kg</span>, off the diabetes tablets, and every number is public.</span></h1>
         </div>
         <figure class="hd-mast__photos" id="then-and-now">
           <div class="hd-photo hd-photo--now">
@@ -116,7 +116,7 @@
           <div class="hd-hero__chart hd-chart dash-skeleton" id="hero-chart" data-draw="hero-chart" data-source="withings body_kpis period" role="img" aria-label="Weight from every Withings Scale reading since the story starts, with BMI bands"></div>
       </figure>
       <div class="hd-mast__foot">
-        <p class="hd-lede" data-read lang="en-GB">Weight is down <b data-draw="v" data-source="body_kpis" data-field="delta_abs" data-where="metric=weight" data-fmt="n1" class="dash-skeleton">—</b> kg from its <span data-draw="v" data-source="body_kpis" data-field="base_label" data-where="metric=weight" class="dash-skeleton">—</span> peak, and BMI has moved from <span data-draw="v" data-source="body_kpis" data-field="base_class" data-where="metric=bmi" class="dash-skeleton">—</span> to <span data-draw="v" data-source="body_kpis" data-field="now_class" data-where="metric=bmi" class="dash-skeleton">—</span>. HbA1c has fallen from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hba1c" data-fmt="n0" class="dash-skeleton">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=hba1c" data-fmt="n0" class="dash-skeleton">—</b> mmol/mol (≈ <span data-draw="v" data-source="clinical_kpis" data-field="eag_base" data-where="metric=hba1c" data-fmt="n1" class="dash-skeleton">—</span> to <span data-draw="v" data-source="clinical_kpis" data-field="eag_now" data-where="metric=hba1c" data-fmt="n1" class="dash-skeleton">—</span> mmol/L), diabetes medicines have gone from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0" class="dash-skeleton">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=diabetes_meds" data-fmt="n0" class="dash-skeleton">—</b>, and daily walking distance is up <b data-draw="v" data-source="activity_kpis" data-field="ratio" data-where="metric=distance" data-fmt="n1" class="dash-skeleton">—</b> times.</p>
+        <p class="hd-lede" data-read lang="en-GB">Weight is down <b data-draw="v" data-source="body_kpis" data-field="delta_abs" data-where="metric=weight" data-fmt="n1" class="dash-skeleton">—</b> kg from its <span data-draw="v" data-source="body_kpis" data-field="base_label" data-where="metric=weight" class="dash-skeleton">—</span> peak, and BMI has moved from <span data-draw="v" data-source="body_kpis" data-field="base_class" data-where="metric=bmi" class="dash-skeleton">—</span> to <span data-draw="v" data-source="body_kpis" data-field="now_class" data-where="metric=bmi" class="dash-skeleton">—</span>. HbA1c has fallen from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hba1c" data-fmt="n0" class="dash-skeleton">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=hba1c" data-fmt="n0" class="dash-skeleton">—</b> mmol/mol (≈ <span data-draw="v" data-source="clinical_kpis" data-field="eag_base" data-where="metric=hba1c" data-fmt="n1" class="dash-skeleton">—</span> to <span data-draw="v" data-source="clinical_kpis" data-field="eag_now" data-where="metric=hba1c" data-fmt="n1" class="dash-skeleton">—</span> mmol/L), glucose-lowering medicines have gone from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0" class="dash-skeleton">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=diabetes_meds" data-fmt="n0" class="dash-skeleton">—</b>, and daily walking distance is up <b data-draw="v" data-source="activity_kpis" data-field="ratio" data-where="metric=distance" data-fmt="n1" class="dash-skeleton">—</b> times.</p>
         <div class="hd-mast__notes">
           <div class="hd-share-wrap hd-share-wrap--mast" id="share-top">
             <p class="hd-share__label">Share my story</p>
@@ -177,12 +177,12 @@
         <div class="hd-spark" data-draw="spark" data-spark="bp" data-source="nhs_results period" aria-hidden="true"></div>
       </article>
       <article class="hd-kpi" id="kpi-diabetes-medicines">
-        <h3 class="hd-kpi__label">Diabetes medicines</h3>
+        <h3 class="hd-kpi__label">Glucose-lowering medicines</h3>
         <p class="hd-kpi__value"><span data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=diabetes_meds" data-fmt="n0" class="dash-skeleton">—</span><span class="hd-unit">taken now</span></p>
-        <p class="hd-kpi__class">Last stopped <span data-draw="v" data-source="clinical_kpis" data-field="now_label" data-where="metric=diabetes_meds">—</span></p>
+        <p class="hd-kpi__class"><span data-draw="v" data-source="clinical_kpis" data-field="now_class" data-where="metric=diabetes_meds">—</span></p>
         <p class="hd-delta" data-tone-src="clinical_kpis" data-tone-where="metric=diabetes_meds" data-better="down"><span data-draw="v" data-source="clinical_kpis" data-field="delta_abs" data-where="metric=diabetes_meds" data-fmt="n0">—</span> fewer</p>
         <p class="hd-kpi__ctx">From <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0">—</b> in <span data-draw="v" data-source="clinical_kpis" data-field="base_label" data-where="metric=diabetes_meds">—</span></p>
-        <div class="hd-spark" data-draw="spark" data-spark="meds" data-source="nhs_medicines period" aria-hidden="true"></div>
+        <div class="hd-spark" data-draw="spark" data-spark="meds" data-source="nhs_medicines med_list period" aria-hidden="true"></div>
       </article>
       <article class="hd-kpi" id="kpi-walking">
         <h3 class="hd-kpi__label">Walking a day</h3>
@@ -206,10 +206,10 @@
           <div class="hd-card__head">
             <div>
               <h3>Weight, every Withings Scale reading</h3>
-              <p class="hd-card__sub">Shaded bands are BMI classes for a height of <span data-draw="v" data-source="body_kpis" data-field="now" data-where="metric=height" data-fmt="n2">—</span> m. Dashed lines mark when diabetes medicines stopped.</p>
+              <p class="hd-card__sub">Shaded bands are BMI classes for a height of <span data-draw="v" data-source="body_kpis" data-field="now" data-where="metric=height" data-fmt="n2">—</span> m. Dashed lines mark when glucose-lowering medicines stopped.</p>
             </div>
           </div>
-          <div class="hd-chart hd-chart--tall dash-skeleton" id="weight-chart" data-draw="weight-chart" data-source="withings body_kpis nhs_medicines period" role="img" aria-label="Weight from every Withings Scale reading, with BMI class bands and medicine stop dates"></div>
+          <div class="hd-chart hd-chart--tall dash-skeleton" id="weight-chart" data-draw="weight-chart" data-source="withings body_kpis nhs_medicines med_list period" role="img" aria-label="Weight from every Withings Scale reading, with BMI class bands and medicine stop dates"></div>
         </figure>
         <figure class="hd-card hd-card--8" id="composition-card">
           <div class="hd-card__head">
@@ -259,13 +259,13 @@
               <li><span class="hd-sw hd-sw--band hd-sw--bad"></span><span class="hd-lt">Diabetes range, <span data-draw="ref" data-ref="hba1c_diabetes">—</span> and over (≈ <span data-draw="ref" data-ref="hba1c_diabetes" data-fmt="eag">—</span> mmol/L)</span></li>
               <li><span class="hd-sw hd-sw--band hd-sw--warn"></span><span class="hd-lt">Raised</span></li>
               <li><span class="hd-sw hd-sw--band hd-sw--ok"></span><span class="hd-lt">Non-diabetic, under <span data-draw="ref" data-ref="hba1c_normal">—</span> (≈ <span data-draw="ref" data-ref="hba1c_normal" data-fmt="eag">—</span> mmol/L)</span></li>
-              <li><span class="hd-sw hd-sw--c1"></span><span class="hd-lt">Diabetes medicine</span></li>
+              <li><span class="hd-sw hd-sw--c1"></span><span class="hd-lt">Glucose-lowering medicine</span></li>
               <li><span class="hd-sw hd-sw--c2"></span><span class="hd-lt">Cholesterol</span></li>
               <li><span class="hd-sw hd-sw--c3"></span><span class="hd-lt">Nerve pain</span></li>
             </ul>
           </div>
-          <div class="hd-chart hd-chart--tall dash-skeleton" id="sugar-chart" data-draw="sugar-chart" data-source="nhs_results nhs_medicines period" role="img" aria-label="HbA1c test results over time above a timeline of medicines and doses"></div>
-          <p class="hd-callout">Remission of type 2 diabetes is usually confirmed by an HbA1c under <span data-draw="ref" data-ref="hba1c_diabetes">—</span> mmol/mol (≈ <span data-draw="ref" data-ref="hba1c_diabetes" data-fmt="eag">—</span> mmol/L average blood sugar) at least <span data-draw="ref" data-ref="remission_months">—</span> months after the last diabetes medicine stops. The last one stopped on <b data-draw="v" data-source="clinical_kpis" data-field="now_label" data-where="metric=diabetes_meds">—</b>, so that test is due from <b data-draw="v" data-source="clinical_kpis" data-field="extra" data-where="metric=diabetes_meds">—</b>.</p>
+          <div class="hd-chart hd-chart--tall dash-skeleton" id="sugar-chart" data-draw="sugar-chart" data-source="nhs_results nhs_medicines med_list period" role="img" aria-label="HbA1c test results over time above a timeline of medicines and doses"></div>
+          <p class="hd-callout">Remission of type 2 diabetes is confirmed by an HbA1c under <span data-draw="ref" data-ref="hba1c_diabetes">—</span> mmol/mol (≈ <span data-draw="ref" data-ref="hba1c_diabetes" data-fmt="eag">—</span> mmol/L average blood sugar) at least <span data-draw="ref" data-ref="remission_months">—</span> months after stopping every glucose-lowering medicine, including Mounjaro taken for weight. <span data-draw="remission-note" data-source="clinical_kpis nhs_results"></span></p>
         </figure>
       </div>
     </section>
@@ -559,7 +559,7 @@
         </div>
         <div class="hd-card hd-card--4" id="lifestyle-card">
           <h3>Medicines taken now</h3>
-          <ul class="hd-list" data-draw="meds-now" data-source="nhs_medicines period"></ul>
+          <ul class="hd-list" data-draw="meds-now" data-source="nhs_medicines med_list period"></ul>
         </div>
       </div>
     </section>
@@ -730,7 +730,7 @@
         <div class="hd-essay__row" id="why-see">
           <h2>I wanted to see what changed</h2>
           <div class="hd-prose">
-            <p>Side by side, the picture is clear. My HbA1c, the blood test used to diagnose diabetes, went from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hba1c" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=hba1c" data-fmt="n0">—</b> mmol/mol (≈ <span data-draw="v" data-source="clinical_kpis" data-field="eag_base" data-where="metric=hba1c" data-fmt="n1">—</span> to <span data-draw="v" data-source="clinical_kpis" data-field="eag_now" data-where="metric=hba1c" data-fmt="n1">—</span> mmol/L), and my diabetes medicines went from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=diabetes_meds" data-fmt="n0">—</b>, on the same timeline as the weight.</p>
+            <p>Side by side, the picture is clear. My HbA1c, the blood test used to diagnose diabetes, went from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hba1c" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=hba1c" data-fmt="n0">—</b> mmol/mol (≈ <span data-draw="v" data-source="clinical_kpis" data-field="eag_base" data-where="metric=hba1c" data-fmt="n1">—</span> to <span data-draw="v" data-source="clinical_kpis" data-field="eag_now" data-where="metric=hba1c" data-fmt="n1">—</span> mmol/L), and the medicines that lower my blood sugar went from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=diabetes_meds" data-fmt="n0">—</b>, on the same timeline as the weight.</p>
             <p>Seeing it laid out like that has kept me going more than any single number.</p>
           </div>
         </div>
@@ -1187,7 +1187,7 @@
             <h2>My health</h2>
             <div class="hd-prose">
               <p>My weight peaked at <b data-draw="v" data-source="body_kpis" data-field="base" data-where="metric=weight" data-fmt="n1">—</b> kg in <span data-draw="v" data-source="body_kpis" data-field="base_label" data-where="metric=weight">—</span>. In <span data-draw="v" data-source="clinical_kpis" data-field="base_label" data-where="metric=diabetes_meds">—</span> I was taking <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0">—</b> medicines for type 2 diabetes.</p>
-              <p>Since then I’ve lost <b data-draw="v" data-source="headline" data-field="kg" data-row="0" data-fmt="n0">—</b> kg, my HbA1c has come down from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hba1c" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=hba1c" data-fmt="n0">—</b> mmol/mol (≈ <span data-draw="v" data-source="clinical_kpis" data-field="eag_base" data-where="metric=hba1c" data-fmt="n1">—</span> to <span data-draw="v" data-source="clinical_kpis" data-field="eag_now" data-where="metric=hba1c" data-fmt="n1">—</span> mmol/L), and my diabetes medicines have gone from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=diabetes_meds" data-fmt="n0">—</b>. The <a class="hd-link" href="#dashboard" data-page-link="dashboard">health dashboard</a> tells the whole story, reading by reading.</p>
+              <p>Since then I’ve lost <b data-draw="v" data-source="headline" data-field="kg" data-row="0" data-fmt="n0">—</b> kg, my HbA1c has come down from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=hba1c" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=hba1c" data-fmt="n0">—</b> mmol/mol (≈ <span data-draw="v" data-source="clinical_kpis" data-field="eag_base" data-where="metric=hba1c" data-fmt="n1">—</span> to <span data-draw="v" data-source="clinical_kpis" data-field="eag_now" data-where="metric=hba1c" data-fmt="n1">—</span> mmol/L), and my glucose-lowering medicines have gone from <b data-draw="v" data-source="clinical_kpis" data-field="base" data-where="metric=diabetes_meds" data-fmt="n0">—</b> to <b data-draw="v" data-source="clinical_kpis" data-field="now" data-where="metric=diabetes_meds" data-fmt="n0">—</b>. The <a class="hd-link" href="#dashboard" data-page-link="dashboard">health dashboard</a> tells the whole story, reading by reading.</p>
             </div>
           </div>
           <div class="hd-essay__row hd-essay__row--stack" id="about-find">

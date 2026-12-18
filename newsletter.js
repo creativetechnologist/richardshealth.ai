@@ -66,14 +66,14 @@
     const body = h('div', { class: 'hd-nl__body' },
       h('p', { class: 'hd-nl__eyebrow' }, 'The Richard’s Health newsletter'),
       heading,
-      h('p', { class: 'hd-nl__lede', id: 'hd-nl-desc' }, 'I lost 54 kg (8 stone) and came off my diabetes medicines, and I still measure everything. Get my new readings, and what’s working and what isn’t, in your inbox.'),
+      h('p', { class: 'hd-nl__lede', id: 'hd-nl-desc' }, 'I’ve lost 54 kg (8 stone), I’m off the diabetes tablets, and I still measure everything. Get my new readings, and what’s working and what isn’t, in your inbox.'),
       form);
 
     const photo = h('div', { class: 'hd-nl__photo', 'aria-hidden': 'true', hidden: true });
     const panel = h('div', { class: 'hd-nl__panel', 'aria-hidden': 'true' },
       photo,
       h('p', { class: 'hd-nl__fig' }, h('b', {}, '54'), h('span', {}, 'kg')),
-      h('p', { class: 'hd-nl__fig-label' }, 'lost, and off diabetes medicines'),
+      h('p', { class: 'hd-nl__fig-label' }, 'lost, and off the diabetes tablets'),
       svg('svg', { class: 'hd-nl__line', viewBox: '0 0 260 84', focusable: 'false' },
         svg('path', { class: 'hd-nl__grid', d: 'M0 83.5H260' }),
         svg('path', { class: 'hd-nl__path', d: LINE, pathLength: '1' }),

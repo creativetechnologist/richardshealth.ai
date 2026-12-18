@@ -1134,7 +1134,7 @@ About this data: sources, definitions and caveats
 # Why did I build this site?
 
 Address: https://richardshealth.ai/why-i-built-my-health-dashboard
-Last changed: 6 December 2026
+Last changed: 18 December 2026
 
 ## Why did I build this site?
 
@@ -1539,7 +1539,7 @@ Talk to me about it Claude training at Formulate Web platform development Techno
 # About Richard
 
 Address: https://richardshealth.ai/about-richard-smith
-Last changed: 15 December 2026
+Last changed: 18 December 2026
 
 ## About Richard
 

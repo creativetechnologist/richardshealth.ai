@@ -29,6 +29,8 @@ HD.sourceLinks = (text) => {
 
 const ready = (...ids) => HD.status(...ids);
 const rowsOf = (id) => (Array.isArray(dash.data(id).data) ? dash.data(id).data : []);
+// the NHS record's diabetes medicines plus Mounjaro (see HD.glucoseMeds in calcs.js, 18 Dec 2026)
+const glucoseRows = () => HD.glucoseMeds(rowsOf('nhs_medicines'), rowsOf('med_list'));
 const periodRow = () => rowsOf('period')[0];
 // The masthead chart and the headline sparklines start where the story starts (or three years back, if that is earlier),
 // so the peak weight they mark never slides out of view.
@@ -49,7 +51,7 @@ const monthPts = (rows, key, x) => rows.filter((r) => r[key] !== null && r[key] 
   .map((r) => ({ d: d3.utcDay.offset(HD.date(r.month), 14), v: +r[key], r })).filter((p) => !x || (p.d >= x[0] && p.d <= x[1]));
 const chartDraw = (name, update) => dash.draw(name, { mount: (el) => HD.mount(el), update, unmount: (el, c) => c.destroy() });
 const diabetesStops = (meds) => {
-  const byName = d3.group(meds.filter((m) => m.purpose === 'Type 2 diabetes'), (m) => m.medicine);
+  const byName = d3.group(meds, (m) => m.medicine);
   return [...byName].map(([name, rows]) => {
     const later = rows.some((r) => !r.end);
     const end = d3.max(rows, (r) => r.end);
@@ -140,7 +142,7 @@ dash.draw('spark', (el) => {
   if (kind === 'steps') pts = monthPts(rowsOf('activity_monthly'), 'steps', x);
   if (kind === 'distance') pts = monthPts(rowsOf('activity_monthly'), 'distance_km', x);
   if (kind === 'meds') {
-    const diab = rowsOf('nhs_medicines').filter((m) => m.purpose === 'Type 2 diabetes');
+    const diab = glucoseRows();
     const count = (iso) => new Set(diab.filter((m) => (!m.start || m.start <= iso) && (!m.end || m.end > iso)).map((m) => m.medicine)).size;
     pts = d3.utcWeek.range(x[0], x[1]).map((d) => ({ d, v: count(d3.utcFormat('%Y-%m-%d')(d)) }));
     pts.push({ d: x[1], v: count(p.asof) });
@@ -176,7 +178,7 @@ chartDraw('hero-chart', (el, c) => {
 // ======================= Body =======================
 
 chartDraw('weight-chart', (el, c) => {
-  if (!HD.ready(el, c, ready('withings', 'body_kpis', 'nhs_medicines', 'period'))) return;
+  if (!HD.ready(el, c, ready('withings', 'body_kpis', 'nhs_medicines', 'med_list', 'period'))) return;
   const p = periodRow(), k = HD.byMetric(rowsOf('body_kpis'));
   if (!p || !k.height) return HD.message(c, 'No Withings Scale readings yet');
   const x = HD.domain(p);
@@ -192,7 +194,7 @@ chartDraw('weight-chart', (el, c) => {
     label: 'Weight from every Withings Scale reading, with BMI class bands and the dates diabetes medicines stopped',
     height: (w) => (w < 520 ? 300 : 380), x, y: [ext[0] - 4, ext[1] + 4], yTicks: 6, yFormat: (v) => `${v} kg`,
     bands: bmiBands(k.height.now ** 2), bandLabels: 'outside',
-    vlines: diabetesStops(rowsOf('nhs_medicines')),
+    vlines: diabetesStops(glucoseRows()),
     series: [{ id: 'w', label: 'Weight', type: 'line', points: pts, color, width: 2, breakGap: 50 * 864e5, dots: pts.length > 160 ? 2 : 2.75, fmt: (v) => `${HD.f1(v)} kg` }],
     labels: [{ d: peak.d, v: peak.v, text: `${isPeak ? 'Peak ' : ''}${HD.f1(peak.v)} kg`, pos: 'right', dot: true, color }, { d: last.d, v: last.v, text: `${HD.f1(last.v)} kg`, pos: 'below', dot: true, color }],
     tip: (near, best) => ({
@@ -262,17 +264,17 @@ dash.draw('comp-bars', (el) => {
 
 // ======================= Blood sugar =======================
 
-const MED_ORDER = ['Metformin', 'Trulicity (dulaglutide)', 'Empagliflozin', 'Atorvastatin', 'Amitriptyline'];
-const PURPOSE_COLOR = { 'Type 2 diabetes': 0, Cholesterol: 1, 'Nerve pain in feet': 2 };
+const MED_ORDER = ['Metformin', 'Trulicity (dulaglutide)', 'Empagliflozin', 'Mounjaro', 'Atorvastatin', 'Amitriptyline'];
+const PURPOSE_COLOR = { 'Type 2 diabetes': 0, 'Weight loss (it also lowers blood sugar)': 0, Cholesterol: 1, 'Nerve pain in feet': 2 };
 
 chartDraw('sugar-chart', (el, c) => {
-  if (!HD.ready(el, c, ready('nhs_results', 'nhs_medicines', 'period'))) return;
+  if (!HD.ready(el, c, ready('nhs_results', 'nhs_medicines', 'med_list', 'period'))) return;
   const p = periodRow();
   if (!p) return;
   const x = HD.domain(p, { min: '2023-06-01' });
   const pts = rowsOf('nhs_results').filter((r) => r.marker === 'HbA1c' && r.value !== null).map((r) => ({ d: HD.date(r.date), v: +r.value, note: r.note }))
     .sort((a, b) => a.d - b.d).filter((q) => q.d >= x[0] && q.d <= x[1]);
-  const meds = rowsOf('nhs_medicines');
+  const meds = [...rowsOf('nhs_medicines'), ...glucoseRows().filter((m) => m.own)];
   const names = [...new Set(meds.map((m) => m.medicine))].sort((a, b) => (MED_ORDER.indexOf(a) + 99) % 99 - (MED_ORDER.indexOf(b) + 99) % 99);
   const shortDose = (s) => s.replace('twice daily', '×2 a day').replace('once daily', 'once a day').replace(' weekly injection', ' weekly').replace('nightly', 'at night');
   const rows = names.map((name) => {
@@ -315,8 +317,8 @@ chartDraw('sugar-chart', (el, c) => {
         title: `${sg.m.medicine}, ${sg.m.dose}`,
         rows: [
           { label: 'For', value: sg.m.purpose },
-          { label: 'From', value: sg.m.start ? HD.fDay(HD.date(sg.m.start)) : 'before records' },
-          { label: 'To', value: sg.m.end ? HD.fDay(HD.date(sg.m.end)) : 'still taking' },
+          { label: 'From', value: sg.m.start ? (sg.m.start_month ? HD.fMonth : HD.fDay)(HD.date(sg.m.start)) : 'before records' },
+          { label: 'To', value: sg.m.end ? (sg.m.end_month ? HD.fMonth : HD.fDay)(HD.date(sg.m.end)) : 'still taking' },
         ],
         note: [sg.m.start_note, sg.m.end_note].filter(Boolean).join('. ') || null,
       }),
@@ -516,7 +518,7 @@ chartDraw('sleep-chart', (el, c) => {
 
 dash.draw('conditions', (ul) => {
   if (ready('nhs_conditions') !== 'ok') { ul.replaceChildren(); return; }
-  const tone = (s) => (/^No diabetes medication/.test(s) ? 'is-good' : /^Active/.test(s) ? 'is-warn' : 'is-none');
+  const tone = (s) => (/^(No diabetes medication|Off NHS diabetes medicines)/.test(s) ? 'is-good' : /^Active/.test(s) ? 'is-warn' : 'is-none');
   ul.replaceChildren(...rowsOf('nhs_conditions').map((r) => {
     const li = document.createElement('li');
     const t = document.createElement('span'); t.className = 'hd-li-t'; t.textContent = r.condition;
@@ -528,16 +530,37 @@ dash.draw('conditions', (ul) => {
 });
 
 dash.draw('meds-now', (ul) => {
-  if (ready('nhs_medicines', 'period') !== 'ok' || !periodRow()) { ul.replaceChildren(); return; }
+  if (ready('nhs_medicines', 'med_list', 'period') !== 'ok' || !periodRow()) { ul.replaceChildren(); return; }
   const asof = periodRow().asof;
-  const now = rowsOf('nhs_medicines').filter((m) => !m.end || m.end > asof);
+  // NHS repeat medicines, plus glucose-lowering ones prescribed outside the NHS (Mounjaro), so the list is complete
+  const now = [...rowsOf('nhs_medicines'), ...glucoseRows().filter((m) => m.own)].filter((m) => !m.end || m.end > asof);
   ul.replaceChildren(...now.map((m) => {
     const li = document.createElement('li');
     const t = document.createElement('span'); t.className = 'hd-li-t'; t.textContent = `${m.medicine} ${m.dose}`;
-    const d = document.createElement('span'); d.className = 'hd-li-d'; d.textContent = `${m.purpose}${m.start ? `, since ${HD.fMonth(HD.date(m.start))}` : ''}`;
+    const d = document.createElement('span'); d.className = 'hd-li-d'; d.textContent = `${m.purpose}${m.start ? `, since ${HD.fMonth(HD.date(m.start))}` : ''}${m.own ? '. Not in the NHS record' : ''}`;
     li.append(t, d);
     return li;
   }));
+});
+
+// The remission note under the HbA1c chart (18 Dec 2026). Remission needs an HbA1c under 48 at least 3 months after
+// the last glucose-lowering medicine, Mounjaro included, so there is no test date while one is still taken.
+dash.draw('remission-note', (el) => {
+  if (ready('clinical_kpis', 'nhs_results') !== 'ok') { el.textContent = ''; return; }
+  const k = rowsOf('clinical_kpis').find((r) => r.metric === 'diabetes_meds');
+  if (!k) { el.textContent = ''; return; }
+  const prose = (n) => (n.includes('(') ? n.split(' (')[0] : n.toLowerCase()); // "metformin", "Trulicity"
+  const out = [];
+  if (k.record_stop) {
+    const after = rowsOf('nhs_results').filter((r) => r.marker === 'HbA1c' && r.value !== null && r.value !== '' && r.date > k.record_stop)
+      .sort((a, b) => d3.ascending(a.date, b.date))[0];
+    out.push(after
+      ? `My HbA1c on ${HD.fDay(HD.date(after.date))} was ${after.value} mmol/mol, the first since ${prose(k.record_stop_name)} stopped on ${k.record_stop_label}.`
+      : `My next HbA1c is the first since ${prose(k.record_stop_name)} stopped on ${k.record_stop_label}.`);
+  }
+  if (k.taking) out.push(`The remission test comes ${REFS.remission_months} months after my last ${k.taking} dose.`);
+  else if (k.extra) out.push(`The last one stopped on ${k.now_label}, so that test is due from ${k.extra}.`);
+  el.textContent = out.join(' ');
 });
 
 // ======================= Milestones =======================

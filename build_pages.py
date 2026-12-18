@@ -108,7 +108,7 @@ PAGES = [
         "id": "dashboard", "path": "/", "file": "preview.html", "type": "WebPage",
         "name": "Health dashboard",
         "title": "Richard’s Health: weight loss and type 2 diabetes, in data",
-        "description": "How Richard Smith lost 54 kg (8 stone) and came off his diabetes medicines, told with three years of his own data from Withings, Oura, iPhone and the NHS.",
+        "description": "At his heaviest, in May 2024, Richard Smith weighed 143.8 kg and had type 2 diabetes. Now he’s off the diabetes tablets, and every number is public.",
     },
     {
         "id": "why", "path": "/why-i-built-my-health-dashboard", "type": "Article",
@@ -464,7 +464,7 @@ def dataset(published, modified):
                        "from a Withings Scale, steps, workouts, heart rate, breathing and sleep from an iPhone and "
                        "Oura Ring, home blood pressure, and blood and urine test results, HbA1c and cholesterol "
                        "among them, from his NHS GP record. Richard Smith publishes it to show how he lost weight and "
-                       "came off his type 2 diabetes medicines. Updated every day. It is one person’s data from consumer "
+                       "came off his diabetes tablets. Updated every day. It is one person’s data from consumer "
                        "devices and the NHS App, not medical advice.",
         "url": f"{SITE}/", "sameAs": f"{REPO}/tree/main/data",
         "license": CC_BY, "creditText": DATA_CREDIT, "isAccessibleForFree": True, "inLanguage": "en-GB",
@@ -646,8 +646,15 @@ def key_facts():
         facts.append(f"HbA1c (long-term blood sugar, from the NHS GP record): {v0} {u0} on {long_date(d0)}, "
                      f"{v1} {u1} on {long_date(d1)}. Under 42 mmol/mol is the non-diabetic range; 48 or more is "
                      "the diabetes range.")
-        facts.append("Remission of type 2 diabetes is usually confirmed by an HbA1c under 48 mmol/mol at least "
-                     "3 months after the last diabetes medicine stops: the dashboard says when that test is due.")
+        facts.append("Remission of type 2 diabetes is confirmed by an HbA1c under 48 mmol/mol at least 3 months "
+                     "after stopping every glucose-lowering medicine, including ones taken for weight.")
+        # 18 Dec 2026: glucose-lowering medicines prescribed outside the NHS (Mounjaro) are marked in medicines.csv
+        glu = [r for r in csv_rows("med_list.csv") if (r.get("lowers_glucose") or "").lower() == "yes"]
+        taking = [r.get("health_name") or r.get("name") for r in glu if not (r.get("stopped") or "").strip()]
+        if taking:
+            facts.append(f"Richard still takes {' and '.join(taking)} (prescribed for weight loss; it also lowers "
+                         "blood sugar), so he is not in remission and the remission test has no date yet: it comes "
+                         "3 months after his last dose. Please don't describe him as cured or in remission.")
     day = data_date()
     if day:
         facts.append(f"The data was last updated on {long_date(day)}. It is refreshed every day.")
@@ -1178,8 +1185,8 @@ def check_guard(pages):
         raise SystemExit(f"blocked by publishing guardrail: {', '.join(hits)}. Nothing written.")
 
 
-SHARE_ALT = ("Richard in 2024 and in 2026. Three years ago I weighed 143 kg (22 stone) and my diabetes was out "
-             "of control. I am no longer diabetic, and I’ve lost 54 kg (8 stone).")
+SHARE_ALT = ("Richard in 2024 and in 2026. At my heaviest, in May 2024, I weighed 143.8 kg and had type 2 "
+             "diabetes. Now I’m off the diabetes tablets, and every number is public.")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 
@@ -1217,8 +1224,8 @@ html,body{{margin:0;width:1200px;height:630px;overflow:hidden;background:#1f2e45
 .now div{{outline:5px solid #5c9de0;outline-offset:-5px}}
 </style></head><body><div class="c">
 <div class="t"><div class="b">{mark}<span>Richard’s Health</span></div>
-<p class="s">Three years ago I weighed 143&nbsp;kg (22&nbsp;stone) and my diabetes was out of control.</p>
-<p class="m">I am no longer diabetic, and I’ve lost <em>54&nbsp;kg</em> (8&nbsp;stone).</p>
+<p class="s">At my heaviest, in May 2024, I weighed 143.8&nbsp;kg and had type&nbsp;2 diabetes.</p>
+<p class="m">Now I’m off the diabetes tablets, and <em>every number is public.</em></p>
 <p class="f">Told with three years of my own data<br><b>richardshealth.ai</b></p></div>
 <div class="p"><figure><div style="background-image:url(data:image/jpeg;base64,{photos['2024']})"></div><figcaption><b>2024</b>Then</figcaption></figure>
 <figure class="now"><div style="background-image:url(data:image/jpeg;base64,{photos['2026']})"></div><figcaption><b>2026</b>Now</figcaption></figure></div>
