@@ -312,3 +312,5 @@
 .hd .hd-ba__weight { color: var(--color-fg-muted); }
 .hd .hd-ba__weight b { color: var(--lk-ink); }
 .hd .hd-ba__card--now img { outline: 4px solid var(--lk-blue); outline-offset: -4px; }
+/* full-length photos (18 Dec 2026) show whole, on the card colour, rather than cropped to the frame */
+.hd .hd-ba__card--full img, .hd .hd-press__photo--full img { object-fit: contain; }
