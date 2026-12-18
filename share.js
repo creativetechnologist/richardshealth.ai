@@ -30,3 +30,11 @@
     });
   });
 })();
+
+// Follow buttons (18 Dec 2026): each click goes to Google Tag Manager as a follow_click event with the network's
+// name (instagram, x, bluesky), so Analytics can show who follows from the site. Nothing is sent when cookies are off.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-follow]');
+  if (!a) return;
+  (window.dataLayer = window.dataLayer || []).push({ event: 'follow_click', follow_network: a.dataset.follow, page_path: location.pathname });
+});

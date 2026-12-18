@@ -2,3 +2,5 @@
 docs/
 # The site app is its own Railway service (site-app/Dockerfile); its code is never served as files.
 site-app/
+# Tools for running the site (tools/utm.py) are never served as files.
+tools/

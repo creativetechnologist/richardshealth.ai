@@ -269,3 +269,21 @@
 .hd .hd-dcard__line { font-size: 14px; line-height: 1.45; color: var(--color-fg-muted); }
 .hd .hd-dcards__foot { margin-top: 20px; font-size: 14px; color: var(--color-fg-muted); }
 .hd .hd-side .hd-side__sub a[aria-current="page"] { color: var(--lk-ink); font-weight: 600; box-shadow: inset 3px 0 0 var(--lk-blue); }
+
+/* Follow strip (18 Dec 2026): joined to the headline figures on the Overview, and under the previous and next
+   buttons on every dashboard page. Instagram and X are the large buttons (January's follower targets). */
+.hd .hd-follow { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 14px 16px 14px 24px; border-radius: 24px; background: var(--lk-blue-soft); }
+.hd .hd-follow__label { font-weight: 600; font-size: 15px; color: var(--lk-ink); }
+.hd .hd-follow__links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.hd .hd-follow__btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 16px 6px 10px; border-radius: 12px; background: var(--lk-bg); color: var(--lk-ink); font-size: 14px; text-decoration: none; }
+.hd .hd-follow__btn svg, .hd .hd-follow__icon svg { flex: none; width: 24px; height: 24px; border-radius: 6px; }
+.hd .hd-follow__net { font-weight: 600; }
+.hd .hd-follow__at { color: var(--color-fg-muted); }
+.hd .hd-follow__icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--lk-bg); }
+.hd .hd-follow__btn:hover, .hd .hd-follow__icon:hover { box-shadow: inset 0 0 0 2px var(--lk-blue); }
+.hd .hd-follow a:focus-visible { outline: 3px solid var(--lk-blue); outline-offset: 2px; }
+.hd .hd-follow--page { margin-top: 16px; }
+@media (max-width: 640px) {
+  .hd .hd-follow { padding: 14px 16px; border-radius: 20px; }
+  .hd .hd-follow__at { display: none; }
+}

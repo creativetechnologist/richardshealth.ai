@@ -1,52 +1,52 @@
 {
  "dashboard": {
   "published": "2026-11-29",
-  "fingerprint": "22e0811041ac",
+  "fingerprint": "cd40e721a574",
   "modified": "2026-12-18"
  },
  "weight-and-body-composition": {
   "published": "2026-12-18",
-  "fingerprint": "502ba2a3c335",
+  "fingerprint": "b949e13ac11d",
   "modified": "2026-12-18"
  },
  "hba1c-blood-sugar-diabetes-medicines": {
   "published": "2026-12-18",
-  "fingerprint": "ae8df2551113",
+  "fingerprint": "bf3154d40fe9",
   "modified": "2026-12-18"
  },
  "blood-pressure-and-cholesterol": {
   "published": "2026-12-18",
-  "fingerprint": "0d7253d23efe",
+  "fingerprint": "851db2db8bb6",
   "modified": "2026-12-18"
  },
  "blood-test-results": {
   "published": "2026-12-18",
-  "fingerprint": "cca0239170e8",
+  "fingerprint": "54c8278992d5",
   "modified": "2026-12-18"
  },
  "steps-walking-and-workouts": {
   "published": "2026-12-18",
-  "fingerprint": "e8a611dd8dc2",
+  "fingerprint": "647ecf59668a",
   "modified": "2026-12-18"
  },
  "sleep-and-resting-heart-rate": {
   "published": "2026-12-18",
-  "fingerprint": "6975ff4ec952",
+  "fingerprint": "962d72b21ef3",
   "modified": "2026-12-18"
  },
  "conditions-and-care": {
   "published": "2026-12-18",
-  "fingerprint": "17934b20ed11",
+  "fingerprint": "261b2b2e6795",
   "modified": "2026-12-18"
  },
  "medicines-and-supplements": {
   "published": "2026-12-18",
-  "fingerprint": "98e3ffce6ce2",
+  "fingerprint": "ec1551917c19",
   "modified": "2026-12-18"
  },
  "weight-loss-timeline": {
   "published": "2026-12-18",
-  "fingerprint": "5ca0ae124b78",
+  "fingerprint": "f888a929d402",
   "modified": "2026-12-18"
  },
  "data-sources": {
