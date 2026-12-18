@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-18T14:12:08+00:00",
+  "exported_at": "2026-12-18T15:09:22+00:00",
   "full_export_ends": "2026-11-14",
   "today_excluded_from": [
     "activity",
@@ -22,9 +22,9 @@
       "last": "2026-12-17"
     },
     "sleep": {
-      "rows": 580,
+      "rows": 581,
       "first": "2025-04-17",
-      "last": "2026-12-17"
+      "last": "2026-12-18"
     },
     "workouts": {
       "rows": 1119,

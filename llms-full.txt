@@ -1279,18 +1279,18 @@ Data status
 
 ## Data sources
 
-Where every number on this site comes from, and how current each source is. Last refreshed 18 Dec, 14:12. The dashboard refreshes once a day, in the morning.
+Where every number on this site comes from, and how current each source is. Last refreshed 18 Dec, 15:09. The dashboard refreshes once a day, in the morning.
 
 | Data | From | Latest data | Last changed here | Status |
 |---|---|---|---|---|
 | Steps and walking Each day is added the morning after, once complete | iPhone and Oura Ring | 17 Dec 2026 | 18 Dec, 14:12 | Up to date |
 | Heart rate and breathing Each day is added the morning after, once complete | Oura Ring | 17 Dec 2026 | 18 Dec, 14:12 | Up to date |
-| Sleep Each night is dated by the morning you wake | Oura Ring | 17 Dec 2026 | 18 Dec, 14:12 | 1 day behind |
+| Sleep Each night is dated by the morning you wake | Oura Ring | 18 Dec 2026 | 18 Dec, 15:09 | Up to date |
 | Weight and body composition Only on days you weigh in | Withings Scale | 6 Dec 2026 | 8 Dec, 11:11 | 12 days ago |
 | Workouts Only on days with a workout | Oura Ring and Peloton | 17 Dec 2026 | 18 Dec, 13:11 | Yesterday |
 | Home blood pressure Only when a reading is logged | Apple Health | 5 Dec 2026 | 6 Dec, 04:51 | 13 days ago |
 | Medicines and orders Latest order date | Medicines folder | 10 Nov 2026 | 18 Dec, 13:11 | 38 days ago |
-| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 18 Dec, 12:00 | 18 Dec, 14:12 | Up to date |
+| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 18 Dec, 14:00 | 18 Dec, 15:09 | Up to date |
 
 Steps, heart rate, sleep and the phone export follow a daily schedule, so their status says whether they arrived on time. Weight, workouts, blood pressure and medicines change only when there is something new, so their status says how long ago the latest was. Times are UK time. The NHS record isn’t listed, as it is copied by hand: test results up to 24 November 2026, and conditions, medicines and events from the NHS App record of 15 November 2026.
 
@@ -1301,7 +1301,7 @@ About this data: sources, definitions and caveats
 | Withings Scale | Weight, BMI, body fat and lean mass | Jul 2021 | Dec 2026 | 230 |
 | iPhone and Oura Ring | Steps, walking distance, floors, walking speed and step length | Jan 2021 | Dec 2026 | 2,165 |
 | Oura Ring: heart | Daily lowest, average and highest heart rate; breathing rate | Apr 2025 | Dec 2026 | 602 |
-| Oura Ring: sleep | Time in bed, awake and in each sleep stage | Apr 2025 | Dec 2026 | 580 |
+| Oura Ring: sleep | Time in bed, awake and in each sleep stage | Apr 2025 | Dec 2026 | 581 |
 | Oura Ring and Peloton | Workouts | Apr 2025 | Dec 2026 | 1,119 |
 | Apple Health | Home blood pressure readings | Jun 2024 | Dec 2026 | 18 |
 | NHS App: results | Blood, urine and clinic measurements | Mar 2024 | Nov 2026 | 270 |
@@ -1388,7 +1388,7 @@ Built with Claude in about a week. A Withings Scale, an Oura Ring, a phone and m
 
 Rows of health data
 
-5,026
+5,027
 
 Sources
 
@@ -1400,7 +1400,7 @@ Hourly
 
 Dashboard last refreshed
 
-18 Dec, 14:12
+18 Dec, 15:09
 
 ### From device to dashboard
 
@@ -1968,25 +1968,25 @@ From 143.8 kg at my heaviest, in May 2024, to 89.8 kg now. Each photo has my wei
 
 Oldest first. Every reading is on the weight page.
 
-February 2023 At my desk at home. Weight: —
+February 2023 At my desk at home. Weight: 134.4 kg on 3 Feb 2023
 
-March 2023 Mowing the lawn. Weight: —
+March 2023 Mowing the lawn. Weight: 137.1 kg on 25 Mar 2023
 
-July 2023 At home with the cat. Weight: —
+July 2023 At home with the cat. Weight: 131.2 kg on 5 Jul 2023
 
-2024 A studio portrait, in my heaviest year. Heaviest: —
+2024 A studio portrait, in my heaviest year. Heaviest: 143.8 kg on 31 May 2024
 
 2025 Midway.
 
-July 2026 At the office. Weight: —
+July 2026 At the office. Weight: 99.0 kg on 6 Jul 2026
 
-July 2026 In a blue jacket and jeans. Weight: —
+July 2026 In a blue jacket and jeans. Weight: 95.9 kg on 23 Jul 2026
 
-September 2026 A studio portrait. Weight: —
+September 2026 A studio portrait. Weight: 94.3 kg on 28 Sep 2026
 
-November 2026 In the garden, in a navy overcoat. Weight: —
+November 2026 In the garden, in a navy overcoat. Weight: 90.7 kg on 24 Nov 2026
 
-2026 Now. Latest: —
+2026 Now. Latest: 89.8 kg on 6 Dec 2026
 
 ### 2026, now
 
@@ -2015,22 +2015,22 @@ For journalists, producers and writers: the story in 150 words, the key figures 
 
 In May 2024, Richard Smith weighed 143.8 kg. He had lived with type 2 diabetes since 2010, and his HbA1c, the blood test used to diagnose and monitor it, was 61 mmol/mol, well inside the diabetes range.
 
-Since then he has lost — kg. His HbA1c is down to 31, in the non-diabetic range, and he has stopped the three diabetes medicines his GP prescribed. He still takes Mounjaro, at a dose he is reducing, so he isn’t in remission: that can only be tested 3 months after his last dose.
+Since then he has lost 54 kg. His HbA1c is down to 31, in the non-diabetic range, and he has stopped the three diabetes medicines his GP prescribed. He still takes Mounjaro, at a dose he is reducing, so he isn’t in remission: that can only be tested 3 months after his last dose.
 
 Richard, CEO of the Guildford technology consultancy Formulate, publishes every number at richardshealth.ai: each Withings Scale reading, his sleep and heart rate from an Oura Ring, his steps, and every test in his NHS record, updated daily. He built the site with Claude, Anthropic’s AI, in about a week.
 
 ### Key figures
 
-Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 8 Dec, 19:11.
+Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 18 Dec, 15:09.
 
 | Figure | Then | Now | Source |
 |---|---|---|---|
 | Weight | 143.8 kg at the heaviest, 31 May 2024 | 89.8 kg, 6 Dec 2026: 54.0 kg lost | Withings Scale |
 | BMI | 38.6, Obese (class II) | 24.1, Healthy weight | Withings Scale |
-| HbA1c (mmol/mol) | 61, Apr 2024 | 31, — | NHS GP record |
-| Clinic blood pressure | 135 / 95, Apr 2024 | 124 / 78, — | NHS GP record |
-| Walking a day | 1.3 km, first 12 months | 4.3 km, last 12 months | iPhone and Oura Ring |
-| Glucose-lowering medicines | 3, Nov 2023 | 0: — | NHS GP record, and Richard |
+| HbA1c (mmol/mol) | 61, Apr 2024 | 31, Oct 2026 | NHS GP record |
+| Clinic blood pressure | 135 / 95, Apr 2024 | 124 / 78, Apr 2026 | NHS GP record |
+| Walking a day | 1.3 km, first 12 months | 4.1 km, last 12 months | iPhone and Oura Ring |
+| Glucose-lowering medicines | 3, Nov 2023 | 1: Mounjaro, dose being reduced | NHS GP record, and Richard |
 
 The next HbA1c is due in late January 2027, the first since metformin stopped. Every chart behind these figures is on the dashboard.
 
@@ -2201,7 +2201,7 @@ An Oura Ring 4 that I wear day and night. Since 16 Apr 2025 it has tracked my he
 
 Nights of sleep recorded
 
-580
+581
 
 Days of heart rate data
 
