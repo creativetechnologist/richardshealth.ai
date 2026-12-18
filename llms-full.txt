@@ -2457,7 +2457,7 @@ If I change how the site uses personal data, I will update this page and the dat
 # Cookie policy
 
 Address: https://richardshealth.ai/cookie-policy
-Last changed: 7 December 2026
+Last changed: 18 December 2026
 
 ## Cookie policy
 
