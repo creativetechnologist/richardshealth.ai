@@ -13,7 +13,7 @@ Richard’s Health Personal health record
 
 Richard’s health record, Nov 2023 to Dec 2026
 
-## Three years ago I weighed 143 kg (22 stone), my diabetes was out of control and my long-term health outlook was dire. I am no longer diabetic, I’ve lost 54 kg (8 stone) in 30 months
+## At my heaviest, in May 2024, I weighed 143.8 kg and had type 2 diabetes. Now I’m 89.8 kg, off the diabetes tablets, and every number is public.
 
 2026 Now
 
@@ -27,7 +27,7 @@ Weight lost since the peak
 
 143.8 kg on 31 May 2024 to 89.8 kg on 6 Dec 2026
 
-Weight is down 54.0 kg from its May 2024 peak, and BMI has moved from Obese (class II) to Healthy weight. HbA1c has fallen from 61 to 31 mmol/mol (≈ 9.7 to 5.3 mmol/L), diabetes medicines have gone from 3 to 0, and daily walking distance is up 3.2 times.
+Weight is down 54.0 kg from its May 2024 peak, and BMI has moved from Obese (class II) to Healthy weight. HbA1c has fallen from 61 to 31 mmol/mol (≈ 9.7 to 5.3 mmol/L), glucose-lowering medicines have gone from 3 to 1, and daily walking distance is up 3.2 times.
 
 Share my story
 
@@ -35,7 +35,7 @@ LinkedIn X Facebook WhatsApp Bluesky Threads Reddit Email
 
 Data to 15 December 2026, from a Withings Scale, an Oura Ring, an iPhone and the NHS App record. GP test results are from the NHS App, the latest from 24 November 2026, and are added as new ones come in. Point at any chart for detail. Built with Claude: see how.
 
-Refreshed 18 Dec, 12:05. See data status
+Refreshed 18 Dec, 13:05. See data status
 
 #### BMI
 
@@ -77,13 +77,13 @@ Latest clinic reading, Apr 2026
 
 From 135 / 95 in Apr 2024
 
-#### Diabetes medicines
+#### Glucose-lowering medicines
 
-0 taken now
+1 taken now
 
-Last stopped 21 Oct 2026
+Mounjaro, dose being reduced
 
-3 fewer
+2 fewer
 
 From 3 in Nov 2023
 
@@ -97,15 +97,59 @@ average, last 12 months (iPhone)
 
 From 1.3 km in the first year
 
+Follow the numbers as they change
+
+Instagram @richards_health X @richardshealth
+
+The dashboard
+
+### Every number, page by page
+
+Each page has the charts and the full record for one part of the story. Use the previous and next buttons, or the arrow keys, to read it straight through.
+
+- 2 Weight and body composition Every Withings Scale reading: weight, BMI and body fat.
+- 3 HbA1c, blood sugar and diabetes medicines Every HbA1c test, with the medicines taken at the time.
+- 4 Blood pressure and cholesterol Clinic and home blood pressure, and cholesterol against its target.
+- 5 Blood test results Every blood and urine test, and whether it was in range.
+- 6 Steps, walking and workouts Daily steps and walking distance, and every workout.
+- 7 Sleep and resting heart rate Sleep, breathing and the lowest heart rate of each day.
+- 8 Conditions and care Diagnosed conditions, their treatment and the medicines taken now.
+- 9 Medicines and supplements What I take, what it’s for and where it comes from.
+- 10 Three years, step by step Every milestone, from the scale, the GP record and the activity data.
+
+Where every number comes from, and how current it is: Data sources.
+
+Pass it on
+
+### Know someone this could help?
+
+Every chart here comes from my own Withings Scale, Oura Ring, phone and NHS record. If it might spur someone on, please share it.
+
+LinkedIn X Facebook WhatsApp Bluesky Threads Reddit Email
+
+1 of 10 Next Weight and body composition
+
+---
+
+# Weight and body composition
+
+Address: https://richardshealth.ai/weight-and-body-composition
+Last changed: 18 December 2026
+
+- Dashboard
+- Weight and body composition
+
 Body
 
-### Weight and body composition
+## Weight and body composition
 
-Down 54.0 kg (38%) from the peak on 31 May 2024. Going by the Withings Scale’s body-fat readings, about 84% of the weight lost was fat.
+Every reading from the Withings Scale at home since November 2023: weight, BMI and body fat. Down 54.0 kg (38%) from the peak on 31 May 2024. Going by the Withings Scale’s body-fat readings, about 84% of the weight lost was fat.
+
+Previous Overview 2 of 10 Next HbA1c, blood sugar and diabetes medicines
 
 #### Weight, every Withings Scale reading
 
-Shaded bands are BMI classes for a height of 1.93 m. Dashed lines mark when diabetes medicines stopped.
+Shaded bands are BMI classes for a height of 1.93 m. Dashed lines mark when glucose-lowering medicines stopped.
 
 #### Fat mass and lean mass
 
@@ -142,28 +186,64 @@ Lean 73.7
 
 Averages of the first 60 days of body-fat readings (Jun to Aug 2024) against the last 60 days. Lean mass includes muscle, bone and water. Withings Scale estimates are best read as trends.
 
+Previous Overview 2 of 10 Next HbA1c, blood sugar and diabetes medicines
+
+Follow the numbers as they change
+
+Instagram @richards_health X @richardshealth
+
+---
+
+# HbA1c, blood sugar and diabetes medicines
+
+Address: https://richardshealth.ai/hba1c-blood-sugar-diabetes-medicines
+Last changed: 18 December 2026
+
+- Dashboard
+- HbA1c, blood sugar and diabetes medicines
+
 Blood sugar
 
-### HbA1c and diabetes medicines
+## HbA1c, blood sugar and diabetes medicines
 
-HbA1c, a measure of average blood sugar over two to three months, has fallen from 61 to 31 mmol/mol (≈ 9.7 to 5.3 mmol/L). Diabetes medicines went from 3 to 0.
+Every HbA1c test in my GP record in the NHS App, with each glucose-lowering medicine and when it started and stopped. HbA1c, a measure of average blood sugar over two to three months, has fallen from 61 to 31 mmol/mol (≈ 9.7 to 5.3 mmol/L). Glucose-lowering medicines went from 3 to 1.
+
+Previous Weight and body composition 3 of 10 Next Blood pressure and cholesterol
 
 #### Every HbA1c test, with the medicines taken at the time
 
 - Diabetes range, 48 and over (≈ 7.8 mmol/L)
 - Raised
 - Non-diabetic, under 42 (≈ 6.9 mmol/L)
-- Diabetes medicine
+- Glucose-lowering medicine
 - Cholesterol
 - Nerve pain
 
-Remission of type 2 diabetes is usually confirmed by an HbA1c under 48 mmol/mol (≈ 7.8 mmol/L average blood sugar) at least 3 months after the last diabetes medicine stops. The last one stopped on 21 Oct 2026, so that test is due from 21 Jan 2027.
+Remission of type 2 diabetes is confirmed by an HbA1c under 48 mmol/mol (≈ 7.8 mmol/L average blood sugar) at least 3 months after stopping every glucose-lowering medicine, including Mounjaro taken for weight. My next HbA1c is the first since metformin stopped on 21 Oct 2026. The remission test comes 3 months after my last Mounjaro dose.
+
+Previous Weight and body composition 3 of 10 Next Blood pressure and cholesterol
+
+Follow the numbers as they change
+
+Instagram @richards_health X @richardshealth
+
+---
+
+# Blood pressure and cholesterol
+
+Address: https://richardshealth.ai/blood-pressure-and-cholesterol
+Last changed: 18 December 2026
+
+- Dashboard
+- Blood pressure and cholesterol
 
 Heart
 
-### Blood pressure and cholesterol
+## Blood pressure and cholesterol
 
-Clinic blood pressure is down from 135 / 95 to 124 / 78, under the 140 / 90 that counts as high in a clinic. Cholesterol has moved less: non-HDL cholesterol is 3.5 mmol/L against a target under 2.5, from 4.2 at the first test, while protective HDL cholesterol is up from 1.13 to 1.44.
+Clinic blood pressure and cholesterol from my GP record, with my own blood pressure readings at home. Clinic blood pressure is down from 135 / 95 to 124 / 78, under the 140 / 90 that counts as high in a clinic. Cholesterol has moved less: non-HDL cholesterol is 3.5 mmol/L against a target under 2.5, from 4.2 at the first test, while protective HDL cholesterol is up from 1.13 to 1.44.
+
+Previous HbA1c, blood sugar and diabetes medicines 4 of 10 Next Blood test results
 
 #### Blood pressure
 
@@ -181,11 +261,29 @@ mmol/L. Lower total and non-HDL, higher HDL, is better.
 - Total
 - HDL
 
+Previous HbA1c, blood sugar and diabetes medicines 4 of 10 Next Blood test results
+
+Follow the numbers as they change
+
+Instagram @richards_health X @richardshealth
+
+---
+
+# Blood test results
+
+Address: https://richardshealth.ai/blood-test-results
+Last changed: 18 December 2026
+
+- Dashboard
+- Blood test results
+
 Blood tests
 
-### Every blood and urine test
+## Blood test results
 
-In the latest full set of tests, on 24 November 2026, 33 of 34 results were in range or on target. Exceptions: Non-HDL cholesterol (above target). Over 14 test days since April 2024, 7 results were outside the normal range, the last on 7 April 2026.
+Every blood and urine test in my GP record, judged against the normal range the lab printed with it. In the latest full set of tests, on 24 November 2026, 33 of 34 results were in range or on target. Exceptions: Non-HDL cholesterol (above target). Over 14 test days since April 2024, 7 results were outside the normal range, the last on 7 April 2026.
+
+Previous Blood pressure and cholesterol 5 of 10 Next Steps, walking and workouts
 
 #### Every result, by test day
 
@@ -547,11 +645,29 @@ All 236 results in one table
 | 23 Apr 2024 | Mean platelet volume | 9.8 | fL | 8.2 to 11.9 | In range |
 | 23 Apr 2024 | Creatine kinase | 44 | U/L | 40 to 320 | In range |
 
+Previous Blood pressure and cholesterol 5 of 10 Next Steps, walking and workouts
+
+Follow the numbers as they change
+
+Instagram @richards_health X @richardshealth
+
+---
+
+# Steps, walking and workouts
+
+Address: https://richardshealth.ai/steps-walking-and-workouts
+Last changed: 18 December 2026
+
+- Dashboard
+- Steps, walking and workouts
+
 Activity
 
-### Steps, walking and workouts
+## Steps, walking and workouts
 
-Over the last 12 months: 7,748 steps and 4.2 km of walking a day, against 1,629 steps and 1.3 km in the first year. 78 days topped 10,000 steps, up from 2.
+Daily steps and walking distance from my iPhone and Oura Ring, and every workout I’ve recorded. Over the last 12 months: 7,748 steps and 4.2 km of walking a day, against 1,629 steps and 1.3 km in the first year. 78 days topped 10,000 steps, up from 2.
+
+Previous Blood test results 6 of 10 Next Sleep and resting heart rate
 
 #### Daily average by month
 
@@ -570,11 +686,11 @@ Sessions logged or auto-detected by the Oura Ring, and Peloton rides
 
 Sessions
 
-1,117
+1,119
 
 Hours
 
-481
+482
 
 Kilometres
 
@@ -598,11 +714,29 @@ from 80.6 cm in the first year
 
 Best day: 34,479 steps and 28.9 km on 12 Sep 2026.
 
+Previous Blood test results 6 of 10 Next Sleep and resting heart rate
+
+Follow the numbers as they change
+
+Instagram @richards_health X @richardshealth
+
+---
+
+# Sleep and resting heart rate
+
+Address: https://richardshealth.ai/sleep-and-resting-heart-rate
+Last changed: 18 December 2026
+
+- Dashboard
+- Sleep and resting heart rate
+
 Sleep and recovery
 
-### Resting heart rate, breathing and sleep
+## Sleep and resting heart rate
 
-From the Oura Ring since 16 Apr 2025. The lowest heart rate of the day averaged 72.1 bpm in the first month, reached 60.8 in Feb 2026, and is 68.7 over the last 30 days.
+How long I sleep, my breathing rate at night and the lowest heart rate of each day. From the Oura Ring since 16 Apr 2025. The lowest heart rate of the day averaged 72.1 bpm in the first month, reached 60.8 in Feb 2026, and is 68.7 over the last 30 days.
+
+Previous Steps, walking and workouts 7 of 10 Next Conditions and care
 
 #### Lowest heart rate of the day
 
@@ -622,15 +756,33 @@ Hours a night, monthly average. Last 90 nights: 6.1 h median, against 5.4 h in t
 
 Some nights were exported from the Oura Ring with duplicated stage records; on those nights the stages are scaled back to fit the time in bed.
 
+Previous Steps, walking and workouts 7 of 10 Next Conditions and care
+
+Follow the numbers as they change
+
+Instagram @richards_health X @richardshealth
+
+---
+
+# Conditions and care
+
+Address: https://richardshealth.ai/conditions-and-care
+Last changed: 18 December 2026
+
+- Dashboard
+- Conditions and care
+
 Care
 
-### Conditions and medicines
+## Conditions and care
 
-From the GP and hospital records in the NHS App.
+My diagnosed conditions, how each is treated, and the medicines I take now. From the GP and hospital records in the NHS App.
+
+Previous Sleep and resting heart rate 8 of 10 Next Medicines and supplements
 
 #### Conditions
 
-- Type 2 diabetes No diabetes medication since Oct 2026 Since 2010. HbA1c in the non-diabetic range since April 2025; latest 31 (≈ 5.3 mmol/L, October 2026)
+- Type 2 diabetes Off NHS diabetes medicines since Oct 2026 Since 2010. HbA1c in the non-diabetic range since April 2025; latest 31 (≈ 5.3 mmol/L, October 2026). Still taking Mounjaro for weight, which also lowers blood sugar, so remission can't be confirmed yet
 - Diabetic eye disease (macular oedema in the left eye) Laser treated; hospital eye clinic reviews Since 2024. Found by an optician in July 2024; laser in September 2024 and July 2025
 - Diabetic nerve damage in the feet Managed Amitriptyline; annual diabetic foot checks
 - Raised cholesterol On a statin Atorvastatin; dose raised to 40 mg in April 2026
@@ -641,10 +793,31 @@ From the GP and hospital records in the NHS App.
 
 - Atorvastatin 40 mg nightly Cholesterol, since Apr 2026
 - Amitriptyline 25 mg (1 to 2 a day) Nerve pain in feet, since Oct 2024
+- Mounjaro 15 mg injection Weight loss (it also lowers blood sugar), since May 2026. Not in the NHS record
+
+Previous Sleep and resting heart rate 8 of 10 Next Medicines and supplements
+
+Follow the numbers as they change
+
+Instagram @richards_health X @richardshealth
+
+---
+
+# Medicines and supplements
+
+Address: https://richardshealth.ai/medicines-and-supplements
+Last changed: 18 December 2026
+
+- Dashboard
+- Medicines and supplements
 
 Medications
 
-### What I take and where it comes from
+## Medicines and supplements
+
+What I take, what each one is for and where it comes from, with every order. Prescription medicines are listed as plain fact, not recommendations.
+
+Previous Conditions and care 9 of 10 Next Three years, step by step
 
 #### Prescription
 
@@ -658,7 +831,7 @@ Taken for high cholesterol which I’m trying to bring down naturally without su
 
 Mounjaro, 15 mg, injection
 
-Taken since May 2026 to speed up the last bit of weight loss, now beginning to reduce my dose each month to eventually stop completely. This may be HARD as being diabetic makes me somewhat of a sugar addict and without this I tend to crave food more. See onlinedoctor.superdrug.com/mounjaro.html
+Taken since May 2026 to speed up the last bit of weight loss, now beginning to reduce my dose each month to eventually stop completely. This may be HARD as being diabetic makes me somewhat of a sugar addict and without this I tend to crave food more.
 
 ##### Amitriptyline 25 mg
 
@@ -905,11 +1078,29 @@ For reference only. Each name links to the product on Amazon.
 - Lemsip Max cold and flu Pain, colds and flu, on Amazon
 - Nurofen (ibuprofen) Pain, colds and flu, on Amazon
 
+Previous Conditions and care 9 of 10 Next Three years, step by step
+
+Follow the numbers as they change
+
+Instagram @richards_health X @richardshealth
+
+---
+
+# Three years, step by step
+
+Address: https://richardshealth.ai/weight-loss-timeline
+Last changed: 18 December 2026
+
+- Dashboard
+- Three years, step by step
+
 Milestones
 
-### Three years, step by step
+## Three years, step by step
 
-Withings Scale and activity milestones are worked out from the readings; the rest come from the NHS record. Pick a group to see more.
+Every milestone since November 2023, from the scale, my activity data and my GP record. Withings Scale and activity milestones are worked out from the readings; the rest come from the NHS record. Pick a group to see more.
+
+Previous Medicines and supplements 10 of 10 Back to the start Overview
 
 - 2024
 - 23 Apr
@@ -1054,7 +1245,7 @@ Withings Scale
 
 - 21 Oct
 
-Metformin stopped: no diabetes medication Medicines
+Metformin stopped: the last NHS diabetes medicine Medicines
 
 GP: "Weight was >140kg now 91kg. Has improved diet, exercise, weight massively." Tiredness to be reviewed
 
@@ -1067,477 +1258,6 @@ TSH (thyroid) back in the normal range Clinical
 0.38 mIU/L, normal range 0.35 to 4.94, after 4 results outside it
 
 NHS App test results
-
-Pass it on
-
-### Know someone this could help?
-
-Every chart here comes from my own Withings Scale, Oura Ring, phone and NHS record. If it might spur someone on, please share it.
-
-LinkedIn X Facebook WhatsApp Bluesky Threads Reddit Email
-
-Data status
-
-### How current each source is
-
-Last refreshed 18 Dec, 12:05. The dashboard refreshes once a day, in the morning.
-
-| Data | From | Latest data | Last changed here | Status |
-|---|---|---|---|---|
-| Steps and walking Each day is added the morning after, once complete | iPhone and Oura Ring | 15 Dec 2026 | 16 Dec, 05:11 | 2 days behind |
-| Heart rate and breathing Each day is added the morning after, once complete | Oura Ring | 15 Dec 2026 | 16 Dec, 05:11 | 2 days behind |
-| Sleep Each night is dated by the morning you wake | Oura Ring | 15 Dec 2026 | 15 Dec, 07:47 | 3 days behind |
-| Weight and body composition Only on days you weigh in | Withings Scale | 6 Dec 2026 | 8 Dec, 11:11 | 12 days ago |
-| Workouts Only on days with a workout | Oura Ring and Peloton | 14 Dec 2026 | 15 Dec, 07:47 | 4 days ago |
-| Home blood pressure Only when a reading is logged | Apple Health | 5 Dec 2026 | 6 Dec, 04:51 | 13 days ago |
-| Medicines and orders Latest order date | Medicines folder | 10 Nov 2026 | 29 Nov, 07:12 | 38 days ago |
-| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 15 Dec, 21:00 | 18 Dec, 12:05 | 62 hours behind |
-
-Steps, heart rate, sleep and the phone export follow a daily schedule, so their status says whether they arrived on time. Weight, workouts, blood pressure and medicines change only when there is something new, so their status says how long ago the latest was. Times are UK time. The NHS record isn’t listed, as it is copied by hand: test results up to 24 November 2026, and conditions, medicines and events from the NHS App record of 15 November 2026.
-
-About this data: sources, definitions and caveats
-
-| Source | What it gives | From | To | Rows |
-|---|---|---|---|---|
-| Withings Scale | Weight, BMI, body fat and lean mass | Jul 2021 | Dec 2026 | 230 |
-| iPhone and Oura Ring | Steps, walking distance, floors, walking speed and step length | Jan 2021 | Dec 2026 | 2,163 |
-| Oura Ring: heart | Daily lowest, average and highest heart rate; breathing rate | Apr 2025 | Dec 2026 | 600 |
-| Oura Ring: sleep | Time in bed, awake and in each sleep stage | Apr 2025 | Dec 2026 | 578 |
-| Oura Ring and Peloton | Workouts | Apr 2025 | Dec 2026 | 1,117 |
-| Apple Health | Home blood pressure readings | Jun 2024 | Dec 2026 | 18 |
-| NHS App: results | Blood, urine and clinic measurements | Mar 2024 | Nov 2026 | 270 |
-| NHS App: medicines | Repeat medicines and doses | Oct 2022 | Oct 2026 | 9 |
-| NHS App: conditions | Conditions and how they are managed |  |  | 6 |
-| NHS App: events | Reviews, treatments and vaccines | Mar 2024 | Oct 2026 | 27 |
-
-##### Definitions
-
-- HbA1c is average blood sugar over the previous two to three months. Under 42 mmol/mol (≈ 6.9 mmol/L) is the non-diabetic range; 48 (≈ 7.8 mmol/L) or more is the diabetes range. The mmol/L figures are the average blood sugar each HbA1c works out to (the ADAG study formula), the same units as a finger-prick or sensor reading.
-- BMI is weight divided by height squared: under 25 is a healthy weight and 30 or more is obese.
-- A blood test counts as in range when it sits inside the normal range the lab printed with it, as the NHS App flags it. Labs change their ranges from time to time, so each result is judged against its own. HbA1c has no lab range and uses the bands above; non-HDL cholesterol uses the target of under 2.5 mmol/L for people taking a statin.
-- The cholesterol ratio is total cholesterol divided by HDL (“good”) cholesterol; lower is better.
-- ALT is a liver enzyme; ferritin reflects iron stores and can run high with inflammation or a fatty liver. eGFR measures kidney filtering.
-- The first year means the 12 months from 1 November 2023, when the story starts; the last 12 months end on the latest day of data.
-
-##### Caveats
-
-- Steps: the Oura Ring adds steps from April 2025, including when the phone isn’t carried, so some of the rise is measurement. Walking distance is from the iPhone alone.
-- From 15 November 2026, daily activity, heart rate and sleep come from the hourly sync rather than the full Apple Health export. Sleep, weight, walking distance, floors and lowest heart rate match the export exactly; steps read roughly 10 to 30% higher. The wearable data is refreshed once a day.
-- Body fat and lean mass are the Withings Scale’s bioimpedance estimates: reliable for trends, noisy as single readings.
-- One Withings Scale reading (11 September 2023) was left out because it disagreed with that day’s BMI.
-- Lowest daily heart rate is the lowest Oura Ring reading of the day, a close stand-in for resting heart rate.
-- Clinic and home blood pressure are measured differently; clinic readings usually run higher.
-- GP test results were copied from the NHS App on 26 November 2026, every result from March 2024 on; conditions, medicines and events from the NHS App record of 15 November 2026. Personal identifiers, clinicians’ names and lab comments are left out, and entries the app holds twice are counted once.
-
----
-
-# Weight and body composition
-
-Address: https://richardshealth.ai/weight-and-body-composition
-Last changed: 18 December 2026
-
-- Dashboard
-- Weight and body composition
-
-Body
-
-## Weight and body composition
-
-Every reading from the Withings Scale at home since November 2023: weight, BMI and body fat. Down 54.0 kg (38%) from the peak on 31 May 2024. Going by the Withings Scale’s body-fat readings, about 84% of the weight lost was fat.
-
-Previous Overview 2 of 10 Next HbA1c, blood sugar and diabetes medicines
-
-#### Weight, every Withings Scale reading
-
-Shaded bands are BMI classes for a height of 1.93 m. Dashed lines mark when glucose-lowering medicines stopped.
-
-#### Fat mass and lean mass
-
-Monthly averages of the Withings Scale’s estimates, in kg
-
-- Fat mass
-- Lean mass
-
-#### Where the weight went
-
-Fat mass
-
-17.8 kg
-
-from 55.2 kg
-
-Lean mass
-
-73.7 kg
-
-from 80.9 kg
-
-Averages of the first 60 days of body-fat readings (Jun to Aug 2024) against the last 60 days. Lean mass includes muscle, bone and water. Withings Scale estimates are best read as trends.
-
-Previous Overview 2 of 10 Next HbA1c, blood sugar and diabetes medicines
-
-Follow the numbers as they change
-
-Instagram @richards_health X @richardshealth
-
----
-
-# HbA1c, blood sugar and diabetes medicines
-
-Address: https://richardshealth.ai/hba1c-blood-sugar-diabetes-medicines
-Last changed: 18 December 2026
-
-- Dashboard
-- HbA1c, blood sugar and diabetes medicines
-
-Blood sugar
-
-## HbA1c, blood sugar and diabetes medicines
-
-Every HbA1c test in my GP record in the NHS App, with each glucose-lowering medicine and when it started and stopped. HbA1c, a measure of average blood sugar over two to three months, has fallen from 61 to 31 mmol/mol (≈ 9.7 to 5.3 mmol/L). Glucose-lowering medicines went from 3 to 0.
-
-Previous Weight and body composition 3 of 10 Next Blood pressure and cholesterol
-
-#### Every HbA1c test, with the medicines taken at the time
-
-- Diabetes range, 48 and over (≈ 7.8 mmol/L)
-- Raised
-- Non-diabetic, under 42 (≈ 6.9 mmol/L)
-- Glucose-lowering medicine
-- Cholesterol
-- Nerve pain
-
-Remission of type 2 diabetes is confirmed by an HbA1c under 48 mmol/mol (≈ 7.8 mmol/L average blood sugar) at least 3 months after stopping every glucose-lowering medicine, including Mounjaro taken for weight.
-
-Previous Weight and body composition 3 of 10 Next Blood pressure and cholesterol
-
-Follow the numbers as they change
-
-Instagram @richards_health X @richardshealth
-
----
-
-# Blood pressure and cholesterol
-
-Address: https://richardshealth.ai/blood-pressure-and-cholesterol
-Last changed: 18 December 2026
-
-- Dashboard
-- Blood pressure and cholesterol
-
-Heart
-
-## Blood pressure and cholesterol
-
-Clinic blood pressure and cholesterol from my GP record, with my own blood pressure readings at home. Clinic blood pressure is down from 135 / 95 to 124 / 78, under the 140 / 90 that counts as high in a clinic. Cholesterol has moved less: non-HDL cholesterol is 3.5 mmol/L against a target under 2.5, from 4.2 at the first test, while protective HDL cholesterol is up from 1.13 to 1.44.
-
-Previous HbA1c, blood sugar and diabetes medicines 4 of 10 Next Blood test results
-
-#### Blood pressure
-
-mmHg. Home readings usually run lower than clinic ones.
-
-- Systolic
-- Diastolic
-- Filled: clinic. Ring: home average. Small dot: home reading.
-
-#### Cholesterol
-
-mmol/L. Lower total and non-HDL, higher HDL, is better.
-
-- Non-HDL, the one with a target
-- Total
-- HDL
-
-Previous HbA1c, blood sugar and diabetes medicines 4 of 10 Next Blood test results
-
-Follow the numbers as they change
-
-Instagram @richards_health X @richardshealth
-
----
-
-# Blood test results
-
-Address: https://richardshealth.ai/blood-test-results
-Last changed: 18 December 2026
-
-- Dashboard
-- Blood test results
-
-Blood tests
-
-## Blood test results
-
-Every blood and urine test in my GP record, judged against the normal range the lab printed with it. In the latest full set of tests, on 24 November 2026, 33 of 34 results were in range or on target. Exceptions: Non-HDL cholesterol (above target). Over 14 test days since April 2024, 7 results were outside the normal range, the last on 7 April 2026.
-
-Previous Blood pressure and cholesterol 5 of 10 Next Steps, walking and workouts
-
-#### Every result, by test day
-
-One mark for each result. Point at a mark to see the test and to light it up on every other day; click it to jump to that test below.
-
-- In range or on target
-- Raised or above target
-- Outside the normal range
-- No range given
-
-#### Test by test
-
-The latest result for each test and every one before it. The green band is the lab’s normal range at the time, and the square is the latest result.
-
-Diabetes —
-
-| Test | Latest | Status | Every result since the first test |
-|---|---|---|---|
-
-Cholesterol —
-
-| Test | Latest | Status | Every result since the first test |
-|---|---|---|---|
-
-Thyroid —
-
-| Test | Latest | Status | Every result since the first test |
-|---|---|---|---|
-
-Iron, vitamins and inflammation —
-
-| Test | Latest | Status | Every result since the first test |
-|---|---|---|---|
-
-Liver —
-
-| Test | Latest | Status | Every result since the first test |
-|---|---|---|---|
-
-Kidneys —
-
-| Test | Latest | Status | Every result since the first test |
-|---|---|---|---|
-
-Blood count —
-
-| Test | Latest | Status | Every result since the first test |
-|---|---|---|---|
-
-Bone and muscle —
-
-| Test | Latest | Status | Every result since the first test |
-|---|---|---|---|
-
-Hormones and prostate —
-
-| Test | Latest | Status | Every result since the first test |
-|---|---|---|---|
-
-Allergy and other tests —
-
-| Test | Latest | Status | Every result since the first test |
-|---|---|---|---|
-
-All 236 results in one table
-
-| Date | Test | Result | Unit | Normal range | Status |
-|---|---|---|---|---|---|
-
-Previous Blood pressure and cholesterol 5 of 10 Next Steps, walking and workouts
-
-Follow the numbers as they change
-
-Instagram @richards_health X @richardshealth
-
----
-
-# Steps, walking and workouts
-
-Address: https://richardshealth.ai/steps-walking-and-workouts
-Last changed: 18 December 2026
-
-- Dashboard
-- Steps, walking and workouts
-
-Activity
-
-## Steps, walking and workouts
-
-Daily steps and walking distance from my iPhone and Oura Ring, and every workout I’ve recorded. Over the last 12 months: 7,850 steps and 4.3 km of walking a day, against 1,629 steps and 1.3 km in the first year. 80 days topped 10,000 steps, up from 2.
-
-Previous Blood test results 6 of 10 Next Sleep and resting heart rate
-
-#### Daily average by month
-
-The current month is shown lighter until it is complete.
-
-From April 2025 the Oura Ring also counts steps, including when the phone isn’t carried, so part of the rise in steps is better measurement. From 15 November 2026 the daily figures come from the hourly sync, which counts steps roughly 10 to 30% higher than Apple Health’s own totals. Walking distance and floors come from the iPhone alone throughout, so they compare like with like.
-
-#### Workouts, hours per month
-
-Sessions logged or auto-detected by the Oura Ring, and Peloton rides
-
-- Walks and hikes
-- Other activity
-- Cycling and swimming
-- Gym and cardio
-
-Sessions
-
-1,106
-
-Hours
-
-478
-
-Kilometres
-
-1,027
-
-Since Apr 2025. “Other activity” is movement the Oura Ring detected but couldn’t classify.
-
-#### How I walk
-
-Walking speed
-
-4.84 km/h
-
-from 4.60 km/h in the first year
-
-Step length
-
-86.1 cm
-
-from 80.6 cm in the first year
-
-Best day: 34,479 steps and 28.9 km on 12 Sep 2026.
-
-Previous Blood test results 6 of 10 Next Sleep and resting heart rate
-
-Follow the numbers as they change
-
-Instagram @richards_health X @richardshealth
-
----
-
-# Sleep and resting heart rate
-
-Address: https://richardshealth.ai/sleep-and-resting-heart-rate
-Last changed: 18 December 2026
-
-- Dashboard
-- Sleep and resting heart rate
-
-Sleep and recovery
-
-## Sleep and resting heart rate
-
-How long I sleep, my breathing rate at night and the lowest heart rate of each day. From the Oura Ring since 16 Apr 2025. The lowest heart rate of the day averaged 72.1 bpm in the first month, reached 60.8 in Feb 2026, and is 69.1 over the last 30 days.
-
-Previous Steps, walking and workouts 7 of 10 Next Conditions and care
-
-#### Lowest heart rate of the day
-
-bpm, a close stand-in for resting heart rate. Line: monthly average.
-
-#### Breathing rate during sleep
-
-Breaths per minute. Line: monthly average.
-
-#### Time asleep by sleep stage
-
-Hours a night, monthly average. Last 90 nights: 6.1 h median, against 5.4 h in the first 90.
-
-- Deep
-- REM
-- Light
-
-Some nights were exported from the Oura Ring with duplicated stage records; on those nights the stages are scaled back to fit the time in bed.
-
-Previous Steps, walking and workouts 7 of 10 Next Conditions and care
-
-Follow the numbers as they change
-
-Instagram @richards_health X @richardshealth
-
----
-
-# Conditions and care
-
-Address: https://richardshealth.ai/conditions-and-care
-Last changed: 18 December 2026
-
-- Dashboard
-- Conditions and care
-
-Care
-
-## Conditions and care
-
-My diagnosed conditions, how each is treated, and the medicines I take now. From the GP and hospital records in the NHS App.
-
-Previous Sleep and resting heart rate 8 of 10 Next Medicines and supplements
-
-#### Conditions
-
-#### Medicines taken now
-
-Previous Sleep and resting heart rate 8 of 10 Next Medicines and supplements
-
-Follow the numbers as they change
-
-Instagram @richards_health X @richardshealth
-
----
-
-# Medicines and supplements
-
-Address: https://richardshealth.ai/medicines-and-supplements
-Last changed: 18 December 2026
-
-- Dashboard
-- Medicines and supplements
-
-Medications
-
-## Medicines and supplements
-
-What I take, what each one is for and where it comes from, with every order. Prescription medicines are listed as plain fact, not recommendations.
-
-Previous Conditions and care 9 of 10 Next Three years, step by step
-
-#### Orders and prices
-
-Newest first. Biovea orders from the order emails, Amazon orders from the Amazon order history export. Prices in pounds. Amazon gives only the order total, so an item bought with other things has no price of its own (—).
-
-| Ordered | Product | From | Qty | Price (£) | Order total (£) | Delivered |
-|---|---|---|---|---|---|---|
-
-#### Also bought, not on my Apple Health list
-
-For reference only. Each name links to the product on Amazon.
-
-Previous Conditions and care 9 of 10 Next Three years, step by step
-
-Follow the numbers as they change
-
-Instagram @richards_health X @richardshealth
-
----
-
-# Three years, step by step
-
-Address: https://richardshealth.ai/weight-loss-timeline
-Last changed: 18 December 2026
-
-- Dashboard
-- Three years, step by step
-
-Milestones
-
-## Three years, step by step
-
-Every milestone since November 2023, from the scale, my activity data and my GP record. Withings Scale and activity milestones are worked out from the readings; the rest come from the NHS record. Pick a group to see more.
-
-Previous Medicines and supplements 10 of 10 Back to the start Overview
 
 Previous Medicines and supplements 10 of 10 Back to the start Overview
 
@@ -1559,10 +1279,18 @@ Data status
 
 ## Data sources
 
-Where every number on this site comes from, and how current each source is. Last refreshed 8 Dec, 19:11. The dashboard refreshes once a day, in the morning.
+Where every number on this site comes from, and how current each source is. Last refreshed 18 Dec, 13:05. The dashboard refreshes once a day, in the morning.
 
 | Data | From | Latest data | Last changed here | Status |
 |---|---|---|---|---|
+| Steps and walking Each day is added the morning after, once complete | iPhone and Oura Ring | 15 Dec 2026 | 16 Dec, 05:11 | 2 days behind |
+| Heart rate and breathing Each day is added the morning after, once complete | Oura Ring | 15 Dec 2026 | 16 Dec, 05:11 | 2 days behind |
+| Sleep Each night is dated by the morning you wake | Oura Ring | 15 Dec 2026 | 15 Dec, 07:47 | 3 days behind |
+| Weight and body composition Only on days you weigh in | Withings Scale | 6 Dec 2026 | 8 Dec, 11:11 | 12 days ago |
+| Workouts Only on days with a workout | Oura Ring and Peloton | 17 Dec 2026 | 18 Dec, 13:05 | Yesterday |
+| Home blood pressure Only when a reading is logged | Apple Health | 5 Dec 2026 | 6 Dec, 04:51 | 13 days ago |
+| Medicines and orders Latest order date | Medicines folder | 10 Nov 2026 | 18 Dec, 13:05 | 38 days ago |
+| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 18 Dec, 09:00 | 18 Dec, 13:05 | Up to date |
 
 Steps, heart rate, sleep and the phone export follow a daily schedule, so their status says whether they arrived on time. Weight, workouts, blood pressure and medicines change only when there is something new, so their status says how long ago the latest was. Times are UK time. The NHS record isn’t listed, as it is copied by hand: test results up to 24 November 2026, and conditions, medicines and events from the NHS App record of 15 November 2026.
 
@@ -1570,6 +1298,16 @@ About this data: sources, definitions and caveats
 
 | Source | What it gives | From | To | Rows |
 |---|---|---|---|---|
+| Withings Scale | Weight, BMI, body fat and lean mass | Jul 2021 | Dec 2026 | 230 |
+| iPhone and Oura Ring | Steps, walking distance, floors, walking speed and step length | Jan 2021 | Dec 2026 | 2,163 |
+| Oura Ring: heart | Daily lowest, average and highest heart rate; breathing rate | Apr 2025 | Dec 2026 | 600 |
+| Oura Ring: sleep | Time in bed, awake and in each sleep stage | Apr 2025 | Dec 2026 | 578 |
+| Oura Ring and Peloton | Workouts | Apr 2025 | Dec 2026 | 1,119 |
+| Apple Health | Home blood pressure readings | Jun 2024 | Dec 2026 | 18 |
+| NHS App: results | Blood, urine and clinic measurements | Mar 2024 | Nov 2026 | 270 |
+| NHS App: medicines | Repeat medicines and doses | Oct 2022 | Oct 2026 | 9 |
+| NHS App: conditions | Conditions and how they are managed |  |  | 6 |
+| NHS App: events | Reviews, treatments and vaccines | Mar 2024 | Oct 2026 | 27 |
 
 ##### Definitions
 
@@ -1611,7 +1349,7 @@ Each app showed its own slice. None of them showed how it fitted together: wheth
 
 ### I wanted to see what changed
 
-Side by side, the picture is clear. My HbA1c, the blood test used to diagnose diabetes, went from 61 to 31 mmol/mol (≈ 9.7 to 5.3 mmol/L), and my diabetes medicines went from 3 to 0, on the same timeline as the weight.
+Side by side, the picture is clear. My HbA1c, the blood test used to diagnose diabetes, went from — to — mmol/mol (≈ — to — mmol/L), and the medicines that lower my blood sugar went from — to —, on the same timeline as the weight.
 
 Seeing it laid out like that has kept me going more than any single number.
 
@@ -1650,7 +1388,7 @@ Built with Claude in about a week. A Withings Scale, an Oura Ring, a phone and m
 
 Rows of health data
 
-5,018
+5,020
 
 Sources
 
@@ -1662,7 +1400,7 @@ Hourly
 
 Dashboard last refreshed
 
-18 Dec, 12:05
+18 Dec, 13:05
 
 ### From device to dashboard
 
@@ -2020,7 +1758,7 @@ Our team of around 20 technologists, mathematicians and architects modernises le
 
 My weight peaked at 143.8 kg in May 2024. In Nov 2023 I was taking 3 medicines for type 2 diabetes.
 
-Since then I’ve lost 54 kg, my HbA1c has come down from 61 to 31 mmol/mol (≈ 9.7 to 5.3 mmol/L), and my diabetes medicines have gone from 3 to 0. The health dashboard tells the whole story, reading by reading.
+Since then I’ve lost 54 kg, my HbA1c has come down from 61 to 31 mmol/mol (≈ 9.7 to 5.3 mmol/L), and my glucose-lowering medicines have gone from 3 to 1. The health dashboard tells the whole story, reading by reading.
 
 ### Find me
 
@@ -2299,8 +2037,8 @@ Once a day, after 8am, new readings are sent to the dashboard, and every chart a
 ### Where it shows on the dashboard
 
 - Overview: the weight lost since the peak, and BMI.
-- Body: every reading, with fat mass and lean mass.
-- Milestones: the peak, each 10 kg mark and each BMI boundary.
+- Weight and body composition: every reading, with fat mass and lean mass.
+- Three years, step by step: the peak, each 10 kg mark and each BMI boundary.
 
 Withings Body Smart How this was built
 
@@ -2391,9 +2129,9 @@ Once a day, after 8am, each completed day and night is sent to the dashboard, an
 
 ### Where it shows on the dashboard
 
-- Sleep and recovery: lowest heart rate, breathing rate and sleep stages.
-- Activity: steps and workouts.
-- Data status: when the latest day and night arrived.
+- Sleep and resting heart rate: lowest heart rate, breathing rate and sleep stages.
+- Steps, walking and workouts: steps and workouts.
+- Data sources: when the latest day and night arrived.
 
 Oura Ring 4 How this was built
 
@@ -2487,11 +2225,11 @@ If you’re registered with a GP practice in England, download the NHS App or go
 
 ### Where it shows on the dashboard
 
-- Blood sugar: every HbA1c test, with the medicines taken at the time.
-- Heart: clinic blood pressure and cholesterol.
-- Blood tests: every result, test by test.
-- Care: conditions and the medicines taken now.
-- Milestones: events from the record.
+- HbA1c, blood sugar and diabetes medicines: every HbA1c test, with the medicines taken at the time.
+- Blood pressure and cholesterol: clinic blood pressure and cholesterol.
+- Blood test results: every result, test by test.
+- Conditions and care: conditions and the medicines taken now.
+- Three years, step by step: events from the record.
 
 nhs.uk/nhs-app Medical disclaimer
 
@@ -2800,7 +2538,7 @@ The data behind the dashboard, such as my weight, blood sugar, blood pressure, h
 
 Credit it like this: “Health data from Richard’s Health by Richard Smith (richardshealth.ai), CC BY 4.0”.
 
-It is one person’s data from consumer devices and the NHS App, so check Data status for gaps and read the medical disclaimer before relying on it. The licence doesn’t let anyone suggest I endorse what they make with it. The photos and fonts kept in the same folder aren’t covered: the folder’s licence file lists them.
+It is one person’s data from consumer devices and the NHS App, so check Data sources for gaps and read the medical disclaimer before relying on it. The licence doesn’t let anyone suggest I endorse what they make with it. The photos and fonts kept in the same folder aren’t covered: the folder’s licence file lists them.
 
 ### Photos, name and logo
 
