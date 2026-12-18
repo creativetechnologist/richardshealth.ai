@@ -1,7 +1,57 @@
 {
  "dashboard": {
   "published": "2026-11-29",
-  "fingerprint": "c3036088d658",
+  "fingerprint": "22e0811041ac",
+  "modified": "2026-12-18"
+ },
+ "weight-and-body-composition": {
+  "published": "2026-12-18",
+  "fingerprint": "502ba2a3c335",
+  "modified": "2026-12-18"
+ },
+ "hba1c-blood-sugar-diabetes-medicines": {
+  "published": "2026-12-18",
+  "fingerprint": "ae8df2551113",
+  "modified": "2026-12-18"
+ },
+ "blood-pressure-and-cholesterol": {
+  "published": "2026-12-18",
+  "fingerprint": "0d7253d23efe",
+  "modified": "2026-12-18"
+ },
+ "blood-test-results": {
+  "published": "2026-12-18",
+  "fingerprint": "cca0239170e8",
+  "modified": "2026-12-18"
+ },
+ "steps-walking-and-workouts": {
+  "published": "2026-12-18",
+  "fingerprint": "e8a611dd8dc2",
+  "modified": "2026-12-18"
+ },
+ "sleep-and-resting-heart-rate": {
+  "published": "2026-12-18",
+  "fingerprint": "6975ff4ec952",
+  "modified": "2026-12-18"
+ },
+ "conditions-and-care": {
+  "published": "2026-12-18",
+  "fingerprint": "17934b20ed11",
+  "modified": "2026-12-18"
+ },
+ "medicines-and-supplements": {
+  "published": "2026-12-18",
+  "fingerprint": "98e3ffce6ce2",
+  "modified": "2026-12-18"
+ },
+ "weight-loss-timeline": {
+  "published": "2026-12-18",
+  "fingerprint": "5ca0ae124b78",
+  "modified": "2026-12-18"
+ },
+ "data-sources": {
+  "published": "2026-12-18",
+  "fingerprint": "a971239a3171",
   "modified": "2026-12-18"
  },
  "why": {
@@ -41,18 +91,18 @@
  },
  "withings-scale": {
   "published": "2026-12-06",
-  "fingerprint": "8fdb1b2bc30e",
-  "modified": "2026-12-08"
+  "fingerprint": "3878d0fb804c",
+  "modified": "2026-12-18"
  },
  "oura-ring": {
   "published": "2026-12-06",
-  "fingerprint": "ad8b38213ea8",
-  "modified": "2026-12-08"
+  "fingerprint": "180b94eef072",
+  "modified": "2026-12-18"
  },
  "nhs-app-and-website": {
   "published": "2026-12-06",
-  "fingerprint": "de3272a7ecac",
-  "modified": "2026-12-06"
+  "fingerprint": "3fed2e0c1d12",
+  "modified": "2026-12-18"
  },
  "privacy": {
   "published": "2026-12-04",
@@ -81,7 +131,7 @@
  },
  "licences": {
   "published": "2026-12-06",
-  "fingerprint": "7043a87da3d6",
-  "modified": "2026-12-06"
+  "fingerprint": "0dfb19f7ac86",
+  "modified": "2026-12-18"
  }
 }

@@ -227,3 +227,45 @@
   .hd .hd-lic tr { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid var(--hd-line); }
   .hd .hd-lic th, .hd .hd-lic td, .hd .hd-lic tbody th { width: auto; padding: 0; border-top: 0; }
 }
+
+/* ---------- The dashboard on its own pages (18 Dec 2026) ----------
+   Breadcrumb over each page, a slim previous and next under its heading and full-width ones at its foot, and a card
+   for each page on the Overview. Buttons are at least 44px tall, so they're easy to tap. */
+.hd [data-dash-page] .hd-section { padding-top: 32px; }
+.hd .hd-section__head h1 { grid-column: 1; font: 300 clamp(30px, 3.6cqi, 46px)/1.08 var(--lk-serif); letter-spacing: -.02em; }
+.hd .hd-section__head h1 .hd-hl { color: inherit; }
+.hd .hd-crumb { padding-top: 40px; font-size: 13px; color: var(--color-fg-muted); }
+.hd .hd-crumb ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.hd .hd-crumb li + li::before { content: '›'; margin-right: 6px; }
+.hd .hd-crumb a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--hd-rule); }
+.hd .hd-crumb a:hover { color: var(--lk-ink); text-decoration-color: currentColor; }
+.hd .hd-pager { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 12px; margin-top: 64px; }
+.hd .hd-pager__prev, .hd .hd-pager__next { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 64px; padding: 12px 20px; border-radius: 16px; background: var(--lk-surface); color: var(--lk-ink); text-decoration: none; }
+.hd span.hd-pager__prev { background: none; }
+.hd .hd-pager__next { align-items: flex-end; text-align: right; }
+.hd a.hd-pager__prev:hover, .hd a.hd-pager__next:hover { box-shadow: inset 0 0 0 2px var(--lk-blue); }
+.hd .hd-pager a:focus-visible { outline: 3px solid var(--lk-blue); outline-offset: 2px; }
+.hd .hd-pager__dir { font-size: 13px; color: var(--color-fg-muted); }
+.hd .hd-pager__name { font-weight: 600; font-size: 16px; line-height: 1.3; }
+.hd .hd-pager__pos { align-self: center; font-size: 13px; color: var(--color-fg-muted); white-space: nowrap; }
+.hd .hd-pager--slim { grid-column: 1 / -1; margin-top: 20px; }
+.hd .hd-pager--slim .hd-pager__prev, .hd .hd-pager--slim .hd-pager__next { min-height: 44px; padding: 6px 14px; border-radius: 12px; }
+.hd .hd-pager--slim .hd-pager__dir { display: none; }
+.hd .hd-pager--slim .hd-pager__name { font-size: 14px; font-weight: 500; }
+.hd .hd-pager--slim .hd-pager__prev .hd-pager__name::before { content: '← '; }
+.hd .hd-pager--slim .hd-pager__next .hd-pager__name::after { content: ' →'; }
+.hd .hd-pager--home { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+@media (max-width: 640px) {
+  .hd .hd-pager { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hd .hd-pager__pos { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
+  .hd .hd-pager--slim .hd-pager__pos { display: none; }
+}
+.hd .hd-dcards__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.hd .hd-dcard { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 4px; height: 100%; padding: 20px 22px; border-radius: 20px; background: var(--lk-surface); color: var(--lk-ink); text-decoration: none; box-sizing: border-box; }
+.hd .hd-dcard:hover { box-shadow: inset 0 0 0 2px var(--lk-blue); }
+.hd .hd-dcard:focus-visible { outline: 3px solid var(--lk-blue); outline-offset: 2px; }
+.hd .hd-dcard__n { grid-row: span 2; font-size: 13px; font-weight: 600; color: var(--lk-blue); padding-top: 2px; }
+.hd .hd-dcard__name { font-weight: 600; font-size: 16px; line-height: 1.3; }
+.hd .hd-dcard__line { font-size: 14px; line-height: 1.45; color: var(--color-fg-muted); }
+.hd .hd-dcards__foot { margin-top: 20px; font-size: 14px; color: var(--color-fg-muted); }
+.hd .hd-side .hd-side__sub a[aria-current="page"] { color: var(--lk-ink); font-weight: 600; box-shadow: inset 3px 0 0 var(--lk-blue); }

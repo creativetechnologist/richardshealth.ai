@@ -85,6 +85,16 @@ ABOUT = {
     "withings-scale": ["withings", "weight-loss"],
     "oura-ring": ["oura"],
     "nhs-app-and-website": ["nhs-app", "hba1c"],
+    "weight-and-body-composition": ["weight-loss", "withings"],
+    "hba1c-blood-sugar-diabetes-medicines": ["hba1c", "type-2-diabetes", "nhs-app"],
+    "blood-pressure-and-cholesterol": ["nhs-app"],
+    "blood-test-results": ["nhs-app"],
+    "steps-walking-and-workouts": ["apple-health", "oura"],
+    "sleep-and-resting-heart-rate": ["oura"],
+    "conditions-and-care": ["type-2-diabetes", "nhs-app"],
+    "medicines-and-supplements": ["type-2-diabetes"],
+    "weight-loss-timeline": ["weight-loss", "type-2-diabetes"],
+    "data-sources": ["quantified-self", "withings", "oura", "apple-health", "nhs-app"],
 }
 
 # The health data files (CC BY 4.0, data/LICENSE.md), described for Google Dataset Search and AI assistants
@@ -109,6 +119,76 @@ PAGES = [
         "name": "Health dashboard",
         "title": "Richard’s Health: weight loss and type 2 diabetes, in data",
         "description": "At his heaviest, in May 2024, Richard Smith weighed 143.8 kg and had type 2 diabetes. Now he’s off the diabetes tablets, and every number is public.",
+    },
+    # The dashboard on its own pages (18 Dec 2026), in reading order: index.html gives each one a breadcrumb and
+    # previous and next buttons, and old /#section links open the right page (pages.js). "dash" marks them; "data" is
+    # what the page's own Dataset describes (only the CC BY 4.0 files in DATASET).
+    {
+        "id": "weight-and-body-composition", "path": "/weight-and-body-composition", "type": "WebPage", "dash": True,
+        "name": "Weight and body composition",
+        "title": "Weight and body composition | Richard’s Health",
+        "description": "Every Withings Scale reading since November 2023: Richard Smith’s weight, BMI and body fat, from 143.8 kg at his heaviest in May 2024 to now.",
+        "data": {"files": ["withings.csv"], "measures": ["Body weight", "Body mass index", "Body fat percentage", "Lean mass"]},
+    },
+    {
+        "id": "hba1c-blood-sugar-diabetes-medicines", "path": "/hba1c-blood-sugar-diabetes-medicines", "type": "WebPage", "dash": True,
+        "name": "HbA1c, blood sugar and diabetes medicines",
+        "title": "HbA1c, blood sugar and diabetes medicines | Richard’s Health",
+        "description": "Every HbA1c result in Richard Smith’s NHS GP record, with each glucose-lowering medicine he has taken and when it started and stopped.",
+        "data": {"files": ["nhs_results.csv"], "measures": ["HbA1c"]},
+    },
+    {
+        "id": "blood-pressure-and-cholesterol", "path": "/blood-pressure-and-cholesterol", "type": "WebPage", "dash": True,
+        "name": "Blood pressure and cholesterol",
+        "title": "Blood pressure and cholesterol | Richard’s Health",
+        "description": "Clinic and home blood pressure, and total, HDL and non-HDL cholesterol, from Richard Smith’s NHS GP record and his own readings at home.",
+        "data": {"files": ["home_bp.csv", "nhs_results.csv"], "measures": ["Blood pressure", "Cholesterol"]},
+    },
+    {
+        "id": "blood-test-results", "path": "/blood-test-results", "type": "WebPage", "dash": True,
+        "name": "Blood test results",
+        "title": "Blood test results | Richard’s Health",
+        "description": "Every blood and urine test result in Richard Smith’s NHS GP record, judged against the normal range the lab printed with it.",
+        "data": {"files": ["nhs_results.csv"], "measures": ["Blood test results"]},
+    },
+    {
+        "id": "steps-walking-and-workouts", "path": "/steps-walking-and-workouts", "type": "WebPage", "dash": True,
+        "name": "Steps, walking and workouts",
+        "title": "Steps, walking and workouts | Richard’s Health",
+        "description": "Steps, walking distance and workouts from Richard Smith’s iPhone and Oura Ring: daily averages, best days and how they changed as the weight came off.",
+        "data": {"files": ["activity.csv", "workouts.csv"], "measures": ["Steps", "Walking distance", "Flights climbed", "Walking speed", "Step length", "Workouts"]},
+    },
+    {
+        "id": "sleep-and-resting-heart-rate", "path": "/sleep-and-resting-heart-rate", "type": "WebPage", "dash": True,
+        "name": "Sleep and resting heart rate",
+        "title": "Sleep and resting heart rate | Richard’s Health",
+        "description": "Sleep, breathing rate and the lowest heart rate of each day from Richard Smith’s Oura Ring, and how they changed as he lost weight.",
+        "data": {"files": ["sleep.csv", "heart.csv"], "measures": ["Sleep duration", "Sleep stages", "Resting heart rate", "Breathing rate"]},
+    },
+    {
+        "id": "conditions-and-care", "path": "/conditions-and-care", "type": "WebPage", "dash": True,
+        "name": "Conditions and care",
+        "title": "Conditions and care | Richard’s Health",
+        "description": "Richard Smith’s diagnosed conditions, how each is treated, and the medicines he takes now, from his GP and hospital records in the NHS App.",
+    },
+    {
+        "id": "medicines-and-supplements", "path": "/medicines-and-supplements", "type": "WebPage", "dash": True,
+        "name": "Medicines and supplements",
+        "title": "Medicines and supplements | Richard’s Health",
+        "description": "The medicines and supplements Richard Smith takes, what each is for and where the supplements come from, with every order. Not recommendations.",
+    },
+    {
+        "id": "weight-loss-timeline", "path": "/weight-loss-timeline", "type": "WebPage", "dash": True,
+        "name": "Three years, step by step",
+        "title": "Three years, step by step | Richard’s Health",
+        "description": "Three years of Richard Smith’s weight loss and type 2 diabetes care, step by step: every milestone from the scale, his GP record and his activity data.",
+    },
+    {
+        # outside the previous and next order: linked from the Overview, each page's "data to" line and the menu
+        "id": "data-sources", "path": "/data-sources", "type": "WebPage", "dash": True,
+        "name": "Data sources",
+        "title": "Data sources | Richard’s Health",
+        "description": "Where every number on Richard’s Health comes from, how current each source is, and the definitions and caveats behind the figures.",
     },
     {
         "id": "why", "path": "/why-i-built-my-health-dashboard", "type": "Article",
@@ -372,18 +452,53 @@ def static_copy(markup, page, figures):
     s, e = page_block(body, page["id"])
     start_tag = re.match(r"<[^>]+>", body[s:e]).group(0)
     body = body[:s] + start_tag.replace(" hidden", "") + body[s + len(start_tag):]
-    # menu: this page marked current, the dashboard's section list only on the dashboard, real addresses
-    body = body.replace(' aria-current="page"', "")
-    body = re.sub(
-        rf'(<a class="hd-side__page"[^>]*data-page-link="{re.escape(page["id"])}")', r'\1 aria-current="page"', body)
-    if page["id"] != "dashboard":
-        body = re.sub(r'(data-only-page="(?!' + re.escape(page["id"]) + r'")[^"]*")', r"\1 hidden", body)
-    body = re.sub(r'(data-not-page="' + re.escape(page["id"]) + r'")', r"\1 hidden", body)
+    # menu: this page marked current, the dashboard's own list only on its pages, real addresses
+    body = re.sub(r'(<a\b[^>]*) aria-current="page"', r"\1", body)
+    pid = re.escape(page["id"])
+    body = re.sub(rf'(<a class="hd-side__page"[^>]*data-page-link="{pid}")', r'\1 aria-current="page"', body)
+    sub = re.search(r'<div class="hd-nav__links hd-side__sub"', body)
+    if sub:  # the dashboard's own pages in the menu (18 Dec 2026)
+        s, e = block(body, sub.start())
+        body = body[:s] + re.sub(rf'(<a href="#[\w-]+" data-page-link="{pid}")', r'\1 aria-current="page" class="is-current"',
+                                 body[s:e]) + body[e:]
+    # data-only-page can list several pages (18 Dec 2026)
+    body = re.sub(r'(data-only-page="([^"]*)")',
+                  lambda m: m.group(1) if page["id"] in m.group(2).split() else m.group(1) + " hidden", body)
+    body = re.sub(r'(data-not-page="' + pid + r'")', r"\1 hidden", body)
     routes = {p["id"]: p["path"] for p in PAGES}
     body = re.sub(r'href="#([\w-]+)"( [^>]*data-page-link="([\w-]+)")',
                   lambda m: f'href="{routes.get(m.group(3), "#" + m.group(1))}"{m.group(2)}', body)
     body = fill_figures(body, figures)
     return f'<div id="hd-static">\n{body.strip()}\n</div>'
+
+
+_ANCHORS = {}
+
+
+def other_page_links(body, page, markup):
+    """A plain #link to something on another page (a top-bar figure, "See data status") as a real address, so search
+    engines and readers without JavaScript can follow it (18 Dec 2026). A link to a part of the dashboard goes to
+    its page; a link to something within a page keeps its #anchor."""
+    if markup not in _ANCHORS:
+        owner = {}
+        for p in PAGES:
+            try:
+                s, e = page_block(markup, p["id"])
+            except ValueError:
+                continue
+            for i in re.findall(r'\bid="([\w-]+)"', markup[s:e]):
+                owner.setdefault(i, p)
+        sections = set(re.findall(r'<section class="hd-section[^"]*" id="([\w-]+)"', markup))
+        _ANCHORS.clear()
+        _ANCHORS[markup] = (owner, sections)
+    owner, sections = _ANCHORS[markup]
+
+    def fix(m):
+        p = owner.get(m.group(1))
+        if not p or p["id"] == page["id"]:
+            return m.group(0)
+        return f'href="{p["path"]}"' if m.group(1) in sections or m.group(1) == p["id"] else f'href="{p["path"]}#{m.group(1)}"'
+    return re.sub(r'href="#([\w-]+)"', fix, body)
 
 
 def person():
@@ -446,11 +561,14 @@ def csv_rows(name):
         return []
 
 
-def dataset(published, modified):
+def dataset(published, modified, page=None):
     """The dashboard's data as a schema.org Dataset (8 Dec 2026), so Google Dataset Search and AI assistants can find
-    it, with each CC BY 4.0 file in data/ as a download and the dates it covers."""
+    it, with each CC BY 4.0 file in data/ as a download and the dates it covers. With a dashboard page (18 Dec 2026),
+    just that page's files and measures."""
     files, days = [], []
     for name, what in DATASET:
+        if page and name not in page["data"]["files"]:
+            continue
         rows = csv_rows(name)
         if not rows:
             continue
@@ -480,6 +598,12 @@ def dataset(published, modified):
     }
     if days:
         out["temporalCoverage"] = f"{min(days)}/{max(days)}"
+    if page:
+        url = SITE + page["path"]
+        out.update({"@id": f"{url}#dataset", "name": f"{page['name']}: Richard Smith’s data", "url": url,
+                    "description": f"{page['description']} One person’s data from consumer devices and the NHS App, "
+                                   "not medical advice.",
+                    "variableMeasured": page["data"]["measures"]})
     return out
 
 
@@ -514,12 +638,16 @@ def structured_data(page, markup, dates):
         web_page["mainEntity"] = {"@id": f"{SITE}/#dataset"}
     if page["id"] != "dashboard":
         web_page["breadcrumb"] = {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 1, "name": "Dashboard" if page.get("dash") else SITE_NAME, "item": f"{SITE}/"},
             {"@type": "ListItem", "position": 2, "name": page["name"], "item": url},
         ]}
+    if page.get("data"):
+        web_page["mainEntity"] = {"@id": f"{url}#dataset"}
     graph.append(web_page)
     if page["id"] == "dashboard":
         graph.append(dataset(published, modified))
+    if page.get("data"):
+        graph.append(dataset(published, modified, page))
     if page["type"] in ("Article", "TechArticle"):
         graph.append({"@type": page["type"], "@id": f"{url}#article", "headline": page["title"].split(" | ")[0],
                       "description": page["description"], "mainEntityOfPage": {"@id": url},
@@ -843,6 +971,7 @@ def build(bake=False):
     for page in PAGES:
         copy = baked.get(page["id"]) or (None if page["id"] in NOT_BAKED else kept_copy(page)) \
             or static_copy(markup, page, figures)
+        copy = other_page_links(copy, page, markup)
         copies[page["id"]] = copy
         out = shell.replace("<!--HEAD-->", head(page, markup, dates), 1)
         out = out.replace("<!--STATIC-->", copy, 1)

@@ -101,25 +101,8 @@ dash.onData(() => {
 document.querySelectorAll('.hd-chip[data-range]').forEach((b) => b.addEventListener('click', () => dash.setParams({ range: b.dataset.range })));
 document.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => dash.setParams({ act: b.dataset.act })));
 document.querySelectorAll('.hd-filter [data-cat]').forEach((b) => b.addEventListener('click', () => dash.setParams({ mcat: b.dataset.cat })));
-document.querySelectorAll('.hd-nav__links a').forEach((a) => a.addEventListener('click', (e) => {
-  const id = a.getAttribute('href').slice(1);
-  const target = document.getElementById(id);
-  if (!target) return;
-  e.preventDefault();
-  target.scrollIntoView({ behavior: HD.motion() ? 'smooth' : 'auto', block: 'start' });
-  dash.setLink(id);
-}));
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      const id = en.target.id;
-      document.querySelectorAll('.hd-nav__links a').forEach((a) => a.classList.toggle('is-current', a.getAttribute('href') === `#${id}`));
-      dash.setLink(id);
-    });
-  }, { root: document, rootMargin: '-35% 0px -60% 0px' });
-  document.querySelectorAll('#overview, .hd-section').forEach((s) => io.observe(s));
-}
+// The menu's dashboard links became page links on 18 Dec 2026 (each part of the dashboard is its own page), so the
+// scroll-and-highlight handlers that were here are gone: pages.js marks the page that's showing.
 if (location.hash) {
   const t = document.getElementById(location.hash.slice(1));
   if (t) setTimeout(() => t.scrollIntoView({ block: 'start' }), 400);

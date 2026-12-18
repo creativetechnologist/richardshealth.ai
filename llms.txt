@@ -13,6 +13,16 @@
 ## Pages
 
 - [Health dashboard](https://richardshealth.ai/): At his heaviest, in May 2024, Richard Smith weighed 143.8 kg and had type 2 diabetes. Now he’s off the diabetes tablets, and every number is public.
+- [Weight and body composition](https://richardshealth.ai/weight-and-body-composition): Every Withings Scale reading since November 2023: Richard Smith’s weight, BMI and body fat, from 143.8 kg at his heaviest in May 2024 to now.
+- [HbA1c, blood sugar and diabetes medicines](https://richardshealth.ai/hba1c-blood-sugar-diabetes-medicines): Every HbA1c result in Richard Smith’s NHS GP record, with each glucose-lowering medicine he has taken and when it started and stopped.
+- [Blood pressure and cholesterol](https://richardshealth.ai/blood-pressure-and-cholesterol): Clinic and home blood pressure, and total, HDL and non-HDL cholesterol, from Richard Smith’s NHS GP record and his own readings at home.
+- [Blood test results](https://richardshealth.ai/blood-test-results): Every blood and urine test result in Richard Smith’s NHS GP record, judged against the normal range the lab printed with it.
+- [Steps, walking and workouts](https://richardshealth.ai/steps-walking-and-workouts): Steps, walking distance and workouts from Richard Smith’s iPhone and Oura Ring: daily averages, best days and how they changed as the weight came off.
+- [Sleep and resting heart rate](https://richardshealth.ai/sleep-and-resting-heart-rate): Sleep, breathing rate and the lowest heart rate of each day from Richard Smith’s Oura Ring, and how they changed as he lost weight.
+- [Conditions and care](https://richardshealth.ai/conditions-and-care): Richard Smith’s diagnosed conditions, how each is treated, and the medicines he takes now, from his GP and hospital records in the NHS App.
+- [Medicines and supplements](https://richardshealth.ai/medicines-and-supplements): The medicines and supplements Richard Smith takes, what each is for and where the supplements come from, with every order. Not recommendations.
+- [Three years, step by step](https://richardshealth.ai/weight-loss-timeline): Three years of Richard Smith’s weight loss and type 2 diabetes care, step by step: every milestone from the scale, his GP record and his activity data.
+- [Data sources](https://richardshealth.ai/data-sources): Where every number on Richard’s Health comes from, how current each source is, and the definitions and caveats behind the figures.
 - [Why did I build this site?](https://richardshealth.ai/why-i-built-my-health-dashboard): My weight, sleep, blood tests and medicines were spread across four apps. Why I put three years of my health data in one place, for anyone to see.
 - [How this was built](https://richardshealth.ai/how-it-was-built-with-claude): Built with Claude in about a week: Apple Health, a Withings Scale, an Oura Ring and the NHS App feed one dashboard that refreshes itself every day.
 - [Technical setup](https://richardshealth.ai/technical-setup): Everything this health site runs on: Claude, VS Code, Git and GitHub, Railway, Docker, Caddy, Python, FastAPI, PostgreSQL and SQLite, and what each does.
