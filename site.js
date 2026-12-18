@@ -19,3 +19,25 @@ document.querySelectorAll('[data-prompt-copy]').forEach((btn) => btn.addEventLis
     setTimeout(() => { ok.hidden = true; }, 1800);
   }, () => {});
 }));
+
+// Before and after (18 Dec 2026): each photo's weight at the time. A date takes the nearest Withings Scale reading
+// within a month of it; "peak" is the heaviest reading and "now" the latest.
+dash.draw('photo-weight', (el) => {
+  const st = HD.status('withings');
+  if (st !== 'ok') { el.textContent = '—'; return; }
+  const got = dash.data('withings').data;
+  const rows = (Array.isArray(got) ? got : []).filter((r) => r.weight_kg !== null && r.weight_kg !== '')
+    .map((r) => ({ d: String(r.date).slice(0, 10), w: +r.weight_kg }));
+  if (!rows.length) { el.textContent = '—'; return; }
+  const at = el.dataset.at;
+  let r;
+  if (at === 'peak') r = rows.reduce((a, b) => (b.w > a.w ? b : a));
+  else if (at === 'now') r = rows.reduce((a, b) => (b.d > a.d ? b : a));
+  else {
+    const t = Date.parse(at);
+    const gap = (x) => Math.abs(Date.parse(x.d) - t);
+    r = rows.reduce((a, b) => (gap(b) < gap(a) ? b : a));
+    if (gap(r) > 31 * 864e5) { el.textContent = 'no scale reading from then'; return; }
+  }
+  el.textContent = `${r.w.toFixed(1)} kg on ${HD.fDay(HD.date(r.d))}`;
+});

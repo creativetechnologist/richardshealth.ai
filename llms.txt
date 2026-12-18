@@ -31,6 +31,7 @@
 - [Make your own health site](https://richardshealth.ai/make-your-own-health-dashboard): A step-by-step guide to building your own health dashboard from Apple Health and NHS App data with Claude, with starter prompts. No coding needed.
 - [Forum](https://richardshealth.ai/comments): The forum on Richard’s Health: say what you think of the site, ask how it was built, or talk about health with other readers. Anyone can read; sign in to post.
 - [Contact](https://richardshealth.ai/contact): Get in touch about the Richard’s Health site, how it was built with Claude, Claude training for your team, or a data project for your business.
+- [Before and after](https://richardshealth.ai/before-and-after): Photos of Richard Smith from 2023 to 2026, each with his weight at the time from his Withings Scale, from 143.8 kg at his heaviest to now.
 - [Press kit](https://richardshealth.ai/press): Richard Smith’s story in 150 words, the key figures as they stand today, photos to download with credits, quotes, and how to reach him.
 - [Withings Scale](https://richardshealth.ai/withings-scale): How the Withings Scale at home measures my weight and body fat, how each reading reaches this dashboard, and what to bear in mind when reading the figures.
 - [Oura Ring](https://richardshealth.ai/oura-ring): How the Oura Ring I wear day and night tracks my heart rate, breathing, sleep and steps, how its data reaches this dashboard, and its limits.

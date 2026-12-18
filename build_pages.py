@@ -99,6 +99,7 @@ ABOUT = {
     "medicines-and-supplements": ["type-2-diabetes"],
     "weight-loss-timeline": ["weight-loss", "type-2-diabetes"],
     "data-sources": ["quantified-self", "withings", "oura", "apple-health", "nhs-app"],
+    "before-and-after": ["weight-loss", "withings"],
 }
 
 # The health data files (CC BY 4.0, data/LICENSE.md), described for Google Dataset Search and AI assistants
@@ -240,7 +241,14 @@ PAGES = [
         "description": "Get in touch about the Richard’s Health site, how it was built with Claude, Claude training for your team, or a data project for your business.",
     },
     {
-        # 18 Dec 2026: linked from the footer and Contact, not the menu. Its photos go in the structured data with
+        # 18 Dec 2026: the photos in date order with the weight at the time, in the menu
+        "id": "before-and-after", "path": "/before-and-after", "type": "WebPage",
+        "name": "Before and after",
+        "title": "Before and after: photos, 2023 to now | Richard’s Health",
+        "description": "Photos of Richard Smith from 2023 to 2026, each with his weight at the time from his Withings Scale, from 143.8 kg at his heaviest to now.",
+    },
+    {
+        # 18 Dec 2026: in the menu (Richard, 18 Dec), and linked from the footer and Contact. Its photos go in the structured data with
         # their credit; the mobile number on it never does (and stays out of llms-full.txt: data-llms-skip).
         "id": "press", "path": "/press", "type": "WebPage",
         "name": "Press kit",
@@ -665,11 +673,11 @@ def structured_data(page, markup, dates):
                       "description": page["description"], "mainEntityOfPage": {"@id": url},
                       "author": me, "publisher": me, "datePublished": published, "dateModified": modified,
                       "image": [SHARE_IMAGE], "inLanguage": "en-GB", **({"about": about} if about else {})})
-    if page["id"] == "press":  # each press photo, with its credit and how to use it (18 Dec 2026)
-        s, e = page_block(markup, "press")
+    if page["id"] in ("press", "before-and-after"):  # each photo, with its credit and how to use it (18 Dec 2026)
+        s, e = page_block(markup, page["id"])
         for src, cap, credit in re.findall(r'data-press-photo="([^"]+)" data-press-caption="([^"]+)"( data-press-credit)?', markup[s:e]):
             img = {"@type": "ImageObject", "contentUrl": SITE + src, "url": SITE + src, "caption": html.unescape(cap),
-                   "acquireLicensePage": url, "license": url}
+                   "acquireLicensePage": f"{SITE}/press", "license": f"{SITE}/press"}
             if credit:
                 img.update({"creditText": "Richard Smith", "creator": {"@id": f"{SITE}/#richard"},
                             "copyrightNotice": "© Richard Smith"})
