@@ -56,8 +56,9 @@ whoever works on the site next.
 - **Redirects admin** (week of 21 December): send an old address to any page or another site, permanent by default,
   temporary as an option, count each use, admin only with every change in the audit trail, refuse /api, /admin and
   loops. Plus short links for posts (`/go/hba1c`) that land with the post's tags added.
-- **Google Analytics**: switch on "page changes based on browser history events" so each dashboard page counts. Add a
-  GA4 event tag in Tag Manager for `follow_click`.
+- **Google Analytics**: switch on "page changes based on browser history events" so each dashboard page counts (Richard,
+  in GA). Since 18 Dec `pages.js` sets each page's title before the address changes, so those page views carry the
+  right title. Add a GA4 event tag in Tag Manager for `follow_click`.
 - **Search Console**: request indexing for the home page, /why-i-built-my-health-dashboard,
   /how-it-was-built-with-claude and /press. Optional: IndexNow for Bing.
 - **Link previews**: refresh LinkedIn's Post Inspector and post a test on X so old cards with the old headline go.
@@ -66,6 +67,14 @@ whoever works on the site next.
 - **Buffer**: turn off its link tracking and shortening.
 - Later: a share image for each dashboard page; cornerstone pages ("HbA1c from 61 to 31", "Sleep and weight loss")
   linked both ways with their dashboard pages; weekly /updates pages with their own menu item.
+
+## Done later on 18 December 2026
+
+- **Since your last visit.** A returning visitor sees a line at the top of the masthead notes: new weigh-ins (weight
+  then and now), new blood and urine test results, and more days of sleep and heart rate since their last visit on an
+  earlier day, each linking to its page (`since-visit` in app.js, `HD.sinceVisit` for the logic, `.hd-since` in
+  mast.css). One item in local storage, `hd-last-visit`, never sent anywhere; listed in the Cookie policy. Nothing on a
+  first visit or in the bake (`?hd-prerender=1`).
 
 ## On hold
 

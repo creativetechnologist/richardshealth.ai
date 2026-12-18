@@ -19,12 +19,14 @@
     set('meta[name="twitter:title"]', 'content', r.title);
     set('meta[name="twitter:description"]', 'content', r.description);
   };
+  // The title and description change before the address does (18 Dec 2026), so Google Analytics, which counts a
+  // page view when the address changes ("page changes based on browser history events"), records the new title.
   const go = (id, push, hash = '') => {
     const r = routes[id];
+    setMeta(id);
     if (location.pathname !== r.path || location.hash !== hash) {
       try { history[push ? 'pushState' : 'replaceState']({ hdPage: id }, '', r.path + hash); } catch (e) { /* ignore */ }
     }
-    setMeta(id);
   };
   const pages = () => [...document.querySelectorAll('.hd-page')];
   const pageOf = (id) => {

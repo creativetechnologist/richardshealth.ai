@@ -110,3 +110,9 @@
 @media (prefers-reduced-motion: reduce) {
   .hd-photo__img, .hd-mast .hd-share--mast .hd-share__btn { transition: none; }
 }
+
+/* Since your last visit (18 Dec 2026): a returning visitor's line at the top of the masthead notes */
+.hd-mast__notes .hd-since { margin: 0; padding: 10px 14px; border-left: 2px solid var(--hd-mast-accent, #c4a2f8); background: rgba(255, 255, 255, .06); font-size: 13px; line-height: 1.55; color: var(--color-fg-muted); }
+.hd-mast__notes .hd-since[hidden] { display: none; }
+.hd-mast__notes .hd-since b { color: var(--color-fg); font-weight: 500; }
+.hd-mast__notes .hd-since a { white-space: normal; }

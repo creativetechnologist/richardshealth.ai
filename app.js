@@ -546,6 +546,67 @@ dash.draw('remission-note', (el) => {
   el.textContent = out.join(' ');
 });
 
+// ======================= Since your last visit =======================
+// A returning visitor sees what's new since their last visit on an earlier day (18 Dec 2026): new weigh-ins, with the
+// weight then and now, new blood and urine test results from the NHS record, and more days of sleep and heart rate. Each part links to its page.
+// The browser keeps one item, hd-last-visit in local storage: the day of the visit and what the data held then
+// (latest weigh-in date and weight, number of blood and urine test results, latest day of heart data), plus the same for the visit
+// before, so the line stays all day. Nothing is sent anywhere (Cookie policy). A first visit shows nothing, and nor
+// does the bake (?hd-prerender=1), so the baked page never carries anyone's last visit.
+HD.sinceVisit = (now, weighIns, saved, today) => {
+  let prev = null, prevDay = null;
+  if (saved && saved.day === today) { prev = saved.prevSnap || null; prevDay = saved.prevDay || null; }
+  else if (saved && saved.day && saved.day < today && saved.snap) { prev = saved.snap; prevDay = saved.day; }
+  const store = { day: today, snap: now, prevDay, prevSnap: prev };
+  const parts = [];
+  if (prev && prevDay) {
+    const newWeighIns = prev.w ? weighIns.filter((d) => d > prev.w).length : 0;
+    if (newWeighIns) parts.push({ page: 'weight-and-body-composition', n: newWeighIns, kind: 'weigh-in', from: prev.kg, to: now.kg });
+    const results = Math.max(0, (now.r || 0) - (+prev.r || 0));
+    if (prev.r !== undefined && results) parts.push({ page: 'blood-test-results', n: results, kind: 'result' });
+    const days = prev.h && now.h > prev.h ? Math.round((Date.parse(`${now.h}T00:00:00Z`) - Date.parse(`${prev.h}T00:00:00Z`)) / 864e5) : 0;
+    if (days > 0) parts.push({ page: 'sleep-and-resting-heart-rate', n: days, kind: 'day' });
+  }
+  return { store, prevDay, parts };
+};
+dash.draw('since-visit', (el) => {
+  const hide = () => { el.hidden = true; el.replaceChildren(); };
+  if (/[?&]hd-prerender=1\b/.test(location.search)) { hide(); return; }
+  if (ready('withings', 'nhs_results', 'heart') !== 'ok') { hide(); return; }
+  const KEY = 'hd-last-visit';
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const weights = rowsOf('withings').filter((r) => r.weight_kg !== null && r.weight_kg !== '' && r.date).sort((a, b) => d3.ascending(a.date, b.date));
+  const last = weights[weights.length - 1];
+  const hearts = rowsOf('heart').map((r) => r.date).filter(Boolean).sort();
+  const now = {
+    w: last ? last.date : '', kg: last ? +last.weight_kg : null, h: hearts[hearts.length - 1] || '',
+    r: rowsOf('nhs_results').filter((x) => x.setting === 'Blood test' || x.setting === 'Urine test').length,
+  };
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; }
+  const { store, prevDay, parts } = HD.sinceVisit(now, weights.map((r) => r.date), saved, today);
+  try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* private browsing: forgotten next visit */ }
+  if (!parts.length) { hide(); return; }
+  const kg = d3.format('.1f');
+  const plural = (n, word) => `${d3.format(',')(n)} ${word}${n === 1 ? '' : 's'}`;
+  const out = [document.createTextNode('Since your last visit on '), Object.assign(document.createElement('b'), { textContent: HD.fDay(HD.date(prevDay)) }), document.createTextNode(': ')];
+  parts.forEach((p, i) => {
+    if (i) out.push(document.createTextNode(i === parts.length - 1 ? ' and ' : ', '));
+    const a = document.createElement('a');
+    a.className = 'hd-jump';
+    a.href = `/${p.page}`;
+    a.dataset.pageLink = p.page;
+    a.textContent = p.kind === 'weigh-in' ? `${plural(p.n, 'new weigh-in')}`
+      : p.kind === 'result' ? `${plural(p.n, 'new test result')}`
+        : `${plural(p.n, 'more day')} of sleep and heart rate`;
+    out.push(a);
+    if (p.kind === 'weigh-in' && Number.isFinite(p.from) && Number.isFinite(p.to)) out.push(document.createTextNode(` (${kg(p.from)} to ${kg(p.to)} kg)`));
+  });
+  out.push(document.createTextNode('.'));
+  el.replaceChildren(...out);
+  el.hidden = false;
+});
+
 // ======================= Milestones =======================
 
 dash.draw('timeline', (ol) => {
