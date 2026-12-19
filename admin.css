@@ -184,3 +184,15 @@ select.ad-input { appearance: auto; }
 .ad-subs td:first-child { overflow-wrap: anywhere; }
 .ad-sub-actions { min-width: 260px; }
 .ad-sub-actions .ad-ask { margin-top: 10px; }
+
+/* Redirects and short links (19 Dec 2026) */
+.ad-prefix { display: flex; align-items: center; gap: 2px; }
+.ad-prefix .ad-input { flex: 1 1 140px; min-width: 120px; }
+.ad-prefix > span { white-space: nowrap; font-size: 14px; }
+.ad-redirects td:first-child .ad-btn { padding: 2px 8px; font-size: 12px; }
+.ad-redirects .ad-slot > .ad-ask { margin-top: 10px; }
+.ad-redirects .ad-edit-row > td { background: var(--ad-panel); }
+.ad-redirects .ad-edit-row > td { white-space: normal; padding: 12px; }
+.ad-redirects .ad-edit-row .ad-ask { max-width: 100%; }
+.ad-redirects .ad-ask .ad-field { min-width: 0; }
+.ad-add .ad-ask .ad-visit-filters .ad-field, .ad-redirects .ad-ask .ad-visit-filters .ad-field { flex: 1 1 200px; }

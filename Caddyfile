@@ -99,8 +99,21 @@
 	# An address that isn't on the site (8 Dec 2026) gets the site's own page saying so (404.html, made by
 	# build_pages.py), still with a 404 status, instead of an empty page. The site app's own 404s are its answers,
 	# not errors here, so /api/* is unaffected.
+	# Redirects and short links (19 Dec 2026): first the site app is asked whether the admin sends this address
+	# somewhere (/admin/redirects, site-app/app/redirects.py), keeping the visitor's query. It answers with the
+	# redirect (301 or 302), or 404 when there's none, and then the 404 page shows as before. So a redirect only
+	# ever answers an address nothing else does. If the site app is down, unknown addresses answer 502 until it's back.
 	handle_errors 404 {
-		rewrite * /404.html
-		file_server
+		reverse_proxy {$SITE_APP_URL:site-app.railway.internal:8080} {
+			rewrite /api/redirect{http.request.orig_uri}
+			header_up X-Client-IP {client_ip}
+			@none status 404
+			handle_response @none {
+				rewrite * /404.html
+				file_server {
+					status 404
+				}
+			}
+		}
 	}
 }

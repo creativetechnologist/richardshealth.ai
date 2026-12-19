@@ -10,7 +10,7 @@ from tests.forum_helpers import quick_posting, read_topic, reply, sql, start_top
 from tests.helpers import ADMIN_EMAIL, google_sign_in, sign_in
 
 READS = ["/api/admin/me", "/api/admin/posts", "/api/admin/posts?show=reported", "/api/admin/users",
-         "/api/admin/log"]
+         "/api/admin/log", "/api/admin/redirects"]
 
 
 def rows(engine, statement, **params):

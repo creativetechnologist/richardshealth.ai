@@ -22,6 +22,7 @@ import sys
 from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
 
 SITE = "https://richardshealth.ai"
+# The admin's short links (site-app/app/redirects.py, 19 Dec 2026) check their tags against the same lists: change both.
 SOURCES = {"instagram", "x", "threads", "bluesky", "tiktok", "youtube", "linkedin", "reddit", "hackernews", "outreach"}
 MEDIUMS = {
     "social": "your own posts",

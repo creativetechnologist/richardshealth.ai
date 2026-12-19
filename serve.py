@@ -16,7 +16,8 @@ Anything else, and everything when those folders aren't there (on another comput
 Only this computer can reach the server (it listens on 127.0.0.1).
 
 /api/* goes to the site app (site-app/, started with site-app/dev.sh) on port 8001, as Caddy does on the hosted
-site. When the site app isn't running, /api/* answers 503 and the rest of the preview works as before.
+site. When the site app isn't running, /api/* answers 503 and the rest of the preview works as before. An address
+with no file is first offered to the site app's redirects and short links (/admin/redirects), as on the hosted site.
 """
 import http.client
 import http.server
@@ -102,9 +103,32 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return page  # /contact -> contact.html, as Caddy's try_files does
         return super().translate_path(clean)
 
+    def redirect_from_site_app(self):
+        """An address with no file: ask the site app for a redirect or short link first, as the Caddyfile does
+        (19 Dec 2026). True when it answered with one; otherwise the 404 goes ahead as before."""
+        conn = http.client.HTTPConnection(*SITE_APP, timeout=10)
+        try:
+            conn.request("GET", "/api/redirect" + self.path, headers={"User-Agent": self.headers.get("User-Agent", "")})
+            resp = conn.getresponse()
+            resp.read()
+            if resp.status not in (301, 302):
+                return False
+            self.send_response(resp.status)
+            self.send_header("Location", resp.getheader("Location"))
+            self.send_header("Cache-Control", resp.getheader("Cache-Control") or "no-cache")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return True
+        except OSError:
+            return False
+        finally:
+            conn.close()
+
     def do_GET(self):
         if self.is_api():
             return self.proxy_to_site_app()
+        if not os.path.exists(self.translate_path(self.path)) and self.redirect_from_site_app():
+            return
         clean = self.path.split("?", 1)[0]
         if clean.endswith((".html", "/")) or "." not in os.path.basename(clean):
             try:

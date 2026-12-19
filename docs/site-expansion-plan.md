@@ -53,9 +53,6 @@ whoever works on the site next.
 
 ## Still to do
 
-- **Redirects admin** (week of 21 December): send an old address to any page or another site, permanent by default,
-  temporary as an option, count each use, admin only with every change in the audit trail, refuse /api, /admin and
-  loops. Plus short links for posts (`/go/hba1c`) that land with the post's tags added.
 - **Google Analytics**: switch on "page changes based on browser history events" so each dashboard page counts (Richard,
   in GA). Since 18 Dec `pages.js` sets each page's title before the address changes, so those page views carry the
   right title. Add a GA4 event tag in Tag Manager for `follow_click`.
@@ -67,6 +64,21 @@ whoever works on the site next.
 - **Buffer**: turn off its link tracking and shortening.
 - Later: a share image for each dashboard page; cornerstone pages ("HbA1c from 61 to 31", "Sleep and weight loss")
   linked both ways with their dashboard pages; weekly /updates pages with their own menu item.
+
+## Done on 19 December 2026
+
+- **Redirects and short links** in the admin at `/admin/redirects` (`site-app/app/redirects.py`, migration 0011).
+  - Short links for posts: `richardshealth.ai/go/<name>` lands on its page with the post's UTM tags added (source and
+    medium from the same lists as `tools/utm.py`). Temporary (302) by default, so a link can be repointed later.
+  - Redirects: an old address to any page of the site or another site, permanent (301) by default, temporary as an
+    option. The visitor's own query is passed on; a short link's own tags win.
+  - How it works: Caddy asks the site app (`/api/redirect/<address>`) before it shows the 404 page, so a redirect only
+    ever answers an address that isn't a page. If the site app is down, unknown addresses answer 502 until it's back.
+  - Refused: the home page, `/api`, `/admin`, `/comments`, a second redirect for the same address, and loops (followed
+    through other redirects, up to 10 hops).
+  - Each use is counted by day (people and bots apart) in `redirect_uses`, kept out of the audit trail like `visits`.
+    Every change is in the admin log and the audit trail. `serve.py` asks the site app the same way on the Mac.
+- **Medicines page**: the button on each medicine is now "View product on <shop>" instead of "Buy again".
 
 ## Done later on 18 December 2026
 

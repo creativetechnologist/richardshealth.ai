@@ -4,7 +4,7 @@ Only for the admin: the account named in ADMIN_EMAIL, signed in with Google in t
 Anyone else gets "Please sign in" and nothing more. Every change is written to the admin log.
 
 Sections so far: Comments (posts and topics, held posts, reports), Users, Errors (errors.py), Visitors (visits.py),
-Newsletter (newsletter.py), the Admin log and the
+Newsletter (newsletter.py), Redirects and short links (redirects.py), the Admin log and the
 Audit trail (every change to every table, recorded by the database itself: migrations/versions/0008_audit_trail.py). Later sections
 (docs/site-comments-plan.md, "Later admin sections") add their own routes here, behind the same check.
 
@@ -23,13 +23,14 @@ from pydantic import BaseModel
 from sqlalchemy import Text, and_, cast, delete, exists, func, or_, select, text, update
 from sqlalchemy.orm import Session, aliased
 
-from . import errors, guard, newsletter, visits
+from . import errors, guard, newsletter, redirects, visits
 from .auth import normalise_email
+from .config import settings
 from .db import get_db
 from .deps import current_session, is_admin_session, now
 from .forum import clean_body, clean_title, iso, must_hold, topic_url
-from .models import (FREQUENCIES, AdminLog, AuditEntry, Board, Like, Post, ProviderAccount, Report, SiteError,
-                     Subscriber, Topic, User, UserSession, Visit)
+from .models import (FREQUENCIES, AdminLog, AuditEntry, Board, Like, Post, ProviderAccount, Redirect, RedirectUse,
+                     Report, SiteError, Subscriber, Topic, User, UserSession, Visit)
 from .security import require_site_request
 
 PER_PAGE = 30
@@ -749,6 +750,111 @@ def delete_subscriber(sub_id: int, note: Note | None = None, admin: User = Depen
     db.delete(sub)
     db.commit()
     return {"ok": True, "message": "Deleted for good."}
+
+
+# ---- Redirects and short links (19 Dec 2026, redirects.py) --------------------------------------------------------
+
+class RedirectIn(Note):
+    from_path: str
+    to_url: str
+    permanent: bool | None = None  # left out: short links temporary, old addresses permanent
+    utm_source: str | None = None
+    utm_medium: str | None = None
+    utm_campaign: str | None = None
+    utm_content: str | None = None
+    note: str | None = None  # what it's for, shown in the list
+
+
+def redirect_json(r: Redirect, use: dict | None = None) -> dict:
+    use = use or {}
+    return {
+        "id": r.id, "kind": "short" if r.from_path.startswith(redirects.SHORT) else "old",
+        "from_path": r.from_path, "address": settings().site_origin + r.from_path, "to_url": r.to_url,
+        "lands_on": redirects.landing_url(r), "permanent": r.permanent, "note": r.note,
+        **{k: getattr(r, k) for k in redirects.TAGS},
+        "created_at": iso(r.created_at), "updated_at": iso(r.updated_at),
+        "uses": use.get("uses", 0), "uses_week": use.get("uses_week", 0), "bot_uses": use.get("bot_uses", 0),
+        "last_used_at": iso(use.get("last_used_at")),
+    }
+
+
+def redirect_uses(db: Session, ids=None) -> dict[int, dict]:
+    week = now().date() - timedelta(days=6)
+    q = (select(RedirectUse.redirect_id, func.sum(RedirectUse.uses), func.sum(RedirectUse.uses).filter(
+        RedirectUse.day >= week), func.sum(RedirectUse.bot_uses), func.max(RedirectUse.last_used_at).filter(
+        RedirectUse.uses > 0)).group_by(RedirectUse.redirect_id))
+    if ids is not None:
+        q = q.where(RedirectUse.redirect_id.in_(ids))
+    return {rid: {"uses": int(u or 0), "uses_week": int(w or 0), "bot_uses": int(b or 0), "last_used_at": last}
+            for rid, u, w, b, last in db.execute(q)}
+
+
+@router.get("/redirects")
+def redirect_list(admin: User = Depends(require_admin), db: Session = Depends(get_db)):
+    rows = db.scalars(select(Redirect).order_by(Redirect.from_path)).all()
+    uses = redirect_uses(db)
+    out = [redirect_json(r, uses.get(r.id)) for r in rows]
+    return {
+        "short_links": [r for r in out if r["kind"] == "short"],
+        "redirects": [r for r in out if r["kind"] == "old"],
+        "uses_week": sum(r["uses_week"] for r in out),
+        "short_base": settings().site_origin + redirects.SHORT,
+        "options": {"sources": list(redirects.SOURCES), "mediums": redirects.MEDIUMS, "themes": list(redirects.THEMES)},
+    }
+
+
+def prepared(db: Session, data: RedirectIn, self_id: int | None = None) -> dict:
+    try:
+        return redirects.prepare(db, data, self_id)
+    except redirects.Invalid as err:
+        raise HTTPException(422, str(err))
+
+
+def redirect_or_404(db: Session, redirect_id: int) -> Redirect:
+    r = db.get(Redirect, redirect_id)
+    if not r:
+        raise HTTPException(404, "That redirect isn’t here. It may have been deleted.")
+    return r
+
+
+def what_it_is(r: Redirect) -> str:
+    return "short link" if r.from_path.startswith(redirects.SHORT) else "redirect"
+
+
+@router.post("/redirects")
+def add_redirect(data: RedirectIn, admin: User = Depends(require_admin_change), db: Session = Depends(get_db)):
+    reason = reason_of(data)
+    r = Redirect(**prepared(db, data))
+    db.add(r)
+    db.flush()
+    logged(db, admin, "redirect.add", "redirect", r.id, reason, address=r.from_path, to=r.to_url)
+    db.commit()
+    return {"ok": True, "message": f"Added the {what_it_is(r)} {r.from_path}.", "redirect": redirect_json(r)}
+
+
+@router.patch("/redirects/{redirect_id}")
+def edit_redirect(redirect_id: int, data: RedirectIn, admin: User = Depends(require_admin_change),
+                  db: Session = Depends(get_db)):
+    r = redirect_or_404(db, redirect_id)
+    reason = reason_of(data)
+    for k, v in prepared(db, data, r.id).items():
+        setattr(r, k, v)
+    r.updated_at = now()
+    logged(db, admin, "redirect.edit", "redirect", r.id, reason, address=r.from_path, to=r.to_url)
+    db.commit()
+    return {"ok": True, "message": f"Saved the {what_it_is(r)} {r.from_path}.",
+            "redirect": redirect_json(r, redirect_uses(db, [r.id]).get(r.id))}
+
+
+@router.delete("/redirects/{redirect_id}")
+def delete_redirect(redirect_id: int, note: Note | None = None, admin: User = Depends(require_admin_change),
+                    db: Session = Depends(get_db)):
+    r = redirect_or_404(db, redirect_id)
+    logged(db, admin, "redirect.delete", "redirect", r.id, reason_of(note), address=r.from_path, to=r.to_url)
+    message = f"Deleted the {what_it_is(r)} {r.from_path}. That address now shows the “not found” page."
+    db.delete(r)
+    db.commit()
+    return {"ok": True, "message": message}
 
 
 # ---- Admin log -----------------------------------------------------------------------------------------------------

@@ -4,11 +4,11 @@ A change here needs a migration: from site-app/, run
     .venv/bin/alembic revision --autogenerate -m "what changed"
 then read the new file in migrations/versions/ before using it. tests/test_migrations.py fails if the two disagree.
 """
-from datetime import datetime
+from datetime import date, datetime
 
 from sqlalchemy import (
-    BigInteger, Boolean, CheckConstraint, Computed, DateTime, Float, ForeignKey, Identity, Index, Integer, MetaData,
-    String, Text, func, text,
+    BigInteger, Boolean, CheckConstraint, Computed, Date, DateTime, Float, ForeignKey, Identity, Index, Integer,
+    MetaData, String, Text, func, text,
 )
 from sqlalchemy.dialects.postgresql import ARRAY, INET, JSONB, TSVECTOR
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
@@ -327,3 +327,36 @@ class Subscriber(Base):
         CheckConstraint("frequency in ('weekly', 'monthly', 'occasional')", name="frequency"),
         CheckConstraint("source in ('popup', 'sign-up', 'account', 'admin')", name="source"),
     )
+
+
+class Redirect(Base):
+    """An address the admin sends somewhere else (19 Dec 2026, app/redirects.py). Two kinds, told apart by the address:
+    a short link for posts, /go/<name>, which lands on its page with the post's UTM tags added, and an old address
+    (any other) sent on to a page of the site or another site. Only used when nothing on the site answers that
+    address: Caddy asks the site app before it shows the 404 page. Uses are counted in redirect_uses."""
+    __tablename__ = "redirects"
+    id: Mapped[int] = ident()
+    # the address it answers, without a query: starts with "/", no "/" or ".html" on the end; /go/ names in lower case
+    from_path: Mapped[str] = mapped_column(String(300), unique=True)
+    # a page of the site ("/press", query and #part allowed) or a whole address on another site ("https://...")
+    to_url: Mapped[str] = mapped_column(String(1000))
+    permanent: Mapped[bool] = mapped_column(Boolean, server_default=text("true"))  # 301, or 302 when false
+    utm_source: Mapped[str | None] = mapped_column(String(50))
+    utm_medium: Mapped[str | None] = mapped_column(String(50))
+    utm_campaign: Mapped[str | None] = mapped_column(String(100))
+    utm_content: Mapped[str | None] = mapped_column(String(100))
+    note: Mapped[str | None] = mapped_column(String(300))  # what it's for, e.g. "X post, 21 Dec"
+    created_at: Mapped[datetime] = created()
+    updated_at: Mapped[datetime] = created()
+    __table_args__ = (CheckConstraint("left(from_path, 1) = '/'", name="from_path_starts_with_slash"),)
+
+
+class RedirectUse(Base):
+    """How many times a redirect was used each day (19 Dec 2026): people, and link checkers and preview fetchers
+    (bots) counted apart. Left out of the audit trail, like visits: every use would otherwise copy itself there."""
+    __tablename__ = "redirect_uses"
+    redirect_id: Mapped[int] = mapped_column(ForeignKey("redirects.id", ondelete="CASCADE"), primary_key=True)
+    day: Mapped[date] = mapped_column(Date, primary_key=True)
+    uses: Mapped[int] = mapped_column(Integer, server_default=text("0"))
+    bot_uses: Mapped[int] = mapped_column(Integer, server_default=text("0"))
+    last_used_at: Mapped[datetime] = created()

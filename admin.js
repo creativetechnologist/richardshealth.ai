@@ -1,4 +1,4 @@
-/* The site admin (5 Dec 2026): draws /admin, /admin/comments, /admin/users, /admin/errors, /admin/visitors, /admin/newsletter, /admin/log and /admin/audit from the site app's
+/* The site admin (5 Dec 2026): draws /admin, /admin/comments, /admin/users, /admin/errors, /admin/visitors, /admin/newsletter, /admin/redirects, /admin/log and /admin/audit from the site app's
    /api/admin/* answers (site-app/app/admin.py). The site app answers only the admin's own Google sign-in, so this
    page holds nothing until then. Everything people wrote is added as text, never as HTML. */
 (() => {
@@ -78,7 +78,8 @@
     const path = location.pathname.replace(/\/+$/, '') || '/admin';
     const params = Object.fromEntries(new URLSearchParams(location.search));
     const section = { '/admin': 'overview', '/admin/comments': 'comments', '/admin/users': 'users',
-      '/admin/errors': 'errors', '/admin/visitors': 'visitors', '/admin/newsletter': 'newsletter', '/admin/log': 'log', '/admin/audit': 'audit' }[path] || 'missing';
+      '/admin/errors': 'errors', '/admin/visitors': 'visitors', '/admin/newsletter': 'newsletter', '/admin/redirects': 'redirects',
+      '/admin/log': 'log', '/admin/audit': 'audit' }[path] || 'missing';
     return { section, params };
   };
 
@@ -820,6 +821,147 @@
     };
   };
 
+  // ---- Redirects and short links (19 Dec 2026) ----------------------------------------------------------------------
+
+  const redirectsView = async () => {
+    const data = await api('GET', '/admin/redirects');
+    const opts = data.options;
+    const field = (id, label, input, hint) => h('div', { class: 'ad-field' }, h('label', { for: id }, label), input,
+      hint ? h('span', { class: 'ad-muted ad-source' }, hint) : null);
+    const input = (id, attrs) => h('input', { id, class: 'ad-input', autocomplete: 'off', ...attrs });
+    const choose = (id, choices) => h('select', { id, class: 'ad-input' }, h('option', { value: '' }, 'None'),
+      choices.map(([v, label]) => h('option', { value: v }, label)));
+
+    // one form, for adding or changing either kind
+    const editor = (kind, r, onCancel) => {
+      const p = `ad-r${Math.random().toString(36).slice(2, 7)}`;
+      const isShort = kind === 'short';
+      const from = input(`${p}-f`, { required: true, maxlength: 300, placeholder: isShort ? 'hba1c' : '/old-page' });
+      from.value = r ? (isShort ? r.from_path.slice(4) : r.from_path) : '';
+      const to = input(`${p}-t`, { required: true, maxlength: 1000, placeholder: '/hba1c-blood-sugar-diabetes-medicines' });
+      to.value = r ? r.to_url : '';
+      const perm = h('input', { id: `${p}-p`, type: 'checkbox' });
+      perm.checked = r ? r.permanent : !isShort;
+      const src = choose(`${p}-s`, opts.sources.map((x) => [x, x]));
+      const med = choose(`${p}-m`, Object.entries(opts.mediums).map(([k, v]) => [k, `${k}: ${v}`]));
+      const camp = input(`${p}-c`, { maxlength: 100, list: `${p}-cl`, placeholder: 'story-so-far' });
+      const content = input(`${p}-n`, { maxlength: 100, placeholder: '2026-12-21-54kg' });
+      if (r) {
+        src.value = r.utm_source || '';
+        med.value = r.utm_medium || '';
+        camp.value = r.utm_campaign || '';
+        content.value = r.utm_content || '';
+      }
+      const note = input(`${p}-o`, { maxlength: 300, placeholder: isShort ? 'For example: X post, 21 Dec' : 'For example: the old blood tests page' });
+      note.value = r ? r.note || '' : '';
+      const why = input(`${p}-r`, { maxlength: 500 });
+      const error = h('p', { class: 'ad-error', role: 'alert', hidden: true });
+      const submit = h('button', { type: 'submit', class: 'ad-btn ad-btn--go' }, r ? 'Save' : isShort ? 'Add the short link' : 'Add the redirect');
+      const form = h('form', { class: 'ad-ask', onsubmit: async (e) => {
+        e.preventDefault();
+        submit.disabled = true;
+        error.hidden = true;
+        const body = {
+          from_path: isShort ? `/go/${from.value.trim().replace(/^\/?(go\/)?/i, '')}` : from.value.trim(),
+          to_url: to.value.trim(), permanent: perm.checked, note: note.value.trim() || null, reason: why.value.trim() || null,
+          utm_source: isShort ? src.value || null : null, utm_medium: isShort ? med.value || null : null,
+          utm_campaign: isShort ? camp.value.trim() || null : null, utm_content: isShort ? content.value.trim() || null : null,
+        };
+        try {
+          const res = await api(r ? 'PATCH' : 'POST', r ? `/admin/redirects/${r.id}` : '/admin/redirects', body);
+          notice = res.message;
+          draw();
+        } catch (err) {
+          error.textContent = err instanceof Problem ? err.message : 'Something went wrong. Please try again.';
+          error.hidden = false;
+          submit.disabled = false;
+        }
+      } },
+      h('div', { class: 'ad-visit-filters' },
+        isShort
+          ? field(from.id, 'Short link', h('span', { class: 'ad-prefix' }, h('span', { class: 'ad-muted' }, data.short_base), from), 'Lower case words joined by hyphens.')
+          : field(from.id, 'Old address', from, 'An address on this site that no longer has a page.'),
+        field(to.id, 'Goes to', to, 'A page of this site, starting with /, or a whole address on another site.')),
+      isShort ? h('div', { class: 'ad-visit-filters' },
+        field(src.id, 'Source', src), field(med.id, 'Medium', med),
+        field(camp.id, 'Campaign', h('span', {}, camp, h('datalist', { id: `${p}-cl` }, opts.themes.map((t) => h('option', { value: t }))))),
+        field(content.id, 'Content (optional)', content)) : null,
+      isShort ? h('p', { class: 'ad-muted ad-source' }, 'The tags are added to the page’s address when someone uses the link, so the Visitors section shows which post brought them. A source, a medium and a campaign, or none.') : null,
+      h('div', { class: 'ad-visit-filters' }, field(note.id, 'What it’s for (optional)', note), field(why.id, 'Reason, for the admin log (optional)', why)),
+      h('div', { class: 'ad-check' }, perm, h('label', { for: perm.id }, isShort
+        ? 'Permanent (301). Leave it unticked so the link can point somewhere else later.'
+        : 'Permanent (301), so search engines move the old address’s place to the new one. Untick for a temporary one (302).')),
+      error,
+      h('div', { class: 'ad-row' }, submit, onCancel ? btn('Cancel', onCancel) : null));
+      return form;
+    };
+
+    const copy = (r) => btn('Copy', async () => {
+      try {
+        await navigator.clipboard.writeText(r.address);
+        tell(`Copied ${r.address}`);
+      } catch (err) {
+        window.prompt('Copy the link:', r.address); // eslint-disable-line no-alert
+      }
+    });
+
+    const tagsOf = (r) => [r.utm_source, r.utm_medium, r.utm_campaign, r.utm_content].filter(Boolean);
+
+    const row = (r) => {
+      const cell = h('td', { class: 'ad-sub-actions' });
+      const editing = h('tr', { class: 'ad-edit-row', hidden: true }, h('td', { colspan: 4 }));
+      cell.append(h('div', { class: 'ad-row' },
+        btn('Change', () => {
+          editing.hidden = !editing.hidden;
+          if (!editing.hidden) {
+            editing.firstChild.replaceChildren(editor(r.kind, r, () => { editing.hidden = true; }));
+            editing.querySelector('input').focus();
+          }
+        }),
+        btn('Delete', () => ask(cell, {
+          label: 'Delete it', danger: true,
+          warn: `${r.from_path} stops going anywhere and shows the “not found” page instead.${r.uses ? ` It has been used ${plural(r.uses, 'time')}.` : ''}`,
+          run: async ({ reason }) => { const res = await api('DELETE', `/admin/redirects/${r.id}`, { reason }); notice = res.message; draw(); },
+        }), 'danger')),
+      h('div', { class: 'ad-slot' }));
+      return [h('tr', {},
+        h('td', {}, h('b', {}, r.from_path), ' ', copy(r),
+          h('div', { class: 'ad-source' }, tag(r.permanent ? 'Permanent' : 'Temporary')),
+          r.note ? h('div', { class: 'ad-muted ad-source' }, r.note) : null),
+        h('td', {}, h('a', { href: r.lands_on, target: '_blank', rel: 'noopener' }, r.to_url),
+          tagsOf(r).length ? h('div', { class: 'ad-muted ad-source' }, `Tags: ${tagsOf(r).join(' · ')}`) : null),
+        h('td', { class: 'ad-num' }, num(r.uses),
+          h('div', { class: 'ad-muted ad-source' }, `${num(r.uses_week)} in 7 days`),
+          r.last_used_at ? h('div', { class: 'ad-muted ad-source' }, 'Last ', time(r.last_used_at)) : null,
+          r.bot_uses ? h('div', { class: 'ad-muted ad-source' }, `plus ${plural(r.bot_uses, 'bot')}`) : null),
+        cell), editing];
+    };
+
+    const table = (rows, first) => h('div', { class: 'ad-scroll' }, h('table', { class: 'ad-log ad-subs ad-redirects' },
+      h('thead', {}, h('tr', {}, [first, 'Goes to', 'Uses', ''].map((t) => h('th', { scope: 'col' }, t)))),
+      h('tbody', {}, rows.map(row))));
+
+    const tile = (n, label) => h('li', { class: 'ad-tile' }, h('div', {}, h('span', { class: 'ad-tile__n' }, num(n)), h('span', { class: 'ad-tile__label' }, label)));
+    const adder = (summary, kind) => h('details', { class: 'ad-more ad-add' }, h('summary', {}, summary), editor(kind));
+
+    return {
+      title: 'Redirects and short links',
+      body: [
+        h('p', { class: 'ad-muted' }, 'Short links (', h('code', {}, '/go/…'), ') are for posts: each lands on its page with the post’s tags added. Redirects send an old address to a page of the site or another site. Both only work for addresses that aren’t pages of the site, and the visitor’s own ?… part is passed on. Uses by people and by bots (link previews and checkers) are counted apart. Every change is in the admin log and the audit trail.'),
+        h('ul', { class: 'ad-tiles' },
+          tile(data.short_links.length, 'Short links'),
+          tile(data.redirects.length, 'Redirects'),
+          tile(data.uses_week, 'Uses in the last 7 days')),
+        h('h2', {}, 'Short links'),
+        adder('Add a short link', 'short'),
+        data.short_links.length ? table(data.short_links, 'Short link') : h('p', { class: 'ad-muted' }, 'None yet.'),
+        h('h2', {}, 'Redirects'),
+        adder('Add a redirect', 'old'),
+        data.redirects.length ? table(data.redirects, 'Old address') : h('p', { class: 'ad-muted' }, 'None yet.'),
+      ],
+    };
+  };
+
   // ---- Admin log ----------------------------------------------------------------------------------------------------
 
   const ACTIONS = {
@@ -832,13 +974,15 @@
     'error.fixed': 'Marked an error fixed', 'error.reopen': 'Reopened an error', 'error.delete': 'Deleted an error',
     'subscriber.add': 'Added someone to the newsletter', 'subscriber.unsubscribe': 'Unsubscribed someone from the newsletter',
     'subscriber.delete': 'Deleted a newsletter subscriber',
+    'redirect.add': 'Added a redirect or short link', 'redirect.edit': 'Changed a redirect or short link',
+    'redirect.delete': 'Deleted a redirect or short link',
   };
 
   const target = (e) => {
     if (e.action.endsWith('.delete')) return `${e.target_type} ${e.target_id}`;
     const href = { post: `/admin/comments?post=${e.target_id}`, topic: `/admin/comments?topic=${e.target_id}`,
       user: `/admin/users?user=${e.target_id}`, error: `/admin/errors?error=${e.target_id}`,
-      subscriber: `/admin/newsletter?subscriber=${e.target_id}` }[e.target_type];
+      subscriber: `/admin/newsletter?subscriber=${e.target_id}`, redirect: '/admin/redirects' }[e.target_type];
     return href ? link(href, `${e.target_type} ${e.target_id}`) : e.target_type || '';
   };
 
@@ -847,6 +991,7 @@
     const out = [];
     if (d.matched_list) out.push('the words matched the exclusion list');
     if (d.message) out.push(d.message);
+    if (d.address) out.push(`${d.address} → ${d.to}`);
     if (d.posts_hidden) out.push(`${plural(d.posts_hidden, 'post')} hidden`);
     if (e.action === 'topic.delete' && d.posts !== undefined) out.push(plural(d.posts, 'post'));
     if (d.status && !e.action.endsWith('.delete')) out.push(`now ${d.status === 'live' ? 'up' : d.status === 'held' ? 'waiting for approval' : 'hidden'}`);
@@ -952,7 +1097,7 @@
   };
 
   const VIEWS = {
-    overview, comments, users, errors: siteErrors, visitors, newsletter, log, audit,
+    overview, comments, users, errors: siteErrors, visitors, newsletter, redirects: redirectsView, log, audit,
     missing: async () => ({ title: 'Not here', body: [h('p', {}, 'That admin page isn’t here. ', link('/admin', 'Go to the overview'), '.')] }),
   };
 
