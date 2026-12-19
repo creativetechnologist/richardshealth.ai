@@ -1737,10 +1737,10 @@ Talk to me about it Claude training at Formulate Web platform development Techno
 
 ---
 
-# About Richard
+# About Richard Smith
 
 Address: https://richardshealth.ai/about-richard-smith
-Last changed: 18 December 2026
+Last changed: 19 December 2026
 
 ## About Richard
 
@@ -1958,7 +1958,7 @@ I can’t give medical advice. For questions about your own health, your GP or d
 # Before and after
 
 Address: https://richardshealth.ai/before-and-after
-Last changed: 18 December 2026
+Last changed: 19 December 2026
 
 ## Before and after
 
@@ -2005,7 +2005,7 @@ Journalists can download full-size copies, with credits, from the press kit.
 # Press kit
 
 Address: https://richardshealth.ai/press
-Last changed: 18 December 2026
+Last changed: 19 December 2026
 
 ## Press kit: story, figures and photos
 

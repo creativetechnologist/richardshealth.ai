@@ -1,8 +1,8 @@
 {
  "dashboard": {
   "published": "2026-11-29",
-  "fingerprint": "286b5a8094e9",
-  "modified": "2026-12-18"
+  "fingerprint": "f916e5216f15",
+  "modified": "2026-12-19"
  },
  "weight-and-body-composition": {
   "published": "2026-12-18",
@@ -71,8 +71,8 @@
  },
  "about-richard": {
   "published": "2026-11-29",
-  "fingerprint": "5e80506656fd",
-  "modified": "2026-12-18"
+  "fingerprint": "0d664cbfb998",
+  "modified": "2026-12-19"
  },
  "make-your-own": {
   "published": "2026-11-29",
@@ -91,13 +91,13 @@
  },
  "before-and-after": {
   "published": "2026-12-18",
-  "fingerprint": "cdcbbb171ece",
-  "modified": "2026-12-18"
+  "fingerprint": "6cdc89e47b26",
+  "modified": "2026-12-19"
  },
  "press": {
   "published": "2026-12-18",
-  "fingerprint": "962b74bb24ee",
-  "modified": "2026-12-18"
+  "fingerprint": "250970335a25",
+  "modified": "2026-12-19"
  },
  "withings-scale": {
   "published": "2026-12-06",
