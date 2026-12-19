@@ -96,6 +96,16 @@
 .hd-bio__fig { min-width: 0; }
 .hd-bio__photo { aspect-ratio: 4 / 5; background-color: var(--hd-soft); background-position: center; background-size: cover; background-repeat: no-repeat; }
 .hd-bio__cap { margin-top: 8px; font-size: 12px; color: var(--color-fg-muted); }
+/* About: the companies Richard Smith runs (19 Dec 2026). Each logo sits on a white tile, as the tech logos do, so it
+   reads in both themes; the whole card links to the company's site. */
+.hd-orgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 8px; }
+.hd-org { display: grid; align-content: start; gap: 2px; padding: 20px; border-radius: 24px; background: var(--lk-surface, var(--hd-soft)); color: inherit; text-decoration: none; }
+.hd-org__logo { display: flex; align-items: center; height: 80px; margin-bottom: 12px; padding: 0 20px; border: 1px solid var(--hd-line); border-radius: 14px; background: #fff; }
+.hd-org__logo img { display: block; width: auto; height: 48px; max-width: 100%; }
+.hd-org__name { font-family: var(--hd-display); font-weight: 600; font-size: 18px; line-height: 1.25; letter-spacing: -.01em; }
+.hd-org__role { font-size: 13px; color: var(--color-fg-muted); }
+.hd-org__url { margin-top: 6px; font-size: 14px; color: var(--lk-blue, var(--hd-accent)); }
+.hd-org:hover .hd-org__url, .hd-org:focus-visible .hd-org__url { text-decoration: underline; }
 /* Withings Scale and Oura Ring pages (6 Dec 2026): the maker's product photo beside the model and its links.
    A cut-out picture (the ring) sits on the page's soft panel colour. */
 .hd-device__img { display: block; width: 100%; height: auto; border-radius: 14px; }

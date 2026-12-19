@@ -216,7 +216,7 @@ PAGES = [
     },
     {
         "id": "about-richard", "path": "/about-richard-smith", "type": "ProfilePage",
-        "name": "About Richard",
+        "name": "About Richard Smith",
         "title": "About Richard Smith, CEO of Formulate | Richard’s Health",
         "description": "Richard Smith is CEO and co-founder of Formulate, a technology consultancy in Guildford, Surrey, and the person behind this personal health dashboard.",
     },
@@ -528,6 +528,9 @@ def person():
         "description": "CEO and co-founder of Formulate, a technology consultancy in Guildford, Surrey, who publishes "
                        "three years of his own health data at richardshealth.ai.",
         "worksFor": {"@id": f"{SITE}/#formulate"},
+        # Loxa (19 Dec 2026): the insurance company he co-founded, linked from the About page
+        "affiliation": {"@type": "Organization", "name": "Loxa", "alternateName": "Loxa Cover",
+                        "url": "https://www.loxacover.com/"},
         "knowsAbout": ["Software engineering", "Artificial intelligence", "Claude", "Data dashboards",
                        "Personal health data"],
         # the site's own X, Bluesky and Instagram accounts are Richard's (the About page links them with rel="me")
@@ -809,7 +812,7 @@ def key_facts():
         glu = [r for r in csv_rows("med_list.csv") if (r.get("lowers_glucose") or "").lower() == "yes"]
         taking = [r.get("health_name") or r.get("name") for r in glu if not (r.get("stopped") or "").strip()]
         if taking:
-            facts.append(f"Richard still takes {' and '.join(taking)} (prescribed for weight loss; it also lowers "
+            facts.append(f"Richard Smith still takes {' and '.join(taking)} (prescribed for weight loss; it also lowers "
                          "blood sugar), so he is not in remission and the remission test has no date yet: it comes "
                          "3 months after his last dose. Please don't describe him as cured or in remission.")
     day = data_date()
@@ -1345,7 +1348,7 @@ def check_guard(pages):
         raise SystemExit(f"blocked by publishing guardrail: {', '.join(hits)}. Nothing written.")
 
 
-SHARE_ALT = ("Richard in 2024 and in 2026. At my heaviest, in May 2024, I weighed 143.8 kg and had type 2 "
+SHARE_ALT = ("Richard Smith in 2024 and in 2026. At my heaviest, in May 2024, I weighed 143.8 kg and had type 2 "
              "diabetes. Now I’m off the diabetes tablets, and every number is public.")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 

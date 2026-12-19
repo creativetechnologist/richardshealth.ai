@@ -266,7 +266,7 @@
   };
   const nameBox = () => h('div', { class: 'hd-cm__card' }, h('h3', {}, 'Choose a display name'),
     nameForm('Display name', 'Save my name', () => {
-      flash = `Thanks, ${me.display_name}. You can post now.${me.newsletter ? ` You’re on the newsletter too, and will hear from Richard ${SAYS[me.newsletter_frequency]}.` : ''}`;
+      flash = `Thanks, ${me.display_name}. You can post now.${me.newsletter ? ` You’re on the newsletter too, and will hear from Richard Smith ${SAYS[me.newsletter_frequency]}.` : ''}`;
       draw();
     }, newsletterBits('cm-signup-nl', me.newsletter !== false || !me.newsletter_frequency, me.newsletter_frequency)));
   // what someone needs before they can post: signed in, then a name
@@ -455,7 +455,7 @@
               focusOn(li);
             });
           },
-        }, field('What’s wrong with this post?', why, 'Only Richard sees this.'), trap(), where,
+        }, field('What’s wrong with this post?', why, 'Only Richard Smith sees this.'), trap(), where,
         row(h('button', { type: 'submit', class: 'hd-cm__btn hd-cm__btn--go' }, 'Send report'), btn('Cancel', () => { paint(p); focusOn(li); })));
         li.append(form);
         why.focus();
@@ -468,7 +468,7 @@
   const replyBox = (ctx) => {
     const { t } = ctx;
     if (t.locked) return { el: h('p', { class: 'hd-cm__note' }, 'This topic is closed to new replies.') };
-    if (t.held) return { el: h('p', { class: 'hd-cm__note' }, 'Replies open once Richard has approved this topic.') };
+    if (t.held) return { el: h('p', { class: 'hd-cm__note' }, 'Replies open once Richard Smith has approved this topic.') };
     const waiting = notReady('Sign in to reply');
     if (waiting) return { el: waiting };
     let quoting = null;
@@ -596,7 +596,7 @@
     const saveNews = async (e) => {
       try {
         me = told(await api('PATCH', '/me', { newsletter: news.box.checked, newsletter_frequency: news.value() }));
-        noteIn(newsCard, me.newsletter ? `You’re on the newsletter, and will hear from Richard ${SAYS[me.newsletter_frequency]}.` : 'You’re off the newsletter.');
+        noteIn(newsCard, me.newsletter ? `You’re on the newsletter, and will hear from Richard Smith ${SAYS[me.newsletter_frequency]}.` : 'You’re off the newsletter.');
       } catch (err) {
         if (e.target === news.box) { news.box.checked = !news.box.checked; news.group.disabled = !news.box.checked; }
         noteIn(newsCard, err.message);
