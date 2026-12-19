@@ -1400,7 +1400,7 @@ Hourly
 
 Dashboard last refreshed
 
-19 Dec, 17:05
+19 Dec, 18:05
 
 ### From device to dashboard
 
@@ -2023,7 +2023,7 @@ Richard Smith, CEO of the Guildford technology consultancy Formulate, publishes 
 
 ### Key figures
 
-Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 19 Dec, 17:05.
+Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 19 Dec, 18:05.
 
 | Figure | Then | Now | Source |
 |---|---|---|---|
