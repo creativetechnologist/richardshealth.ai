@@ -223,7 +223,9 @@ const medCard = (m, s, ph) => {
   if (facts.childNodes.length) li.append(facts);
 
   const foot = medEl('div', 'hd-med__foot');
-  if (medIsUrl(m.link)) foot.append(medLink('hd-med__buy', `${m.category === 'Prescription' ? 'Order' : 'Buy again'}${m.supplier ? ` from ${m.supplier}` : ''}`, m.link));
+  if (medIsUrl(m.link)) foot.append(medLink('hd-med__buy', m.category === 'Prescription'
+    ? `Order${m.supplier ? ` from ${m.supplier}` : ''}`
+    : `View product${m.supplier ? ` on ${m.supplier}` : ''}`, m.link)); // was "Buy again" (19 Dec 2026)
   // on a prescription card the note is the card's main text, so it is set larger
   if (m.notes) foot.append(medNote(m.notes, bought ? null : 'is-about'));
   if (foot.childNodes.length) li.append(foot);
