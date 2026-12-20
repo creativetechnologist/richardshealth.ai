@@ -35,7 +35,7 @@ LinkedIn X Facebook WhatsApp Bluesky Threads Reddit Email
 
 Data to 19 December 2026, from a Withings Scale, an Oura Ring, an iPhone and the NHS App record. GP test results are from the NHS App, the latest from 24 November 2026, and are added as new ones come in. Point at any chart for detail. Built with Claude: see how.
 
-Refreshed 20 Dec, 22:05. See data status
+Refreshed 20 Dec, 23:05. See data status
 
 #### BMI
 
@@ -281,7 +281,7 @@ Blood tests
 
 ## Blood test results
 
-Every blood and urine test in my GP record, judged against the normal range the lab printed with it. In the latest full set of tests, on —, — of — results were in range or on target. Exceptions: —. Over — test days since —, — results were outside the normal range, the last on —.
+Every blood and urine test in my GP record, judged against the normal range the lab printed with it. In the latest full set of tests, on 24 November 2026, 33 of 34 results were in range or on target. Exceptions: Non-HDL cholesterol (above target). Over 14 test days since April 2024, 7 results were outside the normal range, the last on 7 April 2026.
 
 Previous Blood pressure and cholesterol 5 of 10 Next Steps, walking and workouts
 
@@ -298,70 +298,352 @@ One mark for each result. Point at a mark to see the test and to light it up on 
 
 The latest result for each test and every one before it. The green band is the lab’s normal range at the time, and the square is the latest result.
 
-Diabetes —
+Diabetes 1 test · normal
 
 | Test | Latest | Status | Every result since the first test |
 |---|---|---|---|
-| Failed to load |
+| HbA1c Average blood sugar over the last two to three months | 31 mmol/mol ≈ 5.3 mmol/L 13 Oct 2026 | Normal First 61 (≈ 9.7 mmol/L) in Apr 2024 |  |
 
-Cholesterol —
-
-| Test | Latest | Status | Every result since the first test |
-|---|---|---|---|
-| Failed to load |
-
-Thyroid —
+Cholesterol 6 tests · 1 above target
 
 | Test | Latest | Status | Every result since the first test |
 |---|---|---|---|
-| Failed to load |
+| Non-HDL cholesterol All the cholesterol that can clog arteries | 3.5 mmol/L 24 Nov 2026 | Above target First 4.2 in Apr 2024 |  |
+| HDL cholesterol The protective kind, cleared away from the arteries | 1.44 mmol/L 24 Nov 2026 | In range First 1.13 in Apr 2024 |  |
+| Total cholesterol All the cholesterol in the blood | 4.9 mmol/L 24 Nov 2026 | No range given First 5.3 in Apr 2024 |  |
+| Cholesterol ratio Total cholesterol divided by HDL. Lower is better | 3.4 total/HDL 24 Nov 2026 | No range given First 4.7 in Apr 2024 |  |
+| LDL cholesterol The main harmful kind | 3.1 mmol/L 24 Nov 2026 | No range given Tested once |  |
+| Triglycerides Fats from food, carried in the blood | 0.8 mmol/L 24 Nov 2026 | In range Tested once |  |
 
-Iron, vitamins and inflammation —
-
-| Test | Latest | Status | Every result since the first test |
-|---|---|---|---|
-| Failed to load |
-
-Liver —
-
-| Test | Latest | Status | Every result since the first test |
-|---|---|---|---|
-| Failed to load |
-
-Kidneys —
+Thyroid 4 tests · nothing out of range
 
 | Test | Latest | Status | Every result since the first test |
 |---|---|---|---|
-| Failed to load |
+| TSH The signal that drives the thyroid. Low can mean it is overactive | 0.38 mIU/L 24 Nov 2026 | In range First 0.37 in Apr 2024 |  |
+| Free T4 The main hormone the thyroid makes | 12.3 pmol/L 7 Apr 2026 | In range First 14.0 in Apr 2025 |  |
+| Free T3 The active form of thyroid hormone | 3.9 pmol/L 11 Jun 2025 | In range Tested once |  |
+| TSH receptor antibody Antibodies that can make the thyroid overactive | 2.5 IU/L 3 Jul 2025 | In range Tested once |  |
 
-Blood count —
-
-| Test | Latest | Status | Every result since the first test |
-|---|---|---|---|
-| Failed to load |
-
-Bone and muscle —
+Iron, vitamins and inflammation 5 tests · nothing out of range
 
 | Test | Latest | Status | Every result since the first test |
 |---|---|---|---|
-| Failed to load |
+| Ferritin Iron stores. Can run high with inflammation or a fatty liver | 273 µg/L 24 Nov 2026 | In range First 419 in Apr 2024 |  |
+| Vitamin B12 Needed for nerves and red blood cells | 630 ng/L 24 Nov 2026 | In range First 310 in Apr 2024 |  |
+| Folate A B vitamin needed to make red blood cells | 14.6 µg/L 24 Nov 2026 | In range First 3.3 in Apr 2024 |  |
+| Vitamin D For bones and muscles | 69 nmol/L 24 Nov 2026 | In range First 72 in Jun 2026 |  |
+| CRP A general sign of inflammation or infection | < 1.0 mg/L 24 Nov 2026 | In range First < 1.0 in Jun 2026 |  |
 
-Hormones and prostate —
-
-| Test | Latest | Status | Every result since the first test |
-|---|---|---|---|
-| Failed to load |
-
-Allergy and other tests —
+Liver 4 tests · nothing out of range
 
 | Test | Latest | Status | Every result since the first test |
 |---|---|---|---|
-| Failed to load |
+| ALT A liver enzyme that rises when the liver is under strain | 35 U/L 24 Nov 2026 | In range First 37 in Apr 2024 |  |
+| Alkaline phosphatase An enzyme from the liver and bones | 66 U/L 24 Nov 2026 | In range First 110 in Apr 2024 |  |
+| Bilirubin A pigment the liver clears from old red cells | 12 µmol/L 24 Nov 2026 | In range First 10 in Apr 2024 |  |
+| Albumin The main protein the liver makes | 44 g/L 24 Nov 2026 | In range First 45 in Apr 2024 |  |
 
-All — results in one table
+Kidneys 7 tests · nothing out of range
+
+| Test | Latest | Status | Every result since the first test |
+|---|---|---|---|
+| eGFR How well the kidneys filter, worked out from creatinine | > 90 mL/min/1.73m² 24 Nov 2026 | In range First > 90 in Apr 2024 |  |
+| Creatinine A waste product from muscle that the kidneys clear | 72 µmol/L 24 Nov 2026 | In range First 65 in Apr 2024 |  |
+| Sodium The body’s salt balance | 141 mmol/L 24 Nov 2026 | In range First 142 in Apr 2024 |  |
+| Potassium A salt that keeps nerves and the heart working | 4.9 mmol/L 24 Nov 2026 | In range First 4.5 in Apr 2024 |  |
+| Urine albumin to creatinine ratio Protein leaking into urine, an early sign of kidney strain | Not calculated 7 Apr 2026 | In range First 0.9 in Apr 2024 |  |
+| Urine albumin Protein in the urine sample | < 5.0 mg/L 7 Apr 2026 | No range given First 7.0 in Apr 2024 |  |
+| Urine creatinine How concentrated the urine sample was | 3.2 mmol/L 7 Apr 2026 | No range given First 7.6 in Apr 2024 |  |
+
+Blood count 16 tests · nothing out of range
+
+| Test | Latest | Status | Every result since the first test |
+|---|---|---|---|
+| Haemoglobin The protein in red cells that carries oxygen | 147 g/L 24 Nov 2026 | In range First 161 in Apr 2024 |  |
+| Red blood cells How many red cells there are | 4.92 ×10¹²/L 24 Nov 2026 | In range First 5.47 in Apr 2024 |  |
+| Haematocrit The share of the blood made up of red cells | 0.450 L/L 24 Nov 2026 | In range First 0.499 in Apr 2024 |  |
+| MCV The average size of a red cell | 91.6 fL 24 Nov 2026 | In range First 91.4 in Apr 2024 |  |
+| MCH The average haemoglobin in a red cell | 29.9 pg 24 Nov 2026 | In range First 29.5 in Apr 2024 |  |
+| MCHC How concentrated the haemoglobin in red cells is | 326 g/L 24 Nov 2026 | In range First 323 in Apr 2024 |  |
+| RDW How much red cells vary in size | 13.3% 24 Nov 2026 | In range First 13.5 in Apr 2024 |  |
+| Hypochromic cells The share of pale red cells, a sign of low iron | 0.2% 24 Nov 2026 | No range given First 0.3 in Apr 2024 |  |
+| White blood cells The cells that fight infection | 5.2 ×10⁹/L 24 Nov 2026 | In range First 6.9 in Apr 2024 |  |
+| Neutrophils White cells that fight bacteria | 2.7 ×10⁹/L 24 Nov 2026 | In range First 4.0 in Apr 2024 |  |
+| Lymphocytes White cells that fight viruses | 1.9 ×10⁹/L 24 Nov 2026 | In range First 2.2 in Apr 2024 |  |
+| Monocytes White cells that clear up debris | 0.4 ×10⁹/L 24 Nov 2026 | In range First 0.6 in Apr 2024 |  |
+| Eosinophils White cells involved in allergies | 0.2 ×10⁹/L 24 Nov 2026 | In range First 0.1 in Apr 2024 |  |
+| Basophils White cells involved in allergies and inflammation | 0.1 ×10⁹/L 24 Nov 2026 | In range First 0.0 in Apr 2024 |  |
+| Platelets Cell fragments that help blood clot | 286 ×10⁹/L 24 Nov 2026 | In range First 276 in Apr 2024 |  |
+| Mean platelet volume The average size of a platelet | 10.3 fL 24 Nov 2026 | In range First 9.8 in Apr 2024 |  |
+
+Bone and muscle 4 tests · nothing out of range
+
+| Test | Latest | Status | Every result since the first test |
+|---|---|---|---|
+| Calcium (adjusted) Calcium, corrected for the albumin that carries it | 2.35 mmol/L 24 Nov 2026 | In range First 2.42 in Jun 2026 |  |
+| Calcium All the calcium in the blood | 2.29 mmol/L 24 Nov 2026 | No range given First 2.34 in Jun 2026 |  |
+| Phosphate A mineral that works with calcium in the bones | 1.15 mmol/L 24 Nov 2026 | In range First 1.22 in Jun 2026 |  |
+| Creatine kinase An enzyme released by working or damaged muscle | 104 U/L 7 Apr 2026 | In range First 44 in Apr 2024 |  |
+
+Hormones and prostate 8 tests · nothing out of range
+
+| Test | Latest | Status | Every result since the first test |
+|---|---|---|---|
+| Testosterone The main male sex hormone | 15.5 nmol/L 3 Jul 2025 | In range Tested once |  |
+| Free testosterone Testosterone not bound to proteins, worked out by the lab | 0.259 nmol/L 3 Jul 2025 | In range Tested once |  |
+| SHBG The protein that carries sex hormones in the blood | 45.8 nmol/L 3 Jul 2025 | In range Tested once |  |
+| FSH A pituitary hormone that regulates the testes | 6.6 IU/L 3 Jul 2025 | In range Tested once |  |
+| LH A pituitary hormone that tells the testes to make testosterone | 3.1 IU/L 3 Jul 2025 | In range Tested once |  |
+| Oestradiol The main oestrogen, made in small amounts in men | 106 pmol/L 3 Jul 2025 | In range Tested once |  |
+| Prolactin A hormone from the pituitary gland | 329 mIU/L 3 Jul 2025 | In range Tested once |  |
+| PSA A protein made by the prostate | 0.523 µg/L 3 Jul 2025 | In range First 0.616 in Jun 2025 |  |
+
+Allergy and other tests 1 test · in range
+
+| Test | Latest | Status | Every result since the first test |
+|---|---|---|---|
+| Inhaled allergens Allergy antibodies to dust mites, pets, moulds and pollens | 0.04 kUA/L 10 Jun 2026 | In range Tested once |  |
+
+All 236 results in one table
 
 | Date | Test | Result | Unit | Normal range | Status |
 |---|---|---|---|---|---|
+| 24 Nov 2026 | Non-HDL cholesterol | 3.5 | mmol/L | target under 2.5 | Above target |
+| 24 Nov 2026 | HDL cholesterol | 1.44 | mmol/L | 1 to 5 | In range |
+| 24 Nov 2026 | Total cholesterol | 4.9 | mmol/L | — | No range given |
+| 24 Nov 2026 | Cholesterol ratio | 3.4 | total/HDL | — | No range given |
+| 24 Nov 2026 | LDL cholesterol | 3.1 | mmol/L | — | No range given |
+| 24 Nov 2026 | Triglycerides | 0.8 | mmol/L | up to 1.7 | In range |
+| 24 Nov 2026 | TSH | 0.38 | mIU/L | 0.35 to 4.94 | In range |
+| 24 Nov 2026 | Ferritin | 273 | µg/L | 30 to 300 | In range |
+| 24 Nov 2026 | Vitamin B12 | 630 | ng/L | 200 to 900 | In range |
+| 24 Nov 2026 | Folate | 14.6 | µg/L | 3 to 20.5 | In range |
+| 24 Nov 2026 | Vitamin D | 69 | nmol/L | 50 to 200 | In range |
+| 24 Nov 2026 | CRP | < 1.0 | mg/L | up to 5 | In range |
+| 24 Nov 2026 | ALT | 35 | U/L | up to 55 | In range |
+| 24 Nov 2026 | Alkaline phosphatase | 66 | U/L | 48 to 132 | In range |
+| 24 Nov 2026 | Bilirubin | 12 | µmol/L | up to 20 | In range |
+| 24 Nov 2026 | Albumin | 44 | g/L | 35 to 50 | In range |
+| 24 Nov 2026 | eGFR | > 90 | mL/min/1.73m² | 90 to 120 | In range |
+| 24 Nov 2026 | Creatinine | 72 | µmol/L | 64 to 104 | In range |
+| 24 Nov 2026 | Sodium | 141 | mmol/L | 133 to 146 | In range |
+| 24 Nov 2026 | Potassium | 4.9 | mmol/L | 3.5 to 5.3 | In range |
+| 24 Nov 2026 | Haemoglobin | 147 | g/L | 130 to 180 | In range |
+| 24 Nov 2026 | Red blood cells | 4.92 | ×10¹²/L | 4.5 to 5.6 | In range |
+| 24 Nov 2026 | Haematocrit | 0.450 | L/L | 0.4 to 0.54 | In range |
+| 24 Nov 2026 | MCV | 91.6 | fL | 75 to 105 | In range |
+| 24 Nov 2026 | MCH | 29.9 | pg | 26 to 35 | In range |
+| 24 Nov 2026 | MCHC | 326 | g/L | 290 to 350 | In range |
+| 24 Nov 2026 | RDW | 13.3 | % | 11 to 15 | In range |
+| 24 Nov 2026 | Hypochromic cells | 0.2 | % | — | No range given |
+| 24 Nov 2026 | White blood cells | 5.2 | ×10⁹/L | 4 to 11 | In range |
+| 24 Nov 2026 | Neutrophils | 2.7 | ×10⁹/L | 2 to 7.5 | In range |
+| 24 Nov 2026 | Lymphocytes | 1.9 | ×10⁹/L | 1 to 4 | In range |
+| 24 Nov 2026 | Monocytes | 0.4 | ×10⁹/L | 0.2 to 0.8 | In range |
+| 24 Nov 2026 | Eosinophils | 0.2 | ×10⁹/L | up to 0.8 | In range |
+| 24 Nov 2026 | Basophils | 0.1 | ×10⁹/L | up to 0.1 | In range |
+| 24 Nov 2026 | Platelets | 286 | ×10⁹/L | 150 to 450 | In range |
+| 24 Nov 2026 | Mean platelet volume | 10.3 | fL | 8.2 to 11.9 | In range |
+| 24 Nov 2026 | Calcium (adjusted) | 2.35 | mmol/L | 2.2 to 2.6 | In range |
+| 24 Nov 2026 | Calcium | 2.29 | mmol/L | — | No range given |
+| 24 Nov 2026 | Phosphate | 1.15 | mmol/L | 0.8 to 1.5 | In range |
+| 13 Oct 2026 | HbA1c | 31 | mmol/mol (≈ 5.3 mmol/L) | under 42 (≈ 6.9 mmol/L) | Normal |
+| 8 Jul 2026 | Non-HDL cholesterol | 3.0 | mmol/L | target under 2.5 | Above target |
+| 8 Jul 2026 | HDL cholesterol | 1.37 | mmol/L | 1 to 5 | In range |
+| 8 Jul 2026 | Total cholesterol | 4.4 | mmol/L | — | No range given |
+| 8 Jul 2026 | Cholesterol ratio | 3.2 | total/HDL | — | No range given |
+| 8 Jul 2026 | ALT | 23 | U/L | up to 55 | In range |
+| 8 Jul 2026 | Alkaline phosphatase | 55 | U/L | 48 to 132 | In range |
+| 8 Jul 2026 | Bilirubin | 14 | µmol/L | up to 20 | In range |
+| 8 Jul 2026 | Albumin | 44 | g/L | 35 to 50 | In range |
+| 10 Jun 2026 | Non-HDL cholesterol | 3.3 | mmol/L | target under 2.5 | Above target |
+| 10 Jun 2026 | HDL cholesterol | 1.38 | mmol/L | 1 to 5 | In range |
+| 10 Jun 2026 | Total cholesterol | 4.7 | mmol/L | — | No range given |
+| 10 Jun 2026 | Cholesterol ratio | 3.4 | total/HDL | — | No range given |
+| 10 Jun 2026 | Vitamin D | 72 | nmol/L | 50 to 200 | In range |
+| 10 Jun 2026 | CRP | < 1.0 | mg/L | up to 5 | In range |
+| 10 Jun 2026 | ALT | 33 | U/L | up to 55 | In range |
+| 10 Jun 2026 | Alkaline phosphatase | 69 | U/L | 48 to 132 | In range |
+| 10 Jun 2026 | Bilirubin | 10 | µmol/L | up to 20 | In range |
+| 10 Jun 2026 | Albumin | 44 | g/L | 35 to 50 | In range |
+| 10 Jun 2026 | eGFR | > 90 | mL/min/1.73m² | 90 to 120 | In range |
+| 10 Jun 2026 | Creatinine | 74 | µmol/L | 64 to 104 | In range |
+| 10 Jun 2026 | Sodium | 142 | mmol/L | 133 to 146 | In range |
+| 10 Jun 2026 | Potassium | 4.6 | mmol/L | 3.5 to 5.3 | In range |
+| 10 Jun 2026 | Haemoglobin | 154 | g/L | 130 to 180 | In range |
+| 10 Jun 2026 | Red blood cells | 5.21 | ×10¹²/L | 4.5 to 5.6 | In range |
+| 10 Jun 2026 | Haematocrit | 0.470 | L/L | 0.4 to 0.54 | In range |
+| 10 Jun 2026 | MCV | 90.2 | fL | 75 to 105 | In range |
+| 10 Jun 2026 | MCH | 29.6 | pg | 26 to 35 | In range |
+| 10 Jun 2026 | MCHC | 328 | g/L | 290 to 350 | In range |
+| 10 Jun 2026 | RDW | 13.5 | % | 11 to 15 | In range |
+| 10 Jun 2026 | Hypochromic cells | 0.2 | % | — | No range given |
+| 10 Jun 2026 | White blood cells | 5.3 | ×10⁹/L | 4 to 11 | In range |
+| 10 Jun 2026 | Neutrophils | 2.6 | ×10⁹/L | 2 to 7.5 | In range |
+| 10 Jun 2026 | Lymphocytes | 2.0 | ×10⁹/L | 1 to 4 | In range |
+| 10 Jun 2026 | Monocytes | 0.5 | ×10⁹/L | 0.2 to 0.8 | In range |
+| 10 Jun 2026 | Eosinophils | 0.2 | ×10⁹/L | up to 0.4 | In range |
+| 10 Jun 2026 | Basophils | 0.1 | ×10⁹/L | up to 0.1 | In range |
+| 10 Jun 2026 | Platelets | 240 | ×10⁹/L | 150 to 450 | In range |
+| 10 Jun 2026 | Mean platelet volume | 10.2 | fL | 8.2 to 11.9 | In range |
+| 10 Jun 2026 | Calcium (adjusted) | 2.42 | mmol/L | 2.2 to 2.6 | In range |
+| 10 Jun 2026 | Calcium | 2.34 | mmol/L | — | No range given |
+| 10 Jun 2026 | Phosphate | 1.22 | mmol/L | 0.8 to 1.5 | In range |
+| 10 Jun 2026 | Inhaled allergens | 0.04 | kUA/L | up to 0.34 | In range |
+| 7 Apr 2026 | HbA1c | 37 | mmol/mol (≈ 6.2 mmol/L) | under 42 (≈ 6.9 mmol/L) | Normal |
+| 7 Apr 2026 | Non-HDL cholesterol | 3.4 | mmol/L | target under 2.5 | Above target |
+| 7 Apr 2026 | HDL cholesterol | 1.60 | mmol/L | 1 to 5 | In range |
+| 7 Apr 2026 | Total cholesterol | 5.0 | mmol/L | — | No range given |
+| 7 Apr 2026 | Cholesterol ratio | 3.1 | total/HDL | — | No range given |
+| 7 Apr 2026 | TSH | 0.33 | mIU/L | 0.35 to 4.94 | Below range |
+| 7 Apr 2026 | Free T4 | 12.3 | pmol/L | 9 to 19.1 | In range |
+| 7 Apr 2026 | Ferritin | 200 | µg/L | 30 to 300 | In range |
+| 7 Apr 2026 | Vitamin B12 | 467 | ng/L | 200 to 900 | In range |
+| 7 Apr 2026 | Folate | 12.5 | µg/L | 3 to 20.5 | In range |
+| 7 Apr 2026 | ALT | 29 | U/L | up to 55 | In range |
+| 7 Apr 2026 | Alkaline phosphatase | 77 | U/L | 30 to 130 | In range |
+| 7 Apr 2026 | Bilirubin | 10 | µmol/L | up to 20 | In range |
+| 7 Apr 2026 | Albumin | 44 | g/L | 35 to 50 | In range |
+| 7 Apr 2026 | eGFR | > 90 | mL/min/1.73m² | 90 to 120 | In range |
+| 7 Apr 2026 | Creatinine | 68 | µmol/L | 64 to 104 | In range |
+| 7 Apr 2026 | Sodium | 140 | mmol/L | 133 to 146 | In range |
+| 7 Apr 2026 | Potassium | 4.4 | mmol/L | 3.5 to 5.3 | In range |
+| 7 Apr 2026 | Urine albumin to creatinine ratio | Not calculated | mg/mmol | up to 3 | In range |
+| 7 Apr 2026 | Urine albumin | < 5.0 | mg/L | — | No range given |
+| 7 Apr 2026 | Urine creatinine | 3.2 | mmol/L | — | No range given |
+| 7 Apr 2026 | Haemoglobin | 144 | g/L | 130 to 180 | In range |
+| 7 Apr 2026 | Red blood cells | 4.75 | ×10¹²/L | 4.5 to 5.6 | In range |
+| 7 Apr 2026 | Haematocrit | 0.438 | L/L | 0.4 to 0.54 | In range |
+| 7 Apr 2026 | MCV | 92.2 | fL | 75 to 105 | In range |
+| 7 Apr 2026 | MCH | 30.3 | pg | 26 to 35 | In range |
+| 7 Apr 2026 | MCHC | 329 | g/L | 290 to 350 | In range |
+| 7 Apr 2026 | RDW | 13.6 | % | 11 to 15 | In range |
+| 7 Apr 2026 | Hypochromic cells | 0.3 | % | — | No range given |
+| 7 Apr 2026 | White blood cells | 5.7 | ×10⁹/L | 4 to 11 | In range |
+| 7 Apr 2026 | Neutrophils | 2.8 | ×10⁹/L | 2 to 7.5 | In range |
+| 7 Apr 2026 | Lymphocytes | 2.2 | ×10⁹/L | 1 to 4 | In range |
+| 7 Apr 2026 | Monocytes | 0.5 | ×10⁹/L | 0.2 to 0.8 | In range |
+| 7 Apr 2026 | Eosinophils | 0.1 | ×10⁹/L | up to 0.4 | In range |
+| 7 Apr 2026 | Basophils | 0.1 | ×10⁹/L | up to 0.1 | In range |
+| 7 Apr 2026 | Platelets | 250 | ×10⁹/L | 150 to 450 | In range |
+| 7 Apr 2026 | Mean platelet volume | 9.9 | fL | 8.2 to 11.9 | In range |
+| 7 Apr 2026 | Creatine kinase | 104 | U/L | 40 to 320 | In range |
+| 10 Oct 2025 | HbA1c | 33 | mmol/mol (≈ 5.6 mmol/L) | under 42 (≈ 6.9 mmol/L) | Normal |
+| 10 Oct 2025 | Non-HDL cholesterol | 3.1 | mmol/L | target under 2.5 | Above target |
+| 10 Oct 2025 | HDL cholesterol | 1.22 | mmol/L | 1 to 5 | In range |
+| 10 Oct 2025 | Total cholesterol | 4.3 | mmol/L | — | No range given |
+| 10 Oct 2025 | Cholesterol ratio | 3.5 | total/HDL | — | No range given |
+| 10 Oct 2025 | eGFR | > 90 | mL/min/1.73m² | 90 to 120 | In range |
+| 10 Oct 2025 | Creatinine | 64 | µmol/L | 64 to 104 | In range |
+| 10 Oct 2025 | Sodium | 140 | mmol/L | 133 to 146 | In range |
+| 10 Oct 2025 | Potassium | 4.4 | mmol/L | 3.5 to 5.3 | In range |
+| 14 Aug 2025 | HbA1c | 33 | mmol/mol (≈ 5.6 mmol/L) | under 42 (≈ 6.9 mmol/L) | Normal |
+| 3 Jul 2025 | TSH | 0.25 | mIU/L | 0.35 to 4.94 | Below range |
+| 3 Jul 2025 | Free T4 | 11.8 | pmol/L | 9 to 19.1 | In range |
+| 3 Jul 2025 | TSH receptor antibody | 2.5 | IU/L | up to 2.9 | In range |
+| 3 Jul 2025 | Albumin | 43 | g/L | 35 to 50 | In range |
+| 3 Jul 2025 | Testosterone | 15.5 | nmol/L | 8.3 to 30.2 | In range |
+| 3 Jul 2025 | Free testosterone | 0.259 | nmol/L | 0.174 to 0.729 | In range |
+| 3 Jul 2025 | SHBG | 45.8 | nmol/L | 11.2 to 78.1 | In range |
+| 3 Jul 2025 | FSH | 6.6 | IU/L | 1 to 12 | In range |
+| 3 Jul 2025 | LH | 3.1 | IU/L | 0.6 to 12.1 | In range |
+| 3 Jul 2025 | Oestradiol | 106 | pmol/L | up to 162 | In range |
+| 3 Jul 2025 | Prolactin | 329 | mIU/L | 73 to 407 | In range |
+| 3 Jul 2025 | PSA | 0.523 | µg/L | up to 2.5 | In range |
+| 11 Jun 2025 | TSH | 0.19 | mIU/L | 0.35 to 4.94 | Below range |
+| 11 Jun 2025 | Free T4 | 12.0 | pmol/L | 9 to 19.1 | In range |
+| 11 Jun 2025 | Free T3 | 3.9 | pmol/L | 2.4 to 6 | In range |
+| 11 Jun 2025 | PSA | 0.616 | µg/L | up to 2.5 | In range |
+| 15 Apr 2025 | HbA1c | 33 | mmol/mol (≈ 5.6 mmol/L) | under 42 (≈ 6.9 mmol/L) | Normal |
+| 15 Apr 2025 | Non-HDL cholesterol | 2.9 | mmol/L | target under 2.5 | Above target |
+| 15 Apr 2025 | HDL cholesterol | 1.16 | mmol/L | 1 to 5 | In range |
+| 15 Apr 2025 | Total cholesterol | 4.1 | mmol/L | — | No range given |
+| 15 Apr 2025 | Cholesterol ratio | 3.5 | total/HDL | — | No range given |
+| 15 Apr 2025 | TSH | 0.15 | mIU/L | 0.35 to 4.94 | Below range |
+| 15 Apr 2025 | Free T4 | 14.0 | pmol/L | 9 to 19.1 | In range |
+| 15 Apr 2025 | Ferritin | 283 | µg/L | 30 to 300 | In range |
+| 15 Apr 2025 | Vitamin B12 | 881 | ng/L | 200 to 900 | In range |
+| 15 Apr 2025 | Folate | 13.1 | µg/L | 3 to 20.5 | In range |
+| 15 Apr 2025 | ALT | 26 | U/L | up to 55 | In range |
+| 15 Apr 2025 | Alkaline phosphatase | 73 | U/L | 30 to 130 | In range |
+| 15 Apr 2025 | Bilirubin | 12 | µmol/L | up to 20 | In range |
+| 15 Apr 2025 | Albumin | 45 | g/L | 35 to 50 | In range |
+| 15 Apr 2025 | eGFR | > 90 | mL/min/1.73m² | 90 to 120 | In range |
+| 15 Apr 2025 | Creatinine | 69 | µmol/L | 64 to 104 | In range |
+| 15 Apr 2025 | Sodium | 141 | mmol/L | 133 to 146 | In range |
+| 15 Apr 2025 | Potassium | 4.1 | mmol/L | 3.5 to 5.3 | In range |
+| 15 Apr 2025 | Urine albumin to creatinine ratio | Not calculated | mg/mmol | up to 3 | In range |
+| 15 Apr 2025 | Urine albumin | < 5.0 | mg/L | — | No range given |
+| 15 Apr 2025 | Urine creatinine | 7.5 | mmol/L | — | No range given |
+| 15 Apr 2025 | Haemoglobin | 156 | g/L | 130 to 180 | In range |
+| 15 Apr 2025 | Red blood cells | 5.17 | ×10¹²/L | 4.5 to 5.6 | In range |
+| 15 Apr 2025 | Haematocrit | 0.485 | L/L | 0.4 to 0.54 | In range |
+| 15 Apr 2025 | MCV | 93.7 | fL | 75 to 105 | In range |
+| 15 Apr 2025 | MCH | 30.2 | pg | 26 to 35 | In range |
+| 15 Apr 2025 | MCHC | 322 | g/L | 290 to 350 | In range |
+| 15 Apr 2025 | RDW | 14.0 | % | 11 to 15 | In range |
+| 15 Apr 2025 | Hypochromic cells | 0.3 | % | — | No range given |
+| 15 Apr 2025 | White blood cells | 7.9 | ×10⁹/L | 4 to 11 | In range |
+| 15 Apr 2025 | Neutrophils | 4.8 | ×10⁹/L | 2 to 7.5 | In range |
+| 15 Apr 2025 | Lymphocytes | 2.5 | ×10⁹/L | 1 to 4 | In range |
+| 15 Apr 2025 | Monocytes | 0.5 | ×10⁹/L | 0.2 to 0.8 | In range |
+| 15 Apr 2025 | Eosinophils | 0.1 | ×10⁹/L | up to 0.4 | In range |
+| 15 Apr 2025 | Basophils | 0.0 | ×10⁹/L | up to 0.1 | In range |
+| 15 Apr 2025 | Platelets | 274 | ×10⁹/L | 150 to 450 | In range |
+| 15 Apr 2025 | Mean platelet volume | 9.8 | fL | 8.2 to 11.9 | In range |
+| 15 Apr 2025 | Creatine kinase | 112 | U/L | 40 to 320 | In range |
+| 6 Dec 2024 | HbA1c | 38 | mmol/mol (≈ 6.4 mmol/L) | under 42 (≈ 6.9 mmol/L) | Normal |
+| 6 Dec 2024 | Non-HDL cholesterol | 3.2 | mmol/L | target under 2.5 | Above target |
+| 6 Dec 2024 | HDL cholesterol | 0.98 | mmol/L | 1 to 5 | Below range |
+| 6 Dec 2024 | Total cholesterol | 4.2 | mmol/L | — | No range given |
+| 6 Dec 2024 | Cholesterol ratio | 4.3 | total/HDL | — | No range given |
+| 18 Sep 2024 | HbA1c | 40 | mmol/mol (≈ 6.6 mmol/L) | under 42 (≈ 6.9 mmol/L) | Normal |
+| 18 Sep 2024 | Non-HDL cholesterol | 3.3 | mmol/L | target under 2.5 | Above target |
+| 18 Sep 2024 | HDL cholesterol | 1.07 | mmol/L | 1 to 5 | In range |
+| 18 Sep 2024 | Total cholesterol | 4.4 | mmol/L | — | No range given |
+| 18 Sep 2024 | Cholesterol ratio | 4.1 | total/HDL | — | No range given |
+| 18 Sep 2024 | eGFR | > 90 | mL/min/1.73m² | 90 to 120 | In range |
+| 18 Sep 2024 | Creatinine | 69 | µmol/L | 64 to 104 | In range |
+| 18 Sep 2024 | Sodium | 144 | mmol/L | 133 to 146 | In range |
+| 18 Sep 2024 | Potassium | 4.2 | mmol/L | 3.5 to 5.3 | In range |
+| 14 Aug 2024 | HbA1c | 43 | mmol/mol (≈ 7.1 mmol/L) | under 42 (≈ 6.9 mmol/L) | Raised |
+| 23 Apr 2024 | HbA1c | 61 | mmol/mol (≈ 9.7 mmol/L) | under 42 (≈ 6.9 mmol/L) | Diabetes range |
+| 23 Apr 2024 | Non-HDL cholesterol | 4.2 | mmol/L | target under 2.5 | Above target |
+| 23 Apr 2024 | HDL cholesterol | 1.13 | mmol/L | 1 to 5 | In range |
+| 23 Apr 2024 | Total cholesterol | 5.3 | mmol/L | — | No range given |
+| 23 Apr 2024 | Cholesterol ratio | 4.7 | total/HDL | — | No range given |
+| 23 Apr 2024 | TSH | 0.37 | mIU/L | 0.35 to 4.94 | In range |
+| 23 Apr 2024 | Ferritin | 419 | µg/L | 30 to 300 | Above range |
+| 23 Apr 2024 | Vitamin B12 | 310 | ng/L | 200 to 900 | In range |
+| 23 Apr 2024 | Folate | 3.3 | µg/L | 3 to 20.5 | In range |
+| 23 Apr 2024 | ALT | 37 | U/L | up to 55 | In range |
+| 23 Apr 2024 | Alkaline phosphatase | 110 | U/L | 30 to 130 | In range |
+| 23 Apr 2024 | Bilirubin | 10 | µmol/L | up to 20 | In range |
+| 23 Apr 2024 | Albumin | 45 | g/L | 35 to 50 | In range |
+| 23 Apr 2024 | eGFR | > 90 | mL/min/1.73m² | 90 to 120 | In range |
+| 23 Apr 2024 | Creatinine | 65 | µmol/L | 64 to 104 | In range |
+| 23 Apr 2024 | Sodium | 142 | mmol/L | 133 to 146 | In range |
+| 23 Apr 2024 | Potassium | 4.5 | mmol/L | 3.5 to 5.3 | In range |
+| 23 Apr 2024 | Urine albumin to creatinine ratio | 0.9 | mg/mmol | up to 3 | In range |
+| 23 Apr 2024 | Urine albumin | 7.0 | mg/L | — | No range given |
+| 23 Apr 2024 | Urine creatinine | 7.6 | mmol/L | — | No range given |
+| 23 Apr 2024 | Haemoglobin | 161 | g/L | 130 to 180 | In range |
+| 23 Apr 2024 | Red blood cells | 5.47 | ×10¹²/L | 4.5 to 5.6 | In range |
+| 23 Apr 2024 | Haematocrit | 0.499 | L/L | 0.4 to 0.54 | In range |
+| 23 Apr 2024 | MCV | 91.4 | fL | 75 to 105 | In range |
+| 23 Apr 2024 | MCH | 29.5 | pg | 26 to 35 | In range |
+| 23 Apr 2024 | MCHC | 323 | g/L | 290 to 350 | In range |
+| 23 Apr 2024 | RDW | 13.5 | % | 11 to 15 | In range |
+| 23 Apr 2024 | Hypochromic cells | 0.3 | % | — | No range given |
+| 23 Apr 2024 | White blood cells | 6.9 | ×10⁹/L | 4 to 11 | In range |
+| 23 Apr 2024 | Neutrophils | 4.0 | ×10⁹/L | 2 to 7.5 | In range |
+| 23 Apr 2024 | Lymphocytes | 2.2 | ×10⁹/L | 1 to 4 | In range |
+| 23 Apr 2024 | Monocytes | 0.6 | ×10⁹/L | 0.2 to 0.8 | In range |
+| 23 Apr 2024 | Eosinophils | 0.1 | ×10⁹/L | up to 0.4 | In range |
+| 23 Apr 2024 | Basophils | 0.0 | ×10⁹/L | up to 0.1 | In range |
+| 23 Apr 2024 | Platelets | 276 | ×10⁹/L | 150 to 450 | In range |
+| 23 Apr 2024 | Mean platelet volume | 9.8 | fL | 8.2 to 11.9 | In range |
+| 23 Apr 2024 | Creatine kinase | 44 | U/L | 40 to 320 | In range |
 
 Previous Blood pressure and cholesterol 5 of 10 Next Steps, walking and workouts
 
@@ -997,7 +1279,7 @@ Data status
 
 ## Data sources
 
-Where every number on this site comes from, and how current each source is. Last refreshed 20 Dec, 22:05. The dashboard refreshes once a day, in the morning.
+Where every number on this site comes from, and how current each source is. Last refreshed 20 Dec, 23:05. The dashboard refreshes once a day, in the morning.
 
 | Data | From | Latest data | Last changed here | Status |
 |---|---|---|---|---|
@@ -1008,7 +1290,7 @@ Where every number on this site comes from, and how current each source is. Last
 | Workouts Only on days with a workout | Oura Ring and Peloton | 19 Dec 2026 | 20 Dec, 06:11 | Yesterday |
 | Home blood pressure Only when a reading is logged | Apple Health | 5 Dec 2026 | 6 Dec, 04:51 | 15 days ago |
 | Medicines and orders Latest order date | Medicines folder | 10 Nov 2026 | 19 Dec, 09:04 | 40 days ago |
-| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 20 Dec, 05:00 | 20 Dec, 22:05 | 16 hours behind |
+| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 20 Dec, 05:00 | 20 Dec, 23:05 | 17 hours behind |
 
 Steps, heart rate, sleep and the phone export follow a daily schedule, so their status says whether they arrived on time. Weight, workouts, blood pressure and medicines change only when there is something new, so their status says how long ago the latest was. Times are UK time. The NHS record isn’t listed, as it is copied by hand: test results up to 24 November 2026, and conditions, medicines and events from the NHS App record of 15 November 2026.
 
@@ -1118,7 +1400,7 @@ Hourly
 
 Dashboard last refreshed
 
-20 Dec, 22:05
+20 Dec, 23:05
 
 ### From device to dashboard
 
@@ -1741,7 +2023,7 @@ Richard Smith, CEO of the Guildford technology consultancy Formulate, publishes 
 
 ### Key figures
 
-Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 20 Dec, 22:05.
+Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 20 Dec, 23:05.
 
 | Figure | Then | Now | Source |
 |---|---|---|---|
@@ -1884,11 +2166,11 @@ My Withings Scale is a Body Smart. It weighs me at home and estimates how much o
 
 Days with a reading
 
-—
+230
 
 First reading
 
-—
+Jul 2021
 
 Peak weight
 
