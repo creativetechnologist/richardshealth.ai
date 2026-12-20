@@ -33,6 +33,7 @@
 - [Contact](https://richardshealth.ai/contact): Get in touch about the Richard’s Health site, how it was built with Claude, Claude training for your team, or a data project for your business.
 - [Before and after](https://richardshealth.ai/before-and-after): Photos of Richard Smith from 2023 to 2026, each with his weight at the time from his Withings Scale, from 143.8 kg at his heaviest to now.
 - [Press kit](https://richardshealth.ai/press): Richard Smith’s story in 150 words, the key figures as they stand today, photos to download with credits, quotes, and how to reach him.
+- [Open data](https://richardshealth.ai/open-data): Where to download Richard Smith’s health data: Zenodo, with a DOI to cite, Kaggle and GitHub, all free under CC BY 4.0, and how to credit it.
 - [Withings Scale](https://richardshealth.ai/withings-scale): How the Withings Scale at home measures my weight and body fat, how each reading reaches this dashboard, and what to bear in mind when reading the figures.
 - [Oura Ring](https://richardshealth.ai/oura-ring): How the Oura Ring I wear day and night tracks my heart rate, breathing, sleep and steps, how its data reaches this dashboard, and its limits.
 - [NHS App and website](https://richardshealth.ai/nhs-app-and-website): How my blood tests, blood pressure, medicines and conditions come from my GP record in the NHS App and on nhs.uk, what is left out, and how to see your own.

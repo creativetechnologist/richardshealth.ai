@@ -35,7 +35,7 @@ LinkedIn X Facebook WhatsApp Bluesky Threads Reddit Email
 
 Data to 19 December 2026, from a Withings Scale, an Oura Ring, an iPhone and the NHS App record. GP test results are from the NHS App, the latest from 24 November 2026, and are added as new ones come in. Point at any chart for detail. Built with Claude: see how.
 
-Refreshed 20 Dec, 13:05. See data status
+Refreshed 20 Dec, 17:05. See data status
 
 #### BMI
 
@@ -1279,7 +1279,7 @@ Data status
 
 ## Data sources
 
-Where every number on this site comes from, and how current each source is. Last refreshed 20 Dec, 16:13. The dashboard refreshes once a day, in the morning.
+Where every number on this site comes from, and how current each source is. Last refreshed 20 Dec, 17:05. The dashboard refreshes once a day, in the morning.
 
 | Data | From | Latest data | Last changed here | Status |
 |---|---|---|---|---|
@@ -1290,7 +1290,7 @@ Where every number on this site comes from, and how current each source is. Last
 | Workouts Only on days with a workout | Oura Ring and Peloton | 19 Dec 2026 | 20 Dec, 06:11 | Yesterday |
 | Home blood pressure Only when a reading is logged | Apple Health | 5 Dec 2026 | 6 Dec, 04:51 | 15 days ago |
 | Medicines and orders Latest order date | Medicines folder | 10 Nov 2026 | 19 Dec, 09:04 | 40 days ago |
-| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 20 Dec, 05:00 | 20 Dec, 16:13 | 10 hours behind |
+| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 20 Dec, 05:00 | 20 Dec, 17:05 | 11 hours behind |
 
 Steps, heart rate, sleep and the phone export follow a daily schedule, so their status says whether they arrived on time. Weight, workouts, blood pressure and medicines change only when there is something new, so their status says how long ago the latest was. Times are UK time. The NHS record isn’t listed, as it is copied by hand: test results up to 24 November 2026, and conditions, medicines and events from the NHS App record of 15 November 2026.
 
@@ -1400,7 +1400,7 @@ Hourly
 
 Dashboard last refreshed
 
-20 Dec, 14:05
+20 Dec, 17:05
 
 ### From device to dashboard
 
@@ -2007,7 +2007,7 @@ Journalists can download full-size copies, with credits, from the press kit.
 # Press kit
 
 Address: https://richardshealth.ai/press
-Last changed: 19 December 2026
+Last changed: 20 December 2026
 
 ## Press kit: story, figures and photos
 
@@ -2015,24 +2015,24 @@ For journalists, producers and writers: the story in 150 words, the key figures 
 
 ### The story in 150 words
 
-In May 2024, Richard Smith weighed 143.8 kg. He had lived with type 2 diabetes since 2010, and his HbA1c, the blood test used to diagnose and monitor it, was 61 mmol/mol, well inside the diabetes range.
+In May 2024, Richard Smith weighed 143.8 kg. He had lived with type 2 diabetes since 2010, and his HbA1c, the blood test used to diagnose and monitor it, was — mmol/mol, well inside the diabetes range.
 
-Since then he has lost 54 kg. His HbA1c is down to 31, in the non-diabetic range, and he has stopped the three diabetes medicines his GP prescribed. He still takes Mounjaro, at a dose he is reducing, so he isn’t in remission: that can only be tested 3 months after his last dose.
+Since then he has lost 54 kg. His HbA1c is down to —, in the non-diabetic range, and he has stopped the three diabetes medicines his GP prescribed. He still takes Mounjaro, at a dose he is reducing, so he isn’t in remission: that can only be tested 3 months after his last dose.
 
 Richard Smith, CEO of the Guildford technology consultancy Formulate, publishes every number at richardshealth.ai: each Withings Scale reading, his sleep and heart rate from an Oura Ring, his steps, and every test in his NHS record, updated daily. He built the site with Claude, Anthropic’s AI, in about a week.
 
 ### Key figures
 
-Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 20 Dec, 16:13.
+Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed —.
 
 | Figure | Then | Now | Source |
 |---|---|---|---|
 | Weight | 143.8 kg at the heaviest, 31 May 2024 | 89.8 kg, 6 Dec 2026: 54.0 kg lost | Withings Scale |
 | BMI | 38.6, Obese (class II) | 24.1, Healthy weight | Withings Scale |
-| HbA1c (mmol/mol) | 61, Apr 2024 | 31, Oct 2026 | NHS GP record |
-| Clinic blood pressure | 135 / 95, Apr 2024 | 124 / 78, Apr 2026 | NHS GP record |
+| HbA1c (mmol/mol) | —, — | —, — | NHS GP record |
+| Clinic blood pressure | — / —, — | — / —, — | NHS GP record |
 | Walking a day | 1.3 km, first 12 months | 4.1 km, last 12 months | iPhone and Oura Ring |
-| Glucose-lowering medicines | 3, Nov 2023 | 1: Mounjaro, dose being reduced | NHS GP record, and Richard Smith |
+| Glucose-lowering medicines | —, — | —: — | NHS GP record, and Richard Smith |
 
 The next HbA1c is due in late January 2027, the first since metformin stopped. Every chart behind these figures is on the dashboard.
 
@@ -2091,11 +2091,65 @@ From Richard Smith. Use them as they are, or ask for more.
 - Richard Smith is CEO and co-founder of Formulate, an engineering-led technology consultancy in Guildford, Surrey.
 - Diagnosed with type 2 diabetes in 2010. Heaviest weight: 143.8 kg, on 31 May 2024.
 - The numbers come from a Withings Scale, an Oura Ring, an iPhone and his GP record in the NHS App, and the site refreshes itself every day.
+- The data is open, under CC BY 4.0. To cite it: Smith, R. (2026). Richard’s Health: 5 years of personal health data (weight, steps, sleep and NHS blood tests) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25457762. It is also on Kaggle and GitHub: see Open data.
 - Built with Claude, Anthropic’s AI, in about a week. Claude wrote the code that gathers the data from each device and the NHS record, checks it, and redraws every chart each morning. Richard Smith describes how on How this was built. The same work, for businesses, is what his consultancy does: formulatedigital.co.uk.
 
 ### Contact
 
 Email hello@richardshealth.ai Send me an email LinkedIn Richard Smith Message me
+
+---
+
+# Open data
+
+Address: https://richardshealth.ai/open-data
+Last changed: 20 December 2026
+
+## Open data
+
+Where my health data lives outside this site, so you can download it, analyse it and cite it. It’s free to use under CC BY 4.0. Last updated 20 December 2026.
+
+### At a glance
+
+| Where | What’s there | Best for |
+|---|---|---|
+| Zenodo | A snapshot of 10 files from 20 December 2026, with a DOI | Citing the data in research, articles and reports |
+| Kaggle | The same 10 files, with a starter notebook and four charts | Exploring the data in your browser, with nothing to install |
+| GitHub | The live files, updated every day, next to the code for this site | The latest numbers, and building your own site |
+
+### Zenodo
+
+Zenodo is the open research archive run by CERN. My data is there as a fixed snapshot with a DOI, a permanent link that journals, universities and reference tools recognise, so a citation keeps working even if this site changes.
+
+Cite it like this:
+
+Smith, R. (2026). Richard’s Health: 5 years of personal health data (weight, steps, sleep and NHS blood tests) (Version 2026-12-20) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25457762
+
+When I add a newer snapshot, it will appear as a new version of the same record. To always link to the latest one, use 10.5281/zenodo.25457761.
+
+### Kaggle
+
+On Kaggle, every file and column is described, and you can open the data in a notebook without installing anything. To get started, Richard’s Health: a first look at 5 years of data loads the files and draws four charts from them.
+
+### GitHub
+
+The data folder on GitHub holds the same files this site draws its charts from, refreshed every day. Use it if you want today’s numbers rather than a snapshot. The rest of the repository is the code for this site, open source under the MIT licence, if you’d like to make your own.
+
+### What’s in it
+
+- Weight and body composition from my Withings Scale, since July 2021.
+- Steps and walking from my iPhone, since January 2021, with the Oura Ring added from April 2025.
+- Sleep, heart rate, breathing and workouts from the Oura Ring, since April 2025.
+- Blood pressure measured at home.
+- Blood and urine tests, medicines, conditions and milestones from my GP record in the NHS App, since March 2024.
+
+How each source works, and its gaps, is on Data sources. It is one person’s data from consumer devices and the NHS App, not medical advice: please read the medical disclaimer before relying on it.
+
+### Licence and credit
+
+Every copy is licensed under Creative Commons Attribution 4.0. You can analyse it, publish what you find and use it commercially, as long as you credit me: “Health data from Richard’s Health by Richard Smith (richardshealth.ai), CC BY 4.0”. More on what you can reuse from this site is on Licences.
+
+If you do something with it, I’d love to see it. Email hello@richardshealth.ai.
 
 ---
 
@@ -2649,7 +2703,7 @@ If something on the site is hard to use, or you need any of it in a different fo
 # Licences
 
 Address: https://richardshealth.ai/licences
-Last changed: 18 December 2026
+Last changed: 20 December 2026
 
 ## Open source licences
 
@@ -2682,7 +2736,7 @@ Where code and words meet: the code that draws a chart is MIT, so you can use it
 
 ### Health data: CC BY 4.0
 
-The data behind the dashboard, such as my weight, blood sugar, blood pressure, heart rate, sleep, activity and NHS test results, is licensed under Creative Commons Attribution 4.0. It is in the data folder on GitHub. Clinicians, researchers, students and anyone else can download it, analyse it and publish what they find, commercially or not, as long as they credit me.
+The data behind the dashboard, such as my weight, blood sugar, blood pressure, heart rate, sleep, activity and NHS test results, is licensed under Creative Commons Attribution 4.0. It is in the data folder on GitHub, and on Zenodo and Kaggle: Open data lists every copy. Clinicians, researchers, students and anyone else can download it, analyse it and publish what they find, commercially or not, as long as they credit me.
 
 Credit it like this: “Health data from Richard’s Health by Richard Smith (richardshealth.ai), CC BY 4.0”.
 

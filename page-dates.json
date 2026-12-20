@@ -96,8 +96,13 @@
  },
  "press": {
   "published": "2026-12-18",
-  "fingerprint": "250970335a25",
-  "modified": "2026-12-19"
+  "fingerprint": "d0452e164f1d",
+  "modified": "2026-12-20"
+ },
+ "open-data": {
+  "published": "2026-12-20",
+  "fingerprint": "542c149467db",
+  "modified": "2026-12-20"
  },
  "withings-scale": {
   "published": "2026-12-06",
@@ -141,7 +146,7 @@
  },
  "licences": {
   "published": "2026-12-06",
-  "fingerprint": "0dfb19f7ac86",
-  "modified": "2026-12-18"
+  "fingerprint": "2223dc370d71",
+  "modified": "2026-12-20"
  }
 }
