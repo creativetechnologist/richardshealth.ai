@@ -1279,7 +1279,7 @@ Data status
 
 ## Data sources
 
-Where every number on this site comes from, and how current each source is. Last refreshed 20 Dec, 07:05. The dashboard refreshes once a day, in the morning.
+Where every number on this site comes from, and how current each source is. Last refreshed 20 Dec, 08:05. The dashboard refreshes once a day, in the morning.
 
 | Data | From | Latest data | Last changed here | Status |
 |---|---|---|---|---|
@@ -1290,7 +1290,7 @@ Where every number on this site comes from, and how current each source is. Last
 | Workouts Only on days with a workout | Oura Ring and Peloton | 19 Dec 2026 | 20 Dec, 06:11 | Yesterday |
 | Home blood pressure Only when a reading is logged | Apple Health | 5 Dec 2026 | 6 Dec, 04:51 | 15 days ago |
 | Medicines and orders Latest order date | Medicines folder | 10 Nov 2026 | 19 Dec, 09:04 | 40 days ago |
-| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 20 Dec, 05:00 | 20 Dec, 07:05 | Up to date |
+| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 20 Dec, 05:00 | 20 Dec, 08:05 | Up to date |
 
 Steps, heart rate, sleep and the phone export follow a daily schedule, so their status says whether they arrived on time. Weight, workouts, blood pressure and medicines change only when there is something new, so their status says how long ago the latest was. Times are UK time. The NHS record isn’t listed, as it is copied by hand: test results up to 24 November 2026, and conditions, medicines and events from the NHS App record of 15 November 2026.
 
@@ -1400,7 +1400,7 @@ Hourly
 
 Dashboard last refreshed
 
-20 Dec, 06:06
+20 Dec, 08:05
 
 ### From device to dashboard
 
@@ -2023,7 +2023,7 @@ Richard Smith, CEO of the Guildford technology consultancy Formulate, publishes 
 
 ### Key figures
 
-Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 20 Dec, 06:06.
+Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 20 Dec, 08:05.
 
 | Figure | Then | Now | Source |
 |---|---|---|---|
