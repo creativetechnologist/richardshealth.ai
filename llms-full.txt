@@ -1,6 +1,6 @@
 # Richard’s Health: every page in full
 
-> The words of every page on richardshealth.ai, as plain text, for AI assistants and other readers. Made from the pages as published on 19 December 2026. Writing © Richard Smith, CC BY-NC 4.0; health data CC BY 4.0 (https://richardshealth.ai/licences). One person’s record, not medical advice.
+> The words of every page on richardshealth.ai, as plain text, for AI assistants and other readers. Made from the pages as published on 20 December 2026. Writing © Richard Smith, CC BY-NC 4.0; health data CC BY 4.0 (https://richardshealth.ai/licences). One person’s record, not medical advice.
 
 ---
 
@@ -27,7 +27,7 @@ Weight lost since the peak
 
 143.8 kg on 31 May 2024 to 89.8 kg on 6 Dec 2026
 
-Weight is down 54.0 kg from its May 2024 peak, and BMI has moved from Obese (class II) to Healthy weight. HbA1c has fallen from 61 to 31 mmol/mol (≈ 9.7 to 5.3 mmol/L), glucose-lowering medicines have gone from 3 to 1, and daily walking distance is up 3.1 times.
+Weight is down 54.0 kg from its May 2024 peak, and BMI has moved from Obese (class II) to Healthy weight. HbA1c has fallen from — to — mmol/mol (≈ — to — mmol/L), glucose-lowering medicines have gone from — to —, and daily walking distance is up 3.1 times.
 
 Share my story
 
@@ -35,7 +35,7 @@ LinkedIn X Facebook WhatsApp Bluesky Threads Reddit Email
 
 Data to 18 December 2026, from a Withings Scale, an Oura Ring, an iPhone and the NHS App record. GP test results are from the NHS App, the latest from 24 November 2026, and are added as new ones come in. Point at any chart for detail. Built with Claude: see how.
 
-Refreshed 19 Dec, 21:05. See data status
+Refreshed 19 Dec, 22:16. See data status
 
 #### BMI
 
@@ -49,13 +49,13 @@ From 38.6 at the May 2024 peak
 
 #### HbA1c (blood sugar)
 
-31 mmol/mol
+— mmol/mol
 
-Non-diabetic range ≈ 5.3 mmol/L average blood sugar
+— ≈ — mmol/L average blood sugar
 
-30 lower
+— lower
 
-From 61 (≈ 9.7 mmol/L) in Apr 2024
+From — (≈ — mmol/L) in —
 
 #### Blood tests in range
 
@@ -69,23 +69,23 @@ From 29 of 32 in Apr 2024
 
 #### Blood pressure (clinic)
 
-124 / 78 mmHg
+— / — mmHg
 
-Latest clinic reading, Apr 2026
+—
 
-11 / 17 lower
+— / — lower
 
-From 135 / 95 in Apr 2024
+From — / — in —
 
 #### Glucose-lowering medicines
 
-1 taken now
+— taken now
 
-Mounjaro, dose being reduced
+—
 
-2 fewer
+— fewer
 
-From 3 in Nov 2023
+From — in —
 
 #### Walking a day
 
@@ -1279,18 +1279,18 @@ Data status
 
 ## Data sources
 
-Where every number on this site comes from, and how current each source is. Last refreshed 19 Dec, 21:05. The dashboard refreshes once a day, in the morning.
+Where every number on this site comes from, and how current each source is. Last refreshed 19 Dec, 22:16. The dashboard refreshes once a day, in the morning.
 
 | Data | From | Latest data | Last changed here | Status |
 |---|---|---|---|---|
-| Steps and walking Each day is added the morning after, once complete | iPhone and Oura Ring | 18 Dec 2026 | 19 Dec, 21:05 | Up to date |
+| Steps and walking Each day is added the morning after, once complete | iPhone and Oura Ring | 18 Dec 2026 | 19 Dec, 21:11 | Up to date |
 | Heart rate and breathing Each day is added the morning after, once complete | Oura Ring | 18 Dec 2026 | 19 Dec, 09:04 | Up to date |
 | Sleep Each night is dated by the morning you wake | Oura Ring | 18 Dec 2026 | 18 Dec, 15:15 | 1 day behind |
 | Weight and body composition Only on days you weigh in | Withings Scale | 6 Dec 2026 | 8 Dec, 11:11 | 13 days ago |
 | Workouts Only on days with a workout | Oura Ring and Peloton | 17 Dec 2026 | 18 Dec, 13:11 | 2 days ago |
 | Home blood pressure Only when a reading is logged | Apple Health | 5 Dec 2026 | 6 Dec, 04:51 | 14 days ago |
 | Medicines and orders Latest order date | Medicines folder | 10 Nov 2026 | 19 Dec, 09:04 | 39 days ago |
-| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 19 Dec, 10:00 | 19 Dec, 21:05 | 10 hours behind |
+| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 19 Dec, 10:00 | 19 Dec, 22:16 | 11 hours behind |
 
 Steps, heart rate, sleep and the phone export follow a daily schedule, so their status says whether they arrived on time. Weight, workouts, blood pressure and medicines change only when there is something new, so their status says how long ago the latest was. Times are UK time. The NHS record isn’t listed, as it is copied by hand: test results up to 24 November 2026, and conditions, medicines and events from the NHS App record of 15 November 2026.
 
@@ -1400,7 +1400,7 @@ Hourly
 
 Dashboard last refreshed
 
-—
+19 Dec, 22:16
 
 ### From device to dashboard
 
