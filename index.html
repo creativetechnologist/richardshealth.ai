@@ -1615,6 +1615,7 @@
             <li>Richard Smith is CEO and co-founder of Formulate, an engineering-led technology consultancy in Guildford, Surrey.</li>
             <li>Diagnosed with type 2 diabetes in 2010. Heaviest weight: <b data-draw="v" data-source="body_kpis" data-field="base" data-where="metric=weight" data-fmt="n1">—</b> kg, on <span data-draw="v" data-source="body_kpis" data-field="base_date" data-where="metric=weight">—</span>.</li>
             <li>The numbers come from a Withings Scale, an Oura Ring, an iPhone and his GP record in the NHS App, and the site refreshes itself every day.</li>
+            <li>The data is open, under CC BY 4.0. To cite it: Smith, R. (2026). <i>Richard’s Health: 5 years of personal health data (weight, steps, sleep and NHS blood tests)</i> [Data set]. Zenodo. <a class="hd-link" href="https://doi.org/10.5281/zenodo.25457762">https://doi.org/10.5281/zenodo.25457762</a>. It is also on Kaggle and GitHub: see <a class="hd-link" href="#open-data" data-page-link="open-data">Open data</a>.</li>
             <li>Built with Claude, Anthropic’s AI, in about a week. Claude wrote the code that gathers the data from each device and the NHS record, checks it, and redraws every chart each morning. Richard Smith describes how on <a class="hd-link" href="#how-it-was-built" data-page-link="how-it-was-built">How this was built</a>. The same work, for businesses, is what his consultancy does: <a class="hd-link" href="https://www.formulatedigital.co.uk/?utm_source=richardshealth&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">formulatedigital.co.uk</a>.</li>
           </ul>
         </div>
@@ -1628,6 +1629,72 @@
           <a href="https://www.linkedin.com/in/richardsmithtechnologist" target="_blank" rel="noopener noreferrer"><span class="hd-contact__k">LinkedIn</span><span class="hd-contact__v">Richard Smith</span><span class="hd-contact__go">Message me</span></a>
         </div>
       </section>
+    </div>
+  </section>
+
+  <!-- ============ Open data (20 Dec 2026): where the data is published outside the site ============ -->
+  <section class="hd-page" id="open-data" aria-labelledby="open-data-h" hidden>
+    <header class="hd-mast hd-mast--page"><div class="hd-wrap">
+      <h1 class="hd-title" id="open-data-h"><svg class="hd-ico hd-title__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse class="hd-ico__line" cx="12" cy="5.6" rx="7" ry="2.6"/><path class="hd-ico__line" d="M5 5.6v12.8c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V5.6M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg>Open <span class="hd-hl">data</span></h1>
+      <p class="hd-lede" lang="en-GB">Where my health data lives outside this site, so you can download it, analyse it and cite it. It’s free to use under CC BY 4.0. Last updated 20 December 2026.</p>
+    </div></header>
+    <div class="hd-wrap hd-site">
+      <div class="hd-essay">
+        <div class="hd-essay__row" id="open-data-glance">
+          <h2>At a glance</h2>
+          <div class="hd-prose">
+            <table class="hd-lic">
+              <thead><tr><th scope="col">Where</th><th scope="col">What’s there</th><th scope="col">Best for</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><a class="hd-link" href="https://doi.org/10.5281/zenodo.25457762">Zenodo</a></th><td>A snapshot of 10 files from 20 December 2026, with a DOI</td><td>Citing the data in research, articles and reports</td></tr>
+                <tr><th scope="row"><a class="hd-link" href="https://www.kaggle.com/datasets/richardshealth/richards-health-5-years-of-personal-health-data">Kaggle</a></th><td>The same 10 files, with a starter notebook and four charts</td><td>Exploring the data in your browser, with nothing to install</td></tr>
+                <tr><th scope="row"><a class="hd-link" href="https://github.com/creativetechnologist/richardshealth.ai/tree/main/data">GitHub</a></th><td>The live files, updated every day, next to the code for this site</td><td>The latest numbers, and building your own site</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="hd-essay__row" id="open-data-zenodo">
+          <h2>Zenodo</h2>
+          <div class="hd-prose">
+            <p><a class="hd-link" href="https://zenodo.org/records/25457762">Zenodo</a> is the open research archive run by CERN. My data is there as a fixed snapshot with a DOI, a permanent link that journals, universities and reference tools recognise, so a citation keeps working even if this site changes.</p>
+            <p>Cite it like this:</p>
+            <p class="hd-callout">Smith, R. (2026). <i>Richard’s Health: 5 years of personal health data (weight, steps, sleep and NHS blood tests)</i> (Version 2026-12-20) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25457762</p>
+            <p>When I add a newer snapshot, it will appear as a new version of the same record. To always link to the latest one, use <a class="hd-link" href="https://doi.org/10.5281/zenodo.25457761">10.5281/zenodo.25457761</a>.</p>
+          </div>
+        </div>
+        <div class="hd-essay__row" id="open-data-kaggle">
+          <h2>Kaggle</h2>
+          <div class="hd-prose">
+            <p>On <a class="hd-link" href="https://www.kaggle.com/datasets/richardshealth/richards-health-5-years-of-personal-health-data">Kaggle</a>, every file and column is described, and you can open the data in a notebook without installing anything. To get started, <a class="hd-link" href="https://www.kaggle.com/code/richardshealth/richard-s-health-a-first-look-at-5-years-of-data">Richard’s Health: a first look at 5 years of data</a> loads the files and draws four charts from them.</p>
+          </div>
+        </div>
+        <div class="hd-essay__row" id="open-data-github">
+          <h2>GitHub</h2>
+          <div class="hd-prose">
+            <p>The <a class="hd-link" href="https://github.com/creativetechnologist/richardshealth.ai/tree/main/data">data folder on GitHub</a> holds the same files this site draws its charts from, refreshed every day. Use it if you want today’s numbers rather than a snapshot. The rest of the repository is the code for this site, open source under the MIT licence, if you’d like to <a class="hd-link" href="#make-your-own" data-page-link="make-your-own">make your own</a>.</p>
+          </div>
+        </div>
+        <div class="hd-essay__row" id="open-data-files">
+          <h2>What’s in it</h2>
+          <div class="hd-prose">
+            <ul>
+              <li><b>Weight and body composition</b> from my Withings Scale, since July 2021.</li>
+              <li><b>Steps and walking</b> from my iPhone, since January 2021, with the Oura Ring added from April 2025.</li>
+              <li><b>Sleep, heart rate, breathing and workouts</b> from the Oura Ring, since April 2025.</li>
+              <li><b>Blood pressure</b> measured at home.</li>
+              <li><b>Blood and urine tests, medicines, conditions and milestones</b> from my GP record in the NHS App, since March 2024.</li>
+            </ul>
+            <p>How each source works, and its gaps, is on <a class="hd-link" href="#data-sources" data-page-link="data-sources">Data sources</a>. It is one person’s data from consumer devices and the NHS App, not medical advice: please read the <a class="hd-link" href="#medical-disclaimer" data-page-link="medical-disclaimer">medical disclaimer</a> before relying on it.</p>
+          </div>
+        </div>
+        <div class="hd-essay__row" id="open-data-licence">
+          <h2>Licence and credit</h2>
+          <div class="hd-prose">
+            <p>Every copy is licensed under <a class="hd-link" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>. You can analyse it, publish what you find and use it commercially, as long as you credit me: “Health data from Richard’s Health by Richard Smith (richardshealth.ai), CC BY 4.0”. More on what you can reuse from this site is on <a class="hd-link" href="#licences" data-page-link="licences">Licences</a>.</p>
+            <p>If you do something with it, I’d love to see it. Email <a class="hd-link" href="mailto:hello@richardshealth.ai?subject=Open%20data">hello@richardshealth.ai</a>.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2280,7 +2347,7 @@
         <div class="hd-essay__row" id="licences-data">
           <h2>Health data: CC BY 4.0</h2>
           <div class="hd-prose">
-            <p>The data behind the dashboard, such as my weight, blood sugar, blood pressure, heart rate, sleep, activity and NHS test results, is licensed under <a class="hd-link" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>. It is in the <a class="hd-link" href="https://github.com/creativetechnologist/richardshealth.ai/tree/main/data">data folder on GitHub</a>. Clinicians, researchers, students and anyone else can download it, analyse it and publish what they find, commercially or not, as long as they credit me.</p>
+            <p>The data behind the dashboard, such as my weight, blood sugar, blood pressure, heart rate, sleep, activity and NHS test results, is licensed under <a class="hd-link" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>. It is in the <a class="hd-link" href="https://github.com/creativetechnologist/richardshealth.ai/tree/main/data">data folder on GitHub</a>, and on Zenodo and Kaggle: <a class="hd-link" href="#open-data" data-page-link="open-data">Open data</a> lists every copy. Clinicians, researchers, students and anyone else can download it, analyse it and publish what they find, commercially or not, as long as they credit me.</p>
             <p>Credit it like this: “Health data from Richard’s Health by Richard Smith (richardshealth.ai), CC BY 4.0”.</p>
             <p>It is one person’s data from consumer devices and the NHS App, so check <a class="hd-link" href="#data-sources" data-page-link="data-sources">Data sources</a> for gaps and read the <a class="hd-link" href="#medical-disclaimer" data-page-link="medical-disclaimer">medical disclaimer</a> before relying on it. The licence doesn’t let anyone suggest I endorse what they make with it. The photos and fonts kept in the same folder aren’t covered: <a class="hd-link" href="https://github.com/creativetechnologist/richardshealth.ai/blob/main/data/LICENSE.md">the folder’s licence file</a> lists them.</p>
           </div>
@@ -2335,7 +2402,7 @@
       <span class="hd-mark" aria-hidden="true"><svg viewBox="18 40 232 114"><path class="hd-mark__pulse" d="M24 112H66L78 96L92 148L110 46L126 132L136 112H156" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><rect class="hd-mark__px" x="166" y="104" width="16" height="16" rx="3"/><rect class="hd-mark__px hd-mark__px--hi" x="188" y="82" width="16" height="16" rx="3"/><rect class="hd-mark__px" x="188" y="126" width="16" height="16" rx="3"/><rect class="hd-mark__px hd-mark__px--hi" x="210" y="60" width="16" height="16" rx="3"/><rect class="hd-mark__px" x="210" y="104" width="16" height="16" rx="3"/><rect class="hd-mark__px hd-mark__px--fade" x="232" y="82" width="16" height="16" rx="3"/></svg></span>
       <span class="hd-foot__name">Richard’s Health</span>
       <span>Personal health record, built with Claude. Not medical advice.</span>
-      <nav class="hd-foot__links" aria-label="About the site"><a href="#how-it-was-built" data-page-link="how-it-was-built">How this was built</a><a href="#contact" data-page-link="contact">Contact</a><a href="#newsletter" data-newsletter-open>Newsletter</a><a href="https://x.com/richardshealth" target="_blank" rel="noopener me">Follow on X</a><a href="https://bsky.app/profile/richardshealth.ai" target="_blank" rel="noopener me">Follow on Bluesky</a><a href="#press" data-page-link="press">Press kit</a></nav>
+      <nav class="hd-foot__links" aria-label="About the site"><a href="#how-it-was-built" data-page-link="how-it-was-built">How this was built</a><a href="#contact" data-page-link="contact">Contact</a><a href="#newsletter" data-newsletter-open>Newsletter</a><a href="https://x.com/richardshealth" target="_blank" rel="noopener me">Follow on X</a><a href="https://bsky.app/profile/richardshealth.ai" target="_blank" rel="noopener me">Follow on Bluesky</a><a href="#press" data-page-link="press">Press kit</a><a href="#open-data" data-page-link="open-data">Open data</a></nav>
       <nav class="hd-foot__legal" aria-label="The small print"><a href="#privacy" data-page-link="privacy">Privacy policy</a><a href="#cookies" data-page-link="cookies">Cookie policy</a><a href="#terms" data-page-link="terms">Terms of use</a><a href="#medical-disclaimer" data-page-link="medical-disclaimer">Medical disclaimer</a><a href="#accessibility" data-page-link="accessibility">Accessibility</a><a href="#licences" data-page-link="licences">Licences</a><button type="button" class="hd-foot__cookies" data-cookie-toggle aria-pressed="false">Turn off cookies please</button></nav>
       <p class="hd-foot__copy">© 2026 Richard Smith (Creative Technologist Ltd)</p>
       <div class="hd-foot__share" id="share-footer">

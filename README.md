@@ -8,6 +8,14 @@ The code behind [richardshealth.ai](https://richardshealth.ai): a public health 
 
 > At my heaviest, in May 2024, I weighed 143.8 kg and had type 2 diabetes. Now I'm off the diabetes tablets, and **every number is public**.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25457762.svg)](https://doi.org/10.5281/zenodo.25457762)
+
+## The data
+
+The health data in [`data/`](data/) is free to use under CC BY 4.0, refreshed every day. A citable snapshot is on Zenodo, and the same files are on Kaggle with a starter notebook. Every copy is listed at [richardshealth.ai/open-data](https://richardshealth.ai/open-data).
+
+To cite it: Smith, R. (2026). *Richard's Health: 5 years of personal health data (weight, steps, sleep and NHS blood tests)* (Version 2026-12-20) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25457762
+
 ## What it does
 
 - **Shows the numbers.** Weight, HbA1c, blood pressure, sleep, heart, activity and workouts, drawn from wearables and the NHS record, refreshed by the hourly sync.

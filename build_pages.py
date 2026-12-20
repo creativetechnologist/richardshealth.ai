@@ -100,6 +100,7 @@ ABOUT = {
     "weight-loss-timeline": ["weight-loss", "type-2-diabetes"],
     "data-sources": ["quantified-self", "withings", "oura", "apple-health", "nhs-app"],
     "before-and-after": ["weight-loss", "withings"],
+    "open-data": ["quantified-self", "type-2-diabetes"],
 }
 
 # The health data files (CC BY 4.0, data/LICENSE.md), described for Google Dataset Search and AI assistants
@@ -115,6 +116,10 @@ DATASET = [
 ]
 DATA_CREDIT = "Health data from Richard’s Health by Richard Smith (richardshealth.ai), CC BY 4.0"
 CC_BY = "https://creativecommons.org/licenses/by/4.0/"
+# Where the data is published outside the site (20 Dec 2026), listed on the Open data page (/open-data)
+ZENODO_DOI = "https://doi.org/10.5281/zenodo.25457762"  # the 20 Dec 2026 snapshot; 10.5281/zenodo.25457761 is every version
+ZENODO = "https://zenodo.org/records/25457762"
+KAGGLE = "https://www.kaggle.com/datasets/richardshealth/richards-health-5-years-of-personal-health-data"
 
 # The menu pages. id is the section id in index.html. Titles stay under about 60 characters and descriptions
 # under about 160, so search results show them whole.
@@ -254,6 +259,14 @@ PAGES = [
         "name": "Press kit",
         "title": "Press kit: story, figures and photos | Richard’s Health",
         "description": "Richard Smith’s story in 150 words, the key figures as they stand today, photos to download with credits, quotes, and how to reach him.",
+    },
+    {
+        # 20 Dec 2026: where the data is published outside the site (Zenodo, Kaggle, GitHub), linked from the footer,
+        # the press kit and Licences
+        "id": "open-data", "path": "/open-data", "type": "WebPage",
+        "name": "Open data",
+        "title": "Open data: download and cite my health data | Richard’s Health",
+        "description": "Where to download Richard Smith’s health data: Zenodo, with a DOI to cite, Kaggle and GitHub, all free under CC BY 4.0, and how to credit it.",
     },
     # where the data comes from (6 Dec 2026): every mention of these on the site links to its page
     {
@@ -607,7 +620,7 @@ def dataset(published, modified, page=None):
                        "among them, from his NHS GP record. Richard Smith publishes it to show how he lost weight and "
                        "came off his diabetes tablets. Updated every day. It is one person’s data from consumer "
                        "devices and the NHS App, not medical advice.",
-        "url": f"{SITE}/", "sameAs": f"{REPO}/tree/main/data",
+        "url": f"{SITE}/", "sameAs": [f"{REPO}/tree/main/data", ZENODO, KAGGLE], "identifier": ZENODO_DOI,
         "license": CC_BY, "creditText": DATA_CREDIT, "isAccessibleForFree": True, "inLanguage": "en-GB",
         "creator": me, "publisher": me, "datePublished": published, "dateModified": modified,
         "keywords": ["type 2 diabetes", "weight loss", "HbA1c", "blood tests", "Withings", "Oura Ring",
@@ -623,6 +636,7 @@ def dataset(published, modified, page=None):
         out["temporalCoverage"] = f"{min(days)}/{max(days)}"
     if page:
         url = SITE + page["path"]
+        out.pop("identifier", None)  # the DOI is for the whole dataset, not one page's share of it
         out.update({"@id": f"{url}#dataset", "name": f"{page['name']}: Richard Smith’s data", "url": url,
                     "description": f"{page['description']} One person’s data from consumer devices and the NHS App, "
                                    "not medical advice.",
