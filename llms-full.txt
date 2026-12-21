@@ -1,13 +1,13 @@
 # Richard’s Health: every page in full
 
-> The words of every page on richardshealth.ai, as plain text, for AI assistants and other readers. Made from the pages as published on 20 December 2026. Writing © Richard Smith, CC BY-NC 4.0; health data CC BY 4.0 (https://richardshealth.ai/licences). One person’s record, not medical advice.
+> The words of every page on richardshealth.ai, as plain text, for AI assistants and other readers. Made from the pages as published on 21 December 2026. Writing © Richard Smith, CC BY-NC 4.0; health data CC BY 4.0 (https://richardshealth.ai/licences). One person’s record, not medical advice.
 
 ---
 
 # Health dashboard
 
 Address: https://richardshealth.ai/
-Last changed: 20 December 2026
+Last changed: 21 December 2026
 
 Richard’s Health Personal health record
 
@@ -241,7 +241,7 @@ Heart
 
 ## Blood pressure and cholesterol
 
-Clinic blood pressure and cholesterol from my GP record, with my own blood pressure readings at home. Clinic blood pressure is down from 135 / 95 to 124 / 78, under the 140 / 90 that counts as high in a clinic. Cholesterol has moved less: non-HDL cholesterol is 3.5 mmol/L against a target under 2.5, from 4.2 at the first test, while protective HDL cholesterol is up from 1.13 to 1.44.
+Clinic blood pressure and cholesterol from my GP record, with my own blood pressure readings at home. Clinic blood pressure is down from — / — to — / —, under the 140 / 90 that counts as high in a clinic. Cholesterol has moved less: non-HDL cholesterol is — mmol/L against a target under 2.5, from — at the first test, while protective HDL cholesterol is up from — to —.
 
 Previous HbA1c, blood sugar and diabetes medicines 4 of 10 Next Blood test results
 
@@ -665,7 +665,7 @@ Activity
 
 ## Steps, walking and workouts
 
-Daily steps and walking distance from my iPhone and Oura Ring, and every workout I’ve recorded. Over the last 12 months: 7,695 steps and 4.1 km of walking a day, against 1,629 steps and 1.3 km in the first year. 77 days topped 10,000 steps, up from 2.
+Daily steps and walking distance from my iPhone and Oura Ring, and every workout I’ve recorded. Over the last 12 months: 7,687 steps and 4.1 km of walking a day, against 1,629 steps and 1.3 km in the first year. 77 days topped 10,000 steps, up from 2.
 
 Previous Blood test results 6 of 10 Next Sleep and resting heart rate
 
@@ -734,7 +734,7 @@ Sleep and recovery
 
 ## Sleep and resting heart rate
 
-How long I sleep, my breathing rate at night and the lowest heart rate of each day. From the Oura Ring since 16 Apr 2025. The lowest heart rate of the day averaged 72.1 bpm in the first month, reached 60.8 in Feb 2026, and is 69.0 over the last 30 days.
+How long I sleep, my breathing rate at night and the lowest heart rate of each day. From the Oura Ring since 16 Apr 2025. The lowest heart rate of the day averaged 72.1 bpm in the first month, reached 60.8 in Feb 2026, and is 69.2 over the last 30 days.
 
 Previous Steps, walking and workouts 7 of 10 Next Conditions and care
 
@@ -1279,18 +1279,18 @@ Data status
 
 ## Data sources
 
-Where every number on this site comes from, and how current each source is. Last refreshed 20 Dec, 23:05. The dashboard refreshes once a day, in the morning.
+Where every number on this site comes from, and how current each source is. Last refreshed 21 Dec, 00:05. The dashboard refreshes once a day, in the morning.
 
 | Data | From | Latest data | Last changed here | Status |
 |---|---|---|---|---|
-| Steps and walking Each day is added the morning after, once complete | iPhone and Oura Ring | 19 Dec 2026 | 20 Dec, 06:11 | Up to date |
-| Heart rate and breathing Each day is added the morning after, once complete | Oura Ring | 19 Dec 2026 | 20 Dec, 06:11 | Up to date |
-| Sleep Each night is dated by the morning you wake | Oura Ring | 20 Dec 2026 | 20 Dec, 06:11 | Up to date |
-| Weight and body composition Only on days you weigh in | Withings Scale | 6 Dec 2026 | 8 Dec, 11:11 | 14 days ago |
-| Workouts Only on days with a workout | Oura Ring and Peloton | 19 Dec 2026 | 20 Dec, 06:11 | Yesterday |
-| Home blood pressure Only when a reading is logged | Apple Health | 5 Dec 2026 | 6 Dec, 04:51 | 15 days ago |
-| Medicines and orders Latest order date | Medicines folder | 10 Nov 2026 | 19 Dec, 09:04 | 40 days ago |
-| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 20 Dec, 05:00 | 20 Dec, 23:05 | 17 hours behind |
+| Steps and walking Each day is added the morning after, once complete | iPhone and Oura Ring | 20 Dec 2026 | 21 Dec, 00:05 | Up to date |
+| Heart rate and breathing Each day is added the morning after, once complete | Oura Ring | 20 Dec 2026 | 21 Dec, 00:05 | Up to date |
+| Sleep Each night is dated by the morning you wake | Oura Ring | 20 Dec 2026 | 20 Dec, 06:11 | 1 day behind |
+| Weight and body composition Only on days you weigh in | Withings Scale | 6 Dec 2026 | 8 Dec, 11:11 | 15 days ago |
+| Workouts Only on days with a workout | Oura Ring and Peloton | 19 Dec 2026 | 20 Dec, 06:11 | 2 days ago |
+| Home blood pressure Only when a reading is logged | Apple Health | 5 Dec 2026 | 6 Dec, 04:51 | 16 days ago |
+| Medicines and orders Latest order date | Medicines folder | 10 Nov 2026 | 19 Dec, 09:04 | 41 days ago |
+| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 20 Dec, 05:00 | 21 Dec, 00:05 | 18 hours behind |
 
 Steps, heart rate, sleep and the phone export follow a daily schedule, so their status says whether they arrived on time. Weight, workouts, blood pressure and medicines change only when there is something new, so their status says how long ago the latest was. Times are UK time. The NHS record isn’t listed, as it is copied by hand: test results up to 24 November 2026, and conditions, medicines and events from the NHS App record of 15 November 2026.
 
@@ -1299,8 +1299,8 @@ About this data: sources, definitions and caveats
 | Source | What it gives | From | To | Rows |
 |---|---|---|---|---|
 | Withings Scale | Weight, BMI, body fat and lean mass | Jul 2021 | Dec 2026 | 230 |
-| iPhone and Oura Ring | Steps, walking distance, floors, walking speed and step length | Jan 2021 | Dec 2026 | 2,167 |
-| Oura Ring: heart | Daily lowest, average and highest heart rate; breathing rate | Apr 2025 | Dec 2026 | 604 |
+| iPhone and Oura Ring | Steps, walking distance, floors, walking speed and step length | Jan 2021 | Dec 2026 | 2,168 |
+| Oura Ring: heart | Daily lowest, average and highest heart rate; breathing rate | Apr 2025 | Dec 2026 | 605 |
 | Oura Ring: sleep | Time in bed, awake and in each sleep stage | Apr 2025 | Dec 2026 | 583 |
 | Oura Ring and Peloton | Workouts | Apr 2025 | Dec 2026 | 1,121 |
 | Apple Health | Home blood pressure readings | Jun 2024 | Dec 2026 | 18 |
@@ -1388,7 +1388,7 @@ Built with Claude in about a week. A Withings Scale, an Oura Ring, a phone and m
 
 Rows of health data
 
-5,036
+5,038
 
 Sources
 
@@ -1400,7 +1400,7 @@ Hourly
 
 Dashboard last refreshed
 
-20 Dec, 23:05
+21 Dec, 00:05
 
 ### From device to dashboard
 
@@ -2023,7 +2023,7 @@ Richard Smith, CEO of the Guildford technology consultancy Formulate, publishes 
 
 ### Key figures
 
-Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 20 Dec, 23:05.
+Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 21 Dec, 00:05.
 
 | Figure | Then | Now | Source |
 |---|---|---|---|
@@ -2261,11 +2261,11 @@ Nights of sleep recorded
 
 Days of heart rate data
 
-604
+605
 
 Lowest heart rate, last 30 days
 
-69.0 bpm
+69.2 bpm
 
 Typical night’s sleep, last 90 nights
 
