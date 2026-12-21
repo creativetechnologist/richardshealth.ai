@@ -56,13 +56,13 @@
       "updated_at": "2026-12-18T13:11:49+00:00"
     },
     "freshness": {
-      "sha256": "337593f8af198934ed548089ed9e73b7d7a503a0917fa82a06600ce48f6bf9c9",
-      "url": "/_blob/de32413dde41333d273b1fbafe45c8b5",
-      "opaque_id": "de32413dde41333d273b1fbafe45c8b5",
-      "updated_at": "2026-12-21T07:11:37+00:00"
+      "sha256": "ff60f327146121f70a2fc374589bf123b0535b83eb65130326e8e02c82ac6abe",
+      "url": "/_blob/2fab83df6dea98a29600d5effcb04383",
+      "opaque_id": "2fab83df6dea98a29600d5effcb04383",
+      "updated_at": "2026-12-21T08:11:43+00:00"
     }
   },
-  "pushed_at": "2026-12-21T07:11:51+00:00",
+  "pushed_at": "2026-12-21T08:12:00+00:00",
   "today": {
     "sha256": "7a7efce703b65b00b8a5016f740e26378c408feea2ffda95bdc579b4b3278f2e",
     "url": "/_blob/23f47463aec028c6edbf56bb80824094",
