@@ -27,15 +27,15 @@ Weight lost since the peak
 
 143.8 kg on 31 May 2024 to 89.8 kg on 6 Dec 2026
 
-Weight is down 54.0 kg from its May 2024 peak, and BMI has moved from Obese (class II) to Healthy weight. HbA1c has fallen from — to — mmol/mol (≈ — to — mmol/L), glucose-lowering medicines have gone from — to —, and daily walking distance is up 3.1 times.
+Weight is down 54.0 kg from its May 2024 peak, and BMI has moved from Obese (class II) to Healthy weight. HbA1c has fallen from 61 to 31 mmol/mol (≈ 9.7 to 5.3 mmol/L), glucose-lowering medicines have gone from 3 to 1, and daily walking distance is up 3.1 times.
 
 Share my story
 
 LinkedIn X Facebook WhatsApp Bluesky Threads Reddit Email
 
-Data to 20 December 2026, from a Withings Scale, an Oura Ring, an iPhone and the NHS App record. GP test results are from the NHS App, the latest from —, and are added as new ones come in. Point at any chart for detail. Built with Claude: see how.
+Data to 20 December 2026, from a Withings Scale, an Oura Ring, an iPhone and the NHS App record. GP test results are from the NHS App, the latest from 24 November 2026, and are added as new ones come in. Point at any chart for detail. Built with Claude: see how.
 
-Refreshed 21 Dec, 09:05. See data status
+Refreshed —. See data status
 
 #### BMI
 
@@ -49,43 +49,43 @@ From 38.6 at the May 2024 peak
 
 #### HbA1c (blood sugar)
 
-— mmol/mol
+31 mmol/mol
 
-— ≈ — mmol/L average blood sugar
+Non-diabetic range ≈ 5.3 mmol/L average blood sugar
 
-— lower
+30 lower
 
-From — (≈ — mmol/L) in —
+From 61 (≈ 9.7 mmol/L) in Apr 2024
 
 #### Blood tests in range
 
-— of —
+33 of 34
 
-Latest full test, —
+Latest full test, 24 Nov 2026
 
-— fewer outside
+2 fewer outside
 
-From — of — in —
+From 29 of 32 in Apr 2024
 
 #### Blood pressure (clinic)
 
-— / — mmHg
+124 / 78 mmHg
 
-—
+Latest clinic reading, Apr 2026
 
-— / — lower
+11 / 17 lower
 
-From — / — in —
+From 135 / 95 in Apr 2024
 
 #### Glucose-lowering medicines
 
-— taken now
+1 taken now
 
-—
+Mounjaro, dose being reduced
 
-— fewer
+2 fewer
 
-From — in —
+From 3 in Nov 2023
 
 #### Walking a day
 
@@ -1400,7 +1400,7 @@ Hourly
 
 Dashboard last refreshed
 
-21 Dec, 09:05
+21 Dec, 10:05
 
 ### From device to dashboard
 
@@ -2023,7 +2023,7 @@ Richard Smith, CEO of the Guildford technology consultancy Formulate, publishes 
 
 ### Key figures
 
-Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 21 Dec, 09:05.
+Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 21 Dec, 10:05.
 
 | Figure | Then | Now | Source |
 |---|---|---|---|
