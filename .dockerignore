@@ -1,6 +1,9 @@
-# Planning documents stay in the repo but are never copied into the hosted site.
+# The Dockerfile copies only public/, data/ and the Caddyfile. The rest stays out of the build entirely.
+.git/
+.claude/
 docs/
 # The site app is its own Railway service (site-app/Dockerfile); its code is never served as files.
 site-app/
-# Tools for running the site (tools/utm.py) are never served as files.
+# The build and preview tools (tools/build_pages.py, tools/serve.py, tools/utm.py) are never served as files.
 tools/
+README.md

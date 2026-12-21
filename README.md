@@ -1,4 +1,4 @@
-<img width="1200" height="630" alt="Richard's Health: at my heaviest, in May 2024, I weighed 143.8 kg and had type 2 diabetes. Now I'm off the diabetes tablets, and every number is public." src="brand/richards-health-share.jpg" />
+<img width="1200" height="630" alt="Richard's Health: at my heaviest, in May 2024, I weighed 143.8 kg and had type 2 diabetes. Now I'm off the diabetes tablets, and every number is public." src="public/brand/richards-health-share.jpg" />
 
 # Richard's Health: dashboard code
 
@@ -67,12 +67,12 @@ The launch-week work and the dashboard's own pages (built 18 Dec 2026, with what
 Needs Python 3 and nothing else.
 
 ```bash
-python3 serve.py
+python3 tools/serve.py
 ```
 
 Then open [http://localhost:8000/](http://localhost:8000/). Only this computer can reach it (it listens on 127.0.0.1).
 
-- `serve.py` rebuilds the pages (without baking) whenever `index.html`, `page-shell.html`, `build_pages.py` or a script or style sheet changes. To bake them, run `python3 build_pages.py` (see below).
+- `tools/serve.py` serves `public/` with `data/` at `/data/`, as the hosted site does. It rebuilds the pages (without baking) whenever `public/index.html`, `tools/page-shell.html`, `tools/build_pages.py` or a script or style sheet changes. To bake them, run `python3 tools/build_pages.py` (see below).
 - `/api/*` is passed to the site app on port 8001. When that isn't running, `/api/*` answers 503 and the rest of the preview works as normal. How to run the site app: [site-app/README.md](site-app/README.md).
 
 ## Where the data comes from
@@ -90,7 +90,7 @@ Then open [http://localhost:8000/](http://localhost:8000/). Only this computer c
 
 The hosted site serves the copies in `data/`, not the live files. Since 8 Dec 2026 the wearables, data status and medicines are kept up to date automatically: every hour at :05 a launchd job on Richard's Mac (`io.richardshealth.push-site-data`, via the small `~/Applications/Health Site Push.app`) runs `HealthSync/push_site_data.sh`, which syncs the iPhone exports, rebuilds the export, copies it into `data/` and commits and pushes `data/` on its own. Its log is `HealthSync/site_push_log.txt`. It only commits when the repo is on `main`.
 
-It also bakes the pages with the new data (`python3 build_pages.py`) and commits them with `data/`, but only when the site's own code (`python3 build_pages.py --sources`) has no uncommitted changes, so half-finished work never goes live. Otherwise it pushes `data/` alone and the log says `pages not baked: uncommitted changes in the site's code`. The pages keep their last baked copy until the next run, and in the browser the live page brings them up to date.
+It also bakes the pages with the new data (`python3 tools/build_pages.py`) and commits them with `data/`, but only when the site's own code (`python3 tools/build_pages.py --sources`) has no uncommitted changes, so half-finished work never goes live. Otherwise it pushes `data/` alone and the log says `pages not baked: uncommitted changes in the site's code`. The pages keep their last baked copy until the next run, and in the browser the live page brings them up to date.
 
 To do the same by hand:
 
@@ -103,8 +103,8 @@ To do the same by hand:
    It copies the latest export from the hourly sync, but only after the publishing guard has checked every file. If any file matches, it copies nothing.
 2. Copy the NHS results and masthead photos by hand. The script doesn't do those yet.
 3. Commit `data/` on its own.
-4. Bake the pages: `python3 build_pages.py` (needs Google Chrome, about 10 seconds).
-5. Commit the generated files too (the page files, `sitemap.xml`, `robots.txt`, `llms.txt`, `fonts.css`, `fonts/` and `baked/`, as `python3 build_pages.py --outputs` lists them). The hosted site serves them as they are.
+4. Bake the pages: `python3 tools/build_pages.py` (needs Google Chrome, about 10 seconds).
+5. Commit the generated files too (in `public/`, the page files, `sitemap.xml`, `robots.txt`, `llms.txt`, `css/fonts.css`, `fonts/` and `baked/`, and `tools/page-dates.json`, as `python3 tools/build_pages.py --outputs` lists them). The hosted site serves them as they are.
 
 ## Pages and addresses
 
@@ -123,24 +123,24 @@ Old `/#contact` and `/#blood-sugar` style links still work and move to the new a
 
 ### How the pages are built
 
-- `index.html` holds every page's markup, and `page-shell.html` is the page template.
-- `build_pages.py` turns them into `preview.html` and one `.html` file per page, each with its own title, description, canonical link, social preview tags and structured data (schema.org). It also writes `sitemap.xml`, `robots.txt`, `llms.txt` (the site in brief for AI assistants, with key figures worked out from `data/`), `llms-full.txt` (every page's words as plain text), `404.html` (the page Caddy shows for a missing address) and `brand/richard-smith.jpg` (the 2026 masthead photo at an address that stays put, for the structured data).
-- Titles, descriptions and addresses are set in `PAGES` at the top of `build_pages.py`. Keep titles under about 60 characters and descriptions under about 160.
-- **Dates (8 Dec 2026).** `page-dates.json` keeps when each page was first published and a fingerprint of its markup, title and description. A page's last-changed date (in the sitemap, the structured data and `llms-full.txt`) moves only when that fingerprint does, so search engines can trust it; the dashboard's also moves with its data. Commit it with the pages.
-- **Baking (8 Dec 2026).** `python3 build_pages.py` loads every page in headless Google Chrome, from this folder with the data in `data/` (never the live files), and writes the page as drawn into its file: figures, tables, lists and charts. Pages with charts are drawn twice, at a desktop's size and a phone's, and CSS shows the drawing that fits. The photos become files in `baked/`. Each page is checked with the publishing guard before it's written. `python3 build_pages.py --quick` skips the baking and keeps each page's last baked copy. The forum isn't baked, as it's drawn from the site app.
-- **Loading.** The baked page shows at once. Meanwhile `page-shell.html` loads the live page (`index.html`, every script and every data file, all at the same time), and only when all of it is in does it swap the live page in, drawn in one go before the browser next paints. Charts don't animate in on a baked page, so nothing visibly changes.
-- **Typefaces.** `fonts.css` and `fonts/` are made from `data/brand_fonts.json`, so the fonts load with the page.
-- **Caching.** Every script, style sheet, font and `index.html` a page links carries a fingerprint of its contents (`app.js?v=...`), and the `Caddyfile` lets browsers keep those for a year. Pages and data are checked with the site on every visit. So after a change to any script or style sheet, rebuild the pages before committing (`serve.py` does it when you open the preview).
-- A page that has never been baked gets a plain copy of its words, with figures from `page-figures.json`, which the local preview keeps current.
-- The picture shown when the site is shared (`brand/richards-health-share.jpg`, 1200 x 630, also the banner at the top of this file) is made with `python3 build_pages.py --share-image` (needs Google Chrome). Run it again if the masthead photos or headline change.
+- `public/index.html` holds every page's markup, and `tools/page-shell.html` is the page template.
+- `tools/build_pages.py` turns them into `public/preview.html` and one `.html` file per page in `public/`, each with its own title, description, canonical link, social preview tags and structured data (schema.org). It also writes `sitemap.xml`, `robots.txt`, `llms.txt` (the site in brief for AI assistants, with key figures worked out from `data/`), `llms-full.txt` (every page's words as plain text), `404.html` (the page Caddy shows for a missing address) and `public/brand/richard-smith.jpg` (the 2026 masthead photo at an address that stays put, for the structured data).
+- Titles, descriptions and addresses are set in `PAGES` at the top of `tools/build_pages.py`. Keep titles under about 60 characters and descriptions under about 160.
+- **Dates (8 Dec 2026).** `tools/page-dates.json` keeps when each page was first published and a fingerprint of its markup, title and description. A page's last-changed date (in the sitemap, the structured data and `llms-full.txt`) moves only when that fingerprint does, so search engines can trust it; the dashboard's also moves with its data. Commit it with the pages.
+- **Baking (8 Dec 2026).** `python3 tools/build_pages.py` loads every page in headless Google Chrome, from `public/` with the data in `data/` (never the live files), and writes the page as drawn into its file: figures, tables, lists and charts. Pages with charts are drawn twice, at a desktop's size and a phone's, and CSS shows the drawing that fits. The photos become files in `public/baked/`. Each page is checked with the publishing guard before it's written. `python3 tools/build_pages.py --quick` skips the baking and keeps each page's last baked copy. The forum isn't baked, as it's drawn from the site app.
+- **Loading.** The baked page shows at once. Meanwhile the page shell loads the live page (`index.html`, every script and every data file, all at the same time), and only when all of it is in does it swap the live page in, drawn in one go before the browser next paints. Charts don't animate in on a baked page, so nothing visibly changes.
+- **Typefaces.** `public/css/fonts.css` and `public/fonts/` are made from `data/brand_fonts.json`, so the fonts load with the page.
+- **Caching.** Every script, style sheet, font and `index.html` a page links carries a fingerprint of its contents (`/js/app.js?v=...`), and the `Caddyfile` lets browsers keep those for a year. Pages and data are checked with the site on every visit. So after a change to any script or style sheet, rebuild the pages before committing (`tools/serve.py` does it when you open the preview).
+- A page that has never been baked gets a plain copy of its words, with figures from `tools/page-figures.json`, which the local preview keeps current.
+- The picture shown when the site is shared (`public/brand/richards-health-share.jpg`, 1200 x 630, also the banner at the top of this file) is made with `python3 tools/build_pages.py --share-image` (needs Google Chrome). Run it again if the masthead photos or headline change.
 
 ### The site app
 
-`site-app/` (4 Dec 2026) is the server side, for comments, sign-in and the site admin: a Python service with PostgreSQL, run as a second Railway service. Caddy (and `serve.py` locally) passes `/api/*` to it.
+`site-app/` (4 Dec 2026) is the server side, for comments, sign-in and the site admin: a Python service with PostgreSQL, run as a second Railway service. Caddy (and `tools/serve.py` locally) passes `/api/*` to it.
 
 - How to run and deploy it: [site-app/README.md](site-app/README.md)
 - The plan: [docs/site-comments-plan.md](docs/site-comments-plan.md)
-- Neither folder is copied into the site's own image (`.dockerignore`).
+- Neither folder goes into the site's own image: the `Dockerfile` copies only `public/` and `data/`.
 
 ### Cookies and analytics
 
@@ -152,22 +152,38 @@ Google Analytics (through Google Tag Manager) loads by default. The footer's **T
 
 ## What's in the repo
 
-| File or folder | What it is |
-|---|---|
-| `index.html`, `page-shell.html` | Every page's markup, and the template they're built into |
-| `build_pages.py` | Builds the page files, sitemap, robots.txt, llms.txt, llms-full.txt, 404.html and the share image |
-| `favicon.ico`, `favicon.svg`, `apple-touch-icon.png` | The favicon, a bolder cut of the logo (29 Nov 2026) |
-| `serve.py` | The local preview server |
-| `*.js`, `*.css` | The dashboard's charts, sections and styles (`bloods`, `meds`, `mast`, `top`, `share` and friends) |
-| `admin.html`, `admin.js`, `admin.css` | The site admin page at `/admin` |
-| `data/` | The copies of the data the hosted site serves |
-| `fonts.css`, `fonts/`, `baked/` | Made by `build_pages.py`: the typefaces, and the photos from the baked pages |
-| `brand/` | Logos and the share image |
-| `site-app/` | The server side: comments, sign-in and admin |
-| `docs/` | Plans and notes, including online safety and the site expansion |
-| `tools/utm.py` | Builds the tagged links for posts, bios, DMs and pitches |
-| `press-kit/` | The press photos and their zip, for `/press` |
-| `Caddyfile`, `Dockerfile` | How the hosted site is served |
+Tidied on 21 Dec 2026 into the usual layout for a static site with a small server: what visitors get in `public/`, the open data in `data/`, the server in `site-app/`, and the scripts that build and preview it in `tools/`.
+
+```
+richardshealth.ai/
+├── public/                  The website, served as it is (Caddy's /srv)
+│   ├── index.html           Every page's markup, loaded by each page
+│   ├── preview.html         The home page, served at / (made by tools/build_pages.py)
+│   ├── <page>.html          One file per page, served at /<page> (made by tools/build_pages.py)
+│   ├── 404.html, sitemap.xml, robots.txt, llms.txt, llms-full.txt (made by tools/build_pages.py too)
+│   ├── admin.html           The site admin at /admin
+│   ├── css/                 Style sheets (fonts.css is made by tools/build_pages.py)
+│   ├── js/                  Scripts: the dashboard runtime (dash.js), charts, sections, comments, admin
+│   │   └── vendor/          d3, with its licence
+│   ├── fonts/, baked/       Made by tools/build_pages.py: the typefaces, and the photos from the baked pages
+│   ├── brand/               Logos, the share image and Richard's photo
+│   ├── press-kit/           The press photos and their zip, for /press
+│   └── favicon.ico, favicon.svg, apple-touch-icon.png
+├── data/                    The open data (CC BY 4.0), served at /data/
+├── site-app/                The server side: comments, sign-in and the admin (its own Railway service)
+├── tools/
+│   ├── build_pages.py       Builds the pages, sitemap, robots.txt, llms.txt, llms-full.txt, 404.html and share image
+│   ├── page-shell.html      The template every page is built from
+│   ├── page-dates.json      When each page was first published and last changed (commit it with the pages)
+│   ├── page-figures.json    The figures the local preview last showed, for pages not yet baked
+│   ├── serve.py             The local preview server
+│   └── utm.py               Builds the tagged links for posts, bios, DMs and pitches
+├── docs/                    Plans and notes, including online safety and the site expansion
+├── Caddyfile, Dockerfile    How the hosted site is served: the image holds only public/ and data/
+└── README.md, LICENSE
+```
+
+Addresses on the site follow `public/`: `public/js/app.js` is `/js/app.js`, `public/press-kit/` is `/press-kit/`. The pages keep the addresses they've always had.
 
 ## About Richard
 

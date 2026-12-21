@@ -11,9 +11,9 @@ Python (FastAPI), with PostgreSQL. Caddy passes `/api/*` on the site to this app
 - `app/errors.py`: error watching. Script errors from `errors.js` on every page, and unexpected errors in this app, grouped for the admin's Errors section at `/admin/errors`, with an email for each new one.
 - The audit trail: the database records every row added, changed or deleted in every table, with who was signed in and which address made it, in `audit_log` (`migrations/versions/0008_audit_trail.py` explains how). The admin's Audit trail section at `/admin/audit` searches it. New tables are covered automatically, so a new migration needs nothing extra, except `visits`, left out on purpose (`0009_visits.py`): every page view would otherwise be copied into the log. Sign-in tokens and other secrets show as "(hidden)", and deleting an account wipes what the log held from that account's rows.
 - `app/visits.py`: visits. `visits.js` on every page posts each page view (including pages the site switches to without loading) to `/api/visits`, with the address it came from, campaign tags, screen, time zone and languages; this app adds the IP address, browser and signed-in account, and works out the source (google, linkedin, chatgpt, (direct)…). The admin's Visitors section at `/admin/visitors` shows the top sources of visits in the last hour, day, week, month or 90 days, then every page view. Visitors who turned analytics off, or send Global Privacy Control, aren't recorded, nor is anything on this Mac unless the page address has `?hd-visits=1`. Rows are kept 14 months.
-- `app/newsletter.py`: the newsletter list (6 Dec 2026). People join from the pop-up on every page (`newsletter.js` and `newsletter.css` in the repo's root, after 20 seconds on the site, once per browser), when they choose a display name after signing up (ticked to start with), or on their account page, choosing weekly, monthly or occasionally. Each gets a welcome email, and Richard gets an email for every sign-up and unsubscribe. Every email to a subscriber links to `/api/newsletter/manage?token=…` (how often, or unsubscribe) and carries the one-click unsubscribe header. The admin's Newsletter section at `/admin/newsletter` lists them, with a CSV download that includes each person's own manage link. Add `?hd-newsletter=1` to any page to see the pop-up straight away.
+- `app/newsletter.py`: the newsletter list (6 Dec 2026). People join from the pop-up on every page (`public/js/newsletter.js` and `public/css/newsletter.css`, after 20 seconds on the site, once per browser), when they choose a display name after signing up (ticked to start with), or on their account page, choosing weekly, monthly or occasionally. Each gets a welcome email, and Richard gets an email for every sign-up and unsubscribe. Every email to a subscriber links to `/api/newsletter/manage?token=…` (how often, or unsubscribe) and carries the one-click unsubscribe header. The admin's Newsletter section at `/admin/newsletter` lists them, with a CSV download that includes each person's own manage link. Add `?hd-newsletter=1` to any page to see the pop-up straight away.
 - `app/redirects.py`: redirects and short links (19 Dec 2026), set in the admin's Redirects section at `/admin/redirects`. Short links for posts (`/go/hba1c`) land on their page with the post's UTM tags added; redirects send an old address to a page of the site or another site (permanent by default, temporary as an option). Before Caddy shows its 404 page it asks `/api/redirect/<address>` here, so they only ever answer addresses that aren't pages. `/api`, `/admin`, `/comments` and loops are refused. Uses are counted by day in `redirect_uses` (people and bots apart), which the audit trail leaves out like `visits`; every change to `redirects` itself is in the audit trail and the admin log.
-- `app/admin.py`: the site admin's data at `/api/admin/*`. The page itself is `admin.html`, `admin.js` and `admin.css` in the repo's root.
+- `app/admin.py`: the site admin's data at `/api/admin/*`. The page itself is `public/admin.html`, `public/js/admin.js` and `public/css/admin.css`.
 - `app/guard.py`: the exclusion-list check. `app/mail.py`: sending email through Postmark.
 - `app/models.py`: the database tables. `migrations/versions/`: the changes that create them.
 - `tests/`: run against their own database, `richardshealth_test`.
@@ -43,7 +43,7 @@ Then, each time, two terminal tabs. Leave both running.
 2. The site, on port 8000. It passes `/api/*` to the site app, as Caddy does on the live site:
 
    ```bash
-   cd ~/Documents/"Richies Health Data"/dashboard-code && python3 serve.py
+   cd ~/Documents/"Richies Health Data"/dashboard-code && python3 tools/serve.py
    ```
 
 Then open http://localhost:8000/ for the site, and http://localhost:8000/api/health to see the site app answer through it: `{"ok":true,"database":"ok"}`. Without the site app running, that address answers 503 and the rest of the site works as usual.
@@ -104,7 +104,7 @@ On this Mac, reply emails are printed in the `dev.sh` tab, like sign-in links.
 
 ## The pages (phase 4)
 
-The comments themselves are part of the static site: the Comments page in `index.html`, drawn by `comments.js` and styled by `comments.css` in the repo's root. To try them, run both tabs above and open http://localhost:8000/comments. To sign in, copy the link printed in the `dev.sh` tab into the browser. After changing `serve.py`, stop it (Ctrl+C) and start it again; it doesn't reload itself.
+The comments themselves are part of the static site: the Comments page in `public/index.html`, drawn by `public/js/comments.js` and styled by `public/css/comments.css`. To try them, run both tabs above and open http://localhost:8000/comments. To sign in, copy the link printed in the `dev.sh` tab into the browser. After changing `tools/serve.py`, stop it (Ctrl+C) and start it again; it doesn't reload itself.
 
 ## The admin, alerts and Google sign-in (phase 5)
 
@@ -152,7 +152,7 @@ export GOOGLE_CLIENT_SECRET="…"
 export ADMIN_EMAIL="you@gmail.com"
 ```
 
-Then open http://localhost:8000/admin. Restart `serve.py` too after pulling this phase: it now sends `/admin/…` addresses to the admin page. Alerts are printed in the `dev.sh` tab, like sign-in links.
+Then open http://localhost:8000/admin. Restart `tools/serve.py` too after pulling this phase: it now sends `/admin/…` addresses to the admin page. Alerts are printed in the `dev.sh` tab, like sign-in links.
 
 ### Approving held posts
 
