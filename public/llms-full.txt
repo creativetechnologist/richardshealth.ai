@@ -665,7 +665,7 @@ Activity
 
 ## Steps, walking and workouts
 
-Daily steps and walking distance from my iPhone and Oura Ring, and every workout I’ve recorded. Over the last 12 months: — steps and — km of walking a day, against — steps and — km in the first year. — days topped — steps, up from —.
+Daily steps and walking distance from my iPhone and Oura Ring, and every workout I’ve recorded. Over the last 12 months: 7,669 steps and 4.1 km of walking a day, against 1,629 steps and 1.3 km in the first year. 76 days topped 10,000 steps, up from 2.
 
 Previous Blood test results 6 of 10 Next Sleep and resting heart rate
 
@@ -686,33 +686,33 @@ Sessions logged or auto-detected by the Oura Ring, and Peloton rides
 
 Sessions
 
-—
+1,121
 
 Hours
 
-—
+482
 
 Kilometres
 
-—
+1,035
 
-Since —. “Other activity” is movement the Oura Ring detected but couldn’t classify.
+Since Apr 2025. “Other activity” is movement the Oura Ring detected but couldn’t classify.
 
 #### How I walk
 
 Walking speed
 
-— km/h
+4.82 km/h
 
-from — km/h in the first year
+from 4.60 km/h in the first year
 
 Step length
 
-— cm
+85.9 cm
 
-from — cm in the first year
+from 80.6 cm in the first year
 
-Best day: — steps and — km on —.
+Best day: 34,479 steps and 28.9 km on 12 Sep 2026.
 
 Previous Blood test results 6 of 10 Next Sleep and resting heart rate
 
@@ -1400,7 +1400,7 @@ Hourly
 
 Dashboard last refreshed
 
-22 Dec, 04:58
+22 Dec, 05:06
 
 ### From device to dashboard
 
