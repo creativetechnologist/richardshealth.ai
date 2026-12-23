@@ -1,13 +1,13 @@
 # Richard’s Health: every page in full
 
-> The words of every page on richardshealth.ai, as plain text, for AI assistants and other readers. Made from the pages as published on 22 December 2026. Writing © Richard Smith, CC BY-NC 4.0; health data CC BY 4.0 (https://richardshealth.ai/licences). One person’s record, not medical advice.
+> The words of every page on richardshealth.ai, as plain text, for AI assistants and other readers. Made from the pages as published on 23 December 2026. Writing © Richard Smith, CC BY-NC 4.0; health data CC BY 4.0 (https://richardshealth.ai/licences). One person’s record, not medical advice.
 
 ---
 
 # Health dashboard
 
 Address: https://richardshealth.ai/
-Last changed: 22 December 2026
+Last changed: 23 December 2026
 
 Richard’s Health Personal health record
 
@@ -665,7 +665,7 @@ Activity
 
 ## Steps, walking and workouts
 
-Daily steps and walking distance from my iPhone and Oura Ring, and every workout I’ve recorded. Over the last 12 months: 7,669 steps and 4.1 km of walking a day, against 1,629 steps and 1.3 km in the first year. 76 days topped 10,000 steps, up from 2.
+Daily steps and walking distance from my iPhone and Oura Ring, and every workout I’ve recorded. Over the last 12 months: 7,648 steps and 4.1 km of walking a day, against 1,629 steps and 1.3 km in the first year. 75 days topped 10,000 steps, up from 2.
 
 Previous Blood test results 6 of 10 Next Sleep and resting heart rate
 
@@ -1279,18 +1279,18 @@ Data status
 
 ## Data sources
 
-Where every number on this site comes from, and how current each source is. Last refreshed 22 Dec, 23:06. The dashboard refreshes once a day, in the morning.
+Where every number on this site comes from, and how current each source is. Last refreshed 23 Dec, 00:05. The dashboard refreshes once a day, in the morning.
 
 | Data | From | Latest data | Last changed here | Status |
 |---|---|---|---|---|
-| Steps and walking Each day is added the morning after, once complete | iPhone and Oura Ring | 21 Dec 2026 | 22 Dec, 05:11 | Up to date |
-| Heart rate and breathing Each day is added the morning after, once complete | Oura Ring | 21 Dec 2026 | 22 Dec, 05:11 | Up to date |
-| Sleep Each night is dated by the morning you wake | Oura Ring | 22 Dec 2026 | 22 Dec, 05:11 | Up to date |
-| Weight and body composition Only on days you weigh in | Withings Scale | 6 Dec 2026 | 8 Dec, 11:11 | 16 days ago |
-| Workouts Only on days with a workout | Oura Ring and Peloton | 19 Dec 2026 | 20 Dec, 06:11 | 3 days ago |
-| Home blood pressure Only when a reading is logged | Apple Health | 5 Dec 2026 | 6 Dec, 04:51 | 17 days ago |
-| Medicines and orders Latest order date | Medicines folder | 10 Nov 2026 | 19 Dec, 09:04 | 42 days ago |
-| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 22 Dec, 21:00 | 22 Dec, 23:06 | Up to date |
+| Steps and walking Each day is added the morning after, once complete | iPhone and Oura Ring | 22 Dec 2026 | 23 Dec, 00:05 | Up to date |
+| Heart rate and breathing Each day is added the morning after, once complete | Oura Ring | 22 Dec 2026 | 23 Dec, 00:05 | Up to date |
+| Sleep Each night is dated by the morning you wake | Oura Ring | 22 Dec 2026 | 22 Dec, 05:11 | 1 day behind |
+| Weight and body composition Only on days you weigh in | Withings Scale | 6 Dec 2026 | 8 Dec, 11:11 | 17 days ago |
+| Workouts Only on days with a workout | Oura Ring and Peloton | 19 Dec 2026 | 20 Dec, 06:11 | 4 days ago |
+| Home blood pressure Only when a reading is logged | Apple Health | 5 Dec 2026 | 6 Dec, 04:51 | 18 days ago |
+| Medicines and orders Latest order date | Medicines folder | 10 Nov 2026 | 19 Dec, 09:04 | 43 days ago |
+| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 22 Dec, 21:00 | 23 Dec, 00:05 | Up to date |
 
 Steps, heart rate, sleep and the phone export follow a daily schedule, so their status says whether they arrived on time. Weight, workouts, blood pressure and medicines change only when there is something new, so their status says how long ago the latest was. Times are UK time. The NHS record isn’t listed, as it is copied by hand: test results up to 24 November 2026, and conditions, medicines and events from the NHS App record of 15 November 2026.
 
@@ -1299,8 +1299,8 @@ About this data: sources, definitions and caveats
 | Source | What it gives | From | To | Rows |
 |---|---|---|---|---|
 | Withings Scale | Weight, BMI, body fat and lean mass | Jul 2021 | Dec 2026 | 230 |
-| iPhone and Oura Ring | Steps, walking distance, floors, walking speed and step length | Jan 2021 | Dec 2026 | 2,169 |
-| Oura Ring: heart | Daily lowest, average and highest heart rate; breathing rate | Apr 2025 | Dec 2026 | 606 |
+| iPhone and Oura Ring | Steps, walking distance, floors, walking speed and step length | Jan 2021 | Dec 2026 | 2,170 |
+| Oura Ring: heart | Daily lowest, average and highest heart rate; breathing rate | Apr 2025 | Dec 2026 | 607 |
 | Oura Ring: sleep | Time in bed, awake and in each sleep stage | Apr 2025 | Dec 2026 | 585 |
 | Oura Ring and Peloton | Workouts | Apr 2025 | Dec 2026 | 1,121 |
 | Apple Health | Home blood pressure readings | Jun 2024 | Dec 2026 | 18 |
@@ -1349,7 +1349,7 @@ Each app showed its own slice. None of them showed how it fitted together: wheth
 
 ### I wanted to see what changed
 
-Side by side, the picture is clear. My HbA1c, the blood test used to diagnose diabetes, went from — to — mmol/mol (≈ — to — mmol/L), and the medicines that lower my blood sugar went from — to —, on the same timeline as the weight.
+Side by side, the picture is clear. My HbA1c, the blood test used to diagnose diabetes, went from 61 to 31 mmol/mol (≈ 9.7 to 5.3 mmol/L), and the medicines that lower my blood sugar went from 3 to 1, on the same timeline as the weight.
 
 Seeing it laid out like that has kept me going more than any single number.
 
@@ -1388,7 +1388,7 @@ Built with Claude in about a week. A Withings Scale, an Oura Ring, a phone and m
 
 Rows of health data
 
-5,042
+5,044
 
 Sources
 
@@ -1400,7 +1400,7 @@ Hourly
 
 Dashboard last refreshed
 
-22 Dec, 23:06
+23 Dec, 00:05
 
 ### From device to dashboard
 
@@ -2015,24 +2015,24 @@ For journalists, producers and writers: the story in 150 words, the key figures 
 
 ### The story in 150 words
 
-In May 2024, Richard Smith weighed 143.8 kg. He had lived with type 2 diabetes since 2010, and his HbA1c, the blood test used to diagnose and monitor it, was 61 mmol/mol, well inside the diabetes range.
+In May 2024, Richard Smith weighed 143.8 kg. He had lived with type 2 diabetes since 2010, and his HbA1c, the blood test used to diagnose and monitor it, was — mmol/mol, well inside the diabetes range.
 
-Since then he has lost 54 kg. His HbA1c is down to 31, in the non-diabetic range, and he has stopped the three diabetes medicines his GP prescribed. He still takes Mounjaro, at a dose he is reducing, so he isn’t in remission: that can only be tested 3 months after his last dose.
+Since then he has lost 54 kg. His HbA1c is down to —, in the non-diabetic range, and he has stopped the three diabetes medicines his GP prescribed. He still takes Mounjaro, at a dose he is reducing, so he isn’t in remission: that can only be tested 3 months after his last dose.
 
 Richard Smith, CEO of the Guildford technology consultancy Formulate, publishes every number at richardshealth.ai: each Withings Scale reading, his sleep and heart rate from an Oura Ring, his steps, and every test in his NHS record, updated daily. He built the site with Claude, Anthropic’s AI, in about a week.
 
 ### Key figures
 
-Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 22 Dec, 23:06.
+Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed —.
 
 | Figure | Then | Now | Source |
 |---|---|---|---|
 | Weight | 143.8 kg at the heaviest, 31 May 2024 | 89.8 kg, 6 Dec 2026: 54.0 kg lost | Withings Scale |
 | BMI | 38.6, Obese (class II) | 24.1, Healthy weight | Withings Scale |
-| HbA1c (mmol/mol) | 61, Apr 2024 | 31, Oct 2026 | NHS GP record |
-| Clinic blood pressure | 135 / 95, Apr 2024 | 124 / 78, Apr 2026 | NHS GP record |
+| HbA1c (mmol/mol) | —, — | —, — | NHS GP record |
+| Clinic blood pressure | — / —, — | — / —, — | NHS GP record |
 | Walking a day | 1.3 km, first 12 months | 4.1 km, last 12 months | iPhone and Oura Ring |
-| Glucose-lowering medicines | 3, Nov 2023 | 1: Mounjaro, dose being reduced | NHS GP record, and Richard Smith |
+| Glucose-lowering medicines | —, — | —: — | NHS GP record, and Richard Smith |
 
 The next HbA1c is due in late January 2027, the first since metformin stopped. Every chart behind these figures is on the dashboard.
 
@@ -2261,7 +2261,7 @@ Nights of sleep recorded
 
 Days of heart rate data
 
-606
+607
 
 Lowest heart rate, last 30 days
 
