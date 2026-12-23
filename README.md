@@ -57,6 +57,7 @@ The launch-week work and the dashboard's own pages (built 18 Dec 2026, with what
 
 ### Done
 
+- [x] Faster loading after a Pingdom test (23 Dec 2026): every style sheet in one file (`css/bundle.css`) and every page script in one (`js/bundle.json`), both made by `tools/build_pages.py`; pictures on pages that aren't showing wait until they are; logos and favicons kept by browsers for a week. About 40 fewer requests per page
 - [x] The dashboard on its own pages, the remission wording, a follow strip, UTM tags with a Campaigns table in the admin, and a press kit at /press (18 Dec 2026): see [docs/site-expansion-plan.md](docs/site-expansion-plan.md)
 - [x] On-site SEO and GEO (8 Dec 2026): a real favicon, a 404 page, redirects for duplicate addresses, titles under 60 characters, true publish and change dates in the sitemap and structured data, Article, Dataset and topic markup, a photo and profiles for Richard in the structured data, key figures in `llms.txt`, and every page's words in `llms-full.txt`
 - [x] Set up X as [@richardshealth](https://x.com/richardshealth), linked from the top bar, About, Contact and footer, credited on Share on X, and in each page's social tags and structured data (8 Dec 2026)

@@ -339,6 +339,10 @@ SHELL = os.path.join(TOOLS, "page-shell.html")
 FIGURES = os.path.join(TOOLS, "page-figures.json")
 FONTS = os.path.join(DATA, "brand_fonts.json")
 FONTS_CSS = "css/fonts.css"  # made from data/brand_fonts.json (make_fonts)
+# One style sheet and one file of scripts for every page (23 Dec 2026), made by make_bundles(), so a page asks the site
+# for 2 files instead of 27 (Pingdom's "Make fewer HTTP requests"). Edit the separate files, not these.
+CSS_BUNDLE = "css/bundle.css"   # fonts.css, then every style sheet index.html links, in its order
+JS_BUNDLE = "js/bundle.json"    # every script index.html lists, in its order, as [[address, code], ...]
 BAKED = "baked"  # pictures from the baked pages (the masthead and medicine photos), named by their contents
 # when each page was first published and last changed (8 Dec 2026): kept by build(), see page_dates()
 DATES = os.path.join(TOOLS, "page-dates.json")
@@ -406,6 +410,26 @@ def fingerprint_links(text):
         name = m.group(2).lstrip("/")
         return f'{m.group(1)}"{asset(name)}"' if os.path.isfile(here(name)) else m.group(0)
     return re.sub(r'(<script\b[^>]*\bsrc=|<link rel="stylesheet" href=)"(/?[\w./-]+\.(?:js|css))"', put, text)
+
+
+def styles(markup=None):
+    """The style sheets index.html links, in its order."""
+    return re.findall(r'<link rel="stylesheet" href="([^"]+)">', markup if markup is not None else read("index.html"))
+
+
+def make_bundles(markup):
+    """css/bundle.css and js/bundle.json (23 Dec 2026): every style sheet and every page script in one file each, in
+    the order index.html gives them, so the cascade and the order the scripts run in stay exactly as they were.
+    The page shell runs each script in its own scope, with its own name for error reports, as before."""
+    names = [FONTS_CSS] + styles(markup)
+    css = ("/* Made by tools/build_pages.py (make_bundles) from these style sheets, in this order: "
+           + ", ".join(names) + ". Edit those, not this file. */\n"
+           + "".join(f"\n/* ---- {n} ---- */\n{read(n).rstrip()}\n" for n in names))
+    code = json.dumps([[asset(src), read(src)] for src in scripts()], ensure_ascii=False, separators=(",", ":"))
+    for name, text in ((CSS_BUNDLE, css), (JS_BUNDLE, code)):
+        if not os.path.exists(here(name)) or read(name) != text:
+            write(name, text)
+    return names
 
 
 def make_fonts():
@@ -744,12 +768,12 @@ def head(page, markup, dates):
     url = SITE + page["path"]
     published, modified = dates[page["id"]]
     fonts = make_fonts()
+    # every style sheet in one file (make_bundles, 23 Dec 2026)
     css = "\n".join([f'<link rel="preload" href="{u}" as="font" type="font/woff2" crossorigin>' for u in fonts]
-                    + [f'<link rel="stylesheet" href="{asset(FONTS_CSS)}">']
-                    + [f'<link rel="stylesheet" href="{asset(h)}">'
-                       for h in re.findall(r'<link rel="stylesheet" href="([^"]+)">', markup)])
-    # what the page shell loads to put the live page in place of the copy
-    assets = {"markup": asset("index.html"), "scripts": [asset(src) for src in scripts()]}
+                    + [f'<link rel="stylesheet" href="{asset(CSS_BUNDLE)}">'])
+    # what the page shell loads to put the live page in place of the copy: the markup, and every script in one file
+    # ("styles" are the style sheets the bundle already holds, so the shell doesn't add them again)
+    assets = {"markup": asset("index.html"), "bundle": asset(JS_BUNDLE), "styles": [FONTS_CSS] + styles(markup)}
     routes = {p["id"]: {"path": p["path"], "title": p["title"], "description": p["description"], "origin": SITE,
                         **({"subpaths": True} if p.get("subpaths") else {})}
               for p in PAGES}
@@ -1028,6 +1052,8 @@ def build(bake=False):
         baked = bake_pages()
     shell, markup = read(SHELL), read("index.html")
     shell = fingerprint_links(shell)
+    make_fonts()
+    make_bundles(markup)
     today = datetime.date.today().isoformat()
     dates = page_dates(markup, today)
     make_portrait()
@@ -1457,7 +1483,7 @@ if __name__ == "__main__":
         print("\n".join(dict.fromkeys(repo_path(n) for n in sources() if n != FIGURES)))
         sys.exit()
     if "--outputs" in sys.argv:
-        print("\n".join(repo_path(n) for n in OUTPUTS + [FONTS_CSS, "fonts", BAKED]))
+        print("\n".join(repo_path(n) for n in OUTPUTS + [FONTS_CSS, CSS_BUNDLE, JS_BUNDLE, "fonts", BAKED]))
         sys.exit()
     if "--share-image" in sys.argv:
         share_image()

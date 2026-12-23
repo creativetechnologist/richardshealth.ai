@@ -108,7 +108,9 @@
   const assets = JSON.parse(document.getElementById('hd-assets').textContent);
   const get = (url) => fetch(url).then((res) => { if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`); return res.text(); });
   const markup = get(assets.markup);
-  const code = Promise.all(assets.scripts.map(get));
+  // every script arrives in one file (js/bundle.json, 23 Dec 2026) as [[address, code], ...], in the order they run
+  const code = assets.bundle ? get(assets.bundle).then(JSON.parse)
+    : Promise.all(assets.scripts.map(get)).then((codes) => codes.map((c, i) => [assets.scripts[i], c]));
   // charts stay put when the copy was already drawn, instead of drawing themselves in a second time
   window.HD = window.HD || {};
   window.HD.still = baking || !!document.querySelector('#hd-static[data-baked]');
@@ -120,6 +122,8 @@
     // stylesheets go in the head, in the page's order
     // (each page's head already links them, so the copy is styled; only missing ones are added)
     const have = new Set([...document.querySelectorAll('link[rel="stylesheet"]')].map((l) => l.getAttribute('href').replace(/^\//, '').split('?')[0]));
+    // ...and the ones css/bundle.css already holds (23 Dec 2026)
+    (assets.styles || []).forEach((name) => have.add(name));
     doc.querySelectorAll('link[rel="stylesheet"]').forEach((l) => {
       const href = l.getAttribute('href');
       if (!have.has(href.replace(/^\//, '').split('?')[0])) {
@@ -135,6 +139,9 @@
       ? ['#5c9de0', '#e3cfa6', '#ff8a5c', '#3ccf9c', '#a3b1c4', '#d9b84a']
       : ['#1f2e45', '#3577b8', '#e0663d', '#1e9e74', '#8593a6', '#8a6d00'];
     doc.querySelectorAll('script, meta').forEach((el) => el.remove());
+    // pictures on the pages that aren't showing wait until they are (23 Dec 2026): the browser fetches a picture
+    // with loading="lazy" only when it's near the screen, so the home page no longer loads every page's logos
+    doc.querySelectorAll('img:not([loading])').forEach((img) => { img.loading = 'lazy'; });
     // Each menu page has its own address (4 Dec 2026). The routes come from build_pages.py.
     const routes = JSON.parse(document.getElementById('hd-routes').textContent);
     window.HD_ROUTES = routes;
@@ -158,8 +165,8 @@
       try { history.replaceState(history.state, '', url); } catch (e) { /* ignore */ }
     };
     // each script runs in its own scope, as it does on the live dashboard
-    assets.scripts.forEach((src, i) => {
-      try { new Function(`${codes[i]}\n//# sourceURL=${location.origin}${src.split('?')[0]}`)(); }
+    codes.forEach(([src, text]) => {
+      try { new Function(`${text}\n//# sourceURL=${location.origin}${src.split('?')[0]}`)(); }
       catch (err) { console.error(`[page] ${src}:`, err); }
     });
     dash._start(); // draws everything now, before the next paint
