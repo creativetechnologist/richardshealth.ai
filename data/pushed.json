@@ -2,16 +2,16 @@
   "pushed_on": "2026-12-24",
   "files": {
     "withings": {
-      "sha256": "700e1afcbb5af5fa05d8419fb657e903443a527cd0cd053e4b94371a7fabdeaf",
-      "url": "/_blob/c53a53be7472b5c5970930a73e1c1f39",
-      "opaque_id": "c53a53be7472b5c5970930a73e1c1f39",
-      "updated_at": "2026-12-08T11:11:42+00:00"
+      "sha256": "95439f7e83ffde17a5dea45c47d95d201be4bfe5a1cfd0f0b77ca2991ab1e81c",
+      "url": "/_blob/3e58524bd996eaddae6cd863076895d9",
+      "opaque_id": "3e58524bd996eaddae6cd863076895d9",
+      "updated_at": "2026-12-24T04:11:46+00:00"
     },
     "activity": {
-      "sha256": "2a9a9e385357142fddc881e36afdde1364bf36dc44fdc25634dc0477d3226cb4",
-      "url": "/_blob/10ed228c56b4de0d9108536c2f5c56fe",
-      "opaque_id": "10ed228c56b4de0d9108536c2f5c56fe",
-      "updated_at": "2026-12-24T03:23:32+00:00"
+      "sha256": "dc6f3b710909d333a4fceff72f7aa32da9c01f0266640fe4b296bb4c7f333b4a",
+      "url": "/_blob/ba0fccb63b44465902f863fe5e04329e",
+      "opaque_id": "ba0fccb63b44465902f863fe5e04329e",
+      "updated_at": "2026-12-24T04:11:46+00:00"
     },
     "heart": {
       "sha256": "fb6318846eb0ff014b47c385af13bd236a3ee00f3635d53e4806ad4a8cc2b065",
@@ -56,13 +56,13 @@
       "updated_at": "2026-12-18T13:11:49+00:00"
     },
     "freshness": {
-      "sha256": "e0b40312e7c27663a70ffceae89556e43d1bded9d8f47d06630cf0334e316bd8",
-      "url": "/_blob/f4b2030e2288babba8f0edea77dd7b1b",
-      "opaque_id": "f4b2030e2288babba8f0edea77dd7b1b",
-      "updated_at": "2026-12-24T03:23:32+00:00"
+      "sha256": "278c715ec16214b0e4a252b06308f128943ab879b3ee9a6961c79bb325dcbd2b",
+      "url": "/_blob/371ae09c3172ed7b1c54d9038c586632",
+      "opaque_id": "371ae09c3172ed7b1c54d9038c586632",
+      "updated_at": "2026-12-24T04:11:46+00:00"
     }
   },
-  "pushed_at": "2026-12-24T03:23:49+00:00",
+  "pushed_at": "2026-12-24T04:12:13+00:00",
   "today": {
     "sha256": "7a7efce703b65b00b8a5016f740e26378c408feea2ffda95bdc579b4b3278f2e",
     "url": "/_blob/23f47463aec028c6edbf56bb80824094",
