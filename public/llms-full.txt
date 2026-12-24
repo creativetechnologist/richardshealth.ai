@@ -35,7 +35,7 @@ LinkedIn X Facebook WhatsApp Bluesky Threads Reddit Email
 
 Data to 23 December 2026, from a Withings Scale, an Oura Ring, an iPhone and the NHS App record. GP test results are from the NHS App, the latest from 24 November 2026, and are added as new ones come in. Point at any chart for detail. Built with Claude: see how.
 
-Refreshed 24 Dec, 00:05. See data status
+Refreshed 24 Dec, 01:17. See data status
 
 #### BMI
 
@@ -1279,18 +1279,18 @@ Data status
 
 ## Data sources
 
-Where every number on this site comes from, and how current each source is. Last refreshed 24 Dec, 00:05. The dashboard refreshes once a day, in the morning.
+Where every number on this site comes from, and how current each source is. Last refreshed 24 Dec, 01:17. The dashboard refreshes once a day, in the morning.
 
 | Data | From | Latest data | Last changed here | Status |
 |---|---|---|---|---|
-| Steps and walking Each day is added the morning after, once complete | iPhone and Oura Ring | 23 Dec 2026 | 24 Dec, 00:05 | Up to date |
-| Heart rate and breathing Each day is added the morning after, once complete | Oura Ring | 23 Dec 2026 | 24 Dec, 00:05 | Up to date |
+| Steps and walking Each day is added the morning after, once complete | iPhone and Oura Ring | 23 Dec 2026 | 24 Dec, 01:17 | Up to date |
+| Heart rate and breathing Each day is added the morning after, once complete | Oura Ring | 23 Dec 2026 | 24 Dec, 01:17 | Up to date |
 | Sleep Each night is dated by the morning you wake | Oura Ring | 23 Dec 2026 | 23 Dec, 06:11 | 1 day behind |
 | Weight and body composition Only on days you weigh in | Withings Scale | 6 Dec 2026 | 8 Dec, 11:11 | 18 days ago |
 | Workouts Only on days with a workout | Oura Ring and Peloton | 19 Dec 2026 | 20 Dec, 06:11 | 5 days ago |
 | Home blood pressure Only when a reading is logged | Apple Health | 5 Dec 2026 | 6 Dec, 04:51 | 19 days ago |
 | Medicines and orders Latest order date | Medicines folder | 10 Nov 2026 | 19 Dec, 09:04 | 44 days ago |
-| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 23 Dec, 12:00 | 24 Dec, 00:05 | 11 hours behind |
+| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 23 Dec, 12:00 | 24 Dec, 01:17 | 12 hours behind |
 
 Steps, heart rate, sleep and the phone export follow a daily schedule, so their status says whether they arrived on time. Weight, workouts, blood pressure and medicines change only when there is something new, so their status says how long ago the latest was. Times are UK time. The NHS record isn’t listed, as it is copied by hand: test results up to 24 November 2026, and conditions, medicines and events from the NHS App record of 15 November 2026.
 
@@ -1349,7 +1349,7 @@ Each app showed its own slice. None of them showed how it fitted together: wheth
 
 ### I wanted to see what changed
 
-Side by side, the picture is clear. My HbA1c, the blood test used to diagnose diabetes, went from — to — mmol/mol (≈ — to — mmol/L), and the medicines that lower my blood sugar went from — to —, on the same timeline as the weight.
+Side by side, the picture is clear. My HbA1c, the blood test used to diagnose diabetes, went from 61 to 31 mmol/mol (≈ 9.7 to 5.3 mmol/L), and the medicines that lower my blood sugar went from 3 to 1, on the same timeline as the weight.
 
 Seeing it laid out like that has kept me going more than any single number.
 
@@ -1400,7 +1400,7 @@ Hourly
 
 Dashboard last refreshed
 
-24 Dec, 00:05
+—
 
 ### From device to dashboard
 
@@ -2023,7 +2023,7 @@ Richard Smith, CEO of the Guildford technology consultancy Formulate, publishes 
 
 ### Key figures
 
-Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 24 Dec, 00:05.
+Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 24 Dec, 01:17.
 
 | Figure | Then | Now | Source |
 |---|---|---|---|
@@ -2350,19 +2350,19 @@ Every blood test, clinic blood pressure reading, medicine and condition on this 
 
 Test results
 
-—
+236
 
 Test days
 
-—
+14
 
 First test
 
-—
+April 2024
 
 Latest results
 
-—
+24 November 2026
 
 ### What they are
 
