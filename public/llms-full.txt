@@ -35,7 +35,7 @@ LinkedIn X Facebook WhatsApp Bluesky Threads Reddit Email
 
 Data to 24 December 2026, from a Withings Scale, an Oura Ring, an iPhone and the NHS App record. GP test results are from the NHS App, the latest from 24 November 2026, and are added as new ones come in. Point at any chart for detail. Built with Claude: see how.
 
-Refreshed 25 Dec, 09:05. See data status
+Refreshed 25 Dec, 10:11. See data status
 
 #### BMI
 
@@ -665,7 +665,7 @@ Activity
 
 ## Steps, walking and workouts
 
-Daily steps and walking distance from my iPhone and Oura Ring, and every workout I’ve recorded. Over the last 12 months: 7,667 steps and 4.1 km of walking a day, against 1,629 steps and 1.3 km in the first year. 75 days topped 10,000 steps, up from 2.
+Daily steps and walking distance from my iPhone and Oura Ring, and every workout I’ve recorded. Over the last 12 months: 7,670 steps and 4.1 km of walking a day, against 1,629 steps and 1.3 km in the first year. 76 days topped 10,000 steps, up from 2.
 
 Previous Blood test results 6 of 10 Next Sleep and resting heart rate
 
@@ -1279,10 +1279,18 @@ Data status
 
 ## Data sources
 
-Where every number on this site comes from, and how current each source is. Last refreshed —. The dashboard refreshes once a day, in the morning.
+Where every number on this site comes from, and how current each source is. Last refreshed 25 Dec, 10:11. The dashboard refreshes once a day, in the morning.
 
 | Data | From | Latest data | Last changed here | Status |
 |---|---|---|---|---|
+| Steps and walking Each day is added the morning after, once complete | iPhone and Oura Ring | 24 Dec 2026 | 25 Dec, 10:11 | Up to date |
+| Heart rate and breathing Each day is added the morning after, once complete | Oura Ring | 24 Dec 2026 | 25 Dec, 05:30 | Up to date |
+| Sleep Each night is dated by the morning you wake | Oura Ring | 25 Dec 2026 | 25 Dec, 10:11 | Up to date |
+| Weight and body composition Only on days you weigh in | Withings Scale | 24 Dec 2026 | 24 Dec, 05:12 | Yesterday |
+| Workouts Only on days with a workout | Oura Ring and Peloton | 24 Dec 2026 | 25 Dec, 05:30 | Yesterday |
+| Home blood pressure Only when a reading is logged | Apple Health | 5 Dec 2026 | 6 Dec, 04:51 | 20 days ago |
+| Medicines and orders Latest order date | Medicines folder | 10 Nov 2026 | 19 Dec, 09:04 | 45 days ago |
+| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 25 Dec, 09:00 | 25 Dec, 10:11 | Up to date |
 
 Steps, heart rate, sleep and the phone export follow a daily schedule, so their status says whether they arrived on time. Weight, workouts, blood pressure and medicines change only when there is something new, so their status says how long ago the latest was. Times are UK time. The NHS record isn’t listed, as it is copied by hand: test results up to 24 November 2026, and conditions, medicines and events from the NHS App record of 15 November 2026.
 
@@ -1293,7 +1301,7 @@ About this data: sources, definitions and caveats
 | Withings Scale | Weight, BMI, body fat and lean mass | Jul 2021 | Dec 2026 | 231 |
 | iPhone and Oura Ring | Steps, walking distance, floors, walking speed and step length | Jan 2021 | Dec 2026 | 2,172 |
 | Oura Ring: heart | Daily lowest, average and highest heart rate; breathing rate | Apr 2025 | Dec 2026 | 609 |
-| Oura Ring: sleep | Time in bed, awake and in each sleep stage | Apr 2025 | Dec 2026 | 587 |
+| Oura Ring: sleep | Time in bed, awake and in each sleep stage | Apr 2025 | Dec 2026 | 588 |
 | Oura Ring and Peloton | Workouts | Apr 2025 | Dec 2026 | 1,124 |
 | Apple Health | Home blood pressure readings | Jun 2024 | Dec 2026 | 18 |
 | NHS App: results | Blood, urine and clinic measurements | Mar 2024 | Nov 2026 | 270 |
@@ -1380,7 +1388,7 @@ Built with Claude in about a week. A Withings Scale, an Oura Ring, a phone and m
 
 Rows of health data
 
-5,054
+5,055
 
 Sources
 
@@ -1392,7 +1400,7 @@ Hourly
 
 Dashboard last refreshed
 
-—
+25 Dec, 10:11
 
 ### From device to dashboard
 
@@ -2015,7 +2023,7 @@ Richard Smith, CEO of the Guildford technology consultancy Formulate, publishes 
 
 ### Key figures
 
-Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 25 Dec, 09:05.
+Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 25 Dec, 10:11.
 
 | Figure | Then | Now | Source |
 |---|---|---|---|
@@ -2249,7 +2257,7 @@ An Oura Ring 4 that I wear day and night. Since 16 Apr 2025 it has tracked my he
 
 Nights of sleep recorded
 
-587
+588
 
 Days of heart rate data
 
