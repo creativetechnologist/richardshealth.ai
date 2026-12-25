@@ -35,7 +35,7 @@ LinkedIn X Facebook WhatsApp Bluesky Threads Reddit Email
 
 Data to 24 December 2026, from a Withings Scale, an Oura Ring, an iPhone and the NHS App record. GP test results are from the NHS App, the latest from 24 November 2026, and are added as new ones come in. Point at any chart for detail. Built with Claude: see how.
 
-Refreshed 25 Dec, 10:11. See data status
+Refreshed 25 Dec, 11:06. See data status
 
 #### BMI
 
@@ -819,217 +819,7 @@ What I take, what each one is for and where it comes from, with every order. Pre
 
 Previous Conditions and care 9 of 10 Next Three years, step by step
 
-#### Prescription
-
-##### Amitriptyline
-
-75 mg a day, tablets
-
-Taken for diabetic peripheral neuropathy (foot pain) to help me sleep. I stopped it gradually in mid November 2026 as an experiment to see if I could do without it, then started again on Monday 14 December 2026 at 75 mg a day, and I plan to keep taking it. See nhs.uk/medicines/amitriptyline-for-pain
-
-##### Atorvastatin 40 mg
-
-40 mg, tablets
-
-Taken for high cholesterol which I’m trying to bring down naturally without success. See nhs.uk/medicines/atorvastatin
-
-##### Mounjaro 15 mg
-
-Mounjaro, 15 mg, injection
-
-Taken since May 2026 to speed up the last bit of weight loss, now beginning to reduce my dose each month to eventually stop completely. This may be HARD as being diabetic makes me somewhat of a sugar addict and without this I tend to crave food more.
-
-#### Sleep
-
-##### Melatonin 10 mg
-
-NOW, 10 mg, vegetarian capsules, 100 a pack
-
-Stopped
-
-Last ordered
-
-10 Nov 2026 from Biovea
-
-Last paid
-
-£ 24.05 £ 0.24 each
-
-Orders
-
-2 £ 59.64 in all
-
-Price now
-
-£ 24.40 on Biovea, 16 Nov 2026
-
-View product on Biovea
-
-Stopped taking this in December 2026. Also bought as Biovea melatonin gummies (10 mg, 90) in Oct 2026
-
-#### Vitamins and minerals
-
-##### Vitamin D3 and K2
-
-4000 IU D3, 200 µg K2, capsules, 120 a pack
-
-Last ordered
-
-1 Aug 2026 from Amazon
-
-Last paid
-
-— part of a £ 46.88 order of 4 items
-
-Orders
-
-4 bought with other things
-
-Price now
-
-£ 15.92 on Amazon, 16 Nov 2026
-
-View product on Amazon
-
-Earlier: Vitamin D3 4000 IU tablets (400)
-
-##### Magnesium citrate
-
-500 mg elemental, capsules
-
-Last ordered
-
-1 Aug 2026 from Amazon
-
-Last paid
-
-— part of a £ 46.88 order of 4 items
-
-Orders
-
-3 bought with other things
-
-Price now
-
-£ 12.95 on Amazon, 16 Nov 2026
-
-View product on Amazon
-
-Earlier: Vitabiotics Ultra magnesium tablets
-
-##### Zinc bisglycinate
-
-25 mg, tablets, 400 a pack
-
-Last ordered
-
-1 Aug 2026 from Amazon
-
-Last paid
-
-— part of a £ 46.88 order of 4 items
-
-Orders
-
-3 bought with other things
-
-Price now
-
-£ 9.99 on Amazon, 16 Nov 2026
-
-View product on Amazon
-
-Earlier: zinc 50 mg tablets (with and without copper)
-
-##### Iron with vitamin C, B12 and folic acid
-
-14 mg, tablets, 120 a pack
-
-Last ordered
-
-17 Oct 2025 from Amazon
-
-Last paid
-
-£ 20.97 £ 0.06 each
-
-Orders
-
-2 £ 20.97 plus 1 shared
-
-Price now
-
-£ 6.99 on Amazon, 16 Nov 2026
-
-View product on Amazon
-
-Also bought: Blueiron liquid iron (250 ml)
-
-##### Vitamin C and zinc
-
-1000 mg C, 10 mg zinc, tablets, 180 a pack
-
-Last ordered
-
-21 Sep 2025 from Amazon
-
-Last paid
-
-£ 25.98 £ 0.07 each
-
-Orders
-
-2 £ 52.88 in all
-
-Price now
-
-£ 13.48 on Amazon, 16 Nov 2026
-
-View product on Amazon
-
-Earlier: Vitabiotics Ultra vitamin C with bioflavonoids
-
-#### Other supplements
-
-##### Turmeric with black pepper and ginger
-
-1380 mg (2 capsules), capsules, 120 a pack
-
-Last ordered
-
-1 Aug 2026 from Amazon
-
-Last paid
-
-— part of a £ 46.88 order of 4 items
-
-Orders
-
-4 bought with other things
-
-Price now
-
-£ 9.99 on Amazon, 16 Nov 2026
-
-View product on Amazon
-
-##### Collagen peptides
-
-Ancient + Brave, powder
-
-Last ordered
-
-20 Nov 2025 from Amazon
-
-Last paid
-
-£ 54.23
-
-Orders
-
-2 £ 86.23 in all
-
-View product on Amazon
+- Failed to load the medicines list.
 
 #### Orders and prices
 
@@ -1037,29 +827,6 @@ Newest first. Biovea orders from the order emails, Amazon orders from the Amazon
 
 | Ordered | Product | From | Qty | Price (£) | Order total (£) | Delivered |
 |---|---|---|---|---|---|---|
-| 10 Nov 2026 | MELATONIN 10mg (Extra Strength) 100 Vegetarian Capsules Melatonin 10 mg | Biovea | 1 | 24.05 | 29.95 | 12 Nov 2026 |
-| 21 Oct 2026 | MELATONIN GUMMIES 10mg 90 Gummies Melatonin 10 mg | Biovea | 1 | 27.05 | 29.69 | 23 Oct 2026 |
-| 1 Aug 2026 | Zinc Supplements Zinc bisglycinate, 4 items in the order | Amazon | 1 | — | 46.88 | 5 Aug 2026 |
-| 1 Aug 2026 | Magnesium Citrate Capsules 1620mg Magnesium citrate, 4 items in the order | Amazon | 1 | — | 46.88 | 5 Aug 2026 |
-| 1 Aug 2026 | Clean Vitamin D3 K2 4000IU 200mcg, 120 Small Capsules, High Strength Vitamin D3 and K2, 4 items in the order | Amazon | 1 | — | 46.88 | 5 Aug 2026 |
-| 1 Aug 2026 | Organic Turmeric Capsules High Strength and Black Pepper with Active Curcumin with Ginger Turmeric with black pepper and ginger, 4 items in the order | Amazon | 1 | — | 46.88 | 5 Aug 2026 |
-| 3 Apr 2026 | Clean Vitamin D3 K2 4000IU 200mcg Vitamin D3 and K2, 2 items in the order | Amazon | 1 | — | 31.42 | — |
-| 28 Feb 2026 | Organic Turmeric Capsules High Strength and Black Pepper with Active Curcumin with Ginger Turmeric with black pepper and ginger, 3 items in the order | Amazon | 1 | — | 41.01 | — |
-| 28 Feb 2026 | Magnesium Citrate Capsules 1620mg Magnesium citrate, 3 items in the order | Amazon | 1 | — | 41.01 | — |
-| 20 Nov 2025 | Ancient + Brave True Collagen Bundle Collagen peptides | Amazon | 1 | 54.23 | 54.23 | — |
-| 17 Oct 2025 | Iron Tablets High Strength Iron with vitamin C, B12 and folic acid | Amazon | 3 | 20.97 | 20.97 | — |
-| 21 Sep 2025 | Ancient + Brave True Collagen 200g Collagen peptides | Amazon | 1 | 32.00 | 32.00 | — |
-| 21 Sep 2025 | Vitamin C and Zinc Supplements Vitamin C and zinc | Amazon | 2 | 25.98 | 25.98 | — |
-| 23 Aug 2025 | Organic Turmeric Capsules High Strength and Black Pepper with Active Curcumin with Ginger Turmeric with black pepper and ginger, 2 items in the order | Amazon | 2 | — | 32.24 | — |
-| 23 Aug 2025 | Zinc 50mg High Strength Zinc bisglycinate, 2 items in the order | Amazon | 1 | — | 32.24 | — |
-| 24 Jul 2025 | Zinc 50mg High Strength Tablets with Copper Zinc bisglycinate, 6 items in the order | Amazon | 1 | — | 82.80 | — |
-| 24 Jul 2025 | Blueiron Liquid Iron Supplement with Nordic Blueberries + Vitamin C, Vitamin B12 Iron with vitamin C, B12 and folic acid, 6 items in the order | Amazon | 1 | — | 82.80 | — |
-| 24 Jul 2025 | Iron Tablets High Strength Iron with vitamin C, B12 and folic acid, 6 items in the order | Amazon | 1 | — | 82.80 | — |
-| 24 Jul 2025 | Organic Turmeric Capsules High Strength and Black Pepper with Active Curcumin with Ginger Turmeric with black pepper and ginger, 2 items in the order | Amazon | 1 | — | 23.16 | — |
-| 24 Jul 2025 | Clean Vitamin D3 K2 -No Binders Vitamin D3 and K2, 2 items in the order | Amazon | 1 | — | 23.16 | — |
-| 9 Jul 2025 | Magnesium Supplement Tablets, By Vitabiotics Ultra Magnesium citrate, 2 items in the order | Amazon | 3 | — | 22.41 | — |
-| 3 Mar 2025 | Vitamin C Tablets with Bioflavonoids Vitamin C and zinc | Amazon | 6 | 26.90 | 26.90 | — |
-| 5 Feb 2025 | Vitamin D3 4000 IU Vitamin D3 and K2, 5 items in the order | Amazon | 1 | — | 45.70 | — |
 
 #### Also bought, not on my Apple Health list
 
@@ -1102,163 +869,6 @@ Every milestone since November 2023, from the scale, my activity data and my GP 
 
 Previous Medicines and supplements 10 of 10 Back to the start Overview
 
-- 2024
-- 23 Apr
-
-Baseline blood tests Clinical
-
-HbA1c 61 (≈ 9.7 mmol/L), cholesterol 5.3, ferritin high at 419; clinic blood pressure 152/100, repeat 135/95
-
-NHS App record
-
-- 31 May
-
-Peak weight: 143.8 kg Body
-
-BMI 38.6
-
-Withings Scale
-
-- 1 Jun
-
-Empagliflozin stopped Medicines
-
-NHS App record
-
-- 18 Jun
-
-Goal set: off all diabetes medication within 2 to 3 years Clinical
-
-Diabetes review: carb-free diet, alcohol cut out, plan to get more active
-
-NHS App record
-
-- 14 Aug
-
-HbA1c 43 (≈ 7.1 mmol/L): back under the 48 (≈ 7.8 mmol/L) target Clinical
-
-NHS App record
-
-- 2025
-- 11 Jan
-
-First reading under 120 kg Body
-
-119.50 kg
-
-Withings Scale
-
-- 4 Feb
-
-25 kg lost in 9 months Clinical
-
-Annual diabetes review: zero alcohol, no-carb diet, exercising a lot; metformin halved
-
-NHS App record
-
-- 26 Mar
-
-BMI out of the obese range Body
-
-BMI 29.9 at 111.5 kg
-
-Withings Scale
-
-- 15 Apr
-
-HbA1c 33 (≈ 5.6 mmol/L): in the normal range Clinical
-
-Alcohol recorded as 0 units a week
-
-NHS App record
-
-- 15 Apr
-
-Ferritin back in the normal range Clinical
-
-283 µg/L, normal range 30 to 300, after 1 result outside it
-
-NHS App test results
-
-- 15 Apr
-
-HDL cholesterol back in the normal range Clinical
-
-1.16 mmol/L, normal range 1 to 5, after 1 result outside it
-
-NHS App test results
-
-- 25 Nov
-
-Nurse review: HbA1c "more in line with diabetes in remission" Clinical
-
-Medication review started
-
-NHS App record
-
-- 11 Dec
-
-Trulicity stopped Medicines
-
-Stopped because BMI was much lower; 95 kg at home (20 December)
-
-NHS App record
-
-- 11 Dec
-
-First reading under 100 kg Body
-
-99.95 kg
-
-Withings Scale
-
-- 2026
-- 7 Apr
-
-HbA1c 37 (≈ 6.2 mmol/L) off Trulicity Clinical
-
-Annual review: weight back up to 108 kg after stopping
-
-NHS App record
-
-- 12 Sep
-
-Most steps in a day: 34,479 Activity
-
-28.9 km walked
-
-iPhone and Oura Ring
-
-- 13 Oct
-
-HbA1c 31 (≈ 5.3 mmol/L): lowest on record Clinical
-
-NHS App record
-
-- 14 Oct
-
-BMI into the healthy range Body
-
-BMI 24.5 at 91.4 kg
-
-Withings Scale
-
-- 21 Oct
-
-Metformin stopped: the last NHS diabetes medicine Medicines
-
-GP: "Weight was >140kg now 91kg. Has improved diet, exercise, weight massively." Tiredness to be reviewed
-
-NHS App record
-
-- 24 Nov
-
-TSH (thyroid) back in the normal range Clinical
-
-0.38 mIU/L, normal range 0.35 to 4.94, after 4 results outside it
-
-NHS App test results
-
 Previous Medicines and supplements 10 of 10 Back to the start Overview
 
 Follow the numbers as they change
@@ -1279,7 +889,7 @@ Data status
 
 ## Data sources
 
-Where every number on this site comes from, and how current each source is. Last refreshed 25 Dec, 10:11. The dashboard refreshes once a day, in the morning.
+Where every number on this site comes from, and how current each source is. Last refreshed 25 Dec, 11:06. The dashboard refreshes once a day, in the morning.
 
 | Data | From | Latest data | Last changed here | Status |
 |---|---|---|---|---|
@@ -1290,7 +900,7 @@ Where every number on this site comes from, and how current each source is. Last
 | Workouts Only on days with a workout | Oura Ring and Peloton | 24 Dec 2026 | 25 Dec, 05:30 | Yesterday |
 | Home blood pressure Only when a reading is logged | Apple Health | 5 Dec 2026 | 6 Dec, 04:51 | 20 days ago |
 | Medicines and orders Latest order date | Medicines folder | 10 Nov 2026 | 19 Dec, 09:04 | 45 days ago |
-| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 25 Dec, 09:00 | 25 Dec, 10:11 | Up to date |
+| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 25 Dec, 09:00 | 25 Dec, 11:06 | Up to date |
 
 Steps, heart rate, sleep and the phone export follow a daily schedule, so their status says whether they arrived on time. Weight, workouts, blood pressure and medicines change only when there is something new, so their status says how long ago the latest was. Times are UK time. The NHS record isn’t listed, as it is copied by hand: test results up to 24 November 2026, and conditions, medicines and events from the NHS App record of 15 November 2026.
 
@@ -1400,7 +1010,7 @@ Hourly
 
 Dashboard last refreshed
 
-25 Dec, 10:11
+25 Dec, 11:06
 
 ### From device to dashboard
 
@@ -2023,7 +1633,7 @@ Richard Smith, CEO of the Guildford technology consultancy Formulate, publishes 
 
 ### Key figures
 
-Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 25 Dec, 10:11.
+Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 25 Dec, 11:06.
 
 | Figure | Then | Now | Source |
 |---|---|---|---|
@@ -2257,11 +1867,11 @@ An Oura Ring 4 that I wear day and night. Since 16 Apr 2025 it has tracked my he
 
 Nights of sleep recorded
 
-588
+—
 
 Days of heart rate data
 
-609
+—
 
 Lowest heart rate, last 30 days
 
