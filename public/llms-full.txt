@@ -33,9 +33,9 @@ Share my story
 
 LinkedIn X Facebook WhatsApp Bluesky Threads Reddit Email
 
-Data to 24 December 2026, from a Withings Scale, an Oura Ring, an iPhone and the NHS App record. GP test results are from the NHS App, the latest from —, and are added as new ones come in. Point at any chart for detail. Built with Claude: see how.
+Data to 24 December 2026, from a Withings Scale, an Oura Ring, an iPhone and the NHS App record. GP test results are from the NHS App, the latest from 24 November 2026, and are added as new ones come in. Point at any chart for detail. Built with Claude: see how.
 
-Refreshed —. See data status
+Refreshed 25 Dec, 07:05. See data status
 
 #### BMI
 
@@ -59,13 +59,13 @@ From — (≈ — mmol/L) in —
 
 #### Blood tests in range
 
-— of —
+33 of 34
 
-Latest full test, —
+Latest full test, 24 Nov 2026
 
-— fewer outside
+2 fewer outside
 
-From — of — in —
+From 29 of 32 in Apr 2024
 
 #### Blood pressure (clinic)
 
@@ -241,7 +241,7 @@ Heart
 
 ## Blood pressure and cholesterol
 
-Clinic blood pressure and cholesterol from my GP record, with my own blood pressure readings at home. Clinic blood pressure is down from — / — to — / —, under the 140 / 90 that counts as high in a clinic. Cholesterol has moved less: non-HDL cholesterol is — mmol/L against a target under 2.5, from — at the first test, while protective HDL cholesterol is up from — to —.
+Clinic blood pressure and cholesterol from my GP record, with my own blood pressure readings at home. Clinic blood pressure is down from 135 / 95 to 124 / 78, under the 140 / 90 that counts as high in a clinic. Cholesterol has moved less: non-HDL cholesterol is 3.5 mmol/L against a target under 2.5, from 4.2 at the first test, while protective HDL cholesterol is up from 1.13 to 1.44.
 
 Previous HbA1c, blood sugar and diabetes medicines 4 of 10 Next Blood test results
 
@@ -1102,163 +1102,6 @@ Every milestone since November 2023, from the scale, my activity data and my GP 
 
 Previous Medicines and supplements 10 of 10 Back to the start Overview
 
-- 2024
-- 23 Apr
-
-Baseline blood tests Clinical
-
-HbA1c 61 (≈ 9.7 mmol/L), cholesterol 5.3, ferritin high at 419; clinic blood pressure 152/100, repeat 135/95
-
-NHS App record
-
-- 31 May
-
-Peak weight: 143.8 kg Body
-
-BMI 38.6
-
-Withings Scale
-
-- 1 Jun
-
-Empagliflozin stopped Medicines
-
-NHS App record
-
-- 18 Jun
-
-Goal set: off all diabetes medication within 2 to 3 years Clinical
-
-Diabetes review: carb-free diet, alcohol cut out, plan to get more active
-
-NHS App record
-
-- 14 Aug
-
-HbA1c 43 (≈ 7.1 mmol/L): back under the 48 (≈ 7.8 mmol/L) target Clinical
-
-NHS App record
-
-- 2025
-- 11 Jan
-
-First reading under 120 kg Body
-
-119.50 kg
-
-Withings Scale
-
-- 4 Feb
-
-25 kg lost in 9 months Clinical
-
-Annual diabetes review: zero alcohol, no-carb diet, exercising a lot; metformin halved
-
-NHS App record
-
-- 26 Mar
-
-BMI out of the obese range Body
-
-BMI 29.9 at 111.5 kg
-
-Withings Scale
-
-- 15 Apr
-
-HbA1c 33 (≈ 5.6 mmol/L): in the normal range Clinical
-
-Alcohol recorded as 0 units a week
-
-NHS App record
-
-- 15 Apr
-
-Ferritin back in the normal range Clinical
-
-283 µg/L, normal range 30 to 300, after 1 result outside it
-
-NHS App test results
-
-- 15 Apr
-
-HDL cholesterol back in the normal range Clinical
-
-1.16 mmol/L, normal range 1 to 5, after 1 result outside it
-
-NHS App test results
-
-- 25 Nov
-
-Nurse review: HbA1c "more in line with diabetes in remission" Clinical
-
-Medication review started
-
-NHS App record
-
-- 11 Dec
-
-Trulicity stopped Medicines
-
-Stopped because BMI was much lower; 95 kg at home (20 December)
-
-NHS App record
-
-- 11 Dec
-
-First reading under 100 kg Body
-
-99.95 kg
-
-Withings Scale
-
-- 2026
-- 7 Apr
-
-HbA1c 37 (≈ 6.2 mmol/L) off Trulicity Clinical
-
-Annual review: weight back up to 108 kg after stopping
-
-NHS App record
-
-- 12 Sep
-
-Most steps in a day: 34,479 Activity
-
-28.9 km walked
-
-iPhone and Oura Ring
-
-- 13 Oct
-
-HbA1c 31 (≈ 5.3 mmol/L): lowest on record Clinical
-
-NHS App record
-
-- 14 Oct
-
-BMI into the healthy range Body
-
-BMI 24.5 at 91.4 kg
-
-Withings Scale
-
-- 21 Oct
-
-Metformin stopped: the last NHS diabetes medicine Medicines
-
-GP: "Weight was >140kg now 91kg. Has improved diet, exercise, weight massively." Tiredness to be reviewed
-
-NHS App record
-
-- 24 Nov
-
-TSH (thyroid) back in the normal range Clinical
-
-0.38 mIU/L, normal range 0.35 to 4.94, after 4 results outside it
-
-NHS App test results
-
 Previous Medicines and supplements 10 of 10 Back to the start Overview
 
 Follow the numbers as they change
@@ -1279,7 +1122,7 @@ Data status
 
 ## Data sources
 
-Where every number on this site comes from, and how current each source is. Last refreshed 25 Dec, 06:05. The dashboard refreshes once a day, in the morning.
+Where every number on this site comes from, and how current each source is. Last refreshed 25 Dec, 07:05. The dashboard refreshes once a day, in the morning.
 
 | Data | From | Latest data | Last changed here | Status |
 |---|---|---|---|---|
@@ -1290,7 +1133,7 @@ Where every number on this site comes from, and how current each source is. Last
 | Workouts Only on days with a workout | Oura Ring and Peloton | 24 Dec 2026 | 25 Dec, 05:30 | Yesterday |
 | Home blood pressure Only when a reading is logged | Apple Health | 5 Dec 2026 | 6 Dec, 04:51 | 20 days ago |
 | Medicines and orders Latest order date | Medicines folder | 10 Nov 2026 | 19 Dec, 09:04 | 45 days ago |
-| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 24 Dec, 17:00 | 25 Dec, 06:05 | 12 hours behind |
+| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 24 Dec, 17:00 | 25 Dec, 07:05 | 13 hours behind |
 
 Steps, heart rate, sleep and the phone export follow a daily schedule, so their status says whether they arrived on time. Weight, workouts, blood pressure and medicines change only when there is something new, so their status says how long ago the latest was. Times are UK time. The NHS record isn’t listed, as it is copied by hand: test results up to 24 November 2026, and conditions, medicines and events from the NHS App record of 15 November 2026.
 
@@ -1400,7 +1243,7 @@ Hourly
 
 Dashboard last refreshed
 
-25 Dec, 06:05
+25 Dec, 07:05
 
 ### From device to dashboard
 
@@ -2023,7 +1866,7 @@ Richard Smith, CEO of the Guildford technology consultancy Formulate, publishes 
 
 ### Key figures
 
-Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 25 Dec, 06:05.
+Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 25 Dec, 07:05.
 
 | Figure | Then | Now | Source |
 |---|---|---|---|
