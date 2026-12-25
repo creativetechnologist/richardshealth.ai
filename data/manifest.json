@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-12-24T22:05:05+00:00",
+  "exported_at": "2026-12-25T00:05:07+00:00",
   "full_export_ends": "2026-11-14",
   "today_excluded_from": [
     "activity",
@@ -12,14 +12,14 @@
       "last": "2026-12-24"
     },
     "activity": {
-      "rows": 2171,
+      "rows": 2172,
       "first": "2021-01-01",
-      "last": "2026-12-23"
+      "last": "2026-12-24"
     },
     "heart": {
-      "rows": 608,
+      "rows": 609,
       "first": "2025-04-16",
-      "last": "2026-12-23"
+      "last": "2026-12-24"
     },
     "sleep": {
       "rows": 587,

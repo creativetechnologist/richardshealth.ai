@@ -2170,3 +2170,4 @@ date,steps,distance_km,flights,walking_speed_kmh,step_length_cm,step_source,orig
 2026-12-21,3335,0.25,1,4.97,95.0,phone+ring,autosync
 2026-12-22,5546,0.3,1,4.0,75.0,phone+ring,autosync
 2026-12-23,6414,1.45,2,5.53,89.4,phone+ring,autosync
+2026-12-24,215,0.02,0,,,phone+ring,autosync
