@@ -35,7 +35,7 @@ LinkedIn X Facebook WhatsApp Bluesky Threads Reddit Email
 
 Data to 25 December 2026, from a Withings Scale, an Oura Ring, an iPhone and the NHS App record. GP test results are from the NHS App, the latest from 24 November 2026, and are added as new ones come in. Point at any chart for detail. Built with Claude: see how.
 
-Refreshed 26 Dec, 01:17. See data status
+Refreshed 26 Dec, 02:18. See data status
 
 #### BMI
 
@@ -241,7 +241,7 @@ Heart
 
 ## Blood pressure and cholesterol
 
-Clinic blood pressure and cholesterol from my GP record, with my own blood pressure readings at home. Clinic blood pressure is down from 135 / 95 to 124 / 78, under the 140 / 90 that counts as high in a clinic. Cholesterol has moved less: non-HDL cholesterol is 3.5 mmol/L against a target under 2.5, from 4.2 at the first test, while protective HDL cholesterol is up from 1.13 to 1.44.
+Clinic blood pressure and cholesterol from my GP record, with my own blood pressure readings at home. Clinic blood pressure is down from — / — to — / —, under the 140 / 90 that counts as high in a clinic. Cholesterol has moved less: non-HDL cholesterol is — mmol/L against a target under 2.5, from — at the first test, while protective HDL cholesterol is up from — to —.
 
 Previous HbA1c, blood sugar and diabetes medicines 4 of 10 Next Blood test results
 
@@ -819,217 +819,7 @@ What I take, what each one is for and where it comes from, with every order. Pre
 
 Previous Conditions and care 9 of 10 Next Three years, step by step
 
-#### Prescription
-
-##### Amitriptyline
-
-75 mg a day, tablets
-
-Taken for diabetic peripheral neuropathy (foot pain) to help me sleep. I stopped it gradually in mid November 2026 as an experiment to see if I could do without it, then started again on Monday 14 December 2026 at 75 mg a day, and I plan to keep taking it. See nhs.uk/medicines/amitriptyline-for-pain
-
-##### Atorvastatin 40 mg
-
-40 mg, tablets
-
-Taken for high cholesterol which I’m trying to bring down naturally without success. See nhs.uk/medicines/atorvastatin
-
-##### Mounjaro 15 mg
-
-Mounjaro, 15 mg, injection
-
-Taken since May 2026 to speed up the last bit of weight loss, now beginning to reduce my dose each month to eventually stop completely. This may be HARD as being diabetic makes me somewhat of a sugar addict and without this I tend to crave food more.
-
-#### Sleep
-
-##### Melatonin 10 mg
-
-NOW, 10 mg, vegetarian capsules, 100 a pack
-
-Stopped
-
-Last ordered
-
-10 Nov 2026 from Biovea
-
-Last paid
-
-£ 24.05 £ 0.24 each
-
-Orders
-
-2 £ 59.64 in all
-
-Price now
-
-£ 24.40 on Biovea, 16 Nov 2026
-
-View product on Biovea
-
-Stopped taking this in December 2026. Also bought as Biovea melatonin gummies (10 mg, 90) in Oct 2026
-
-#### Vitamins and minerals
-
-##### Vitamin D3 and K2
-
-4000 IU D3, 200 µg K2, capsules, 120 a pack
-
-Last ordered
-
-1 Aug 2026 from Amazon
-
-Last paid
-
-— part of a £ 46.88 order of 4 items
-
-Orders
-
-4 bought with other things
-
-Price now
-
-£ 15.92 on Amazon, 16 Nov 2026
-
-View product on Amazon
-
-Earlier: Vitamin D3 4000 IU tablets (400)
-
-##### Magnesium citrate
-
-500 mg elemental, capsules
-
-Last ordered
-
-1 Aug 2026 from Amazon
-
-Last paid
-
-— part of a £ 46.88 order of 4 items
-
-Orders
-
-3 bought with other things
-
-Price now
-
-£ 12.95 on Amazon, 16 Nov 2026
-
-View product on Amazon
-
-Earlier: Vitabiotics Ultra magnesium tablets
-
-##### Zinc bisglycinate
-
-25 mg, tablets, 400 a pack
-
-Last ordered
-
-1 Aug 2026 from Amazon
-
-Last paid
-
-— part of a £ 46.88 order of 4 items
-
-Orders
-
-3 bought with other things
-
-Price now
-
-£ 9.99 on Amazon, 16 Nov 2026
-
-View product on Amazon
-
-Earlier: zinc 50 mg tablets (with and without copper)
-
-##### Iron with vitamin C, B12 and folic acid
-
-14 mg, tablets, 120 a pack
-
-Last ordered
-
-17 Oct 2025 from Amazon
-
-Last paid
-
-£ 20.97 £ 0.06 each
-
-Orders
-
-2 £ 20.97 plus 1 shared
-
-Price now
-
-£ 6.99 on Amazon, 16 Nov 2026
-
-View product on Amazon
-
-Also bought: Blueiron liquid iron (250 ml)
-
-##### Vitamin C and zinc
-
-1000 mg C, 10 mg zinc, tablets, 180 a pack
-
-Last ordered
-
-21 Sep 2025 from Amazon
-
-Last paid
-
-£ 25.98 £ 0.07 each
-
-Orders
-
-2 £ 52.88 in all
-
-Price now
-
-£ 13.48 on Amazon, 16 Nov 2026
-
-View product on Amazon
-
-Earlier: Vitabiotics Ultra vitamin C with bioflavonoids
-
-#### Other supplements
-
-##### Turmeric with black pepper and ginger
-
-1380 mg (2 capsules), capsules, 120 a pack
-
-Last ordered
-
-1 Aug 2026 from Amazon
-
-Last paid
-
-— part of a £ 46.88 order of 4 items
-
-Orders
-
-4 bought with other things
-
-Price now
-
-£ 9.99 on Amazon, 16 Nov 2026
-
-View product on Amazon
-
-##### Collagen peptides
-
-Ancient + Brave, powder
-
-Last ordered
-
-20 Nov 2025 from Amazon
-
-Last paid
-
-£ 54.23
-
-Orders
-
-2 £ 86.23 in all
-
-View product on Amazon
+- Failed to load the medicines list.
 
 #### Orders and prices
 
@@ -1279,18 +1069,10 @@ Data status
 
 ## Data sources
 
-Where every number on this site comes from, and how current each source is. Last refreshed 26 Dec, 01:17. The dashboard refreshes once a day, in the morning.
+Where every number on this site comes from, and how current each source is. Last refreshed —. The dashboard refreshes once a day, in the morning.
 
 | Data | From | Latest data | Last changed here | Status |
 |---|---|---|---|---|
-| Steps and walking Each day is added the morning after, once complete | iPhone and Oura Ring | 25 Dec 2026 | 26 Dec, 01:17 | Up to date |
-| Heart rate and breathing Each day is added the morning after, once complete | Oura Ring | 25 Dec 2026 | 26 Dec, 01:17 | Up to date |
-| Sleep Each night is dated by the morning you wake | Oura Ring | 25 Dec 2026 | 25 Dec, 10:11 | 1 day behind |
-| Weight and body composition Only on days you weigh in | Withings Scale | 24 Dec 2026 | 24 Dec, 05:12 | 2 days ago |
-| Workouts Only on days with a workout | Oura Ring and Peloton | 24 Dec 2026 | 25 Dec, 05:30 | 2 days ago |
-| Home blood pressure Only when a reading is logged | Apple Health | 5 Dec 2026 | 6 Dec, 04:51 | 21 days ago |
-| Medicines and orders Latest order date | Medicines folder | 10 Nov 2026 | 19 Dec, 09:04 | 46 days ago |
-| Phone export to the Mac Latest hour of data received when the dashboard was refreshed | Health Auto Export, synced hourly | 25 Dec, 09:00 | 26 Dec, 01:17 | 15 hours behind |
 
 Steps, heart rate, sleep and the phone export follow a daily schedule, so their status says whether they arrived on time. Weight, workouts, blood pressure and medicines change only when there is something new, so their status says how long ago the latest was. Times are UK time. The NHS record isn’t listed, as it is copied by hand: test results up to 24 November 2026, and conditions, medicines and events from the NHS App record of 15 November 2026.
 
@@ -1298,16 +1080,6 @@ About this data: sources, definitions and caveats
 
 | Source | What it gives | From | To | Rows |
 |---|---|---|---|---|
-| Withings Scale | Weight, BMI, body fat and lean mass | Jul 2021 | Dec 2026 | 231 |
-| iPhone and Oura Ring | Steps, walking distance, floors, walking speed and step length | Jan 2021 | Dec 2026 | 2,173 |
-| Oura Ring: heart | Daily lowest, average and highest heart rate; breathing rate | Apr 2025 | Dec 2026 | 610 |
-| Oura Ring: sleep | Time in bed, awake and in each sleep stage | Apr 2025 | Dec 2026 | 588 |
-| Oura Ring and Peloton | Workouts | Apr 2025 | Dec 2026 | 1,124 |
-| Apple Health | Home blood pressure readings | Jun 2024 | Dec 2026 | 18 |
-| NHS App: results | Blood, urine and clinic measurements | Mar 2024 | Nov 2026 | 270 |
-| NHS App: medicines | Repeat medicines and doses | Oct 2022 | Dec 2026 | 10 |
-| NHS App: conditions | Conditions and how they are managed |  |  | 6 |
-| NHS App: events | Reviews, treatments and vaccines | Mar 2024 | Oct 2026 | 27 |
 
 ##### Definitions
 
@@ -1400,7 +1172,7 @@ Hourly
 
 Dashboard last refreshed
 
-26 Dec, 01:17
+26 Dec, 02:18
 
 ### From device to dashboard
 
@@ -2015,24 +1787,24 @@ For journalists, producers and writers: the story in 150 words, the key figures 
 
 ### The story in 150 words
 
-In May 2024, Richard Smith weighed 143.8 kg. He had lived with type 2 diabetes since 2010, and his HbA1c, the blood test used to diagnose and monitor it, was 61 mmol/mol, well inside the diabetes range.
+In May 2024, Richard Smith weighed 143.8 kg. He had lived with type 2 diabetes since 2010, and his HbA1c, the blood test used to diagnose and monitor it, was — mmol/mol, well inside the diabetes range.
 
-Since then he has lost 49 kg. His HbA1c is down to 31, in the non-diabetic range, and he has stopped the three diabetes medicines his GP prescribed. He still takes Mounjaro, at a dose he is reducing, so he isn’t in remission: that can only be tested 3 months after his last dose.
+Since then he has lost 49 kg. His HbA1c is down to —, in the non-diabetic range, and he has stopped the three diabetes medicines his GP prescribed. He still takes Mounjaro, at a dose he is reducing, so he isn’t in remission: that can only be tested 3 months after his last dose.
 
 Richard Smith, CEO of the Guildford technology consultancy Formulate, publishes every number at richardshealth.ai: each Withings Scale reading, his sleep and heart rate from an Oura Ring, his steps, and every test in his NHS record, updated daily. He built the site with Claude, Anthropic’s AI, in about a week.
 
 ### Key figures
 
-Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 26 Dec, 01:17.
+Drawn from the data each time the page loads, so they’re never out of date. The data runs Nov 2023 to Dec 2026 and was last refreshed 26 Dec, 02:18.
 
 | Figure | Then | Now | Source |
 |---|---|---|---|
 | Weight | 143.8 kg at the heaviest, 31 May 2024 | 94.5 kg, 24 Dec 2026: 49.3 kg lost | Withings Scale |
 | BMI | 38.6, Obese (class II) | 25.4, Overweight | Withings Scale |
-| HbA1c (mmol/mol) | 61, Apr 2024 | 31, Oct 2026 | NHS GP record |
-| Clinic blood pressure | 135 / 95, Apr 2024 | 124 / 78, Apr 2026 | NHS GP record |
+| HbA1c (mmol/mol) | —, — | —, — | NHS GP record |
+| Clinic blood pressure | — / —, — | — / —, — | NHS GP record |
 | Walking a day | 1.3 km, first 12 months | 4.1 km, last 12 months | iPhone and Oura Ring |
-| Glucose-lowering medicines | 3, Nov 2023 | 1: Mounjaro, dose being reduced | NHS GP record, and Richard Smith |
+| Glucose-lowering medicines | —, — | —: — | NHS GP record, and Richard Smith |
 
 The next HbA1c is due in late January 2027, the first since metformin stopped. Every chart behind these figures is on the dashboard.
 
@@ -2350,19 +2122,19 @@ Every blood test, clinic blood pressure reading, medicine and condition on this 
 
 Test results
 
-236
+—
 
 Test days
 
-14
+—
 
 First test
 
-April 2024
+—
 
 Latest results
 
-24 November 2026
+—
 
 ### What they are
 
