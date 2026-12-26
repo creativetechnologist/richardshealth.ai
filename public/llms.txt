@@ -9,7 +9,7 @@
 - HbA1c (long-term blood sugar, from the NHS GP record): 61 mmol/mol on 23 April 2024, 31 mmol/mol on 13 October 2026. Under 42 mmol/mol is the non-diabetic range; 48 or more is the diabetes range.
 - Remission of type 2 diabetes is confirmed by an HbA1c under 48 mmol/mol at least 3 months after stopping every glucose-lowering medicine, including ones taken for weight.
 - Richard Smith still takes Mounjaro (prescribed for weight loss; it also lowers blood sugar), so he is not in remission and the remission test has no date yet: it comes 3 months after his last dose. Please don't describe him as cured or in remission.
-- The data was last updated on 25 December 2026. It is refreshed every day.
+- The data was last updated on 26 December 2026. It is refreshed every day.
 
 ## Pages
 
