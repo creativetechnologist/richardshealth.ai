@@ -1,29 +1,29 @@
 {
-  "pushed_on": "2026-12-31",
+  "pushed_on": "2027-01-01",
   "files": {
     "withings": {
-      "sha256": "57fa6b7965ae63ba2b6540e37d4af1e19cea5041de94097363a7a58256c6ea2f",
-      "url": "/_blob/ed80094910a154182a10ab5d3876178f",
-      "opaque_id": "ed80094910a154182a10ab5d3876178f",
-      "updated_at": "2026-12-24T05:12:09+00:00"
+      "sha256": "9f022731ad14eccbdfa2e4568cb8a8717924f0634b9f0d2d5876ce42b2178bc1",
+      "url": "/_blob/8c00822c95ea5cbda347084b72d73426",
+      "opaque_id": "8c00822c95ea5cbda347084b72d73426",
+      "updated_at": "2027-01-01T04:53:23+00:00"
     },
     "activity": {
-      "sha256": "b560fc53810c9b71692e5a8debf19deb99b0b336cb6cb668578dbbbbbeda203a",
-      "url": "/_blob/bb20b897c612ebbadc9e01d1b812ed91",
-      "opaque_id": "bb20b897c612ebbadc9e01d1b812ed91",
-      "updated_at": "2026-12-31T05:56:33+00:00"
+      "sha256": "044ec858d45062b47862a3ab857f236b15de5e84a644eacf4d6714256cc7dd50",
+      "url": "/_blob/c1607c6005c35e73a7c07a59fd2367a1",
+      "opaque_id": "c1607c6005c35e73a7c07a59fd2367a1",
+      "updated_at": "2027-01-01T04:53:23+00:00"
     },
     "heart": {
-      "sha256": "bd7579dc28ec0a327bcefd19516ee9da972a27ad29584844b519f3e75eba358e",
-      "url": "/_blob/e5aee09cbaf29e40a2b51b0075a07f2a",
-      "opaque_id": "e5aee09cbaf29e40a2b51b0075a07f2a",
-      "updated_at": "2026-12-31T05:56:33+00:00"
+      "sha256": "4ccce037b1688355cca1f3b244d04fda6d37bc54115641c9cb3a491bdb49491d",
+      "url": "/_blob/6b1bff2082f9214a63abddea1aa0cfe2",
+      "opaque_id": "6b1bff2082f9214a63abddea1aa0cfe2",
+      "updated_at": "2027-01-01T04:53:23+00:00"
     },
     "sleep": {
-      "sha256": "396f87c2d7ff3c1efb26cd37202fa5afae3cf45d0a172c233d671fab86e69df6",
-      "url": "/_blob/5d72e78bbd25c7140949b3a360842c57",
-      "opaque_id": "5d72e78bbd25c7140949b3a360842c57",
-      "updated_at": "2026-12-31T05:56:33+00:00"
+      "sha256": "f5a49d4110f65ba74f04059682c8dc20a32c0df83f3636e82fa0eaac4770702a",
+      "url": "/_blob/e15548c849b7832f629b1d1189765a26",
+      "opaque_id": "e15548c849b7832f629b1d1189765a26",
+      "updated_at": "2027-01-01T04:53:23+00:00"
     },
     "workouts": {
       "sha256": "8a6da7aabf4414d5d3e7568fa5f1b1e1f6f22508c83a3bed96ff54d400d0a213",
@@ -56,13 +56,13 @@
       "updated_at": "2026-12-18T13:11:49+00:00"
     },
     "freshness": {
-      "sha256": "78ed93fcee34c2fc14138369d9e47206d9a9f321f235940c8dfa85cfa379c4e2",
-      "url": "/_blob/0acd16ace2c39d90a8aee30f61ae2fc4",
-      "opaque_id": "0acd16ace2c39d90a8aee30f61ae2fc4",
-      "updated_at": "2026-12-31T05:56:33+00:00"
+      "sha256": "ca5f2c26ff840b0b101d623d76034487e5536c907742ac34b81f4885e3cf40d4",
+      "url": "/_blob/7a73dbf0ad83452d3b7ac6af068b383b",
+      "opaque_id": "7a73dbf0ad83452d3b7ac6af068b383b",
+      "updated_at": "2027-01-01T04:53:23+00:00"
     }
   },
-  "pushed_at": "2026-12-31T05:57:03+00:00",
+  "pushed_at": "2027-01-01T04:53:52+00:00",
   "today": {
     "sha256": "7a7efce703b65b00b8a5016f740e26378c408feea2ffda95bdc579b4b3278f2e",
     "url": "/_blob/23f47463aec028c6edbf56bb80824094",
