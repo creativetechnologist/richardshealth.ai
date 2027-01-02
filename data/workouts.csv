@@ -822,7 +822,7 @@ date,type,duration_min,distance_km,source
 2026-08-22,Hiking,25.0,0.01,Oura
 2026-08-22,Hiking,21.0,,Oura
 2026-08-22,Hiking,13.0,,Oura
-2026-08-23,Walk,50.0,5.47,Oura
+2026-08-23,Walking,50.0,5.47,Oura
 2026-08-23,Hiking,12.0,,Oura
 2026-08-23,Hiking,25.0,,Oura
 2026-08-23,Hiking,15.0,,Oura
@@ -1139,3 +1139,5 @@ date,type,duration_min,distance_km,source
 2026-12-29,Hiking,12.0,0.34,Oura
 2026-12-29,Hiking,29.0,1.74,Oura
 2026-12-31,Hiking,13.0,0.23,Oura
+2027-01-01,Hiking,15.0,0.31,Oura
+2027-01-01,Hiking,17.0,0.33,Oura
